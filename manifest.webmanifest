@@ -1,7 +1,7 @@
 {
-  "name": "RIVO \u2014 Watch. Create. Earn.",
-  "short_name": "RIVO",
-  "description": "Short & long videos, LIVE directory, follow & connect, creator rewards.",
+  "name": "Welgara",
+  "short_name": "Welgara",
+  "description": "Watch. Create. Earn. \u2014 short & long videos, LIVE, gifts, creator rewards.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090909",
