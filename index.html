@@ -110,6 +110,11 @@ h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 .mute-btn{position:absolute;top:12px;left:12px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,20,20,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:0;color:#fff}
 .mute-btn.on{border-color:rgba(245,197,24,.65);background:rgba(36,29,8,.72)}
 .mute-btn:active{transform:scale(.93)}
+.tap-sound{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;gap:7px;background:rgba(20,16,2,.88);border:1px solid var(--gold);color:var(--gold2);font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:99px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;cursor:pointer;animation:tapSoundPulse 1.6s ease infinite}
+.tap-sound:active{transform:translateX(-50%) scale(.95)}
+@keyframes tapSoundPulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(245,197,24,.45)}50%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 9px rgba(245,197,24,0)}}
+.play-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:52px;color:rgba(255,255,255,.94);text-shadow:0 4px 26px rgba(0,0,0,.65);z-index:8;pointer-events:none;animation:playFlash .65s ease forwards}
+@keyframes playFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
 .pf-tabs{display:flex;gap:6px;margin:24px 0 12px;flex-wrap:wrap}
 .pf-tab{border:1px solid var(--line);background:#141410;color:var(--muted);border-radius:99px;padding:9px 20px;font-weight:800;font-size:14px;min-height:42px}
 .pf-tab.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
@@ -4739,16 +4744,40 @@ function setSound(on){
   soundOn = !!on;
   document.querySelectorAll(".vcard video").forEach(function(vid){ vid.muted = !soundOn; });
   paintMuteBtns();
+  refreshTapSoundPills();
+}
+/* Agar browser ne awaaz-wala autoplay rok kar video khamosh chalayi ho, to us card par saaf "Tap for sound" pill dikhao — user ko pata chale ke awaaz ek tap par milegi, speaker icon jhooti ON haalat na dikhaye */
+function paintTapSound(cardEl){
+  if(!cardEl || !cardEl.querySelector) return;
+  var pill = cardEl.querySelector(".tap-sound"); if(!pill) return;
+  var vid = cardEl.querySelector("video");
+  var need = !!(soundOn && vid && vid.muted && !vid.paused);
+  pill.classList.toggle("hidden", !need);
+}
+function refreshTapSoundPills(){
+  document.querySelectorAll(".vcard").forEach(function(c){ paintTapSound(c); });
+}
+function flashPlayIcon(stage, paused){
+  if(!stage) return;
+  var s = document.createElement("span");
+  s.className = "play-flash";
+  s.textContent = paused ? "❚❚" : "▶";
+  stage.appendChild(s);
+  setTimeout(function(){ if(s.parentNode) s.remove(); }, 680);
 }
 function toggleSound(){
   setSound(!soundOn);
   toast(soundOn ? "🔊 Sound ON — ab saari videos awaaz ke saath chalengi" : "🔇 Sound OFF — videos khamosh chalengi");
 }
-/* Browser bina tap ke awaaz-wala autoplay rok de to pehli video khamosh chalti hai — user ka pehla tap (kahin bhi) milte hi chalti hui videos ki awaaz khud on kar do, taake default-ON wala behaviour asal mein mile */
-document.addEventListener("pointerdown", function(){
+/* Browser bina tap ke awaaz-wala autoplay rok de to pehli video khamosh chalti hai — user ka pehla gesture (tap / touch / key) milte hi saari videos ki awaaz khud on kar do, aur jo video us waqt screen par hai usay dobara chalao bhi, taake default-ON wala behaviour asal mein mile. Ek dafa unmute ho jaye to agli videos bhi awaaz ke saath chalti hain (soundOn state session bhar rehta hai). */
+function unmuteOnGesture(){
   if(!soundOn) return;
-  document.querySelectorAll(".vcard video").forEach(function(vid){ if(!vid.paused && vid.muted) vid.muted = false; });
-}, true);
+  document.querySelectorAll(".vcard video").forEach(function(vid){ if(vid.muted) vid.muted = false; });
+  refreshTapSoundPills();
+}
+document.addEventListener("pointerdown", unmuteOnGesture, true);
+document.addEventListener("touchend", unmuteOnGesture, true);
+document.addEventListener("keydown", unmuteOnGesture, true);
 
 /* ---------- Navigation ---------- */
 var VIEWS = ["feed","discover","live","upload","rewards","recharge","withdrawal","hub","leaderboard","ranking","games","studio","learn","marketplace","universe","profile","settings"];
@@ -4804,6 +4833,7 @@ function videoCard(v){
         ? '<img class="post-photo" src="'+esc(v.url)+'" alt="Photo by @'+esc(c.username)+'" loading="lazy">'
         : '<video src="'+esc(v.url)+'#t=0.1" loop playsinline preload="metadata"'+(soundOn?'':' muted')+dlAttrs+'></video>') +
       (photo ? '' : '<button class="mute-btn'+(soundOn?' on':'')+'" data-act="mute" type="button" aria-label="'+(soundOn?'Sound off — awaaz band karo':'Sound on — awaaz chalao')+'">'+speakerSvg(soundOn)+'</button>') +
+      (photo ? '' : '<button class="tap-sound hidden" data-act="soundtap" type="button" aria-label="Tap for sound — awaaz ke liye tap karo">🔊 Tap for sound</button>') +
       '<div class="vshade"></div>' +
       (v.isDraft ? '<span class="demo-badge"'+(photo?'':' style="left:64px"')+'>DRAFT</span>' : (v.demo ? '<span class="demo-badge"'+(photo?'':' style="left:64px"')+'>DEMO VIDEO</span>' : '')) +
       (sticker ? '<div class="post-sticker" dir="auto">'+esc(sticker)+'</div>' : '') +
@@ -4851,17 +4881,40 @@ function videoCard(v){
   if(spBtn) spBtn.addEventListener("click", function(){ doSearch(topic); });
   /* Video chalte hi view gin lo — session mein is video par sirf ek baar (countVideoView khud check karta hai) */
   var vidEl = el.querySelector("video");
-  if(vidEl) vidEl.addEventListener("playing", function(){ countVideoView(v); });
+  if(vidEl){
+    vidEl.addEventListener("playing", function(){ countVideoView(v); paintTapSound(el); });
+    vidEl.addEventListener("volumechange", function(){ paintTapSound(el); });
+    vidEl.addEventListener("pause", function(){ paintTapSound(el); });
+  }
   /* Double-tap = DIL: bada dil tap wali jagah + chhote dil + like (pehle se liked ho to unlike nahi hota) */
   var stageEl = el.querySelector(".vstage");
   attachDoubleTap(stageEl, function(x, y){
     spawnDtHeart(stageEl, x, y);
     if(!likedSet[v.id]) toggleLike(v, el);
   });
+  /* Single tap = play/pause (TikTok jaisa) — double-tap like se takrao na ho is liye 330ms intezar ke baad; doosra tap aa jaye to timer cancel */
+  var singleTapTimer = null;
+  stageEl.addEventListener("click", function(e){
+    if(e.target && e.target.closest && e.target.closest("button, a, input, textarea, select, form, .rail, .vinfo")) return;
+    if(singleTapTimer){ clearTimeout(singleTapTimer); singleTapTimer = null; return; }
+    singleTapTimer = setTimeout(function(){
+      singleTapTimer = null;
+      var vid = el.querySelector("video"); if(!vid) return;
+      if(vid.paused){ vid.muted = !soundOn; var vp = vid.play(); if(vp && vp.catch) vp.catch(function(){}); flashPlayIcon(stageEl, false); }
+      else { vid.pause(); flashPlayIcon(stageEl, true); }
+    }, 330);
+  });
   return el;
 }
 function handleAction(act, v, cardEl){
   if(act==="mute"){ toggleSound(); }
+  else if(act==="soundtap"){
+    /* "Tap for sound" pill — ye tap khud ek user gesture hai, is liye is video ki awaaz isi waqt pakki on ho jati hai; baaki videos bhi gesture handler se unmute ho jati hain */
+    soundOn = true;
+    var svid = cardEl ? cardEl.querySelector("video") : null;
+    if(svid){ svid.muted = false; var sp = svid.play(); if(sp && sp.catch) sp.catch(function(){}); }
+    paintMuteBtns(); refreshTapSoundPills();
+  }
   else if(act==="like"){ toggleLike(v, cardEl); }
   else if(act==="dislike"){ toggleDislike(v, cardEl); }
   else if(act==="save"){ toggleSave(v, cardEl); }
@@ -5299,6 +5352,8 @@ function renderFeed(){
   var hsEl = $("home-sections"); if(hsEl) hsEl.classList.toggle("hidden", feedTab!=="foryou");
   if(feedTab==="foryou") renderHomeSections();
   var list = currentFeedList() || [];
+  /* Home = sirf full-screen video feed: videos maujood hon to Welcome strip bilkul nahi dikhta (sirf khaali feed par naye guest ke liye rehta hai) */
+  var wsEl = $("welcome-strip"); if(wsEl) wsEl.classList.toggle("hidden", list.length > 0 || !!currentUser);
   if(feedTab==="live"){
     var banner = document.createElement("div");
     banner.className="note"; banner.style.marginBottom="16px";
@@ -5344,6 +5399,7 @@ function setFeedTab(tab){
 }
 document.querySelectorAll("[data-feedtab]").forEach(function(b){ b.addEventListener("click", function(){ setFeedTab(b.getAttribute("data-feedtab")); }); });
 $("welcome-hide").addEventListener("click", function(){ $("welcome-strip").classList.add("hidden"); });
+var blsBtn = $("btn-login-settings"); if(blsBtn) blsBtn.addEventListener("click", function(){ openAuth("login"); });
 
 /* ---------- Comments ---------- */
 function openComments(v){
@@ -18033,7 +18089,7 @@ body.live-mini #tk-mini-expand{display:block}
       hint.addEventListener("click", function(){ togglePerf(); });
       overlay.appendChild(hint);
       var strip = document.createElement("div"); strip.className = "tk-perfstrip hidden"; strip.id = "tk-perf-strip";
-      strip.innerHTML = '<h6>REAL-TIME PERFORMANCE</h6><div class="tk-perfgrid"><div><b id="pf-viewers">1</b><span>Viewers</span></div><div><b id="pf-likes">0</b><span>Likes</span></div><div><b id="pf-gifts">0</b><span>Gift coins</span></div><div><b id="pf-dur">00:00</b><span>Duration</span></div></div>';
+      strip.innerHTML = '<h6>REAL-TIME PERFORMANCE</h6><div class="tk-perfgrid"><div><b id="pf2-viewers">1</b><span>Viewers</span></div><div><b id="pf2-likes">0</b><span>Likes</span></div><div><b id="pf2-gifts">0</b><span>Gift coins</span></div><div><b id="pf2-dur">00:00</b><span>Duration</span></div></div>';
       overlay.appendChild(strip);
     }
     if(!$("tk-mini-expand")){
@@ -18435,7 +18491,7 @@ body.live-mini #tk-mini-expand{display:block}
     if(show) syncPerf();
   }
   function syncPerf(){
-    var v = $("pf-viewers"), l = $("pf-likes"), g = $("pf-gifts"), d = $("pf-dur");
+    var v = $("pf2-viewers"), l = $("pf2-likes"), g = $("pf2-gifts"), d = $("pf2-dur");
     if(v){ var n = 1; try{ n = liveViewerCount(); }catch(e){} v.textContent = (function(){ try{ return fmt(n); }catch(e){ return String(n); } })(); }
     if(l){ var lk = 0; try{ lk = tkLikes || 0; }catch(e){} l.textContent = (function(){ try{ return fmt(lk); }catch(e){ return String(lk); } })(); }
     if(g){ var gc = 0; try{ gc = (typeof roomGiftCoins !== "undefined" ? roomGiftCoins : 0) || 0; }catch(e){} g.textContent = (function(){ try{ return fmtFull(gc); }catch(e){ return String(gc); } })(); }
