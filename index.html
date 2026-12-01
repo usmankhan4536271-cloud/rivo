@@ -2016,6 +2016,330 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <section id="view-live" class="view hidden">
       <div class="view-head"><h2>LIVE <span>— Asli Live</span></h2><p>Welgara live <b style="color:var(--gold2)">ZEGOCLOUD</b> par chalta hai (AppID connected) — <b style="color:var(--text)">Android aur iPhone dono</b> ke browser mein. Title likho, Go Live dabao, aur tumhara live neeche Directory mein aa jayega jahan se koi bhi isi page se join kar sakta hai.</p></div>
 
+      <!-- TIKTOK-STYLE LIVE SCREENS — Viewer · Host · PK Battle (Welgara gold, TikTok pink nahi) -->
+      <style>
+      .tkl-wrap{margin:0 0 22px}
+      .tkl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+      .tkl-head h3{font-family:Sora,sans-serif;font-size:19px;margin:0}
+      .tkl-head h3 span{color:var(--gold2)}
+      .tkl-head p{flex-basis:100%;color:var(--muted);font-size:13px;line-height:1.55;margin:2px 0 0}
+      .tkl-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+      .tkl-tab{border:1px solid var(--line2);background:#141410;color:var(--muted);border-radius:99px;padding:8px 15px;font-weight:800;font-size:12.5px;min-height:38px}
+      .tkl-tab.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+      .tkl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,330px));gap:18px;justify-content:center}
+      .tkl-card{display:flex;flex-direction:column;gap:9px}
+      .tkl-card[hidden]{display:none}
+      .tkl-label{font-family:Sora,sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--muted);text-align:center}
+      .tkl-label b{color:var(--gold2)}
+      .tkl-phone{position:relative;border-radius:30px;border:1px solid #3a3524;overflow:hidden;background:#0b0a06;aspect-ratio:9/16.8;max-height:600px;width:100%;box-shadow:0 20px 44px rgba(0,0,0,.5);display:flex;flex-direction:column}
+      .tkl-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+      .tkl-stage.vw{background:radial-gradient(120% 70% at 50% 0%,#3a2c07,#171204 52%,#0a0803)}
+      .tkl-stage.hs{background:radial-gradient(120% 70% at 50% 0%,#33270a,#141003 55%,#090703)}
+      .tkl-sil{width:64%;color:rgba(245,197,24,.20);transition:transform .4s ease,filter .3s ease}
+      .tkl-stage.beauty .tkl-sil{filter:brightness(1.5) blur(.4px)}
+      .tkl-stage.flip .tkl-sil{transform:scaleX(-1)}
+      .tkl-fxstar{position:absolute;font-size:30px;color:var(--gold2);text-shadow:0 0 16px rgba(245,197,24,.8);opacity:0;transition:.3s;pointer-events:none}
+      .tkl-stage.fx .tkl-fxstar{opacity:1}
+      .tkl-ui{position:relative;z-index:3;display:flex;flex-direction:column;height:100%;padding:12px 12px 13px}
+      .tkl-top{display:flex;align-items:flex-start;gap:8px}
+      .tkl-hostpill{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 6px 4px 4px;backdrop-filter:blur(6px);min-width:0}
+      .tkl-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;border:2px solid rgba(255,255,255,.75)}
+      .tkl-av.sm{width:26px;height:26px;font-size:10.5px;border-width:1.5px}
+      .tkl-av.teal{background:linear-gradient(135deg,#7fe0c3,#2f9e7e);color:#06231a}
+      .tkl-av.rose{background:linear-gradient(135deg,#ffc4a3,#e07840);color:#331500}
+      .tkl-hmeta{min-width:0;line-height:1.2}
+      .tkl-hmeta b{display:block;font-size:13.5px;color:#fff;white-space:nowrap}
+      .tkl-hmeta small{color:#e8dfc2;font-size:11px;font-weight:600;white-space:nowrap}
+      .tkl-follow{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;border:0;border-radius:99px;padding:8px 15px;font-weight:800;font-size:12.5px;min-height:34px;flex-shrink:0}
+      .tkl-follow.on{background:rgba(255,255,255,.22);color:#fff}
+      .tkl-topright{margin-left:auto;display:flex;align-items:center;gap:7px;flex-shrink:0}
+      .tkl-stack{display:flex}
+      .tkl-stack .tkl-av{margin-left:-8px}
+      .tkl-stack .tkl-av:first-child{margin-left:0}
+      .tkl-count{background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:12.5px;border-radius:99px;padding:7px 11px;border:1px solid rgba(255,255,255,.1)}
+      .tkl-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;flex-shrink:0}
+      .tkl-x svg,.tkl-ric svg,.tkl-tool svg,.tkl-hbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tkl-chips{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+      .tkl-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.52);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:11.5px;font-weight:700;border-radius:8px;padding:5px 10px;backdrop-filter:blur(5px)}
+      .tkl-chip svg{width:14px;height:14px;stroke:var(--gold2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tkl-chip .fl{stroke:#ffb35c}
+      .tkl-spacer{flex:1}
+      .tkl-banner{display:flex;align-items:center;gap:9px;background:rgba(10,8,2,.78);border:1px solid rgba(245,197,24,.4);border-left:4px solid var(--gold);border-radius:14px;padding:7px 12px 7px 8px;max-width:88%;backdrop-filter:blur(5px)}
+      .tkl-banner .bm{min-width:0;line-height:1.3}
+      .tkl-banner .bm b{display:block;color:var(--gold2);font-size:13px}
+      .tkl-banner .bm span{color:#fff;font-size:12.5px}
+      .tkl-banner .bg-ic{margin-left:auto;font-family:Sora,sans-serif;font-weight:800;font-style:italic;color:var(--gold2);font-size:16px;flex-shrink:0}
+      .tkl-comments{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-width:86%}
+      .tkl-cmt{font-size:13px;line-height:1.45;color:#f3efe0;text-shadow:0 1px 5px rgba(0,0,0,.75)}
+      .tkl-cmt b{color:#fff;font-weight:800;margin-right:6px}
+      .tkl-cmt.sys{color:var(--gold2);font-weight:700}
+      .tkl-cmt.follow{color:var(--gold2);font-weight:700}
+      .tkl-combo{position:absolute;right:12px;bottom:118px;z-index:4;width:82px;height:82px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:radial-gradient(120% 120% at 32% 28%,#ffe98a,var(--gold) 55%,#d9a70f);color:#241a00;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.5);cursor:pointer;transition:transform .12s}
+      .tkl-combo:active{transform:scale(.92)}
+      .tkl-combo b{font-family:Sora,sans-serif;font-size:23px;line-height:1}
+      .tkl-combo span{font-size:10.5px;font-weight:800;letter-spacing:.14em}
+      .tkl-bottom{display:flex;gap:8px;align-items:center;margin-top:11px}
+      .tkl-cform{flex:1;display:flex;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);border-radius:99px;min-width:0;backdrop-filter:blur(6px)}
+      .tkl-cform input{flex:1;background:none;border:0;outline:0;color:#fff;padding:12px 15px;font-size:13px;min-width:0}
+      .tkl-cform input::placeholder{color:rgba(255,255,255,.65)}
+      .tkl-ric{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;flex-shrink:0;position:relative;backdrop-filter:blur(6px)}
+      .tkl-ric.gold{background:linear-gradient(135deg,var(--gold2),#d9a70f);color:#241a00;border-color:transparent}
+      .tkl-ric.liked svg{fill:var(--red);stroke:var(--red)}
+      .tkl-ric .lk-n{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+      .tkl-heartpop{position:absolute;right:26px;bottom:190px;z-index:5;pointer-events:none;color:var(--red);animation:tklHeart 1.1s ease-out forwards}
+      .tkl-heartpop svg{width:30px;height:30px;fill:var(--red);stroke:var(--red);stroke-width:2}
+      @keyframes tklHeart{0%{opacity:0;transform:translateY(0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.05) rotate(10deg)}}
+      /* Host screen */
+      .tkl-livebadge{background:var(--red);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.1em;border-radius:8px;padding:7px 11px;display:inline-flex;align-items:center;gap:6px}
+      .tkl-livebadge i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+      .tkl-timer{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:13px;border-radius:99px;padding:7px 12px}
+      .tkl-stats{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+      .tkl-stat{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:12.5px;font-weight:800;border-radius:99px;padding:7px 12px;backdrop-filter:blur(5px)}
+      .tkl-stat svg{width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tkl-tools{position:absolute;right:12px;top:32%;z-index:4;display:flex;flex-direction:column;gap:15px;align-items:center}
+      .tkl-tool{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.8);cursor:pointer;font-family:inherit}
+      .tkl-tool .tic{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;backdrop-filter:blur(5px)}
+      .tkl-tool.on .tic{background:rgba(36,29,8,.85);border-color:var(--gold)}
+      .tkl-tool.off .tic{color:#ff8fab;border-color:rgba(255,77,94,.55)}
+      .tkl-cmt .acts{display:inline-flex;gap:4px;margin-left:7px;vertical-align:-4px}
+      .tkl-cmt .acts button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(245,197,24,.45);background:rgba(20,16,2,.8);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0}
+      .tkl-cmt .acts svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tkl-cmt.muted{opacity:.45}
+      .tkl-pinned{display:flex;gap:7px;align-items:center;background:rgba(20,16,2,.88);border:1px solid rgba(245,197,24,.6);color:#ffe98a;border-radius:10px;padding:7px 10px;font-size:12.5px;max-width:86%}
+      .tkl-pinned svg{width:14px;height:14px;stroke:var(--gold2);fill:none;stroke-width:2;flex-shrink:0}
+      .tkl-hostbar{display:flex;gap:9px;align-items:center;margin-top:11px}
+      .tkl-hbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;flex-shrink:0;backdrop-filter:blur(5px)}
+      .tkl-hbtn.on{border-color:var(--gold);background:rgba(36,29,8,.85)}
+      .tkl-end{margin-left:auto;background:var(--red);color:#fff;border:0;border-radius:99px;padding:13px 20px;font-weight:800;font-size:14px;min-height:48px;box-shadow:0 8px 22px rgba(255,77,94,.35)}
+      .tkl-end.confirm{background:#fff;color:#c81e42}
+      .tkl-ended{position:absolute;inset:0;z-index:6;background:rgba(5,4,2,.88);display:none;place-items:center;text-align:center;padding:24px}
+      .tkl-ended.show{display:grid}
+      .tkl-ended strong{font-family:Sora,sans-serif;font-size:20px;color:var(--gold2);display:block;margin-bottom:6px}
+      .tkl-ended p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}
+      /* PK battle screen */
+      .tkl-pk-vs{line-height:1.25}
+      .tkl-pk-vs small{display:block;color:#e8dfc2;font-size:11px;font-weight:700}
+      .tkl-scorebar{position:relative;margin-top:12px}
+      .tkl-track{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+      .tkl-fill-a{background:linear-gradient(90deg,#d9a70f,var(--gold) 60%,var(--gold2));color:#241a00;display:flex;align-items:center;padding:0 12px;font-family:Sora,sans-serif;font-weight:800;font-size:15px;transition:width .6s cubic-bezier(.25,.8,.3,1);min-width:64px}
+      .tkl-fill-b{background:linear-gradient(90deg,#1f7a6d,#2fa08c);color:#eafffa;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-family:Sora,sans-serif;font-weight:800;font-size:15px;flex:1;white-space:nowrap}
+      .tkl-pktimer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);border:1.5px solid rgba(255,255,255,.75);color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:13.5px;border-radius:99px;padding:4px 13px;z-index:2;white-space:nowrap}
+      .tkl-split{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);min-height:218px}
+      .tkl-half{position:relative;display:grid;place-items:center;padding:18px 8px 34px}
+      .tkl-half.a{background:radial-gradient(110% 90% at 50% 0%,#4a380a,#241a04)}
+      .tkl-half.b{background:radial-gradient(110% 90% at 50% 0%,#14534a,#08231e)}
+      .tkl-half .tkl-sil{width:78%}
+      .tkl-half.b .tkl-sil{color:rgba(127,224,195,.22)}
+      .tkl-half .nm{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:5px 11px}
+      .tkl-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:17px;display:grid;place-items:center;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.55);z-index:2}
+      .tkl-topg{color:var(--gold2);font-size:13px;font-weight:800;margin-top:12px;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+      @media(max-width:520px){.tkl-tools{top:29%}.tkl-combo{width:74px;height:74px;bottom:112px}}
+      @media (prefers-reduced-motion: reduce){.tkl-heartpop{animation:none;opacity:0}.tkl-fill-a{transition:none}}
+      </style>
+      <div class="tkl-wrap" id="tkl-wrap">
+        <div class="tkl-head">
+          <h3>LIVE <span>Screens</span></h3>
+          <div class="tkl-tabs" role="group" aria-label="LIVE screen chuno">
+            <button class="tkl-tab on" type="button" data-tkl-filter="all">Teenon</button>
+            <button class="tkl-tab" type="button" data-tkl-filter="viewer">Viewer</button>
+            <button class="tkl-tab" type="button" data-tkl-filter="host">Host</button>
+            <button class="tkl-tab" type="button" data-tkl-filter="pk">PK Battle</button>
+          </div>
+          <p>Viewer, Host aur PK Battle — teeno screens TikTok LIVE wali tartib mein, rang Welgara ke sunehri (gulabi nahi). Har screen asal mein chalti hai: Follow, comment, gift combo, host tools aur battle timer sab kaam karte hain.</p>
+        </div>
+        <div class="tkl-grid">
+          <!-- SCREEN 1 · VIEWER -->
+          <div class="tkl-card" data-tkl-card="viewer">
+            <div class="tkl-label">Screen 1 · <b>Viewer</b></div>
+            <div class="tkl-phone" id="tkl-viewer">
+              <div class="tkl-stage vw"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg></div>
+              <div class="tkl-ui">
+                <div class="tkl-top">
+                  <div class="tkl-hostpill"><span class="tkl-av">AM</span><span class="tkl-hmeta"><b>Ayesha Music</b><small id="tkl-vw-likes">12.4K likes</small></span><button class="tkl-follow" id="tkl-vw-follow" type="button">Follow</button></div>
+                  <div class="tkl-topright"><span class="tkl-stack"><span class="tkl-av sm teal">S</span><span class="tkl-av sm rose">B</span></span><span class="tkl-count">248</span><button class="tkl-x" type="button" aria-label="Live band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                </div>
+                <div class="tkl-chips">
+                  <span class="tkl-chip"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Top gifters</span>
+                  <span class="tkl-chip"><svg class="fl" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Popular No. 5</span>
+                </div>
+                <div class="tkl-spacer"></div>
+                <div class="tkl-banner" id="tkl-vw-banner"><span class="tkl-av sm">BL</span><span class="bm"><b>Bilal</b><span id="tkl-vw-banner-txt">Golden Lion sent</span></span><span class="bg-ic" id="tkl-vw-banner-x">x5</span></div>
+                <div class="tkl-comments" id="tkl-vw-comments">
+                  <div class="tkl-cmt sys">Zara joined</div>
+                  <div class="tkl-cmt"><b>Sana</b>Awaaz kamaal hai</div>
+                  <div class="tkl-cmt"><b>Bilal</b>Agla gaana lagao</div>
+                  <div class="tkl-cmt"><b>Hamza</b>Salam sab ko</div>
+                </div>
+                <div class="tkl-bottom">
+                  <form class="tkl-cform" id="tkl-vw-form"><input id="tkl-vw-input" maxlength="120" placeholder="Kuch likho..." autocomplete="off" aria-label="Viewer comment likho"></form>
+                  <button class="tkl-ric gold" id="tkl-vw-gift" type="button" aria-label="Gift bhejo"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
+                  <button class="tkl-ric" id="tkl-vw-share" type="button" aria-label="Live share karo"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+                  <button class="tkl-ric" id="tkl-vw-like" type="button" aria-label="Like karo"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="lk-n hidden" id="tkl-vw-liken">0</span></button>
+                </div>
+              </div>
+              <button class="tkl-combo" id="tkl-vw-combo" type="button" aria-label="Combo — wahi gift dobara bhejo"><b id="tkl-vw-combo-x">x5</b><span>COMBO</span></button>
+            </div>
+          </div>
+          <!-- SCREEN 2 · HOST -->
+          <div class="tkl-card" data-tkl-card="host">
+            <div class="tkl-label">Screen 2 · <b>Host</b></div>
+            <div class="tkl-phone" id="tkl-host">
+              <div class="tkl-stage hs" id="tkl-hs-stage"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="tkl-fxstar" style="left:16%;top:20%">✦</span><span class="tkl-fxstar" style="right:20%;top:14%;font-size:22px">✦</span><span class="tkl-fxstar" style="left:38%;top:9%;font-size:18px">✦</span></div>
+              <div class="tkl-ui">
+                <div class="tkl-top">
+                  <span class="tkl-livebadge"><i></i>LIVE</span><span class="tkl-timer" id="tkl-hs-timer">12:45</span>
+                  <div class="tkl-topright"><span class="tkl-stack"><span class="tkl-av sm teal">S</span><span class="tkl-av sm rose">B</span></span><span class="tkl-count">248</span></div>
+                </div>
+                <div class="tkl-stats">
+                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="tkl-hs-likes">1,320</span></span>
+                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>6,200 coins</span>
+                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 11.3-7"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>+34</span>
+                </div>
+                <div class="tkl-spacer"></div>
+                <div class="tkl-pinned hidden" id="tkl-hs-pinned"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3H7l3-7-1-7z"/></svg><span id="tkl-hs-pinned-txt"></span></div>
+                <div class="tkl-comments" id="tkl-hs-comments" style="max-width:92%">
+                  <div class="tkl-cmt" data-tkl-hcmt><b>Sana</b><span class="ct">Awaaz kamaal hai</span><span class="acts"><button type="button" data-act="pin" aria-label="Comment pin karo"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3H7l3-7-1-7z"/></svg></button><button type="button" data-act="del" aria-label="Comment delete karo"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button><button type="button" data-act="mute" aria-label="Viewer mute karo"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="m3 3 18 18"/></svg></button></span></div>
+                  <div class="tkl-cmt"><b>Bilal</b>Agla gaana lagao</div>
+                  <div class="tkl-cmt follow">Hamza followed you</div>
+                </div>
+                <div class="tkl-hostbar">
+                  <button class="tkl-hbtn" id="tkl-hs-guest" type="button" aria-label="Guests"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+                  <button class="tkl-hbtn" id="tkl-hs-battle" type="button" aria-label="PK Battle"><svg viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/></svg></button>
+                  <button class="tkl-hbtn" id="tkl-hs-mod" type="button" aria-label="Moderator tools"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></button>
+                  <button class="tkl-end" id="tkl-hs-end" type="button">LIVE band</button>
+                </div>
+              </div>
+              <div class="tkl-tools">
+                <button class="tkl-tool" type="button" data-tkl-tool="flip"><span class="tic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></span>Flip</button>
+                <button class="tkl-tool" type="button" data-tkl-tool="beauty"><span class="tic"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>Beauty</button>
+                <button class="tkl-tool" type="button" data-tkl-tool="effects"><span class="tic"><svg viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h0"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg></span>Effects</button>
+                <button class="tkl-tool" type="button" data-tkl-tool="mic"><span class="tic"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><span class="tkl-tool-lbl">Mic</span></button>
+              </div>
+              <div class="tkl-ended" id="tkl-hs-ended"><div><strong>LIVE khatam ho gaya</strong><p>Timer 12:45 · 1,320 likes · 6,200 coins · +34 naye followers</p><button class="tkl-follow" id="tkl-hs-restart" type="button" style="padding:11px 22px;font-size:13.5px">Dobara LIVE shuru karo</button></div></div>
+            </div>
+          </div>
+          <!-- SCREEN 3 · PK BATTLE -->
+          <div class="tkl-card" data-tkl-card="pk" id="tkl-pk-card">
+            <div class="tkl-label">Screen 3 · <b>PK Battle</b></div>
+            <div class="tkl-phone" id="tkl-pk" style="background:linear-gradient(180deg,#14110a,#0a0906)">
+              <div class="tkl-ui">
+                <div class="tkl-top">
+                  <div class="tkl-hostpill"><span class="tkl-av">AM</span><span class="tkl-hmeta tkl-pk-vs"><b>Ayesha</b><small>vs Bilal</small></span></div>
+                  <div class="tkl-topright"><span class="tkl-count">248</span><button class="tkl-x" type="button" aria-label="Battle band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                </div>
+                <div class="tkl-scorebar">
+                  <div class="tkl-track"><div class="tkl-fill-a" id="tkl-pk-fill-a" style="width:54%"><span id="tkl-pk-score-a">2,340</span></div><div class="tkl-fill-b"><span id="tkl-pk-score-b">1,980</span></div></div>
+                  <span class="tkl-pktimer" id="tkl-pk-timer">03:45</span>
+                </div>
+                <div class="tkl-split">
+                  <div class="tkl-half a"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm">Ayesha</span></div>
+                  <div class="tkl-half b"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm">Bilal</span></div>
+                  <span class="tkl-vs">VS</span>
+                </div>
+                <div class="tkl-spacer"></div>
+                <div class="tkl-topg">Top gifters: Bilal, Sana, Zara</div>
+                <div class="tkl-comments" id="tkl-pk-comments" style="max-width:92%">
+                  <div class="tkl-cmt"><b>Sana</b>Ayesha jeet rahi hai</div>
+                  <div class="tkl-cmt"><b>Hamza</b>Gift bhejo sab</div>
+                </div>
+                <div class="tkl-bottom">
+                  <form class="tkl-cform" id="tkl-pk-form"><input id="tkl-pk-input" maxlength="120" placeholder="Kuch likho..." autocomplete="off" aria-label="Battle comment likho"></form>
+                  <button class="tkl-ric gold" id="tkl-pk-gift" type="button" aria-label="Ayesha ko gift bhejo — battle score barhega"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
+                  <button class="tkl-ric" id="tkl-pk-like" type="button" aria-label="Like karo"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+      (function(){
+        function $(id){ return document.getElementById(id); }
+        function say(m){ try{ if(typeof toast==="function") toast(m); }catch(e){} }
+        function fmt(n){ return n.toLocaleString("en-US"); }
+        function addCmt(box, name, text, sys){
+          if(!box) return;
+          var d = document.createElement("div");
+          d.className = "tkl-cmt" + (sys ? " sys" : "");
+          var b = document.createElement("b"); b.textContent = name;
+          d.appendChild(b); d.appendChild(document.createTextNode(text));
+          box.appendChild(d);
+          while(box.children.length > 5) box.removeChild(box.firstChild);
+        }
+        /* Tabs — Teenon / Viewer / Host / PK */
+        var tabs = document.querySelectorAll("[data-tkl-filter]");
+        tabs.forEach(function(t){ t.addEventListener("click", function(){
+          tabs.forEach(function(x){ x.classList.remove("on"); }); t.classList.add("on");
+          var f = t.getAttribute("data-tkl-filter");
+          document.querySelectorAll("[data-tkl-card]").forEach(function(c){ c.hidden = !(f === "all" || c.getAttribute("data-tkl-card") === f); });
+        }); });
+        document.querySelectorAll("[data-tkl-close]").forEach(function(x){ x.addEventListener("click", function(){ say("Live se bahar — Directory se dobara join kar sakte ho"); var v = $("view-live"); }); });
+        /* ===== Viewer ===== */
+        var combo = 5, vwLikes = 0;
+        var followBtn = $("tkl-vw-follow");
+        if(followBtn) followBtn.addEventListener("click", function(){ var on = followBtn.classList.toggle("on"); followBtn.textContent = on ? "Following" : "Follow"; say(on ? "Ayesha Music ko follow kar liya" : "Follow hata diya"); });
+        function sendLion(){
+          combo++;
+          $("tkl-vw-combo-x").textContent = "x" + combo;
+          $("tkl-vw-banner-x").textContent = "x" + combo;
+          $("tkl-vw-banner-txt").textContent = "Golden Lion sent";
+          var bn = $("tkl-vw-banner"); bn.style.transform = "scale(1.04)"; setTimeout(function(){ bn.style.transform = ""; }, 180);
+        }
+        var comboBtn = $("tkl-vw-combo"); if(comboBtn) comboBtn.addEventListener("click", sendLion);
+        var giftBtn = $("tkl-vw-gift"); if(giftBtn) giftBtn.addEventListener("click", sendLion);
+        var likeBtn = $("tkl-vw-like");
+        if(likeBtn) likeBtn.addEventListener("click", function(){
+          vwLikes++; likeBtn.classList.add("liked");
+          var n = $("tkl-vw-liken"); n.textContent = vwLikes; n.classList.remove("hidden");
+          var h = document.createElement("span"); h.className = "tkl-heartpop";
+          h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+          h.style.right = (18 + Math.random() * 30) + "px";
+          $("tkl-viewer").appendChild(h); setTimeout(function(){ h.remove(); }, 1150);
+        });
+        var shareBtn = $("tkl-vw-share"); if(shareBtn) shareBtn.addEventListener("click", function(){ say("Share — LIVE ka link doston ko bhejo"); });
+        var vwForm = $("tkl-vw-form");
+        if(vwForm) vwForm.addEventListener("submit", function(e){ e.preventDefault(); var inp = $("tkl-vw-input"); var v = inp.value.trim(); if(!v) return; inp.value = ""; addCmt($("tkl-vw-comments"), "Tum", v); });
+        /* ===== Host ===== */
+        var hsSec = 765, hsRun = true;
+        setInterval(function(){ if(!hsRun) return; var el = $("tkl-hs-timer"); if(!el) return; hsSec++; el.textContent = String(Math.floor(hsSec / 60)).padStart(2, "0") + ":" + String(hsSec % 60).padStart(2, "0"); }, 1000);
+        var stage = $("tkl-hs-stage");
+        document.querySelectorAll("[data-tkl-tool]").forEach(function(btn){ btn.addEventListener("click", function(){
+          var k = btn.getAttribute("data-tkl-tool");
+          if(k === "flip"){ stage.classList.toggle("flip"); btn.classList.toggle("on"); say("Camera flip " + (stage.classList.contains("flip") ? "ON" : "OFF")); }
+          if(k === "beauty"){ stage.classList.toggle("beauty"); btn.classList.toggle("on"); say("Beauty " + (stage.classList.contains("beauty") ? "ON" : "OFF")); }
+          if(k === "effects"){ stage.classList.toggle("fx"); btn.classList.toggle("on"); say("Effects " + (stage.classList.contains("fx") ? "ON" : "OFF")); }
+          if(k === "mic"){ var off = btn.classList.toggle("off"); btn.classList.toggle("on", !off); btn.querySelector(".tkl-tool-lbl").textContent = off ? "Mic off" : "Mic"; say(off ? "Mic band — viewers ko awaz nahi jayegi" : "Mic on"); }
+        }); });
+        var hsBox = $("tkl-hs-comments");
+        if(hsBox) hsBox.addEventListener("click", function(e){
+          var b = e.target.closest("[data-act]"); if(!b) return;
+          var row = b.closest("[data-tkl-hcmt]"); if(!row) return;
+          var act = b.getAttribute("data-act");
+          var txt = row.querySelector(".ct") ? row.querySelector(".ct").textContent : "";
+          if(act === "pin"){ var p = $("tkl-hs-pinned"); $("tkl-hs-pinned-txt").textContent = "Sana: " + txt; p.classList.remove("hidden"); say("Comment pin ho gaya"); }
+          if(act === "del"){ row.remove(); say("Comment delete ho gaya"); }
+          if(act === "mute"){ var m = row.classList.toggle("muted"); say(m ? "Sana mute — us ke comments ab nahi dikhenge" : "Sana unmute ho gayi"); }
+        });
+        var gBtn = $("tkl-hs-guest"); if(gBtn) gBtn.addEventListener("click", function(){ gBtn.classList.toggle("on"); say("Guest panel — LIVE room ke andar se guests join karte hain"); });
+        var btBtn = $("tkl-hs-battle"); if(btBtn) btBtn.addEventListener("click", function(){ var pk = $("tkl-pk-card"); if(pk){ pk.hidden = false; pk.scrollIntoView({ behavior: "smooth", block: "center" }); } say("PK Battle screen — neeche dekho"); });
+        var mdBtn = $("tkl-hs-mod"); if(mdBtn) mdBtn.addEventListener("click", function(){ mdBtn.classList.toggle("on"); say("Moderator tools — comment par pin, delete aur mute ke button hain"); });
+        var endBtn = $("tkl-hs-end"), endArmed = false, endTimer = null;
+        if(endBtn) endBtn.addEventListener("click", function(){
+          if(!endArmed){ endArmed = true; endBtn.classList.add("confirm"); endBtn.textContent = "Pakka? Band karo"; endTimer = setTimeout(function(){ endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band"; }, 3000); return; }
+          clearTimeout(endTimer); endArmed = false; hsRun = false; $("tkl-hs-ended").classList.add("show"); say("LIVE band ho gaya");
+        });
+        var rsBtn = $("tkl-hs-restart"); if(rsBtn) rsBtn.addEventListener("click", function(){ $("tkl-hs-ended").classList.remove("show"); hsSec = 0; hsRun = true; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band"; say("LIVE dobara shuru"); });
+        /* ===== PK Battle ===== */
+        var pkSec = 225, pkA = 2340, pkB = 1980;
+        function pkRender(){ $("tkl-pk-score-a").textContent = fmt(pkA); $("tkl-pk-score-b").textContent = fmt(pkB); var tot = pkA + pkB; $("tkl-pk-fill-a").style.width = Math.max(18, Math.round(pkA / tot * 100)) + "%"; }
+        setInterval(function(){ var el = $("tkl-pk-timer"); if(!el || pkSec <= 0) return; pkSec--; el.textContent = String(Math.floor(pkSec / 60)).padStart(2, "0") + ":" + String(pkSec % 60).padStart(2, "0"); if(pkSec === 0) say("Battle khatam — Ayesha jeet gayi " + fmt(pkA) + " vs " + fmt(pkB)); }, 1000);
+        var pkGift = $("tkl-pk-gift"); if(pkGift) pkGift.addEventListener("click", function(){ pkA += 60; pkRender(); say("Gift gaya — Ayesha +60 points"); });
+        var pkLike = $("tkl-pk-like"); if(pkLike) pkLike.addEventListener("click", function(){ pkLike.classList.add("liked"); pkA += 10; pkRender(); });
+        var pkForm = $("tkl-pk-form");
+        if(pkForm) pkForm.addEventListener("submit", function(e){ e.preventDefault(); var inp = $("tkl-pk-input"); var v = inp.value.trim(); if(!v) return; inp.value = ""; addCmt($("tkl-pk-comments"), "Tum", v); });
+      })();
+      </script>
+
       <!-- CREATE LIVE — Welgara style saaf screen: preview + title + mode + bara GO LIVE (asal ZEGO flow) -->
       <div class="create-live" id="create-live">
         <div class="cl-head"><span class="cl-dot"></span><h3>Create LIVE</h3><span class="cl-live-badge hidden" id="cl-live-badge">● LIVE <span id="cl-live-timer">00:00</span></span></div>
@@ -2040,6 +2364,33 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <p class="cl-msg" id="cl-msg">GO LIVE dabate hi asal ZEGOCLOUD broadcast isi page mein shuru hoga aur tumhara live neeche Directory mein aa jayega. Host banne ke liye login zaroori hai.</p>
       </div>
 
+      <!-- LIVE SETUP TABS — Create LIVE ke neeche ke saare lambe setup blocks ab tabs mein hain:
+           Settings (Studio/settings + Schedule + Replay + ZEGOCLOUD + Join) · Guests · Match ·
+           Gaming · Gifts · Dashboard · Admin. Blocks wohi purane elements hain — script unhe
+           in panels mein move kar deta hai, is liye saare ids aur wiring waisi hi rehti hai. -->
+      <style>
+      .live-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+      .ltab-btn{background:#141310;border:1px solid var(--line2);color:var(--muted);border-radius:99px;padding:9px 16px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:42px}
+      .ltab-btn.on{background:var(--gold);border-color:var(--gold);color:#191204}
+      .ltab-panel>*{margin-bottom:18px}
+      </style>
+      <div class="live-tabs" role="tablist" aria-label="LIVE setup sections">
+        <button type="button" class="ltab-btn on" data-ltab="settings" role="tab">⚙ Settings</button>
+        <button type="button" class="ltab-btn" data-ltab="guests" role="tab">👥 Guests</button>
+        <button type="button" class="ltab-btn" data-ltab="match" role="tab">⚔️ Match</button>
+        <button type="button" class="ltab-btn" data-ltab="gaming" role="tab">🎮 Gaming</button>
+        <button type="button" class="ltab-btn" data-ltab="gifts" role="tab">🎁 Gifts</button>
+        <button type="button" class="ltab-btn" data-ltab="dashboard" role="tab">📊 Dashboard</button>
+        <button type="button" class="ltab-btn hidden" id="ltab-btn-admin" data-ltab="admin" role="tab">🛡️ Admin</button>
+      </div>
+      <div class="ltab-panel" id="ltab-settings"></div>
+      <div class="ltab-panel hidden" id="ltab-guests"></div>
+      <div class="ltab-panel hidden" id="ltab-match"></div>
+      <div class="ltab-panel hidden" id="ltab-gaming"></div>
+      <div class="ltab-panel hidden" id="ltab-gifts"></div>
+      <div class="ltab-panel hidden" id="ltab-dashboard"></div>
+      <div class="ltab-panel hidden" id="ltab-admin"></div>
+
       <!-- LIVE STUDIO: real camera preview -->
       <div class="live-studio" id="live-studio">
         <div class="live-preview-wrap">
@@ -2049,9 +2400,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <span class="viewers" id="live-local-status" style="top:12px;right:12px">Not live</span>
           <div class="sticker-layer" id="live-stickers-layer"></div>
           <video id="facecam-video" class="facecam-pip hidden" autoplay playsinline muted aria-label="Face camera preview"></video>
-        </div>
-        <div style="padding:12px 14px 0;background:#101010">
-          <label class="f" style="margin:0">Add a title — Live ka title<input id="live-title" maxlength="100" placeholder="Add a title — Masalan: Sham ki chai, gapshap aur sawal jawab" autocomplete="off"></label>
         </div>
         <div id="golive-setup-extras" style="padding:10px 14px 0;background:#101010">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -2151,7 +2499,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="btn btn-ghost btn-sm" id="btn-stickers" type="button">🎭 Effects / Stickers</button>
           <span class="grow"></span>
           <span class="stat" style="color:var(--muted);font-size:12.5px;font-weight:700">♥ Likes: <b id="studio-like-count" style="color:var(--gold2)">0</b> · 👁 Viewers: <b id="studio-viewer-count" style="color:var(--gold2)">0</b></span>
-          <button class="btn btn-gold btn-sm" id="btn-go-live" type="button">● Go Live</button>
           <button class="btn btn-outline btn-sm hidden" id="btn-end-live" type="button">End Live</button>
         </div>
         <div id="sticker-row" class="hidden" style="padding:0 14px 14px;background:#101010;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -2168,7 +2515,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
 
       <!-- GUEST & MATCH -->
-      <div class="grid grid-2" style="margin-bottom:18px">
+      <div class="grid grid-2" id="live-guestmatch-grid" style="margin-bottom:18px">
         <div class="card">
           <h3>👥 LIVE Guest &amp; Co-host</h3>
           <p style="margin-bottom:6px">Apne LIVE mein mehmaan bulao — <b style="color:var(--text)">Multi Guest</b> (ek saath 6 tak), <b style="color:var(--text)">Co-host</b> (pehla guest tumhara co-host banta hai) ya <b style="color:var(--text)">Random Guest</b>. Guests isi ZEGOCLOUD room mein <b style="color:var(--text)">asal video ke saath</b> join karte hain: invite par notification jata hai, aur viewer khud bhi LIVE ke andar 👥 button → <b style="color:var(--text)">“Guest bano”</b> dabaa kar co-host ban sakta hai — LIVE band kiye baghair. Wahan se wo <b style="color:var(--text)">Broadcast</b> (apna LIVE) aur <b style="color:var(--text)">LIVE Gaming</b> (Fun kit) bhi isi room se shuru kar sakta hai.</p>
@@ -2228,7 +2575,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
 
       <!-- GAMING LIVE SETTINGS -->
-      <div class="card" style="margin-bottom:18px">
+      <div class="card" id="live-gaming-card" style="margin-bottom:18px">
         <h3>🎮 Gaming LIVE — Settings</h3>
         <p style="margin-bottom:6px">Gaming mode ki mukammal settings — Go Live se <b style="color:var(--text)">pehle</b> set karo, LIVE ke doran bhi kaam karengi. Screen sharing ZEGOCLOUD room ke andar wale screen-share button se asal mein chalti hai; ye panel tumhari gaming pasand (capture source, audio, overlay, quality) set karta hai.</p>
         <div class="set-row"><p>Gaming Mode<small>On ho to LIVE gaming layout mein jayega — face camera chhota corner mein, gaming gifts aur battle foran dastiyab</small></p><label class="switch"><input type="checkbox" id="gm-mode"><span class="tr"></span></label></div>
@@ -2265,7 +2612,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
 
       <!-- SCHEDULE & REPLAY -->
-      <div class="grid grid-2" style="margin-bottom:18px">
+      <div class="grid grid-2" id="live-sched-grid" style="margin-bottom:18px">
         <div class="card">
           <h3>🗓️ Schedule LIVE</h3>
           <p style="margin-bottom:6px">Live ka waqt pehle se set karo — scheduled live neeche <b style="color:var(--text)">Upcoming</b> mein sab ko dikhega taake viewers waqt par aa jayen.</p>
@@ -2286,7 +2633,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
 
       <!-- ZEGOCLOUD LIVE -->
-      <div class="grid grid-2" style="margin-bottom:18px">
+      <div class="grid grid-2" id="live-zego-grid" style="margin-bottom:18px">
         <div class="card">
           <h3>ZEGOCLOUD Live — Connected ✓</h3>
           <p style="margin-bottom:10px">Welgara ka live ab <b style="color:var(--gold2)">ZEGOCLOUD</b> par hai — ye wohi media server hai jo live video sab viewers tak pohanchata hai (Supabase sirf login aur data ke liye hai). Web live <b style="color:var(--text)">Android (Chrome) aur iPhone (Safari) dono</b> ke browser mein chalta hai — alag app ki zaroorat nahi.</p>
@@ -2312,7 +2659,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
       
       <!-- CREATOR DASHBOARD — asal data se -->
-      <div class="card" style="margin-bottom:18px">
+      <div class="card" id="live-dash-card" style="margin-bottom:18px">
         <h3>📊 LIVE Creator Dashboard</h3>
         <p style="margin-bottom:12px">Tumhari asal kamai aur LIVE ki karkardagi — sab number Welgara ke asal data se hain (tumhari videos, mile hue gifts, followers aur LIVE sessions). Jo cheez Welgara track hi nahi karta (masalan video shares) wo waisi hi saaf likhi hai.</p>
         <div class="stat-grid">
@@ -2330,7 +2677,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
 
 <!-- LIVE GIFTS — Welgara Premium Gift Collection -->
-      <div class="card" style="margin-bottom:18px">
+      <div class="card" id="live-gifts-card" style="margin-bottom:18px">
         <div class="gift-hero">
           <div class="gh-title">Welgara GIFTS</div>
           <div class="gh-sub">Welgara Originals — Poora Catalog</div>
@@ -2392,20 +2739,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <h3>Admin — Gift Control Panel 🎁</h3>
         <p style="color:var(--muted);font-size:13.5px;margin:6px 0 6px;line-height:1.6">Sirf admin (Usman) ko dikhta hai. Yahan se har gift par mukammal control hai: <b style="color:var(--text)">Add / Delete</b>, <b style="color:var(--text)">Coins price change</b>, <b style="color:var(--text)">Animation upload</b> (tasveer/video), <b style="color:var(--text)">Enable / Disable</b>, <b style="color:var(--text)">Special Gift Events</b>, <b style="color:var(--text)">Creator Reward %</b>, <b style="color:var(--text)">Gift History + Refund</b> aur <b style="color:var(--text)">Fraud Checks</b>.</p>
         <p class="form-msg" id="adm-gift-msg" role="status"></p>
-        <div id="adm-gift-dbn" class="note hidden" style="margin-top:8px"><b>Database note:</b> Database wali <b>Welgara gift catalog</b> table ka schema app se mukhtalif hai (us mein id / price_coins / category / animation_url hain) — price, on/off aur animation wahan naam se match karke save ho jate hain, lekin <b>gift files (icon/animation/model/preview/thumbnail) aur baaki tafseel sirf is session</b> ke liye rehti hai. Sab kuch hamesha ke liye save karne ke liye Supabase SQL Editor mein ye chala do:
-          <span style="display:block;white-space:pre-wrap;font-family:monospace;font-size:11.5px;margin-top:8px;color:var(--gold2)">alter table public.rivo_gift_catalog add column if not exists gift_id text unique;
-alter table public.rivo_gift_catalog add column if not exists urdu text;
-alter table public.rivo_gift_catalog add column if not exists emoji text;
-alter table public.rivo_gift_catalog add column if not exists coins int;
-alter table public.rivo_gift_catalog add column if not exists cat text;
-alter table public.rivo_gift_catalog add column if not exists style text;
-alter table public.rivo_gift_catalog add column if not exists anim_url text;
-alter table public.rivo_gift_catalog add column if not exists custom boolean default false;
-alter table public.rivo_gift_catalog add column if not exists files jsonb default '{}'::jsonb;
-alter table public.rivo_gift_catalog add column if not exists dur int;
-alter table public.rivo_gifts add column if not exists status text default 'sent';</span>
-        </div>
-
         <h4 style="margin:18px 0 4px;font-family:Sora,sans-serif">🎉 Welgara 2027 — Catalog Mein Live Karo</h4>
         <p id="adm-ny2027-status" style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0">Status check ho raha hai…</p>
         <div class="adm-gift-row">
@@ -2500,9 +2833,6 @@ alter table public.rivo_gifts add column if not exists status text default 'sent
           <button class="btn btn-ghost btn-sm" id="btn-acc-refresh" type="button">↻ Control Center refresh</button>
         </div>
         <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0">Coin Prices: <b style="color:var(--text)">1 coin = Rs 2</b> (recharge) · Creator ko 1 coin = <b style="color:var(--text)">Rs 1.40 (70%)</b> · Creator % upar wale Gift Control Panel se badalta hai.</p>
-        <div id="acc-sqln" class="note hidden" style="margin-top:10px"><b>Database note:</b> Users ko Suspend/Ban karne ke liye profiles mein status column chahiye. Supabase SQL Editor mein chala do:
-          <span style="display:block;white-space:pre-wrap;font-family:monospace;font-size:11.5px;margin-top:8px;color:var(--gold2)">alter table public.profiles add column if not exists account_status text default 'active';</span>
-        </div>
         <h4 style="margin:18px 0 4px;font-family:Sora,sans-serif">🔴 Manage All LIVE Sessions</h4>
         <div id="acc-sessions"><p style="color:var(--muted)">Loading…</p></div>
         <h4 style="margin:20px 0 4px;font-family:Sora,sans-serif">👥 Manage Users — Verify / Suspend / Ban</h4>
@@ -2648,12 +2978,6 @@ alter table public.rivo_gifts add column if not exists status text default 'sent
         <p class="form-msg" id="acc-offer-msg" role="status"></p>
         <div class="set-row"><p>Welcome Bonus (50 coins)<small>Off ho to naye signup par bonus nahi milega</small></p><label class="switch"><input type="checkbox" id="acc-offer-welcome" checked><span class="tr"></span></label></div>
         <div class="set-row"><p>Launch Offer — Founding Members (100 coins)<small>Off ho to launch ke baad bhi founding bonus nahi milega · 1,000 poore hone par khud bhi band</small></p><label class="switch"><input type="checkbox" id="acc-offer-launch" checked><span class="tr"></span></label></div>
-        <div id="acc-bonus-sqln" class="note" style="margin-top:10px"><b>Database note:</b> Bonus coins ke liye profiles mein ye columns chahiye (ek dafa Supabase SQL Editor mein chala do, warna bonus save nahi hoga):
-          <span style="display:block;white-space:pre-wrap;font-family:monospace;font-size:11.5px;margin-top:8px;color:var(--gold2)">alter table public.profiles add column if not exists bonus_coins integer default 0;
-alter table public.profiles add column if not exists welcome_bonus_claimed boolean default false;
-alter table public.profiles add column if not exists launch_bonus_claimed boolean default false;
-alter table public.profiles add column if not exists founding_member boolean default false;</span>
-        </div>
         <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:8px 0 0">x2 Event aur Creator % upar wale Gift Control Panel se, AI tools On/Off upar wale AI Tools section se hota hai — sab settings isi <b style="color:var(--text)">Welgara app settings</b> table mein rehti hain.</p>
         <h4 style="margin:22px 0 4px;font-family:Sora,sans-serif">📜 Audit Log — Admin Actions</h4>
         <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 6px">Har admin action (approve / reject / suspend / ban / verify / end live / hide / delete) yahan record hota hai — sab se nayi pehle.</p>
@@ -3127,7 +3451,7 @@ alter table public.profiles add column if not exists founding_member boolean def
         <div class="card" style="margin-top:16px">
           <h3>🎟 Refill code se recharge</h3>
           <p style="color:var(--muted);font-size:13.5px;margin:6px 0 0;line-height:1.6">Kisi creator ya admin ne refill code diya ho to yahan likho — code ke coins foran tumhare balance mein aa jayenge. Har code sirf ek dafa chalta hai. Apna refill code banana ho to <b style="color:var(--text)">Settings → Coin Recharge &amp; Mera Code</b> mein jao.</p>
-          <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><input id="rf-code" maxlength="24" placeholder="Refill code — masalan RIVO-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="rf-redeem-btn" type="button" style="min-height:48px">Redeem karo</button></div>
+          <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><input id="rf-code" maxlength="24" placeholder="Refill code — masalan WELGARA-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="rf-redeem-btn" type="button" style="min-height:48px">Redeem karo</button></div>
           <p class="form-msg" id="rf-msg" role="status"></p>
         </div>
         <div class="card hidden" id="admin-recharge-card" style="margin-top:16px">
@@ -3815,7 +4139,7 @@ alter table public.profiles add column if not exists founding_member boolean def
             <div style="border-top:1px solid #1e1e19;margin-top:16px;padding-top:4px">
               <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:12px 0 0">🎟 Refill code se recharge</p>
               <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">Kisi creator ya admin ne refill code diya ho to yahan likho — code ke coins foran tumhare balance mein aa jayenge. Har code sirf <b style="color:var(--text)">ek dafa</b> chalta hai.</p>
-              <div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap"><input id="srf-redeem-input" maxlength="24" placeholder="Refill code — masalan RIVO-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="srf-redeem-btn" type="button" style="min-height:48px">Redeem karo</button></div>
+              <div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap"><input id="srf-redeem-input" maxlength="24" placeholder="Refill code — masalan WELGARA-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="srf-redeem-btn" type="button" style="min-height:48px">Redeem karo</button></div>
               <p class="form-msg" id="srf-msg" role="status"></p>
               <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:16px 0 0">🎟 Apna refill code banao</p>
               <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">Code banane par utne coins <b style="color:var(--text)">tumhare balance se kat kar code mein lock</b> ho jayenge — jo user ye code redeem karega, coins usay mil jayenge. Code kisi ko bhejne se pehle cancel kar do to coins wapas balance mein aa jayenge.</p>
@@ -3827,34 +4151,6 @@ alter table public.profiles add column if not exists founding_member boolean def
               </div>
               <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:16px 0 0">Mere banaye hue refill codes</p>
               <div id="srf-list" style="margin-top:2px"><p style="color:var(--muted)">Loading…</p></div>
-              <div id="srf-sqln" class="note hidden" style="margin-top:10px"><b>Database note (sirf admin):</b> Refill codes ke liye <b>Welgara refill codes</b> table + redeem function chahiye. Supabase SQL Editor mein ye ek dafa chala do:
-                <span style="display:block;white-space:pre-wrap;font-family:monospace;font-size:11.5px;margin-top:8px;color:var(--gold2)">create table if not exists public.rivo_refill_codes (
-  id uuid primary key default gen_random_uuid(),
-  code text unique not null,
-  coins integer not null check (coins &gt; 0),
-  created_by uuid not null references public.profiles(id) on delete cascade,
-  status text not null default 'active',
-  redeemed_by uuid references public.profiles(id),
-  redeemed_at timestamptz,
-  created_at timestamptz not null default now()
-);
-alter table public.rivo_refill_codes enable row level security;
-create policy "refill_select_own" on public.rivo_refill_codes for select to authenticated using (created_by = auth.uid() or auth.uid() = '5a182874-e167-4e28-997e-5d04f9d2fa08'::uuid);
-create policy "refill_insert_own" on public.rivo_refill_codes for insert to authenticated with check (created_by = auth.uid());
-create policy "refill_cancel_own" on public.rivo_refill_codes for update to authenticated using (created_by = auth.uid() and status = 'active') with check (created_by = auth.uid() and status = 'cancelled');
-create or replace function public.redeem_refill_code(p_code text)
-returns integer language plpgsql security definer set search_path = public as $$
-declare v_coins integer; v_uid uuid := auth.uid();
-begin
-  if v_uid is null then return -1; end if;
-  update public.rivo_refill_codes set status = 'redeemed', redeemed_by = v_uid, redeemed_at = now()
-    where code = upper(trim(p_code)) and status = 'active' returning coins into v_coins;
-  if v_coins is null then return 0; end if;
-  update public.profiles set coins = coalesce(coins, 0) + v_coins where id = v_uid;
-  return v_coins;
-end; $$;
-grant execute on function public.redeem_refill_code(text) to authenticated;</span>
-              </div>
             </div>
             <div class="src-code-box">
               <small>MERA UNIQUE CREATOR CODE</small>
@@ -4602,6 +4898,11 @@ function giftsAllowedFor(userId){
 }
 async function saveSetting(key, value, silent){
   if(!currentUser || !db) return false;
+  /* SECURITY: saveSetting SIRF aam settings ke liye hai — paisa/admin wale columns
+     (coins, earnings_coins, bonus_coins, pro_video_credits, is_verified, account_status,
+     referral_code) is se kabhi nahi badalte; wo sirf database ke mehfooz RPCs se badalte
+     hain (send_gift / claim_bonus / approve_recharge / admin_set_* / mint_referral_code). */
+  if(["coins","earnings_coins","bonus_coins","pro_video_credits","is_verified","account_status","referral_code","is_suspended","is_banned"].indexOf(key) >= 0){ if(!silent) toast("Ye cheez Settings se save nahi hoti"); return false; }
   if(!currentProfile) currentProfile = {};
   currentProfile[key] = value;
   profileMap[currentUser.id] = Object.assign({}, profileMap[currentUser.id]||{}, currentProfile, {id:currentUser.id, username:currentProfile.username, name:currentProfile.full_name||currentProfile.username});
@@ -4639,7 +4940,7 @@ function syncSettingControls(){
   var lk = $("live-keywords"); if(lk && document.activeElement!==lk) lk.value = liveKeywords;
   var lsa = $("ls-about"); if(lsa && document.activeElement!==lsa) lsa.value = settingVal("live_about")||"";
   var lsk = $("ls-keywords"); if(lsk && document.activeElement!==lsk) lsk.value = liveKeywords;
-  var lt = $("ls-title"); if(lt && document.activeElement!==lt) lt.value = ($("live-title")||{}).value||"";
+  var lt = $("ls-title"); if(lt && document.activeElement!==lt) lt.value = (($("cl-title")||{}).value||"");
   var gb = $("gift-set-balance"); if(gb) gb.innerHTML = coinsLoaded ? (coinIc("sm") + fmtFull(coinBalance)+" coins · Rs "+fmtFull(coinBalance*COIN_RS)) : "—";
 }
 function updateNotifBadgeVisibility(){
@@ -6001,8 +6302,8 @@ async function endLiveSession(roomIDArg){
   var roomToEnd = roomIDArg || (currentLiveSession && currentLiveSession.room_id) || zegoState.roomID || "";
   isLiveNow = false; clearInterval(liveTimerInt);
   stopLiveGoalPolling();
-  $("live-onair").classList.remove("show"); $("btn-end-live").classList.add("hidden"); $("btn-go-live").disabled = false;
-  var glBtn = $("btn-go-live"); if(glBtn) glBtn.textContent = "● Go Live";
+  $("live-onair").classList.remove("show"); $("btn-end-live").classList.add("hidden");
+  var glBtn = $("cl-golive"); if(glBtn){ glBtn.disabled = false; glBtn.textContent = "● GO LIVE"; }
   $("live-local-status").textContent = "Not live";
   if(db && roomToEnd){
     await endLiveSessionRecord(roomToEnd);
@@ -6012,7 +6313,10 @@ async function endLiveSession(roomIDArg){
   zegoState.sessionData = null;
   if(wasLive) liveMsg("Live khatam ho gaya. Dobara shuru karne ke liye Go Live dabao.");
 }
-$("btn-go-live").addEventListener("click", async function(){
+/* Asal Go Live flow ab Create LIVE card ke bare GO LIVE button (#cl-golive) par hai —
+   studio wala doosra Go Live button aur doosra title input hata kar ek hi rakha gaya hai
+   (title bhi Create LIVE card ke #cl-title se hi parha jata hai). */
+$("cl-golive").addEventListener("click", async function(){
   if(isLiveNow){ toast("Tum pehle se LIVE ho"); return; }
   if(requireLogin("Go Live ke liye pehle log in karo — tumhara live Directory mein tumhare naam se aayega")) return;
   var btn = this;
@@ -6020,7 +6324,7 @@ $("btn-go-live").addEventListener("click", async function(){
   stopLocalPreview();
   var uname = (currentProfile ? currentProfile.username : "host").replace(/[^A-Za-z0-9_-]/g,"").slice(0,20) || "host";
   var roomID = "rivo-" + uname + "-" + Date.now().toString(36);
-  var title = ($("live-title").value || "").trim() || ("LIVE by @"+uname);
+  var title = (($("cl-title") || {}).value || "").trim() || ("LIVE by @"+uname);
   var topic = (typeof liveTopic !== "undefined" && liveTopic) ? liveTopic : (($("live-topic")||{}).value || "");
   /* Gift goal jo host ne LIVE settings mein set kiya hai — wahi is live ke record mein jayega */
   var goalInput = $("live-gift-goal") || $("ls-gift-goal");
@@ -6035,6 +6339,7 @@ $("btn-go-live").addEventListener("click", async function(){
     return;
   }
   isLiveNow = true; liveStartedAt = Date.now();
+  btn.disabled = false; /* LIVE ho gaye — GO LIVE button ab room par le jane ke kaam aayega */
   $("live-onair").classList.add("show"); $("btn-end-live").classList.remove("hidden");
   $("live-local-status").textContent = "LIVE · ZEGOCLOUD";
   clearInterval(liveTimerInt); liveTimerInt = setInterval(function(){ $("live-timer").textContent = fmtTimer(Date.now()-liveStartedAt); }, 1000);
@@ -6502,21 +6807,10 @@ function renderGpPinned(){
     host.appendChild(cell);
   });
 }
-/* Gift milne par paane wale (video owner / live host) ki kamai: gift coins us ke profiles.earnings_coins mein jama hote hain */
-async function creditGiftEarnings(recipientId, coins){
-  if(!recipientId || !db || !(coins > 0)) return false;
-  if(currentUser && recipientId === currentUser.id) return false; /* apne aap ko gift par kamai nahi banti */
-  try{
-    var pr = await db.from("profiles").select("earnings_coins").eq("id", recipientId).maybeSingle();
-    if(pr.error) throw pr.error;
-    var cur = (pr.data && pr.data.earnings_coins != null) ? Number(pr.data.earnings_coins) : 0;
-    /* .select() se verify: doosre user ki profile RLS se block ho to bina select ke error
-       nahi aata aur kamai chup chaap gayab ho jati thi — ab 0 rows par sach (false) milega */
-    var cu = await db.from("profiles").update({earnings_coins: cur + Number(coins)}).eq("id", recipientId).select("id");
-    if(cu.error) throw cu.error;
-    return !!(cu.data && cu.data.length);
-  }catch(e){ return false; }
-}
+/* Gift ki kamai ab browser se credit NAHI hoti — gift bhejna poora database ke send_gift
+   RPC ke andar hota hai (debit + paane wale ki earnings_coins credit + history, ek hi
+   transaction mein; self-gift par kamai zero). Purana client-side creditGiftEarnings
+   security audit mein hata diya gaya hai. */
 function giftTotalCoins(){ return selectedGift ? giftPrice(selectedGift) * giftQty : 0; }
 function updateGiftSendUI(){
   var btn = $("gift-send"); if(!btn) return;
@@ -6638,33 +6932,29 @@ $("gift-send").addEventListener("click", async function(){
     return;
   }
   if(insEl) insEl.classList.add("hidden");
-  /* Pehle BONUS coins kat-te hain (sirf gifts ke liye hain), phir asal coins — bonus kabhi cash/withdrawal mein nahi jata */
-  var bonusUsed = bonusLoaded ? Math.min(bonusBalance, totalCoins) : 0;
-  var coinsUsed = totalCoins - bonusUsed;
-  var newBal = coinBalance - coinsUsed;
-  var newBonusBal = bonusBalance - bonusUsed;
-  coinBalance = newBal; bonusBalance = newBonusBal; updateCoinDisplays();
-  try{
-    var upd = {coins: newBal};
-    if(bonusLoaded) upd.bonus_coins = newBonusBal;
-    var cu = await db.from("profiles").update(upd).eq("id", currentUser.id);
-    if(cu.error) throw cu.error;
-    if(currentProfile){ currentProfile.coins = newBal; currentProfile.bonus_coins = newBonusBal; }
-  }catch(e){
-    coinBalance += coinsUsed; bonusBalance += bonusUsed; updateCoinDisplays();
-    toast("Coins kat nahi sake: " + (e.message || "dobara try karo"));
-    return;
-  }
-  /* Paane wale ki kamai mein gift coins jama karo (video owner ya live host) */
+  /* Paane wala pehle tay karo (video owner ya live host) — send_gift RPC ko recipient chahiye */
   var recipientId = null;
   if(giftTarget.video) recipientId = giftTarget.video.user_id;
   else if(typeof zegoState !== "undefined" && zegoState.hostInfo && zegoState.hostInfo.id) recipientId = zegoState.hostInfo.id;
   /* HOST GIFT TEST MODE: host apni hi LIVE ko gift bheje to recipient wo khud hai — history/goal/level
-     mein self-gift record hota hai; kamai creditGiftEarnings mein pehle se zero hai (self par credit nahi hota) */
+     mein self-gift record hota hai; kamai RPC mein bhi zero rehti hai (self par credit nahi hota) */
   else if(typeof zegoState !== "undefined" && zegoState.role === "Host" && currentUser) recipientId = currentUser.id;
-  var credited = await creditGiftEarnings(recipientId, totalCoins);
-  if(recipientId && recipientId !== currentUser.id && !credited) toast("Note: gift bhej diya, lekin creator ki kamai update nahi ho saki — admin ko bata do");
-  recordGiftHistory(g, qty, totalCoins, recipientId, giftTarget.video ? giftTarget.video.id : null);
+  if(!recipientId){ toast("Gift paane wala nahi mila — LIVE room dobara join karke try karo"); return; }
+  /* Paisay ka saara kaam ab database ke send_gift RPC se hota hai (SECURITY DEFINER, atomic):
+     pehle BONUS coins kat-te hain (sirf gifts ke liye hain), phir asal coins — bonus kabhi
+     cash/withdrawal mein nahi jata; paane wale ki kamai (earnings_coins) wahi jama hoti hai
+     (self-gift par zero) aur history row bhi wahi likhta hai. Browser se profiles.coins /
+     earnings_coins / bonus_coins ka seedha update BAND hai — RPC fail ho to kuch nahi kat-ta.
+     Level / goal / match score / combo ka hisaab neeche pehle jaisa hi client mein rehta hai. */
+  try{
+    var sgRes = await db.rpc("send_gift", {p_recipient: recipientId, p_gift_id: g.id, p_qty: qty, p_video_id: giftTarget.video ? giftTarget.video.id : null});
+    if(sgRes.error) throw sgRes.error;
+  }catch(e){
+    toast("Gift nahi bheja ja saka: " + (e.message || "dobara try karo"));
+    return;
+  }
+  await loadCoinBalance(); /* RPC ke baad asal coins + bonus balance dobara parh lo */
+  if(recipientId !== currentUser.id && typeof notifyUser === "function") notifyUser(recipientId, "gift"); /* paane wale ko "gift mila" notification */
   /* Gifting Level (50) hisaab: har gift — self-gift bhi — level mein count hota hai (kamai self par pehle se zero hai) */
   if(typeof trackMyGiftForLevel === "function") trackMyGiftForLevel(totalCoins);
   /* PK Match: challenge progress + DOUBLE/booster points (paisa single, score double) */
@@ -6688,7 +6978,7 @@ $("gift-send").addEventListener("click", async function(){
        pehle se nazar aata hai, is liye "coins kat gaye · Balance" wala bara bubble hata diya. */
   } else {
     /* Points: x2 event ke doran match score + gift goal + Gifter level XP ke points DOUBLE hote hain — coins ki keemat (totalCoins, balance deduction, kamai) waisi hi rehti hai.
-       Self-gift (host apni hi LIVE ko): yahin se goal/score/level mein count hota hai; kamai creditGiftEarnings mein pehle se zero hai. */
+       Self-gift (host apni hi LIVE ko): yahin se goal/score/level mein count hota hai; kamai send_gift RPC mein pehle se zero hai. */
     var giftPts = totalCoins * pointsMult();
     sessionGiftPoints += giftPts;
     if(!sessionGifters[myName]) sessionGifters[myName] = {name:myName, coins:0, count:0, xp:0, id:(currentUser ? currentUser.id : null)};
@@ -7830,7 +8120,6 @@ var btnRecharge2 = $("btn-recharge2");
 if(btnRecharge2) btnRecharge2.addEventListener("click", function(){ closeGiftSheet(); showView("recharge"); });
 
 /* ---------- Coin Recharge (manual JazzCash / Easypaisa) ---------- */
-var ADMIN_EMAIL = "usmankhan4536271@gmail.com";
 var PAY_NUMBERS = {JazzCash: "03355879658", Easypaisa: "03189959957"};
 function payNumberFor(method){ return PAY_NUMBERS[method] || ""; }
 var RC_PACKAGES = [{rs:100,coins:50},{rs:200,coins:100},{rs:500,coins:250},{rs:1000,coins:500}];
@@ -7838,12 +8127,24 @@ var coinBalance = 0, coinsLoaded = false;
 var earningsBalance = 0, earningsLoaded = false;
 var bonusBalance = 0, bonusLoaded = false;   /* bonus coins: SIRF gifts ke liye — withdrawal (earnings_coins) mein kabhi shamil nahi */
 var rcAmountRs = 0, rcPayMethod = "";
-var ADMIN_USER_ID = "5a182874-e167-4e28-997e-5d04f9d2fa08"; /* Usman ke asal Welgara account ki Supabase user id — usi account (username user_5a182874) se us ne apni recharge requests bheji thin. Sirf email par bharosa karne se admin hissa usay nazar nahi aa raha tha, is liye ab account id se bhi admin pehchana jata hai. */
-function isAdmin(){
-  if(!currentUser) return false;
-  if(currentUser.id && currentUser.id === ADMIN_USER_ID) return true;
-  var em = (currentUser.email || (currentUser.user_metadata && currentUser.user_metadata.email) || "").toString().trim().toLowerCase();
-  return !!em && em === ADMIN_EMAIL;
+/* ---------- Admin pehchan — SIRF database se (security audit fix) ----------
+   Page source mein admin ki user id / email literals maujood thay — koi bhi View Source
+   se dekh sakta tha. Wo literals HATA diye gaye hain: ab admin pehchan sirf database ke
+   is_admin() RPC se hoti hai (admins wali table RLS ke peeche hai, client use parh bhi
+   nahi sakta). Login par ek dafa RPC call karke result cache karte hain; saare admin
+   panels aur gates usi cached result (isAdmin()) se chalte hain. */
+var adminCached = false, adminCheckedFor = null;
+function isAdmin(){ return adminCached === true; }
+async function refreshAdminStatus(){
+  if(!db || !currentUser){ adminCached = false; adminCheckedFor = null; return false; }
+  if(adminCheckedFor === currentUser.id) return adminCached;
+  adminCheckedFor = currentUser.id;
+  try{
+    var r = await db.rpc("is_admin");
+    adminCached = !r.error && r.data === true;
+  }catch(e){ adminCached = false; }
+  syncAdminPanels();
+  return adminCached;
 }
 function syncAdminPanels(){
   var rc = $("admin-recharge-card");
@@ -7854,7 +8155,44 @@ function syncAdminPanels(){
   if(gc){ if(isAdmin()){ gc.classList.remove("hidden"); renderAdminGiftPanel(); } else { gc.classList.add("hidden"); } }
   var ac = $("admin-control-card");
   if(ac){ if(isAdmin()){ ac.classList.remove("hidden"); if(typeof loadAdminControlCenter === "function") loadAdminControlCenter(); if(typeof loadAdminGames === "function") loadAdminGames(); if(typeof loadAdminAiTools === "function") loadAdminAiTools(); } else { ac.classList.add("hidden"); } }
+  var atb = $("ltab-btn-admin");
+  if(atb){ if(isAdmin()) atb.classList.remove("hidden"); else atb.classList.add("hidden"); }
 }
+/* ---------- LIVE setup tabs — lambe blocks ko un ke panels mein move karo ----------
+   Upar Create LIVE card + GO LIVE waisa hi rehta hai; neeche wale blocks (LIVE Studio/
+   settings, Schedule, Replay, ZEGOCLOUD status, Join as viewer → Settings · Guest &
+   Co-host → Guests · Match/Battle → Match · Gaming settings → Gaming · Gifts showcase →
+   Gifts · Creator Dashboard → Dashboard · Admin Gift Control + Admin Control Center →
+   Admin) ab tabs ke andar hain. Elements wohi hain — appendChild se move hote hain,
+   is liye saare ids, listeners aur wiring bilkul waisi hi rehti hai. Fullscreen live
+   room (#tk-overlay / #zego-room-wrap) aur Directory is se bahar, pehle jaisi jagah par. */
+(function(){
+  function moveLtab(id, panel){ var el = $(id), p = $(panel); if(el && p) p.appendChild(el); }
+  moveLtab("live-studio", "ltab-settings");
+  moveLtab("live-sched-grid", "ltab-settings");
+  moveLtab("live-zego-grid", "ltab-settings");
+  var gmGrid = $("live-guestmatch-grid");
+  if(gmGrid){
+    var gc = gmGrid.querySelectorAll(":scope > .card");
+    if(gc[0]) $("ltab-guests").appendChild(gc[0]); /* Guest & Co-host card */
+    if(gc[1]) $("ltab-match").appendChild(gc[1]); /* Match — Battle card */
+    if(gmGrid.parentNode) gmGrid.parentNode.removeChild(gmGrid);
+  }
+  moveLtab("live-gaming-card", "ltab-gaming");
+  moveLtab("live-gifts-card", "ltab-gifts");
+  moveLtab("live-dash-card", "ltab-dashboard");
+  moveLtab("admin-gift-card", "ltab-admin");
+  moveLtab("admin-control-card", "ltab-admin");
+  document.querySelectorAll("[data-ltab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-ltab");
+      document.querySelectorAll("[data-ltab]").forEach(function(x){ x.classList.toggle("on", x === b); });
+      ["settings","guests","match","gaming","gifts","dashboard","admin"].forEach(function(n){
+        var p = $("ltab-" + n); if(p) p.classList.toggle("hidden", n !== k);
+      });
+    });
+  });
+})();
 /* ---------- Admin — Gift Control Panel ----------
    Overrides rivo_gift_catalog table mein save hote hain, creator % aur event rivo_app_settings mein.
    Table na ho to tabdiliyan sirf is session ke liye rehti hain aur panel mein SQL note dikh jata hai. */
@@ -8149,19 +8487,14 @@ async function refundGiftAdmin(h, btn){
   if(btn){ btn.disabled = true; btn.textContent = "Refund ho raha hai…"; }
   var coins = Number(h.coins) || 0;
   try{
-    /* Sender ko credit VERIFIED tareeqe se (warna RLS par coins chup chaap gayab ho jate thay);
-       creator ki kamai se katauti bhi .select() se verify hoti hai */
-    var okSend = await creditCoinsVerified(h.sender_id, coins);
-    if(!okSend) throw new Error("Sender ko coins wapas credit nahi ho sake");
-    var rp = await db.from("profiles").select("earnings_coins").eq("id", h.recipient_id).maybeSingle();
-    if(rp.data){
-      var ru = await db.from("profiles").update({earnings_coins: Math.max(0, (Number(rp.data.earnings_coins) || 0) - coins)}).eq("id", h.recipient_id).select("id");
-      if(ru.error || !ru.data || !ru.data.length) throw new Error("Creator ki kamai se coins nahi kat sake");
-    }
-    try{ await db.from("rivo_gifts").update({status:"refunded"}).eq("id", h.id); }catch(e){}
+    /* Refund ab database ke refund_gift RPC se hota hai (admin check server par): sender ko
+       coins wapas + creator ki kamai se katauti (0 se neeche nahi) + gift status 'refunded' —
+       sab ek hi transaction mein. Browser se seedha profiles update BAND hai. */
+    var rr = await db.rpc("refund_gift", {p_gift_id: h.id});
+    if(rr.error) throw rr.error;
     if(currentUser && h.sender_id === currentUser.id) loadCoinBalance();
     admGiftMsg("✓ Refund ho gaya — " + fmtFull(coins) + " coins sender ko wapas, creator ki kamai se kat gaye", true);
-  }catch(e){ admGiftMsg("Refund mein masla: " + (e.message || "")); }
+  }catch(e){ delete refundedGiftIds[h.id]; admGiftMsg("Refund mein masla: " + (e.message || "")); }
   loadAdminGiftHistory();
 }
 async function loadAdminFraud(){
@@ -8402,24 +8735,22 @@ async function maybeGrantSignupBonuses(){
     var createdMs = currentProfile.created_at ? Date.parse(currentProfile.created_at) : 0;
     if(!createdMs || createdMs < BONUS_EPOCH_MS) return; /* purane accounts eligible nahi */
     await loadOfferSettings();
-    var bonus = bonusLoaded ? bonusBalance : (Number(currentProfile.bonus_coins) || 0);
     var gained = 0, founding = false;
+    /* Bonus ab database ke claim_bonus RPC se milta hai — browser se bonus_coins ka seedha
+       update BAND hai. RPC khud saari shartein server par check karta hai: ek dafa hi milta
+       hai, purane accounts (epoch se pehle) eligible nahi, launch bonus launch ke baad aur
+       pehle 1,000 founding members ke andar hi. Pehle claim ho chuka ho to RPC error deta
+       hai — yahan chup chaap aage barh jate hain. */
     if(offerSettings.welcome && !currentProfile.welcome_bonus_claimed){
-      var wu = await db.from("profiles").update({bonus_coins: bonus + 50, welcome_bonus_claimed: true}).eq("id", currentUser.id).eq("welcome_bonus_claimed", false).select("id");
-      if(wu.error) return; /* bonus columns abhi nahi bane — Admin panel mein SQL note hai */
-      if(wu.data && wu.data.length){ bonus += 50; gained += 50; currentProfile.welcome_bonus_claimed = true; }
+      var wr = await db.rpc("claim_bonus", {p_kind: "welcome"});
+      if(!wr.error && Number(wr.data) > 0){ gained += Number(wr.data); currentProfile.welcome_bonus_claimed = true; }
     }
     if(offerSettings.launch && !currentProfile.founding_member && createdMs >= LAUNCH_AT_MS && Date.now() >= LAUNCH_AT_MS){
-      var fc = await db.from("profiles").select("id", {count: "exact", head: true}).eq("founding_member", true);
-      var fcount = (fc && fc.count != null) ? fc.count : 1000;
-      if(fcount < 1000){
-        var fu = await db.from("profiles").update({bonus_coins: bonus + 100, launch_bonus_claimed: true, founding_member: true}).eq("id", currentUser.id).eq("founding_member", false).select("id");
-        if(!fu.error && fu.data && fu.data.length){ bonus += 100; gained += 100; founding = true; currentProfile.founding_member = true; currentProfile.launch_bonus_claimed = true; }
-      }
+      var lr = await db.rpc("claim_bonus", {p_kind: "launch"});
+      if(!lr.error && Number(lr.data) > 0){ gained += Number(lr.data); founding = true; currentProfile.founding_member = true; currentProfile.launch_bonus_claimed = true; }
     }
     if(gained > 0){
-      bonusBalance = bonus; bonusLoaded = true; currentProfile.bonus_coins = bonus;
-      updateCoinDisplays();
+      await loadCoinBalance();
       if(typeof renderProfile === "function") renderProfile();
       foundingLastLoad = 0; loadFoundingOffer();
       showBonusOverlay(gained, founding);
@@ -8472,6 +8803,14 @@ function renderRecharge(){
    coin recharge nahi hoti — wo Monthly Pro (Rs 999 = 6 Pro video credits) ki hoti hai.
    Aam recharge mein coins hamesha kam az kam 1 hote hain (Rs 2 = 1 coin). */
 function isProRequest(q){ return !!q && Number(q.coins) === 0; }
+/* Transaction ID dobara istemal: database par unique index hai — wahi Transaction ID
+   dobara bhejne par insert unique-violation (23505) deta hai. Teeno recharge forms
+   (Recharge page, Settings wala, Monthly Pro) isay pehchan kar saaf message dete hain. */
+function isDupTxnError(err){
+  if(!err) return false;
+  var t = ((err.code || "") + " " + (err.message || "") + " " + (err.details || "")).toLowerCase();
+  return err.code === "23505" || t.indexOf("duplicate key") >= 0 || t.indexOf("txn_ref") >= 0 && t.indexOf("unique") >= 0;
+}
 function reqRowEl(q, admin){
   var d = document.createElement("div"); d.className = "req-row";
   var when = q.created_at ? new Date(q.created_at).toLocaleString() : "";
@@ -8515,89 +8854,30 @@ async function loadAdminRequests(){
     rows.forEach(function(q){ host.appendChild(reqRowEl(q, true)); });
   }catch(e){ host.innerHTML = '<p style="color:var(--muted)">Requests load nahi ho sakin (' + esc(e.message || "") + ').</p>'; }
 }
-/* ---------- Verified coin / credit transfer helpers ----------
-   PURANA BUG: doosre user ke profiles par seedha .update() bina .select() ke chalta tha.
-   RLS row rok de to PostgREST error NAHI deta — 0 rows update hoti hain aur code ko lagta hai
-   sab ho gaya: request "approved" ho jati, toast "coins mil gaye" kehta, lekin balance waisa ka
-   waisa. In helpers mein har update .select() se verify hota hai; seedha update 0 rows de to
-   SECURITY DEFINER RPC (refund_coins / refund_pro_credit — AI video refunds ke liye pehle se
-   live hain, RLS se upar chalte hain) se credit hota hai; aakhir mein balance dobara parh kar
-   confirm hota hai. Confirm na ho to false — caller request ko pending wapas kar deta hai,
-   jhooti "approved ✓" kabhi nahi dikhti. */
-async function creditCoinsVerified(userId, amount){
-  amount = Number(amount) || 0;
-  if(!db || !userId || !(amount > 0)) return false;
-  var before = null;
-  try{ var b0 = await db.from("profiles").select("coins").eq("id", userId).maybeSingle(); if(!b0.error && b0.data) before = Number(b0.data.coins) || 0; }catch(e){}
-  var done = false;
-  try{
-    var cu = await db.from("profiles").update({coins: (before == null ? 0 : before) + amount}).eq("id", userId).select("id");
-    if(!cu.error && cu.data && cu.data.length) done = true;
-  }catch(e){}
-  if(!done){
-    try{ var rr = await db.rpc("refund_coins", {p_user_id: userId, p_amount: amount}); if(rr && !rr.error) done = true; }catch(e){}
-  }
-  if(!done) return false;
-  try{
-    var b1 = await db.from("profiles").select("coins").eq("id", userId).maybeSingle();
-    if(!b1.error && b1.data){
-      var after = Number(b1.data.coins) || 0;
-      return before == null ? after >= amount : after >= before + amount;
-    }
-  }catch(e){}
-  return false;
-}
-async function creditProCreditsVerified(userId, count){
-  count = Number(count) || 0;
-  if(!db || !userId || !(count > 0)) return false;
-  var before = null;
-  try{ var b0 = await db.from("profiles").select("pro_video_credits").eq("id", userId).maybeSingle(); if(!b0.error && b0.data) before = Number(b0.data.pro_video_credits) || 0; }catch(e){}
-  var done = false;
-  try{
-    var cu = await db.from("profiles").update({pro_video_credits: (before == null ? 0 : before) + count}).eq("id", userId).select("id");
-    if(!cu.error && cu.data && cu.data.length) done = true;
-  }catch(e){}
-  if(!done){
-    try{
-      var okAll = true;
-      for(var i = 0; i < count; i++){ var rr = await db.rpc("refund_pro_credit", {p_user_id: userId}); if(!rr || rr.error){ okAll = false; break; } }
-      done = okAll;
-    }catch(e){ done = false; }
-  }
-  if(!done) return false;
-  try{
-    var b1 = await db.from("profiles").select("pro_video_credits").eq("id", userId).maybeSingle();
-    if(!b1.error && b1.data){
-      var after = Number(b1.data.pro_video_credits) || 0;
-      return before == null ? after >= count : after >= before + count;
-    }
-  }catch(e){}
-  return false;
-}
+/* ---------- Paisa transfer helpers — HATA DIYE GAYE (security audit fix) ----------
+   Purane client-side helpers (creditCoinsVerified / creditProCreditsVerified) browser se
+   seedha profiles.coins / pro_video_credits update karte thay, fallback mein khule RPCs
+   (refund_coins / refund_pro_credit) istemal hote thay jin se koi bhi khud ko unlimited
+   coins de sakta tha. Ab har paisa wala kaam database ke mehfooz RPCs se hota hai:
+   send_gift · claim_bonus · challenge_reward · approve_recharge · approve_withdrawal ·
+   refund_gift · create_refill_code · cancel_refill_code · approve_referral_reward. */
 async function adminReview(q, approve, apBtn, rjBtn){
   if(!isAdmin() || !db) return;
   if(apBtn) apBtn.disabled = true;
   if(rjBtn) rjBtn.disabled = true;
-  var claimed = false;
   try{
-    /* Pehle request claim karo: sirf pending wali hi review hogi — dobara approve par update 0 rows dega, coins dobara add nahi honge */
-    var upd = await db.from("rivo_recharge_requests").update({status: approve ? "approved" : "rejected", reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id}).eq("id", q.id).eq("status", "pending").select("id");
-    if(upd.error) throw upd.error;
-    if(!upd.data || !upd.data.length){ toast("Ye request pehle hi review ho chuki hai — coins dobara nahi add honge"); loadAdminRequests(); return; }
-    claimed = true;
+    /* Saara paisa wala kaam ab database ke approve_recharge RPC se hota hai (admin check
+       server par): sirf pending request review hoti hai; approve par coins — ya Monthly Pro
+       (coins = 0) wali request par 6 Pro video credits — aur status, sab ek hi transaction
+       mein. Credit fail ho to status bhi wapas (rollback) — jhooti "approved ✓" kabhi nahi.
+       Browser se seedha profiles.coins / pro_video_credits update BAND hai. */
+    var rr = await db.rpc("approve_recharge", {p_request_id: q.id, p_approve: !!approve});
+    if(rr.error) throw rr.error;
     if(approve){
       if(isProRequest(q)){
-        /* Monthly Pro: coins NAHI — 6 Pro video credits (profiles.pro_video_credits).
-           Verified credit: credits asal mein na barhe hon to error — neeche wala catch
-           request ko wapas pending kar dega, jhooti approval nahi hogi. */
-        var okP = await creditProCreditsVerified(q.user_id, 6);
-        if(!okP) throw new Error("Pro credits credit nahi ho sake — dobara try karo");
         toast("Approved ✓ @" + (q.username || "user") + " ko Monthly Pro ke 6 Pro video credits mil gaye 👑");
         if(q.user_id === currentUser.id && typeof aivLoadProCredits === "function"){ aivLoadProCredits().then(function(){ if(typeof aivRender === "function") aivRender(); if(typeof proRender === "function") proRender(); }); }
       } else {
-        /* Verified credit: coins asal mein balance mein barhe hon tab hi approved mana jayega */
-        var okC = await creditCoinsVerified(q.user_id, Number(q.coins));
-        if(!okC) throw new Error("Coins credit nahi ho sake — dobara try karo");
         toast("Approved ✓ @" + (q.username || "user") + " ko " + fmtFull(q.coins) + " coins mil gaye");
         if(q.user_id === currentUser.id) loadCoinBalance();
       }
@@ -8607,12 +8887,7 @@ async function adminReview(q, approve, apBtn, rjBtn){
     if(typeof adminAudit === "function") adminAudit(approve ? "recharge_approve" : "recharge_reject", "recharge_request", q.id, "@" + (q.username || "") + " · Rs " + (q.amount_rs || "") + (isProRequest(q) ? " · Monthly Pro (6 Pro credits)" : ""));
     loadAdminRequests();
   }catch(e){
-    if(claimed){
-      try{ await db.from("rivo_recharge_requests").update({status: "pending", reviewed_at: null, reviewed_by: null}).eq("id", q.id); }catch(e2){}
-      toast("Credit nahi ho saka — request wapas pending kar di hai, dobara try karo (" + (e.message || "") + ")");
-    } else {
-      toast("Review nahi ho saka: " + (e.message || ""));
-    }
+    toast("Review nahi ho saka: " + (e.message || ""));
     loadAdminRequests();
   }
 }
@@ -8662,7 +8937,8 @@ $("recharge-form").addEventListener("submit", async function(e){
     if(isAdmin()) loadAdminRequests();
     toast("Recharge request bhej di gayi");
   }catch(err){
-    fail("Request nahi bheji ja saki: " + (err.message || "dobara try karo"));
+    if(isDupTxnError(err)) fail("Ye Transaction ID pehle istemal ho chuka hai");
+    else fail("Request nahi bheji ja saki: " + (err.message || "dobara try karo"));
   }
   btn.disabled = false; btn.textContent = "Recharge request bhejo";
 });
@@ -8758,36 +9034,20 @@ async function ensureMyCreatorCode(){
   if(isShortCode(myRefCode())){ paintSettingsCode(); return; } /* chhota code pehle se hai — theek hai */
   srcCodeEnsuring = true;
   try{
-    /* Profile dobara parho — code shayad abhi load hi na hua ho, ya doosri device se ban/migrate ho chuka ho */
     var hadOld = !!myRefCode();
-    try{
-      var fresh = await db.from("profiles").select("referral_code").eq("id", currentUser.id).maybeSingle();
-      if(!fresh.error && fresh.data && fresh.data.referral_code){
-        currentProfile.referral_code = String(fresh.data.referral_code);
-        hadOld = true;
-        if(isShortCode(currentProfile.referral_code)){ paintSettingsCode(); if(typeof paintReferral === "function") paintReferral(); return; }
-      }
-    }catch(e){}
-    var cands = shortCodeCandidates();
-    for(var a = 0; a < cands.length; a++){
-      var code = cands[a];
-      var taken = await db.from("profiles").select("id").eq("referral_code", code).limit(1);
-      if(taken.error) return; /* check na ho sake to code nahi badlega — duplicate kabhi nahi */
-      if(taken.data && taken.data.length){
-        if(taken.data[0].id === currentUser.id){ currentProfile.referral_code = code; break; } /* pehle se mera hi hai */
-        continue; /* kisi aur ka hai — agla digit / naya code try karo */
-      }
-      var upd = await db.from("profiles").update({referral_code: code}).eq("id", currentUser.id).select("id,referral_code");
-      if(upd.error || !upd.data || !upd.data.length || upd.data[0].referral_code !== code) return; /* save verify na ho to ruk jao */
-      currentProfile.referral_code = code;
-      break;
-    }
-    if(isShortCode(myRefCode())){
-      paintSettingsCode();
-      if(typeof paintReferral === "function") paintReferral();
-      if(typeof paintShareSheet === "function") paintShareSheet();
-      toast(hadOld ? ("Tumhara code chhota ho gaya: " + myRefCode()) : ("Tumhara unique creator code ban gaya: " + myRefCode()));
-    }
+    /* Code banana/migrate karna ab database ke mint_referral_code RPC se hota hai —
+       referral_code column client se update nahi hota (database policy mein pin hai).
+       RPC: pehle se chhota (6-harf) code ho to wahi wapas; warna naam ke pehle 5 harf +
+       digit (USMAN1 jaisa), na mile to random 6-harf unique code bana kar save karta hai. */
+    var mr = await db.rpc("mint_referral_code");
+    if(mr.error) throw mr.error;
+    var code = String(mr.data || "");
+    if(!code) return;
+    currentProfile.referral_code = code;
+    paintSettingsCode();
+    if(typeof paintReferral === "function") paintReferral();
+    if(typeof paintShareSheet === "function") paintShareSheet();
+    if(isShortCode(code)) toast(hadOld ? ("Tumhara code chhota ho gaya: " + code) : ("Tumhara unique creator code ban gaya: " + code));
   }catch(e){ /* code na bane/badle to purana hi rahega — agli dafa dobara try hoga */ }
   finally{ srcCodeEnsuring = false; }
 }
@@ -8852,7 +9112,8 @@ try{
       if(isAdmin()) loadAdminRequests();
       toast("Recharge request bhej di gayi");
     }catch(err){
-      fail("Request nahi bheji ja saki: " + (err.message || "dobara try karo"));
+      if(isDupTxnError(err)) fail("Ye Transaction ID pehle istemal ho chuka hai");
+      else fail("Request nahi bheji ja saki: " + (err.message || "dobara try karo"));
     }
     btn.disabled = false; btn.textContent = "Recharge request bhejo";
   });
@@ -8863,20 +9124,21 @@ try{
    redeemed_by, redeemed_at). Redeem SECURITY DEFINER RPC redeem_refill_code se hota hai:
    ek code ek hi dafa, atomically claim + credit, aur kis ne redeem kiya redeemed_by mein
    record rehta hai. Code banana FREE coins nahi banata — value creator ke apne balance se
-   kat kar code mein lock hoti hai; cancel par wapas. Table/RPC database mein abhi na hon to
-   admin ko Settings ke refill hisse mein SQL note dikhta hai (srf-sqln). */
+   kat kar code mein lock hoti hai. Code banana ab database ke create_refill_code RPC se
+   hota hai (katauti + code ek hi transaction mein) — browser se seedha coins update
+   BAND hai. Code cancel bhi database ke cancel_refill_code RPC se hota hai: sirf
+   'active' code, sirf banane wala khud ya admin — cancel + coins wapas ek hi
+   transaction mein. */
 var refillDbOk = null, refillProbeAt = 0;
 function refillMissing(e){
   var t = ((e && e.code) || "") + " " + ((e && e.message) || "");
   return /PGRST205|PGRST202|Could not find the table|Could not find the function|does not exist/i.test(t);
 }
 function paintRefillAvailability(){
-  var note = $("srf-sqln");
   if(refillDbOk === false){
-    if(note && isAdmin()) note.classList.remove("hidden");
     var list = $("srf-list");
-    if(list && !list.dataset.ready) list.innerHTML = '<p style="color:var(--muted)">Refill code system abhi database mein setup nahi hua — admin ke SQL chalane ke baad ye hissa kaam karega.</p>';
-  } else if(note){ note.classList.add("hidden"); }
+    if(list && !list.dataset.ready) list.innerHTML = '<p style="color:var(--muted)">Refill code system abhi database mein setup nahi hua — thodi dair baad dobara try karo.</p>';
+  }
 }
 async function probeRefillTable(){
   if(!db) return false;
@@ -8903,24 +9165,9 @@ async function redeemRefillCode(raw){
     if(coins > 0){ loadCoinBalance(); return {ok:true, coins:coins}; }
     return {ok:false, msg:"Ye code ghalat hai, ya pehle istemal / cancel ho chuka hai."};
   }catch(e){
-    if(refillMissing(e)){ refillDbOk = false; refillProbeAt = Date.now(); paintRefillAvailability(); return {ok:false, msg:"Refill code system abhi database mein setup nahi hua — admin ko pehle SQL chalana hai."}; }
+    if(refillMissing(e)){ refillDbOk = false; refillProbeAt = Date.now(); paintRefillAvailability(); return {ok:false, msg:"Refill code system abhi database mein setup nahi hua — thodi dair baad dobara try karo."}; }
     return {ok:false, msg:"Redeem nahi ho saka: " + (e.message || "dobara try karo")};
   }
-}
-/* Verified debit — creditCoinsVerified ka ulta: pehle asal balance parho, phir utne hi coins
-   kaato is shart ke saath ke balance kam az kam utna ho (gte guard), aur .select() se verify
-   karo ke row asal mein update hui. Verify na ho to false — jhooti katoti kabhi nahi. */
-async function debitCoinsVerified(userId, amount){
-  amount = Number(amount) || 0;
-  if(!db || !userId || !(amount > 0)) return false;
-  var before = null;
-  try{ var b0 = await db.from("profiles").select("coins").eq("id", userId).maybeSingle(); if(!b0.error && b0.data) before = Number(b0.data.coins) || 0; }catch(e){}
-  if(before == null || before < amount) return false;
-  try{
-    var du = await db.from("profiles").update({coins: before - amount}).eq("id", userId).gte("coins", amount).select("id");
-    if(du.error || !du.data || !du.data.length) return false;
-  }catch(e){ return false; }
-  return true;
 }
 async function createRefillCode(amountRaw){
   var amount = Math.floor(Number(amountRaw) || 0);
@@ -8928,49 +9175,40 @@ async function createRefillCode(amountRaw){
   if(!(amount >= 10)) return {ok:false, msg:"Kam az kam 10 coins ka code banao."};
   if(!coinsLoaded) await loadCoinBalance();
   if(amount > coinBalance) return {ok:false, msg:"Balance kam hai — tumhare paas " + fmtFull(coinBalance) + " coins hain, code ki value us se zyada nahi ho sakti."};
-  if(!(await probeRefillTable())) return {ok:false, msg:"Refill code system abhi database mein setup nahi hua — admin ko pehle SQL chalana hai."};
-  var debited = await debitCoinsVerified(currentUser.id, amount);
-  if(!debited){ loadCoinBalance(); return {ok:false, msg:"Coins nahi kat sake — balance dobara check karke try karo."}; }
-  var alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  for(var attempt = 0; attempt < 6; attempt++){
-    var suffix = "";
-    for(var i = 0; i < 8; i++) suffix += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-    var code = "RIVO-" + suffix;
-    try{
-      var ins = await db.from("rivo_refill_codes").insert({code: code, coins: amount, created_by: currentUser.id, status: "active"}).select("id,code");
-      if(ins.error) throw ins.error;
-      if(ins.data && ins.data.length){
-        loadCoinBalance(); loadMyRefillCodes();
-        return {ok:true, code: code, coins: amount};
-      }
-      throw new Error("insert verify nahi hua");
-    }catch(e){
-      if(e && e.code === "23505") continue; /* ye code pehle se maujood hai — naya bana kar try karo */
-      await creditCoinsVerified(currentUser.id, amount);
-      loadCoinBalance();
-      if(refillMissing(e)){ refillDbOk = false; refillProbeAt = Date.now(); paintRefillAvailability(); return {ok:false, msg:"Refill code system abhi database mein setup nahi hua — kataute hue coins wapas kar diye gaye hain."}; }
-      return {ok:false, msg:"Code nahi ban saka — kataute hue coins wapas kar diye gaye hain. (" + (e.message || "") + ")"};
-    }
+  if(!(await probeRefillTable())) return {ok:false, msg:"Refill code system abhi database mein setup nahi hua — thodi dair baad dobara try karo."};
+  try{
+    /* Code banana ab database ke create_refill_code RPC se hota hai: balance se katauti
+       (guard ke saath) + "RIVO-" code banana ek hi transaction mein — katauti fail ho to
+       code nahi banta, code fail ho to katauti wapas (rollback). Wapas naya code (text)
+       milta hai. Browser se seedha profiles.coins update BAND hai. */
+    var rr = await db.rpc("create_refill_code", {p_amount: amount});
+    if(rr.error) throw rr.error;
+    var code = String(rr.data || "");
+    if(!code) throw new Error("code nahi mila");
+    loadCoinBalance(); loadMyRefillCodes();
+    return {ok:true, code: code, coins: amount};
+  }catch(e){
+    loadCoinBalance();
+    if(refillMissing(e)){ refillDbOk = false; refillProbeAt = Date.now(); paintRefillAvailability(); return {ok:false, msg:"Refill code system abhi database mein setup nahi hua — thodi dair baad dobara try karo."}; }
+    return {ok:false, msg:"Code nahi ban saka: " + (e.message || "dobara try karo")};
   }
-  await creditCoinsVerified(currentUser.id, amount);
-  loadCoinBalance();
-  return {ok:false, msg:"Code nahi ban saka — kataute hue coins wapas kar diye gaye hain, dobara try karo."};
 }
-async function cancelRefillCode(id, coins){
+async function cancelRefillCode(code, coins){
   if(!currentUser || !db) return;
   try{
-    var upd = await db.from("rivo_refill_codes").update({status: "cancelled"}).eq("id", id).eq("created_by", currentUser.id).eq("status", "active").select("id");
-    if(upd.error) throw upd.error;
-    if(!upd.data || !upd.data.length){ toast("Ye code ab cancel nahi ho sakta — shayad redeem ho chuka hai"); loadMyRefillCodes(); return; }
-    var ok = await creditCoinsVerified(currentUser.id, Number(coins) || 0);
-    if(!ok){
-      try{ await db.from("rivo_refill_codes").update({status: "active"}).eq("id", id).eq("created_by", currentUser.id).eq("status", "cancelled"); }catch(e){}
-      toast("Coins wapas nahi ho sake — code dobara active kar diya hai, phir try karo");
-    } else {
-      toast("Code cancel ho gaya — " + fmtFull(coins) + " coins balance mein wapas aa gaye");
-      loadCoinBalance();
-    }
-  }catch(e){ toast("Cancel nahi ho saka: " + (e.message || "")); }
+    /* Cancel ab database ke cancel_refill_code RPC se hota hai: code 'cancelled' +
+       banane wale ko coins wapas, ek hi transaction mein. Sirf 'active' code cancel
+       hota hai aur sirf banane wala khud ya admin — pehle cancel ya redeem ho chuka
+       ho to server error deta hai. Browser se seedha table update BAND hai. */
+    var r = await db.rpc("cancel_refill_code", {p_code: code});
+    if(r.error) throw r.error;
+    toast("Code cancel ho gaya ✓ " + fmtFull(coins || 0) + " coins tumhare balance mein wapas aa gaye");
+    loadCoinBalance();
+  }catch(e){
+    if(refillMissing(e)){ refillDbOk = false; refillProbeAt = Date.now(); paintRefillAvailability(); toast("Refill code system abhi database mein setup nahi hua — thodi dair baad dobara try karo."); }
+    else if(/cancel\/redeem|nahi mila/i.test(e.message || "")) toast("Ye code cancel nahi ho sakta — pehle cancel ya redeem ho chuka hai");
+    else toast("Cancel nahi ho saka: " + (e.message || "dobara try karo"));
+  }
   loadMyRefillCodes();
 }
 async function loadMyRefillCodes(){
@@ -9001,7 +9239,7 @@ async function loadMyRefillCodes(){
       d.innerHTML = '<span class="meta"><p><b style="color:var(--gold2);letter-spacing:.03em">' + esc(x.code) + '</b> · ' + coinIc("sm") + fmtFull(x.coins) + ' coins</p><small>' + sub + '</small></span><span class="status-badge status-' + (x.status === "redeemed" ? "approved" : x.status === "cancelled" ? "rejected" : "pending") + '">' + st + '</span>';
       if(x.status === "active"){
         var cb = document.createElement("button"); cb.type = "button"; cb.className = "btn btn-ghost btn-sm"; cb.textContent = "Cancel · coins wapas";
-        cb.addEventListener("click", function(){ cb.disabled = true; cancelRefillCode(x.id, x.coins); });
+        cb.addEventListener("click", function(){ cb.disabled = true; cancelRefillCode(x.code, x.coins); });
         d.appendChild(cb);
       }
       host.appendChild(d);
@@ -9217,23 +9455,15 @@ async function adminReviewWithdrawal(q, approve, apBtn, rjBtn){
   if(!isAdmin() || !db) return;
   if(apBtn) apBtn.disabled = true;
   if(rjBtn) rjBtn.disabled = true;
-  var claimed = false;
   try{
-    /* Pehle request claim karo: sirf pending wali hi review hogi — dobara approve par update 0 rows dega, coins dobara nahi kat-enge */
-    var upd = await db.from("rivo_withdrawal_requests").update({status: approve ? "approved" : "rejected", reviewed_at: new Date().toISOString(), reviewed_by: currentUser.id}).eq("id", q.id).eq("status", "pending").select("id");
-    if(upd.error) throw upd.error;
-    if(!upd.data || !upd.data.length){ toast("Ye request pehle hi review ho chuki hai — coins dobara nahi kat-enge"); loadAdminWithdrawals(); return; }
-    claimed = true;
+    /* Saara paisa wala kaam ab database ke approve_withdrawal RPC se hota hai (admin check
+       server par): sirf pending request review hoti hai; approve par creator ki kamai
+       (earnings_coins) se coins katauti + status, sab ek hi transaction mein — kamai kam
+       ho to RPC error deta hai aur request pending rehti hai. Browser se seedha
+       profiles.earnings_coins update BAND hai. */
+    var rr = await db.rpc("approve_withdrawal", {p_request_id: q.id, p_approve: !!approve});
+    if(rr.error) throw rr.error;
     if(approve){
-      var pr = await db.from("profiles").select("earnings_coins").eq("id", q.user_id).maybeSingle();
-      if(pr.error) throw pr.error;
-      var cur = (pr.data && pr.data.earnings_coins != null) ? Number(pr.data.earnings_coins) : 0;
-      if(cur < Number(q.coins)) throw new Error("Creator ki kamai kam hai (" + fmtFull(cur) + " coins) — itne coins nahi kat sakte");
-      /* .select() se verify: RLS row rok de to bina select ke error nahi aata aur coins
-         kate baghair "approved" ho jata tha — ab 0 rows par error, request pending wapas. */
-      var cu = await db.from("profiles").update({earnings_coins: cur - Number(q.coins)}).eq("id", q.user_id).select("id");
-      if(cu.error) throw cu.error;
-      if(!cu.data || !cu.data.length) throw new Error("Creator ki kamai update nahi ho saki (profile row update block ho gayi)");
       toast("Approved ✓ @" + (q.username || "user") + " ki kamai se " + fmtFull(q.coins) + " coins kat gaye (Rs " + fmtRs(q.amount_rs) + " bhejna pakka kar lo)");
       if(q.user_id === currentUser.id) loadCoinBalance();
     } else {
@@ -9242,12 +9472,7 @@ async function adminReviewWithdrawal(q, approve, apBtn, rjBtn){
     if(typeof adminAudit === "function") adminAudit(approve ? "withdrawal_approve" : "withdrawal_reject", "withdrawal_request", q.id, "@" + (q.username || "") + " · Rs " + (q.amount_rs || ""));
     loadAdminWithdrawals();
   }catch(e){
-    if(claimed){
-      try{ await db.from("rivo_withdrawal_requests").update({status: "pending", reviewed_at: null, reviewed_by: null}).eq("id", q.id); }catch(e2){}
-      toast("Coins nahi kat sake — request wapas pending kar di hai: " + (e.message || ""));
-    } else {
-      toast("Review nahi ho saka: " + (e.message || ""));
-    }
+    toast("Review nahi ho saka: " + (e.message || ""));
     loadAdminWithdrawals();
   }
 }
@@ -9585,6 +9810,7 @@ function setSignedIn(user, profile){
   if(typeof maybeQualifyMyReferral==="function") maybeQualifyMyReferral(); /* referred dost ki qualification check */
   if(typeof loadReferralData==="function") loadReferralData(); /* mere referrals ka asli count */
   syncAdminPanels();
+  refreshAdminStatus(); /* admin pehchan database ke is_admin() RPC se — result cache hota hai, phir panels dobara sync hote hain */
   syncSettingControls();
   updateNotifBadgeVisibility();
   loadBlocks().then(function(){ renderFeed(); });
@@ -9594,6 +9820,7 @@ function setSignedIn(user, profile){
 }
 function setSignedOut(){
   currentUser = null; currentProfile = null;
+  adminCached = false; adminCheckedFor = null; /* admin cache saaf — agla login dobara is_admin() RPC se check hoga */
   try{ myReferrals = []; myRewardLedger = []; referralCount = 0; refQualChecked = false; paintReferral(); }catch(e){}
   coinBalance = 0; coinsLoaded = false;
   earningsBalance = 0; earningsLoaded = false;
@@ -10416,12 +10643,12 @@ $("btn-mod-add").addEventListener("click", async function(){
 /* Live ke doran: More → Settings sheet */
 $("tk-more-btn").addEventListener("click", function(){
   syncSettingControls();
-  $("ls-title").value = ($("live-title")||{}).value||"";
+  $("ls-title").value = (($("cl-title")||{}).value||"");
   $("liveset-overlay").classList.remove("hidden");
 });
 $("liveset-close").addEventListener("click", function(){ $("liveset-overlay").classList.add("hidden"); });
 $("liveset-overlay").addEventListener("click", function(e){ if(e.target===this) this.classList.add("hidden"); });
-$("ls-title").addEventListener("change", function(){ var lt = $("live-title"); if(lt) lt.value = this.value; });
+$("ls-title").addEventListener("change", function(){ var lt = $("cl-title"); if(lt) lt.value = this.value; });
 $("ls-about").addEventListener("change", function(){ saveSetting("live_about", this.value.trim(), true).then(function(){ var la=$("live-about"); if(la) la.value = settingVal("live_about"); applyLiveSettingsUI(); }); });
 $("ls-keywords").addEventListener("change", function(){ liveKeywords = this.value.trim(); var lk=$("live-keywords"); if(lk) lk.value = liveKeywords; msg("ls-msg","Keyword filter update ho gaya ✓"); });
 
@@ -11365,12 +11592,14 @@ try{
   $x("btn-gm-battle").addEventListener("click", function(){
     var d = $x("battle-duration"); if(d) d.value = "300";
     startBattle();
-    var bb = $x("battle-bar"); if(bb) bb.scrollIntoView({behavior: "smooth", block: "center"});
+    var mb = document.querySelector('[data-ltab="match"]'); if(mb) mb.click(); /* Match tab kholo — battle bar ab wahan hai */
+    setTimeout(function(){ var bb = $x("battle-bar"); if(bb) bb.scrollIntoView({behavior: "smooth", block: "center"}); }, 60);
   });
   $x("btn-gm-mods").addEventListener("click", function(){
+    var stb = document.querySelector('[data-ltab="settings"]'); if(stb) stb.click(); /* Settings tab kholo — LIVE settings panel ab wahan hai */
     var p = $x("live-settings-panel");
-    if(p){ p.classList.remove("hidden"); if(typeof loadModerators === "function") loadModerators(); p.scrollIntoView({behavior: "smooth", block: "center"}); }
-    toast("Moderator tools — neeche LIVE Settings mein moderators add/remove karo");
+    if(p){ p.classList.remove("hidden"); if(typeof loadModerators === "function") loadModerators(); setTimeout(function(){ p.scrollIntoView({behavior: "smooth", block: "center"}); }, 60); }
+    toast("Moderator tools — LIVE Settings mein moderators add/remove karo");
   });
 }catch(e){}
 
@@ -12225,7 +12454,18 @@ async function loadAdminReferrals(){
     });
   }catch(e){ host.innerHTML = '<p style="color:var(--muted)">Referrals load nahi ho sakin (' + esc(e.message || "") + ').</p>'; }
 }
-/* ----- ADMIN: Referral rewards — har 5 qualified par $1 due; Approve = ledger row (approved) + referrer ke coins mein 140 add ----- */
+/* ----- ADMIN: Referral rewards — har 5 qualified par 100 coins due; Approve/Reject
+   database ke approve_referral_reward RPC se hota hai (pending ledger row par) ----- */
+/* Reward ki 'pending' ledger row: approve_referral_reward RPC isi row par chalta hai.
+   User ki pending row pehle se ho to wahi istemal hoti hai; na ho to is milestone
+   (5 qualified referrals) ki pending row bana kar us ki id wapas milti hai. */
+async function ensurePendingRewardRow(uid){
+  var ex = await db.from("rivo_reward_ledger").select("id,qualified_referrals").eq("user_id", uid).eq("status", "pending").order("created_at", {ascending: true}).limit(1);
+  if(!ex.error && ex.data && ex.data.length) return ex.data[0];
+  var ins = await db.from("rivo_reward_ledger").insert({user_id: uid, qualified_referrals: 5, amount_usd: 1.00, status: "pending", admin_note: "Milestone due — admin review ka intezar"}).select("id,qualified_referrals").single();
+  if(ins.error) throw ins.error;
+  return ins.data;
+}
 async function loadAdminRefRewards(){
   var host = $x("acc-ref-rewards"); if(!host || !db || !isAdmin()) return;
   try{
@@ -12248,15 +12488,19 @@ async function loadAdminRefRewards(){
       ab.addEventListener("click", async function(){
         ab.disabled = true;
         try{
-          /* Pehle VERIFIED coin credit, phir ledger record — pehle ledger ban jata tha aur
-             coins RLS ki wajah se chup chaap reh jate thay (approved record, khaali wallet). */
-          var okR = await creditCoinsVerified(uid, 100);
-          if(!okR) throw new Error("100 coins credit nahi ho sake — ledger mein approved record nahi banaya, dobara try karo");
-          var ins = await db.from("rivo_reward_ledger").insert({user_id: uid, qualified_referrals: 5, amount_usd: 1.00, status: "approved", admin_note: "Admin approved — 5 qualified referrals; 100 coins referrer ke wallet mein credit hue"});
-          if(ins.error) throw ins.error;
-          await adminAudit("referral_reward_approve", "user", uid, "100 coins credit");
+          /* Reward ka faisla ab database ke approve_referral_reward RPC se hota hai
+             (admin check server par): pending ledger row par chalta hai — approve par
+             server khud qualified_referrals ke har 5 par 100 coins referrer ko deta
+             hai (5 par 100, 10 par 200) aur row 'approved' karta hai, sab ek hi
+             transaction mein. 5 se kam qualified hon to server approve nahi karta.
+             Browser se seedha profiles.coins update BAND hai. */
+          var row = await ensurePendingRewardRow(uid);
+          var rr = await db.rpc("approve_referral_reward", {p_ledger_id: row.id, p_approve: true});
+          if(rr.error) throw rr.error;
+          var coinsGiven = Math.floor((Number(row.qualified_referrals) || 5) / 5) * 100;
+          await adminAudit("referral_reward_approve", "user", uid, coinsGiven + " coins credit");
           await notifyUser(uid, "referral_reward");
-          toast("Reward approved ✓ — ledger record ban gaya, 100 coins bhej diye");
+          toast("Reward approved ✓ — " + (names[uid] || "Creator") + " ko " + fmtFull(coinsGiven) + " coins mil gaye");
           loadAdminRefRewards();
           if(currentUser && currentUser.id === uid && typeof loadCoinBalance === "function") loadCoinBalance();
           if(currentUser && currentUser.id === uid && typeof loadReferralData === "function") loadReferralData();
@@ -12267,8 +12511,11 @@ async function loadAdminRefRewards(){
       rb.addEventListener("click", async function(){
         rb.disabled = true;
         try{
-          var ins2 = await db.from("rivo_reward_ledger").insert({user_id: uid, qualified_referrals: 5, amount_usd: 1.00, status: "rejected", admin_note: "Admin rejected — verification / fraud check par is milestone ka reward nahi mila"});
-          if(ins2.error) throw ins2.error;
+          /* Reject bhi approve_referral_reward RPC se (p_approve: false) — server
+             pending ledger row ko sirf 'rejected' karta hai, coins nahi milte. */
+          var row2 = await ensurePendingRewardRow(uid);
+          var rr2 = await db.rpc("approve_referral_reward", {p_ledger_id: row2.id, p_approve: false});
+          if(rr2.error) throw rr2.error;
           await adminAudit("referral_reward_reject", "user", uid, "");
           toast("Reward rejected — ledger mein record ho gaya");
           loadAdminRefRewards();
@@ -12334,7 +12581,9 @@ function renderAccUsers(){
     vb.addEventListener("click", async function(){
       vb.disabled = true;
       try{
-        var up = await db.from("profiles").update({is_verified: !verified}).eq("id", u.id); if(up.error) throw up.error;
+        /* Verify badge ab database ke admin_set_verified RPC se (admin check server par) —
+           is_verified column client se update nahi hota. */
+        var vr = await db.rpc("admin_set_verified", {p_user_id: u.id, p_verified: !verified}); if(vr.error) throw vr.error;
         await adminAudit(verified ? "unverify_user" : "verify_user", "user", u.id, "@" + (u.username || ""));
         toast("@" + (u.username || "user") + (verified ? " ka badge hata diya" : " verified ✓ — badge profile par lag gaya"));
         v100LastLoad = 0; loadVerified100();
@@ -12348,11 +12597,13 @@ function renderAccUsers(){
       b.addEventListener("click", async function(){
         b.disabled = true;
         try{
-          var up = await db.from("profiles").update({account_status: pair[0]}).eq("id", u.id); if(up.error) throw up.error;
+          /* Account status ab database ke admin_set_account_status RPC se (admin check
+             server par) — account_status column client se update nahi hota. */
+          var sr = await db.rpc("admin_set_account_status", {p_user_id: u.id, p_status: pair[0]}); if(sr.error) throw sr.error;
           await adminAudit(pair[0] === "active" ? "activate_user" : (pair[0] === "banned" ? "ban_user" : "suspend_user"), "user", u.id, "@" + (u.username || ""));
           toast("@" + (u.username || "user") + " → " + pair[0]); loadAccUsers();
         }
-        catch(e){ b.disabled = false; var sn2 = $x("acc-sqln"); if(sn2) sn2.classList.remove("hidden"); toast("Status change nahi ho saka — neeche SQL note dekho"); }
+        catch(e){ b.disabled = false; toast("Status change nahi ho saka: " + (e.message || "")); }
       });
       d.appendChild(b);
     });
@@ -12430,8 +12681,9 @@ async function adminReviewVerification(req, approve){
     if(upd.error) throw upd.error;
     if(!upd.data || !upd.data.length){ toast("Ye request pehle hi review ho chuki hai"); loadAccVerification(); return; }
     if(approve){
-      var pu = await db.from("profiles").update({is_verified: true}).eq("id", req.user_id);
-      if(pu.error) throw pu.error;
+      /* Badge database ke admin_set_verified RPC se lagta hai (admin check server par). */
+      var vrq = await db.rpc("admin_set_verified", {p_user_id: req.user_id, p_verified: true});
+      if(vrq.error) throw vrq.error;
     }
     await notifyUser(req.user_id, "verification");
     await adminAudit(approve ? "verification_approve" : "verification_reject", "user", req.user_id, "");
@@ -13787,19 +14039,21 @@ async function gmCompleteChallenge(id, btn){
     toast("Is challenge ka action auto-check nahi ho sakta — agar waqai kar liya hai to dobara dabao");
     btn.disabled = false; return;
   }
+  /* Completion + coins inaam ab database ke challenge_reward RPC se hota hai: completion
+     row aur coins credit ek hi transaction mein, aur inaam challenge ki table value se
+     milta hai (client ke bheje number par bharosa nahi). Dobara complete karne par RPC
+     error deta hai. Browser se seedha profiles.coins update BAND hai. */
+  var rewardCoins = 0;
   try{
-    var ins = await db.from("rivo_challenge_completions").insert({ user_id: currentUser.id, challenge_id: id });
-    if(ins.error) throw ins.error;
+    var cr = await db.rpc("challenge_reward", {p_challenge_id: id});
+    if(cr.error) throw cr.error;
+    rewardCoins = Number(cr.data) || 0;
   }catch(e){ toast("Completion save nahi ho saki — shayad ye challenge pehle se complete hai"); btn.disabled = false; gmLoadChallenges(); return; }
   gmState.completions[id] = new Date().toISOString();
-  var coins = Number(ch.coins_reward) || 0, coinMsg = "";
-  if(coins > 0){
-    try{
-      var pr = await db.from("profiles").select("coins").eq("id", currentUser.id).maybeSingle();
-      var cur = (pr.data && pr.data.coins != null) ? Number(pr.data.coins) : 0;
-      var up = await db.from("profiles").update({ coins: cur + coins }).eq("id", currentUser.id);
-      if(!up.error){ coinBalance = cur + coins; coinsLoaded = true; if(currentProfile) currentProfile.coins = coinBalance; updateCoinDisplays(); coinMsg = " · +" + fmtFull(coins) + " coins wallet mein jama"; }
-    }catch(e){}
+  var coinMsg = "";
+  if(rewardCoins > 0){
+    await loadCoinBalance();
+    coinMsg = " · +" + fmtFull(rewardCoins) + " coins wallet mein jama";
   }
   toast("🎉 Challenge poora! +" + fmtFull(ch.points_reward || 0) + " points" + coinMsg);
   gmRenderChallenges();
@@ -15071,7 +15325,7 @@ if(proBuyBtn) proBuyBtn.addEventListener("click", async function(){
     proLoadRequests();
     if(typeof isAdmin === "function" && isAdmin() && typeof loadAdminRequests === "function") loadAdminRequests();
     toast("Monthly Pro request bhej di gayi 👑");
-  }catch(err){ fail("Request nahi bheji ja saki: " + (err.message || "dobara try karo")); }
+  }catch(err){ if(isDupTxnError(err)) fail("Ye Transaction ID pehle istemal ho chuka hai"); else fail("Request nahi bheji ja saki: " + (err.message || "dobara try karo")); }
   proBuyBtn.disabled = false; proBuyBtn.textContent = "👑 Monthly Pro request bhejo — Rs " + fmtFull(PRO_PRICE_RS);
 });
 var aivCancelBtn = $("aiv-cancel"); if(aivCancelBtn) aivCancelBtn.addEventListener("click", function(){ aivCancel(aiv.genId, aivCancelBtn); });
@@ -18937,7 +19191,7 @@ body.live-mini #tk-mini-expand{display:block}
         d.innerHTML = '<span style="font-size:21px">📋</span><span class="meta"><b>' + escH(s.title) + '</b><small>Saved setup · ' + escH(new Date(s.when).toLocaleString()) + '</small></span>';
         var b = document.createElement("button"); b.type = "button"; b.className = "ch-btn"; b.textContent = "Lagao";
         b.addEventListener("click", function(){
-          var lt = $("live-title"); if(lt) lt.value = s.title;
+          var lt = $("cl-title"); if(lt) lt.value = s.title;
           var lst = $("ls-title"); if(lst) lst.value = s.title;
           toast("Playbook lag gaya — title: " + s.title);
           closeSheets();
@@ -19121,7 +19375,7 @@ body.live-mini #tk-mini-expand{display:block}
     try{ leaveZegoRoom(); }catch(e){}
     try{ showView("live"); }catch(e){}
     toast("Tumhara LIVE shuru ho raha hai 📡");
-    setTimeout(function(){ var b = $("btn-go-live"); if(b) b.click(); }, 80);
+    setTimeout(function(){ var b = $("cl-golive"); if(b) b.click(); }, 80);
   }
 
   /* ---------- Capture-phase: host ke People / Share buttons ---------- */
@@ -19239,7 +19493,7 @@ body.live-mini #tk-mini-expand{display:block}
   });
   on("fk-pb-add", "click", function(){
     var title = "";
-    try{ title = (($("live-title") || {}).value || "").trim(); }catch(e){}
+    try{ title = (($("cl-title") || {}).value || "").trim(); }catch(e){}
     var goal = 0; try{ goal = (typeof liveGiftGoal !== "undefined" ? liveGiftGoal : 0) || 0; }catch(e){}
     toast("Playbook = scheduled live setup (" + (title ? ("“" + title + "”") : "bina title") + (goal ? (" · goal " + goal + " coins") : "") + ") — Schedule hisse se save hota hai, yahan Lagao se wapas lagta hai");
   });
@@ -19287,7 +19541,8 @@ body.live-mini #tk-mini-expand{display:block}
     setTimeout(function(){ var gi = $("live-gift-goal"); if(gi){ gi.focus(); gi.scrollIntoView({behavior: "smooth", block: "center"}); } }, 250);
   });
   on("gl-multiguest", "click", function(){
-    var gc = $("guest-chips"); if(gc) gc.scrollIntoView({behavior: "smooth", block: "center"});
+    var gb = document.querySelector('[data-ltab="guests"]'); if(gb) gb.click(); /* Guests tab kholo — guest panel ab wahan hai */
+    setTimeout(function(){ var gc = $("guest-chips"); if(gc) gc.scrollIntoView({behavior: "smooth", block: "center"}); }, 60);
     toast("Multi-guest — yahan se guests add karo; LIVE mein neeche 👥 button se 3x3 grid khulta hai");
   });
   on("gl-enhance", "click", function(){ var b = $("btn-beauty"); if(b) b.click(); });
@@ -19741,8 +19996,8 @@ body.live-mini .tk-sidetools,body.live-mini .tk-fpanel{display:none!important}
   }, 600);
   var clCam = $("cl-cam");
   if(clCam) clCam.addEventListener("click", function(){ var b = $("btn-cam-on"); if(b) b.click(); });
-  /* Title — dono taraf sync (Create card <-> Studio) */
-  var clTitle = $("cl-title"), stTitle = $("live-title");
+  /* Title — dono taraf sync (Create card <-> LIVE Settings sheet ka title) */
+  var clTitle = $("cl-title"), stTitle = $("ls-title");
   if(clTitle && stTitle){
     clTitle.addEventListener("input", function(){ stTitle.value = clTitle.value; });
     stTitle.addEventListener("input", function(){ if(document.activeElement !== clTitle) clTitle.value = stTitle.value; });
