@@ -1769,6 +1769,20 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .cmt-like{margin-left:auto;background:none;border:0;color:#a8a294;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:700;cursor:pointer;padding:4px 2px;flex-shrink:0;min-width:30px}
 .cmt-like .h{font-size:17px;line-height:1;color:#6b675a}
 .cmt-like.on .h{color:#fe2c55}
+/* --- Comment replies --- */
+.cmt-actions{display:flex;gap:16px;align-items:center;margin-top:5px}
+.cmt-reply-btn{background:none;border:0;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 2px;cursor:pointer;min-height:32px}
+.cmt-reply-btn:hover{color:var(--gold2)}
+.cmt-reply-count{color:var(--muted2);font-size:12px;font-weight:700}
+.comment-item.is-reply{margin-left:49px;padding:8px 0}
+.comment-item.is-reply p{font-size:13.5px}
+.reply-bar{display:flex;align-items:center;gap:8px;background:#171408;border:1px solid #4a3f16;border-radius:12px;padding:9px 12px;margin-top:12px;font-size:13px;color:var(--muted)}
+.reply-bar b{color:var(--gold2)}
+.reply-bar button{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;font-size:13px;flex-shrink:0}
+/* --- Daily Bonus card (Rewards) --- */
+.daily-bonus-card{border:1px solid rgba(245,197,24,.55);background:linear-gradient(150deg,#1d1704,#101010 62%);border-radius:var(--radius);padding:20px;margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.daily-bonus-card .db-amt{font-family:Sora,sans-serif;font-size:30px;font-weight:800;color:var(--gold2);line-height:1.1}
+.daily-bonus-card p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:5px 0 0;max-width:520px}
 /* caption helper chips (Post screen) */
 .cap-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .cap-chip{border:1px solid var(--line2);background:#171713;color:var(--text);border-radius:10px;padding:8px 13px;font-weight:800;font-size:13px;min-height:38px;cursor:pointer}
@@ -3579,6 +3593,16 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <!-- REWARDS VIEW -->
     <section id="view-rewards" class="view hidden">
       <div class="view-head"><h2>Creator <span>Rewards</span></h2><p>Watch your growth turn into rewards: video views, gifts and referrals all count. Join free, post consistently, invite friends.</p></div>
+      <div class="daily-bonus-card">
+        <img class="coin-ic hero" src="img-99a28fc03119.webp" alt="Welgara gold coin">
+        <div style="flex:1;min-width:220px">
+          <span class="chip">DAILY BONUS</span>
+          <div class="db-amt">Roz 50 coins FREE</div>
+          <p>Har roz Welgara par aao aur <b style="color:var(--text)">50 free bonus coins</b> lo — roz sirf ek dafa. Ye coins sirf <b style="color:var(--text)">gifts</b> ke liye hain, cash mein withdraw nahi hote.</p>
+          <p id="daily-bonus-status" style="margin-top:7px;font-weight:700;color:var(--gold2)">Aaj ka bonus baaki hai — neeche wala button dabao.</p>
+        </div>
+        <button class="btn btn-gold" type="button" id="btn-daily-bonus" style="min-height:52px">🎁 Aaj ka bonus lo — 50 coins</button>
+      </div>
       <div class="earn-hero">
         <div class="balance-card">
           <span class="chip">CREATOR REWARDS PROGRAM</span>
@@ -4812,6 +4836,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="row-head"><div><h3>Comments</h3><p class="sub" id="comments-sub">Join the conversation</p></div><button class="x-btn" id="comments-close" aria-label="Close comments">✕</button></div>
     <div id="comments-list"></div>
+    <div class="reply-bar hidden" id="reply-bar"><span>↩ Reply to <b id="reply-to-name">@user</b></span><button type="button" id="reply-cancel" aria-label="Reply cancel karo">✕</button></div>
     <form class="comment-form" id="comment-form">
       <input id="comment-input" maxlength="500" placeholder="Write a comment…" aria-label="Write a comment">
       <button class="btn btn-gold btn-sm" type="submit" style="min-height:48px;padding:10px 20px">Send</button>
@@ -5543,7 +5568,7 @@ function showView(name){
   if(name==="studio" && typeof loadStudio==="function") loadStudio();
   if(name==="learn" && typeof loadLearn==="function") loadLearn();
   if(name==="marketplace" && typeof loadMarketplace==="function") loadMarketplace();
-  if(name==="rewards") loadReferralCount();
+  if(name==="rewards"){ loadReferralCount(); if(typeof renderDailyBonus==="function") renderDailyBonus(); }
   if(name==="discover") renderDiscover();
   if(name==="live"){ loadLiveSessions(); syncSettingControls(); loadModerators(); }
   if(name==="recharge") renderRecharge();
@@ -6153,9 +6178,25 @@ document.querySelectorAll("[data-feedtab]").forEach(function(b){ b.addEventListe
 $("welcome-hide").addEventListener("click", function(){ $("welcome-strip").classList.add("hidden"); });
 var blsBtn = $("btn-login-settings"); if(blsBtn) blsBtn.addEventListener("click", function(){ openAuth("login"); });
 
-/* ---------- Comments ---------- */
+/* ---------- Comments (replies ke saath) ---------- */
+var commentReplyTarget = null; /* {key, id, uid, who} — jis comment par reply ho raha hai (hamesha thread ka root) */
+var commentLocalSeq = 0;
+function cmtKey(cm){ if(cm.id) return "db:" + cm.id; if(!cm._local) cm._local = "local-" + (++commentLocalSeq); return cm._local; }
+function clearCommentReply(){
+  commentReplyTarget = null;
+  var bar = $("reply-bar"); if(bar) bar.classList.add("hidden");
+  var inp = $("comment-input"); if(inp) inp.placeholder = "Write a comment…";
+}
+function setCommentReply(v, rootCm){
+  if(!rootCm) return;
+  commentReplyTarget = {key: cmtKey(rootCm), id: rootCm.id || null, uid: rootCm.uid || null, who: rootCm.who || "user"};
+  var bar = $("reply-bar"); if(bar) bar.classList.remove("hidden");
+  var nm = $("reply-to-name"); if(nm) nm.textContent = "@" + commentReplyTarget.who;
+  var inp = $("comment-input"); if(inp){ inp.placeholder = "Reply to @" + commentReplyTarget.who + "…"; inp.focus(); }
+}
 function openComments(v){
   activeCommentVideo = v;
+  clearCommentReply();
   var allowed = commentsAllowedFor(v);
   $("comments-sub").textContent = "@"+creatorOf(v).username+" · "+fmt((commentStore[v.id]||[]).length)+" comments";
   var form = $("comment-form"), msg = $("comment-message");
@@ -6176,12 +6217,15 @@ function openComments(v){
 async function refreshCommentsFromDb(v){
   if(!v || v.demo || v.isDraft || !db) return;
   try{
-    var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").eq("video_id", v.id).order("created_at",{ascending:true}).limit(300);
+    var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at,parent_id").eq("video_id", v.id).order("created_at",{ascending:true}).limit(300);
+    if(cm.error){ /* parent_id column abhi DB mein na ho to baghair us ke load karo — replies is session mein chalte hain, column aate hi khud threaded ho jayenge */
+      cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").eq("video_id", v.id).order("created_at",{ascending:true}).limit(300);
+    }
     if(cm.error || !cm.data) return;
     var profs = {}, uids = [];
     cm.data.forEach(function(c){ if(uids.indexOf(c.user_id)<0) uids.push(c.user_id); });
     if(uids.length){ var cp = await db.from("profiles").select("id,username").in("id", uids); (cp.data||[]).forEach(function(p){ profs[p.id]=p.username; }); }
-    commentStore[v.id] = cm.data.map(function(c){ return {id:c.id, uid:c.user_id, who:profs[c.user_id]||"user", body:c.body}; });
+    commentStore[v.id] = cm.data.map(function(c){ return {id:c.id, uid:c.user_id, who:profs[c.user_id]||"user", body:c.body, parent_id:(c.parent_id||null), _pid:(c.parent_id?("db:"+c.parent_id):null)}; });
     try{
       var ids2 = cm.data.map(function(c){ return c.id; }).filter(Boolean);
       if(ids2.length){
@@ -6197,19 +6241,38 @@ async function refreshCommentsFromDb(v){
     syncAllCards(v);
   }catch(e){}
 }
+function buildCommentEl(v, cm, rootCm, isReply, replyCount){
+  var d = document.createElement("div"); d.className = "comment-item" + (isReply ? " is-reply" : "");
+  var lc = cm.id ? (commentLikes[cm.id]||0) : (cm.likes||0);
+  var liked = cm.id ? !!commentLikedSet[cm.id] : !!cm.liked;
+  var avSize = isReply ? 30 : 38;
+  d.innerHTML = '<span class="avatar" style="width:' + avSize + 'px;height:' + avSize + 'px;font-size:' + (isReply ? 12 : 14) + 'px">'+esc((cm.who||"U").charAt(0).toUpperCase())+'</span><div style="flex:1;min-width:0"><strong style="font-size:13.5px">@'+esc(cm.who)+badgeForUsername(cm.who)+'</strong><p>'+esc(cm.body)+'</p><div class="cmt-actions"><button type="button" class="cmt-reply-btn">↩ Reply</button>'+(!isReply && replyCount ? '<span class="cmt-reply-count">'+replyCount+(replyCount===1?" reply":" replies")+'</span>' : '')+'</div></div><button type="button" class="cmt-like'+(liked?" on":"")+'" aria-label="Comment like karo"><span class="h">♥</span><span>'+(lc?fmt(lc):"")+'</span></button>';
+  var lb = d.querySelector(".cmt-like");
+  lb.addEventListener("click", function(){ toggleCommentLike(v, cm); });
+  var rb = d.querySelector(".cmt-reply-btn");
+  rb.addEventListener("click", function(){
+    if(!commentsAllowedFor(v)){ toast("Is video par comment nahi ho sakta — comments setting band hai"); return; }
+    setCommentReply(v, rootCm);
+  });
+  return d;
+}
 function renderComments(){
   var v = activeCommentVideo; if(!v) return;
   var host = $("comments-list"); host.innerHTML = "";
   var list = commentStore[v.id]||[];
   if(!list.length){ host.innerHTML = '<p style="color:var(--muted);padding:14px 0">No comments yet — be the first.</p>'; return; }
+  /* Threading: replies apne root comment ke neeche indented dikhte hain (ek level) */
+  var keys = {}; list.forEach(function(cm){ keys[cmtKey(cm)] = cm; });
+  var roots = [], repliesByRoot = {};
   list.forEach(function(cm){
-    var d = document.createElement("div"); d.className="comment-item";
-    var lc = cm.id ? (commentLikes[cm.id]||0) : (cm.likes||0);
-    var liked = cm.id ? !!commentLikedSet[cm.id] : !!cm.liked;
-    d.innerHTML = '<span class="avatar" style="width:38px;height:38px;font-size:14px">'+esc((cm.who||"U").charAt(0).toUpperCase())+'</span><div style="flex:1;min-width:0"><strong style="font-size:13.5px">@'+esc(cm.who)+badgeForUsername(cm.who)+'</strong><p>'+esc(cm.body)+'</p></div><button type="button" class="cmt-like'+(liked?" on":"")+'" aria-label="Comment like karo"><span class="h">♥</span><span>'+(lc?fmt(lc):"")+'</span></button>';
-    var lb = d.querySelector(".cmt-like");
-    lb.addEventListener("click", function(){ toggleCommentLike(v, cm); });
-    host.appendChild(d);
+    var pid = cm._pid || (cm.parent_id ? ("db:" + cm.parent_id) : null);
+    if(pid && keys[pid] && pid !== cmtKey(cm)){ (repliesByRoot[pid] = repliesByRoot[pid] || []).push(cm); }
+    else roots.push(cm);
+  });
+  roots.forEach(function(cm){
+    var reps = repliesByRoot[cmtKey(cm)] || [];
+    host.appendChild(buildCommentEl(v, cm, cm, false, reps.length));
+    reps.forEach(function(r){ host.appendChild(buildCommentEl(v, r, cm, true, 0)); });
   });
 }
 async function toggleCommentLike(v, cm){
@@ -6236,29 +6299,48 @@ async function toggleCommentLike(v, cm){
     if(r.error) throw r.error;
   }catch(e){ /* rivo_comment_likes table na ho to like is session mein rehta hai — crash nahi */ }
 }
-$("comments-close").addEventListener("click", function(){ $("comments-overlay").classList.add("hidden"); });
+$("comments-close").addEventListener("click", function(){ $("comments-overlay").classList.add("hidden"); clearCommentReply(); });
+$("reply-cancel").addEventListener("click", function(){ clearCommentReply(); });
 $("comment-form").addEventListener("submit", async function(e){
   e.preventDefault();
   var v = activeCommentVideo; if(!v) return;
   var body = $("comment-input").value.trim(); if(!body) return;
   if(!commentsAllowedFor(v)){ $("comment-message").textContent = "Is video par comment nahi ho sakta — comments setting band hai."; $("comment-message").classList.add("err"); return; }
+  var replyTo = commentReplyTarget;
   if(v.demo || v.isDraft){
     var who = currentProfile ? currentProfile.username : "guest";
     commentStore[v.id] = commentStore[v.id] || [];
-    commentStore[v.id].push({who:who, body:body, likes:0, liked:false});
-    $("comment-input").value=""; renderComments(); renderFeed(); syncAllCards(v); return;
+    commentStore[v.id].push({who:who, body:body, likes:0, liked:false, parent_id:(replyTo && replyTo.id) || null, _pid:(replyTo ? replyTo.key : null)});
+    $("comment-input").value=""; clearCommentReply(); renderComments(); renderFeed(); syncAllCards(v); return;
   }
   if(requireLogin("Log in to comment")) return;
   try{
-    /* Comment asal DB mein jata hai — is liye har viewer ko dikhta hai, sirf likhne wale ko nahi */
+    /* Comment asal DB mein jata hai — is liye har viewer ko dikhta hai, sirf likhne wale ko nahi.
+       Reply ho to pehle parent_id ke saath try hota hai; column DB mein na ho to reply aam
+       comment ki tarah save hota hai lekin body ke shuru mein @username lag jata hai taake
+       reload ke baad bhi pata chale ye kis ko reply tha — aur is session mein neeche nested dikhta hai. */
     var payload = {video_id:v.id, user_id:currentUser.id, body:body};
-    var r = await db.from("rivo_comments").insert(payload).select("id").single();
-    if(r.error){ var r2 = await db.from("rivo_comments").insert(payload); if(r2.error) throw r2.error; r = {data:null}; }
+    var savedWithParent = false;
+    if(replyTo && replyTo.id){
+      var payloadR = {video_id:v.id, user_id:currentUser.id, body:body, parent_id:replyTo.id};
+      var rr = await db.from("rivo_comments").insert(payloadR).select("id").single();
+      if(!rr.error && rr.data){ var r = rr; savedWithParent = true; }
+      else {
+        var mention = "@" + replyTo.who + " ";
+        if(body.indexOf(mention) !== 0) payload.body = (mention + body).slice(0, 500);
+        var r = await db.from("rivo_comments").insert(payload).select("id").single();
+        if(r.error){ var r2 = await db.from("rivo_comments").insert(payload); if(r2.error) throw r2.error; r = {data:null}; }
+      }
+    } else {
+      var r = await db.from("rivo_comments").insert(payload).select("id").single();
+      if(r.error){ var r2 = await db.from("rivo_comments").insert(payload); if(r2.error) throw r2.error; r = {data:null}; }
+    }
     commentStore[v.id] = commentStore[v.id] || [];
-    commentStore[v.id].push({id:(r.data && r.data.id) || null, uid:currentUser.id, who:(currentProfile && currentProfile.username) || "me", body:body});
-    $("comment-input").value=""; renderComments(); renderFeed(); syncAllCards(v);
+    commentStore[v.id].push({id:(r.data && r.data.id) || null, uid:currentUser.id, who:(currentProfile && currentProfile.username) || "me", body:body, parent_id:(savedWithParent && replyTo) ? replyTo.id : null, _pid:(replyTo ? replyTo.key : null)});
+    $("comment-input").value=""; clearCommentReply(); renderComments(); renderFeed(); syncAllCards(v);
     $("comments-sub").textContent = "@"+creatorOf(v).username+" · "+fmt((commentStore[v.id]||[]).length)+" comments";
     if(v.user_id && typeof notifyUser==="function") notifyUser(v.user_id, "comment"); /* video owner ko comment ki notification */
+    if(replyTo && replyTo.uid && replyTo.uid !== currentUser.id && replyTo.uid !== v.user_id && typeof notifyUser==="function") notifyUser(replyTo.uid, "comment"); /* jis ko reply kiya, use bhi notification (best effort) */
     if(typeof pokeReferralQualify==="function") pokeReferralQualify(); /* comment = app use */
   }catch(err){ $("comment-message").textContent = err.message||"Comment failed"; $("comment-message").classList.add("err"); }
 });
@@ -9089,6 +9171,7 @@ async function loadFoundingOffer(){
 }
 function showBonusOverlay(gained, founding){
   var ov = $("bonus-overlay"); if(!ov) { toast("🎉 Welcome! " + gained + " free bonus coins mile hain — sirf gifts ke liye"); return; }
+  var bh = ov.querySelector(".bonus-card h3"); if(bh) bh.textContent = "🎉 Welcome to Welgara!";
   $("bonus-amt").textContent = gained + " free coins mile hain";
   $("bonus-txt").innerHTML = "Tumhe <b style='color:var(--text)'>" + gained + " free bonus coins</b> mile hain — ye sirf <b style='color:var(--text)'>gifts bhejne</b> ke liye hain, cash mein nahi niklenge. Kisi bhi video ya LIVE par gift bhej kar try karo!";
   var bf = $("bonus-founding"); if(bf) bf.classList.toggle("hidden", !founding);
@@ -9124,6 +9207,91 @@ async function maybeGrantSignupBonuses(){
     }
   }catch(e){}
 }
+/* ---------- Daily Bonus: roz app par aane par 50 coins (user ka hukum 2026-12-01: 5 ki jagah 50) ----------
+   Server par claim_bonus RPC p_kind='daily' chalta hai — profiles.last_daily_bonus_on se
+   ek din (Asia/Karachi) mein sirf ek dafa +50 bonus_coins. SQL setup file: daily-bonus-setup.sql
+   (Supabase SQL Editor mein ek dafa chalani hai). RPC active na ho to nakli coins NAHI bante —
+   button saaf message deta hai ke server setup baaki hai. */
+var DAILY_BONUS_COINS = 50;
+var dailyBonusChecked = false;
+var dailyBonusClaimedToday = false;
+function dailyBonusTodayStr(){
+  try{ return new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Karachi"}); }
+  catch(e){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+}
+function dailyBonusAlreadyClaimed(){
+  if(dailyBonusClaimedToday) return true;
+  if(currentProfile && currentProfile.last_daily_bonus_on) return String(currentProfile.last_daily_bonus_on).slice(0, 10) === dailyBonusTodayStr();
+  return false;
+}
+function renderDailyBonus(){
+  var btn = $("btn-daily-bonus"), st = $("daily-bonus-status");
+  if(!btn || !st) return;
+  if(!currentUser){
+    st.textContent = "Bonus lene ke liye pehle log in karo — roz 50 coins, sirf gifts ke liye.";
+    btn.disabled = false; btn.textContent = "🎁 Log in karke bonus lo — 50 coins";
+    return;
+  }
+  if(dailyBonusAlreadyClaimed()){
+    st.textContent = "✓ Aaj ka daily bonus mil gaya — kal phir aana, phir 50 coins!";
+    btn.disabled = true; btn.textContent = "✓ Aaj ka bonus mil gaya";
+    return;
+  }
+  st.textContent = "Aaj ka bonus baaki hai — button dabao, 50 coins foran wallet mein.";
+  btn.disabled = false; btn.textContent = "🎁 Aaj ka bonus lo — 50 coins";
+}
+function showDailyBonusOverlay(){
+  var ov = $("bonus-overlay"); if(!ov){ toast("🎁 Daily Bonus! " + DAILY_BONUS_COINS + " free coins mile hain — sirf gifts ke liye"); return; }
+  var h = ov.querySelector(".bonus-card h3"); if(h) h.textContent = "🎁 Daily Bonus!";
+  $("bonus-amt").textContent = DAILY_BONUS_COINS + " free coins mile hain";
+  $("bonus-txt").innerHTML = "Roz aane ka inaam! Tumhe <b style='color:var(--text)'>" + DAILY_BONUS_COINS + " free bonus coins</b> mile hain — ye sirf <b style='color:var(--text)'>gifts bhejne</b> ke liye hain, cash mein nahi niklenge. Kal phir aana — kal phir 50 coins!";
+  var bf = $("bonus-founding"); if(bf) bf.classList.add("hidden");
+  ov.classList.remove("hidden");
+}
+async function claimDailyBonus(manual){
+  if(!currentUser){ if(manual){ openAuth("login"); toast("Daily bonus ke liye pehle log in karo"); } return false; }
+  if(!db){ if(manual) toast("Connection nahi hai — page refresh karke dobara try karo"); return false; }
+  if(dailyBonusAlreadyClaimed()){ renderDailyBonus(); if(manual) toast("Aaj ka bonus pehle mil chuka hai — kal phir aana"); return false; }
+  var btn = $("btn-daily-bonus");
+  if(btn && manual){ btn.disabled = true; btn.textContent = "Bonus mil raha hai…"; }
+  try{
+    var r = await db.rpc("claim_bonus", {p_kind: "daily"});
+    if(r.error) throw r.error;
+    var gained = Number(r.data) || 0;
+    if(gained > 0){
+      dailyBonusClaimedToday = true;
+      if(currentProfile) currentProfile.last_daily_bonus_on = dailyBonusTodayStr();
+      await loadCoinBalance();
+      if(typeof renderProfile === "function") renderProfile();
+      renderDailyBonus();
+      showDailyBonusOverlay();
+      return true;
+    }
+    dailyBonusClaimedToday = true; renderDailyBonus();
+    if(manual) toast("Aaj ka bonus pehle mil chuka hai — kal phir aana");
+    return false;
+  }catch(e){
+    var m = String((e && e.message) || "");
+    if(/pehle|already|aaj ka/i.test(m)){
+      dailyBonusClaimedToday = true; renderDailyBonus();
+      if(manual) toast("Aaj ka bonus pehle mil chuka hai — kal phir aana");
+    } else if(manual){
+      renderDailyBonus();
+      var st = $("daily-bonus-status");
+      if(st) st.textContent = "Daily bonus ka server hissa abhi active nahi hai — admin ke daily-bonus-setup.sql chalate hi ye button khud kaam karne lage ga.";
+      toast("Daily bonus abhi server par active nahi — admin setup baaki hai");
+    }
+    return false;
+  }
+}
+async function maybeCheckDailyBonus(){
+  if(dailyBonusChecked || !db || !currentUser || !currentProfile) return;
+  dailyBonusChecked = true;
+  renderDailyBonus();
+  if(dailyBonusAlreadyClaimed()) return;
+  await claimDailyBonus(false); /* roz app khulte hi auto-try — bonus mile to overlay dikhta hai, warna khamoshi */
+}
+try{ var dbb = $("btn-daily-bonus"); if(dbb) dbb.addEventListener("click", function(){ claimDailyBonus(true); }); }catch(e){}
 try{
   var bok = $("bonus-ok"); if(bok) bok.addEventListener("click", function(){ $("bonus-overlay").classList.add("hidden"); showView("feed"); });
   var vap = $("v100-apply"); if(vap) vap.addEventListener("click", function(){
@@ -10184,6 +10352,7 @@ function setSignedIn(user, profile){
   loadRealFeed(); renderProfile();
   toast("Welcome, @"+profile.username);
   if(typeof maybeGrantSignupBonuses === "function") maybeGrantSignupBonuses();
+  if(typeof maybeCheckDailyBonus === "function") maybeCheckDailyBonus();
 }
 function setSignedOut(){
   currentUser = null; currentProfile = null;
@@ -10192,6 +10361,7 @@ function setSignedOut(){
   coinBalance = 0; coinsLoaded = false;
   earningsBalance = 0; earningsLoaded = false;
   bonusBalance = 0; bonusLoaded = false; bonusGrantDone = false;
+  try{ dailyBonusChecked = false; dailyBonusClaimedToday = false; if(typeof renderDailyBonus === "function") renderDailyBonus(); }catch(e){}
   $("auth-btns").classList.remove("hidden");
   $("user-btns").classList.add("hidden");
   $("side-name").textContent = "Guest viewer"; $("side-handle").textContent = "@guest · browse freely"; $("side-avatar").textContent="G";
@@ -10834,13 +11004,14 @@ async function loadRealFeed(){
           var shc = await db.from("rivo_video_shares").select("video_id").in("video_id", ids);
           if(!shc.error){ shareCounts = {}; (shc.data||[]).forEach(function(s){ shareCounts[s.video_id]=(shareCounts[s.video_id]||0)+1; }); }
         }catch(e6){ /* shares table baaki ho to shares counts 0 rehte hain — nakli number nahi */ }
-        var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").in("video_id", ids).order("created_at",{ascending:true});
+        var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at,parent_id").in("video_id", ids).order("created_at",{ascending:true});
+        if(cm.error) cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").in("video_id", ids).order("created_at",{ascending:true});
         var cmProfiles = {};
         if(cm.data && cm.data.length){
           var cids = []; (cm.data || []).forEach(function(c){ if(cids.indexOf(c.user_id)<0) cids.push(c.user_id); });
           var cp = await db.from("profiles").select("id,username").in("id", cids);
           (cp.data||[]).forEach(function(p){ cmProfiles[p.id]=p.username; });
-          (cm.data || []).forEach(function(c){ (commentStore[c.video_id]=commentStore[c.video_id]||[]).push({id:c.id, uid:c.user_id, who:cmProfiles[c.user_id]||"user", body:c.body}); });
+          (cm.data || []).forEach(function(c){ (commentStore[c.video_id]=commentStore[c.video_id]||[]).push({id:c.id, uid:c.user_id, who:cmProfiles[c.user_id]||"user", body:c.body, parent_id:(c.parent_id||null), _pid:(c.parent_id?("db:"+c.parent_id):null)}); });
           /* Comment likes bhi DB se — har viewer ko har comment ke likes dikhte hain */
           try{
             var cmIds = (cm.data || []).map(function(c){ return c.id; }).filter(Boolean);
