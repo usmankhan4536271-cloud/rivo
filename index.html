@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090909">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Welgara — Watch. Create. Earn. Short & long videos, LIVE, creator rewards and community.">
-<link rel="icon" href="img-c90aa30bfb.webp">
+<link rel="icon" href="img-c90aa30bfb7c.webp">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Welgara — Watch. Create. Earn.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,7 +254,7 @@ h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 .gift-tile strong{display:block;font-size:13.5px;margin-top:6px}
 .gift-tile small{color:var(--muted);font-size:11.5px;display:block;margin-top:2px}
 .gift-tile .coins{color:var(--gold2);font-weight:800;font-size:12.5px;margin-top:3px;display:block}
-/* Welgara gold coin icon — approved design (crown + W), rivo-coin.webp; chhote size par bhi saaf pehchana jaye is liye full-frame cropped coin + gold ring */
+/* Welgara gold coin icon — approved design (crown + W), assets/rivo-coin.webp; chhote size par bhi saaf pehchana jaye is liye full-frame cropped coin + gold ring */
 .coin-ic{display:inline-block;width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:-4px;margin-right:5px;box-shadow:0 0 0 1px rgba(245,197,24,.55),0 1px 4px rgba(0,0,0,.45);flex-shrink:0}
 .coin-ic.sm{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
 .coin-ic.lg{width:30px;height:30px;vertical-align:-7px;margin-right:7px}
@@ -607,7 +607,10 @@ button.gift-pick.sel{border-color:var(--gold);background:#241d08;box-shadow:0 0 
 .lv-badge.big{font-size:13px;padding:5px 13px}
 .lv-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%) scale(.85);z-index:200;background:rgba(12,10,4,.94);border:2px solid var(--gold);color:#fff;border-radius:99px;padding:11px 22px;font-weight:800;font-size:15px;opacity:0;pointer-events:none;box-shadow:0 0 34px rgba(245,197,24,.45),0 14px 40px rgba(0,0,0,.6);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 .lv-toast.show{animation:lvToast 2.8s ease forwards}
-.lv-toast.mile{font-size:17px;padding:14px 26px;border-radius:20px;text-align:center}
+/* Milestone bhi TikTok-style chhota pill banner hai (user ka hukam, 2026-12-01): bara card
+   LIVE screen aur us ke buttons ko dhak deta tha — ab ek line ka slim pill, badge zoom ke saath */
+.lv-toast.mile{font-size:13.5px;padding:8px 16px;border-radius:99px;text-align:left;display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;white-space:normal;line-height:1.35}
+.lv-toast.mile div{margin-top:0!important}
 .lv-toast.mile .lv-zoom{display:inline-block;animation:lvZoom 1.1s ease}
 .lv-toast.mile.show{animation:lvToast 3.6s ease forwards}
 @keyframes lvToast{0%{opacity:0;transform:translateX(-50%) translateY(-14px) scale(.85)}12%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.04)}20%{transform:translateX(-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.97)}}
@@ -1849,7 +1852,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
 <header class="topbar">
   <a class="brand" href="#" data-nav="feed" aria-label="Welgara home">
-    <img src="img-c90aa30bfb.webp" alt="Welgara gold W crown logo">
+    <img src="img-c90aa30bfb7c.webp" alt="Welgara gold W crown logo">
     <span><span class="brand-name">WEL<b>G</b>ARA</span><span class="brand-tag" style="display:block">WATCH · CREATE · EARN</span></span>
   </a>
   <form class="searchbar" id="search-form" role="search">
@@ -1863,7 +1866,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <button class="btn btn-gold btn-sm" id="btn-signup-top">Join Welgara</button>
   </div>
   <div class="top-actions hidden" id="user-btns">
-    <button class="coin-chip" id="btn-coin-chip" type="button" aria-label="Coin balance — Wallet (Recharge) kholo"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin"><span id="top-coin-bal">—</span></button>
+    <button class="coin-chip" id="btn-coin-chip" type="button" aria-label="Coin balance — Wallet (Recharge) kholo"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"><span id="top-coin-bal">—</span></button>
     <button class="icon-btn" id="btn-notif" aria-label="Notifications">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
       <span class="dot-badge hidden" id="notif-count">0</span>
@@ -1904,7 +1907,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <button class="nav-item" id="nav-notif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>Connect</button>
     </nav>
     <div class="side-card">
-      <img src="img-c90aa30bfb.webp" alt="Welgara gold W logo — Watch. Create. Earn.">
+      <img src="img-c90aa30bfb7c.webp" alt="Welgara gold W logo — Watch. Create. Earn.">
       <div><strong style="font-size:14px">New here?</strong><p>Create a free account to follow creators, post videos and join Creator Rewards.</p><button class="btn btn-gold btn-sm" data-join>Join Welgara free</button></div>
     </div>
     <p style="color:var(--muted2);font-size:11.5px;line-height:1.6;padding:14px 6px 0">© 2026 Welgara Community<br>Your world. Your videos.<br>Your community.</p>
@@ -1926,7 +1929,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
       <div class="welcome-strip" id="welcome-strip">
         <div class="welcome-card">
-          <img src="img-c90aa30bfb.webp" alt="Welgara gold badge">
+          <img src="img-c90aa30bfb7c.webp" alt="Welgara gold badge">
           <div>
             <h3>Welcome to Welgara</h3>
             <p>Short &amp; long videos, LIVE rooms and real creator community. Scroll to watch — tap the heart to like.</p>
@@ -1958,7 +1961,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="hs-block">
           <div class="hs-head"><h3>First 100 <span>Verified Creators</span></h3></div>
           <div class="v100-card">
-            <img class="v100-badge" src="img-4a0d63f74c.webp" alt="Welgara verified badge — black circle, gold ring, gold tick">
+            <img class="v100-badge" src="img-4a0d63f74cd8.webp" alt="Welgara verified badge — black circle, gold ring, gold tick">
             <div style="flex:1;min-width:230px">
               <div class="v100-count" id="v100-counter">100 spots — pehle 100 creators ke liye</div>
               <p style="color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 0">Welgara ke <b style="color:var(--text)">pehle 100 creators</b> ko naam ke saath ye <b style="color:var(--gold2)">golden verified badge</b> milega — profile, videos, LIVE, comments aur leaderboard, har jagah. Spots sirf 100 hain — pehle aao, pehle pao. Badge ke liye Settings se verification request bhejo, admin approve karega.</p>
@@ -1995,7 +1998,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             </div>
             <button class="btn btn-gold" data-join>Create free account</button>
           </div>
-          <img src="img-f8d4cd9958.webp" alt="Welgara banner — Watch. Create. Earn.">
+          <img src="img-f8d4cd995857.webp" alt="Welgara banner — Watch. Create. Earn.">
         </div>
       </div>
     </section>
@@ -2348,10 +2351,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
           <div class="gd-body">
             <div class="gd-car">
-              <img class="gd-car-img" id="gd-car-img" src="img-b847114688.webp" alt="Welgara 2027 — sunehre 2027 balloon numbers aur gold, silver, pink balloons">
+              <img class="gd-car-img" id="gd-car-img" src="img-b8471146886d.webp" alt="Welgara 2027 — sunehre 2027 balloon numbers aur gold, silver, pink balloons">
               <div class="gd-car-meta">
                 <h4 id="gd-gift-name">🎉 Welgara 2027</h4>
-                <span class="gd-price" id="gd-gift-price">★ · <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">2,027 coins · Rs 4,054</span>
+                <span class="gd-price" id="gd-gift-price">★ · <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">2,027 coins · Rs 4,054</span>
                 <p id="gd-gift-desc">Sunehre 2027 balloon numbers aur gold, silver, pink balloons LIVE ke neeche aadhe hisse mein urte hain — Happy New Year wala khaas seasonal gift, apni voice line ke saath.</p>
               </div>
               <span class="gd-live-note"><i></i> LIVE mein gift aadhe screen par — upar live video, neeche gift display</span>
@@ -2361,7 +2364,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                 <div class="gd-phone-notch"></div>
                 <div class="gd-live">
                   <div class="gd-live-head"><span class="avatar">W</span><span><strong>@welgara.host</strong><small>LIVE · Welgara</small></span><span class="gd-livepill">LIVE</span></div>
-                  <div class="gd-live-mid"><div class="gd-live-host">👩</div><div class="gd-streak"></div><img class="gd-streak-car" id="gd-phone-car" src="img-b847114688.webp" alt=""></div>
+                  <div class="gd-live-mid"><div class="gd-live-host">👩</div><div class="gd-streak"></div><img class="gd-streak-car" id="gd-phone-car" src="img-b8471146886d.webp" alt=""></div>
                   <div class="gd-live-comments"><span><b>Viewer</b> ne Welgara 2027 bheja! 🎉</span><span><b>Fan</b> Happy New Year! ✨</span></div>
                   <div class="gd-live-foot"><span class="fake-input">Kuch likho…</span><span class="fake-gift">🎁</span><span class="fake-gift">♥</span></div>
                 </div>
@@ -2407,7 +2410,7 @@ alter table public.rivo_gifts add column if not exists status text default 'sent
         <p id="adm-ny2027-status" style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0">Status check ho raha hai…</p>
         <div class="adm-gift-row">
           <span style="font-size:26px">🎉</span>
-          <span class="agr-meta"><b>Welgara 2027 — Happy New Year Balloons</b><small>Special Events gift · <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">2,027 coins · 6 second · aadha screen · voice line “Happy New Year!” (gift-voices/ny2027.mp3)</small></span>
+          <span class="agr-meta"><b>Welgara 2027 — Happy New Year Balloons</b><small>Special Events gift · <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">2,027 coins · 6 second · aadha screen · voice line “Happy New Year!” (gift-voices/ny2027.mp3)</small></span>
           <button class="btn btn-gold btn-sm" id="adm-ny2027-add" type="button">🎉 NY2027 ko Catalog mein Add Karo — 2,027 coins</button>
         </div>
         <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:6px 0 0">Ye button NY2027 ko database wali <b style="color:var(--text)">Welgara gift catalog</b> table mein save kar deta hai (naam se match karke — price, category aur on/off wahan se control honge). Gift picker pehle se app ki built-in list se NY2027 dikhata hai; catalog mein save hone ke baad ye gift har reload par database se bhi confirm ho jata hai — LIVE room aur feed ki video, dono par bheja ja sakta hai.</p>
@@ -2516,8 +2519,8 @@ alter table public.rivo_gifts add column if not exists status text default 'sent
         <h4 style="margin:20px 0 4px;font-family:Sora,sans-serif">🎁 Referral Approvals — pending pehle</h4>
         <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 6px">Har referral jo kisi ke code se join karke aaya hai. <b style="color:var(--text)">Approve</b> = qualified (dost ke referrer ke count mein shamil), <b style="color:var(--text)">Reject</b> = count nahi hoga. Fake / duplicate lage to Reject karo.</p>
         <div id="acc-referrals"><p style="color:var(--muted)">Loading…</p></div>
-        <h4 style="margin:20px 0 4px;font-family:Sora,sans-serif">💵 Referral Rewards — har 5 qualified = <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins</h4>
-        <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 6px">Jis creator ke 5 qualified referrals poore ho jayein, us ka 100 coins reward yahan due dikhta hai. <b style="color:var(--text)">Approve</b> dabane par reward ledger mein approved record banta hai aur referrer ke wallet mein <b style="color:var(--text)"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins</b> add ho jate hain. <b style="color:var(--text)">Reject</b> par ledger mein rejected record banta hai (coins nahi milte). Har approval/rejection ledger mein hamesha record hoti hai.</p>
+        <h4 style="margin:20px 0 4px;font-family:Sora,sans-serif">💵 Referral Rewards — har 5 qualified = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins</h4>
+        <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 6px">Jis creator ke 5 qualified referrals poore ho jayein, us ka 100 coins reward yahan due dikhta hai. <b style="color:var(--text)">Approve</b> dabane par reward ledger mein approved record banta hai aur referrer ke wallet mein <b style="color:var(--text)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins</b> add ho jate hain. <b style="color:var(--text)">Reject</b> par ledger mein rejected record banta hai (coins nahi milte). Har approval/rejection ledger mein hamesha record hoti hai.</p>
         <div id="acc-ref-rewards"><p style="color:var(--muted)">Loading…</p></div>
         <h4 style="margin:20px 0 4px;font-family:Sora,sans-serif">💰 Monetization Applications — pending pehle</h4>
         <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 6px">Creator Monetization (Section 12) ki applications. Shart: <b style="color:var(--text)">1,000 followers + 50,000 qualifying views</b>. <b style="color:var(--text)">Approve</b> ke baghair creator ki monetization earning shuru nahi hoti — koi automatic approval nahi. Followers/views mein <b style="color:var(--text)">achanak bara jump</b> dikhe to ⚠ nishaan lagega — pehle check karo, shak ho to <b style="color:var(--text)">Hold</b> ya <b style="color:var(--text)">Reject</b> karo. Har faisle ki <b style="color:var(--text)">wajah (reason)</b> likhna zaroori hai — creator ko wahi wajah dikhe gi.</p>
@@ -2905,7 +2908,7 @@ alter table public.profiles add column if not exists founding_member boolean def
       </div>
       <div class="stat-grid">
         <div class="stat-box"><div class="num" id="sb-earnings">$0</div><div class="lbl">TOTAL EARNINGS</div></div>
-        <div class="stat-box"><div class="num" id="sb-diamond">—</div><div class="lbl"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin"> DIAMOND BALANCE — GIFTS KI KAMAI (EARNINGS COINS)</div></div>
+        <div class="stat-box"><div class="num" id="sb-diamond">—</div><div class="lbl"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"> DIAMOND BALANCE — GIFTS KI KAMAI (EARNINGS COINS)</div></div>
         <div class="stat-box"><div class="num" id="sb-pending">$0</div><div class="lbl">PENDING REVIEW</div></div>
         <div class="stat-box"><div class="num" id="sb-per1k">Rs 50</div><div class="lbl">PER 10,000 VIEWS (ESTIMATED RATE)</div></div>
         <div class="stat-box"><div class="num" id="sb-level">Starter</div><div class="lbl">CREATOR LEVEL</div></div>
@@ -2917,10 +2920,10 @@ alter table public.profiles add column if not exists founding_member boolean def
         </div>
         <div class="card ref-card"><span class="chip">REFERRAL REWARD</span>
           <h3 style="font-size:21px;margin-top:10px">5 friends invite karo = 100 coins reward</h3>
-          <p style="margin-bottom:6px">Har <b style="color:var(--text)">5 qualified friends</b> par <b style="color:var(--gold2)"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins EXTRA</b> reward. Aur naye user ko signup par <b style="color:var(--gold2)"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">50 coins FREE</b> welcome bonus milta hai — kul mauqa <b style="color:var(--text)">150 coins</b> tak. Ek friend par kuch nahi milta — 5 poore hone par hi 100 coins milte hain. 10 friends = <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">200 coins, 15 friends = <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">300 coins — har agle 5 par +100 coins.</p>
+          <p style="margin-bottom:6px">Har <b style="color:var(--text)">5 qualified friends</b> par <b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins EXTRA</b> reward. Aur naye user ko signup par <b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">50 coins FREE</b> welcome bonus milta hai — kul mauqa <b style="color:var(--text)">150 coins</b> tak. Ek friend par kuch nahi milta — 5 poore hone par hi 100 coins milte hain. 10 friends = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">200 coins, 15 friends = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">300 coins — har agle 5 par +100 coins.</p>
           <p style="background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.45);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6"><b style="color:var(--gold2)">Reward ki shart:</b> Reward tab milega jab aap ka dost app join kare, <b style="color:var(--text)">login kare aur app use kare</b> — sirf install ya signup kaafi <b style="color:var(--text)">nahi</b>.</p>
           <div class="ref-progress">
-            <div class="ref-progress-top"><strong id="ref-progress-txt">0/5 friends — 5 aur chahiye</strong><span id="ref-earned">Reward: <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">0 coins</span></div>
+            <div class="ref-progress-top"><strong id="ref-progress-txt">0/5 friends — 5 aur chahiye</strong><span id="ref-earned">Reward: <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">0 coins</span></div>
             <div class="ref-bar"><div class="ref-fill" id="ref-progress-fill" style="width:0%"></div></div>
             <small id="ref-progress-sub" style="color:var(--muted)">Apne code se join karne wale asal friends yahan count hote hain.</small>
           </div>
@@ -2935,7 +2938,7 @@ alter table public.profiles add column if not exists founding_member boolean def
             <div><b>1</b><span>Invite bhejo — neeche se apna code / invite share karo</span></div>
             <div><b>2</b><span>Friend tumhare unique code se join kare, login kare aur app use kare — tab wo qualified gina jayega (sirf signup kaafi nahi)</span></div>
             <div><b>3</b><span>5 friends poore — $1 reward tayyar</span></div>
-            <div><b>4</b><span>Fraud check pass ho to <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins tumhare wallet (coin balance) mein</span></div>
+            <div><b>4</b><span>Fraud check pass ho to <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins tumhare wallet (coin balance) mein</span></div>
           </div>
           <div class="ref-invite">
             <div class="ref-code-box"><small>TUMHARA UNIQUE REFERRAL CODE</small><strong id="ref-code-txt">WELGARA-GUEST</strong></div>
@@ -2949,7 +2952,7 @@ alter table public.profiles add column if not exists founding_member boolean def
               <div><b id="rmd-total">0</b><span>KUL SIGNUPS MERE CODE SE</span></div>
               <div><b id="rmd-coins">0</b><span>REFERRAL SE MILE COINS</span></div>
             </div>
-            <div class="ref-progress-top" style="margin-top:12px"><strong id="rmd-prog-txt">0/5 dost</strong><span style="color:var(--gold2);font-weight:800">5 dost = <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins EXTRA</span></div>
+            <div class="ref-progress-top" style="margin-top:12px"><strong id="rmd-prog-txt">0/5 dost</strong><span style="color:var(--gold2);font-weight:800">5 dost = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins EXTRA</span></div>
             <div class="ref-bar"><div class="ref-fill" id="rmd-prog-fill" style="width:0%"></div></div>
             <small style="color:var(--muted);display:block;margin-top:8px;line-height:1.55">Reward rule: naye user ko signup par <b style="color:var(--text)">50 coins FREE</b> welcome bonus; tumhare 5 qualified dost poore hone par <b style="color:var(--text)">100 coins EXTRA</b> — kul 150 tak. Dost tab "qualified" gina jata hai jab wo tumhare code se join kare, login kare aur app use kare. Mile hue coins sirf approved rewards ke hain — ye saari details asal database record (referrals + reward ledger) se aati hain.</small>
           </div>
@@ -2974,7 +2977,7 @@ alter table public.profiles add column if not exists founding_member boolean def
         <div class="feat-grid" style="margin-top:12px">
           <div class="feat"><strong>Video rewards</strong><span>Views on your videos build your monthly reward pool.</span></div>
           <div class="feat"><strong>Gifts</strong><span>Viewers send gifts in videos and LIVE rooms. Gift coins land in your earnings — withdraw them at 1 coin = Rs 1.40 (min Rs 500) from the Withdrawal page.</span></div>
-          <div class="feat"><strong>Referrals</strong><span>Har 5 qualified friends par <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins bonus — 10 par 200, 15 par 300, isi tarah aage. Naye user ko signup par 50 coins FREE.</span></div>
+          <div class="feat"><strong>Referrals</strong><span>Har 5 qualified friends par <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins bonus — 10 par 200, 15 par 300, isi tarah aage. Naye user ko signup par 50 coins FREE.</span></div>
           <div class="feat"><strong>Premium content</strong><span>Offer exclusive videos to your biggest supporters.</span></div>
         </div>
       </div>
@@ -3081,7 +3084,7 @@ alter table public.profiles add column if not exists founding_member boolean def
     <section id="view-recharge" class="view hidden">
       <div class="view-head"><h2>Coin <span>Recharge</span></h2><p>Welgara Coins se LIVE aur videos mein gifts bhejo. Rate: <b style="color:var(--gold2)">1 coin = Rs 2</b>. Payment JazzCash ya Easypaisa se manual hoti hai — paise bhejo, Transaction ID likho, request bhejo; admin payment confirm karke approve kare to coins tumhare account mein add ho jayenge.</p></div>
       <div id="recharge-guest" class="card hidden" style="text-align:center;padding:36px 22px">
-        <img class="coin-ic hero" src="welgara-coin.webp" alt="Welgara gold coin — crown and R">
+        <img class="coin-ic hero" src="img-99a28fc03119.webp" alt="Welgara gold coin — crown and R">
         <h3 style="font-size:22px;margin-top:10px">Recharge ke liye log in karo</h3>
         <p style="max-width:420px;margin:8px auto 18px;color:var(--muted);line-height:1.6">Coins tumhare Welgara account mein jama hote hain. Pehle log in ya account banao, phir package chuno aur payment ki request bhejo.</p>
         <button class="btn btn-gold" data-join>Create free account</button>
@@ -3418,7 +3421,7 @@ alter table public.profiles add column if not exists founding_member boolean def
             <h3>🎬 AI Video <span class="aiv-pro">PRO</span></h3>
             <p style="color:var(--muted);font-size:13px;margin:6px 0 2px;line-height:1.6">Apne alfaaz se <b style="color:var(--text)">asal AI video</b> banao — prompt likho, model chuno, video Welgara ke secure server se banegi. Dono models <b style="color:var(--text)">8 second, 9:16 vertical, audio ke saath</b> video banate hain. Ye <b style="color:var(--gold2)">paid PRO feature</b> hai — coins ya Pro credit se banti hai, free nahi. Payment server par hi hoti hai; generation fail ho jaye to server refund kar deta hai. Video banne mein kuch minute lag sakte hain.</p>
             <div class="aiv-meta">
-              <span><img class="coin-ic" src="welgara-coin.webp" alt="Welgara coin">Tumhara coins balance: <b id="aiv-balance">— coins</b></span>
+              <span><img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin">Tumhara coins balance: <b id="aiv-balance">— coins</b></span>
               <span>👑 Pro credits: <b id="aiv-procredits">—</b></span>
               <span>Keemat: Lite 8s = <b id="aiv-price-lite">75 coins</b> · Fast 8s = <b id="aiv-price-fast">225 coins</b></span>
             </div>
@@ -3434,14 +3437,14 @@ alter table public.profiles add column if not exists founding_member boolean def
               <p style="color:#ddd6c2;font-size:13.5px;margin:14px 0 0;font-weight:700">Payment — Lite video kis se bane?</p>
               <div class="pay-grid" id="aiv-pays">
                 <button type="button" class="pay-opt sel" data-aivpay="pro"><strong>👑 Pro credit</strong><span>1 credit = 1 Lite video</span><small id="aiv-pay-pro-sub">Monthly Pro se mile credits</small></button>
-                <button type="button" class="pay-opt" data-aivpay="coins"><strong><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">Coins</strong><span id="aiv-pay-coins-lbl">75 coins</span><small>Coins balance se kat-te hain</small></button>
+                <button type="button" class="pay-opt" data-aivpay="coins"><strong><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Coins</strong><span id="aiv-pay-coins-lbl">75 coins</span><small>Coins balance se kat-te hain</small></button>
               </div>
             </div>
             <p class="aiv-cost" id="aiv-cost">Keemat: <b style="color:var(--gold2)">75 coins</b> · Generation fail ho jaye to payment server se auto-refund ho jati hai.</p>
             <button class="btn btn-gold btn-sm" type="button" id="aiv-generate" style="margin-top:6px">🎬 Video banao (PRO)</button>
             <button class="btn btn-ghost btn-sm hidden" type="button" id="aiv-cancel" style="margin-top:6px">✕ Generation cancel karo</button>
             <p class="ai-off hidden">⛔ Ye tool admin ne abhi band kiya hai.</p>
-            <div class="aiv-warn coins hidden" id="aiv-lowcoins"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin"><b>Coins kam hain</b> — is video ke liye <b id="aiv-low-need">50 coins</b> chahiye. Pehle recharge karo, phir video banao.<div style="margin-top:10px"><button class="btn btn-gold btn-sm" type="button" data-nav="recharge"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">Coins khareedo — Recharge karo</button></div></div>
+            <div class="aiv-warn coins hidden" id="aiv-lowcoins"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"><b>Coins kam hain</b> — is video ke liye <b id="aiv-low-need">50 coins</b> chahiye. Pehle recharge karo, phir video banao.<div style="margin-top:10px"><button class="btn btn-gold btn-sm" type="button" data-nav="recharge"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Coins khareedo — Recharge karo</button></div></div>
             <p id="aiv-status" class="aiv-status hidden" role="status"></p>
             <div id="aiv-result" class="hidden" style="margin-top:12px">
               <video id="aiv-player" controls playsinline preload="metadata" class="aiv-vid"></video>
@@ -3590,7 +3593,7 @@ alter table public.profiles add column if not exists founding_member boolean def
     <section id="view-universe" class="view hidden">
       <div class="view-head"><h2>Welgara <span>Universe</span></h2><p>Welgara ki virtual duniya — rooms, gaming, events aur top creators, sab asal Welgara sections se jude hue.</p></div>
       <div class="uni-hero">
-        <img src="img-a19d4ed51f.webp" alt="Welgara Universe — golden planet with rings in space">
+        <img src="img-a19d4ed51fb0.webp" alt="Welgara Universe — golden planet with rings in space">
         <div class="uni-hero-txt"><h3>Welgara <span>UNIVERSE</span></h3><p>Explore • Connect • Enjoy</p></div>
       </div>
       <div class="uni-grid">
@@ -3611,7 +3614,7 @@ alter table public.profiles add column if not exists founding_member boolean def
     <!-- PROFILE VIEW -->
     <section id="view-profile" class="view hidden">
       <div id="profile-guest" class="card" style="text-align:center;padding:36px 22px">
-        <img src="img-c90aa30bfb.webp" alt="Welgara badge" style="width:110px;height:110px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:2px solid var(--gold-deep)">
+        <img src="img-c90aa30bfb7c.webp" alt="Welgara badge" style="width:110px;height:110px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:2px solid var(--gold-deep)">
         <h3 style="font-size:22px">Your Welgara profile</h3>
         <p style="max-width:420px;margin:8px auto 18px">Log in or create a free account to get your @username, post videos, follow creators and track followers, likes and rewards.</p>
         <button class="btn btn-gold" data-join>Create free account</button>
@@ -3674,7 +3677,7 @@ alter table public.profiles add column if not exists founding_member boolean def
         <div class="grid grid-3 hidden" id="liked-videos"></div>
         <div class="grid grid-3 hidden" id="repost-videos"></div>
         <div class="card" style="margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-          <img class="coin-ic" src="welgara-coin.webp" alt="Welgara coin" style="width:40px;height:40px;margin:0">
+          <img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" style="width:40px;height:40px;margin:0">
           <div style="flex:1;min-width:180px"><strong id="pf-coins" style="font-family:Sora,sans-serif;font-size:22px;color:var(--gold2)">—</strong><small id="pf-coins-rs" style="color:var(--muted);display:block;margin-top:2px">Coin balance · 1 coin = Rs 2</small><small id="pf-earnings" style="color:var(--gold2);display:block;margin-top:4px;font-weight:700">Kamai (gifts): —</small></div>
           <button class="btn btn-gold btn-sm" data-nav="recharge">Recharge karo</button>
           <button class="btn btn-outline btn-sm" data-nav="withdrawal">Withdrawal</button>
@@ -3924,7 +3927,7 @@ grant execute on function public.redeem_refill_code(text) to authenticated;</spa
           <div class="set-card">
             <div class="set-row"><p>Coin balance<small id="gift-set-balance">—</small></p><button class="btn btn-gold btn-sm" data-nav="recharge" type="button">Recharge</button></div>
             
-            <div class="set-row"><p><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin"> Diamond Balance<small>Ye tumhari gifts se mili kamai (earnings coins) hai — alag currency nahi, wahi kamai hai</small></p><b id="set-diamond" style="color:var(--gold2);font-size:13.5px;text-align:right">—</b></div>
+            <div class="set-row"><p><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"> Diamond Balance<small>Ye tumhari gifts se mili kamai (earnings coins) hai — alag currency nahi, wahi kamai hai</small></p><b id="set-diamond" style="color:var(--gold2);font-size:13.5px;text-align:right">—</b></div>
 <div class="set-row"><p>Allow gifts<small>Off ho to tumhari videos aur LIVE par gift button nahi dikhega</small></p><label class="switch"><input type="checkbox" id="set-allow-gifts" data-setting="allow_gifts"><span class="tr"></span></label></div>
             <div class="set-row"><p>Gift animations<small>Gift milne/bhejne par screen animations dikhen</small></p><label class="switch"><input type="checkbox" id="set-gift-anim" data-setting="gift_animations"><span class="tr"></span></label></div>
             <button class="set-link" id="btn-gift-history" type="button">🎁 Gift history — bheje hue aur mile hue<span class="grow"></span><span class="arr">›</span></button>
@@ -3998,7 +4001,7 @@ grant execute on function public.redeem_refill_code(text) to authenticated;</spa
     <div class="rail-card"><h3>Suggested creators</h3><div id="rail-creators"></div></div>
     <div class="rail-card"><h3>Trending hashtags</h3><div class="tag-cloud" id="rail-tags"></div></div>
     <div class="rail-card"><h3>Leaderboard · Top 3</h3><div class="mini-lb" id="rail-lb"></div><button class="btn btn-ghost btn-sm" data-nav="leaderboard" style="margin-top:12px;width:100%">Full leaderboard</button></div>
-    <div class="rail-card" style="border-color:#4a3f16"><h3 style="color:var(--gold2)">Creator Rewards</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">Signup par 50 coins FREE · 5 friends invite = <img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">100 coins · har agle 5 par +100 — tafseel Rewards page par.</p><button class="btn btn-gold btn-sm" data-nav="rewards" style="width:100%">Open Rewards</button></div>
+    <div class="rail-card" style="border-color:#4a3f16"><h3 style="color:var(--gold2)">Creator Rewards</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">Signup par 50 coins FREE · 5 friends invite = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins · har agle 5 par +100 — tafseel Rewards page par.</p><button class="btn btn-gold btn-sm" data-nav="rewards" style="width:100%">Open Rewards</button></div>
   </aside>
 </div>
 
@@ -4301,7 +4304,7 @@ grant execute on function public.redeem_refill_code(text) to authenticated;</spa
 <!-- GIFT SHEET -->
 <div class="overlay center hidden" id="bonus-overlay">
   <div class="bonus-card">
-    <img src="welgara-coin.webp" alt="Welgara gold coin" style="width:64px;height:64px;object-fit:contain">
+    <img src="img-99a28fc03119.webp" alt="Welgara gold coin" style="width:64px;height:64px;object-fit:contain">
     <h3 style="font-family:Sora,sans-serif;margin:10px 0 0;font-size:21px">🎉 Welcome to Welgara!</h3>
     <div class="bonus-amt" id="bonus-amt">50 free coins</div>
     <p id="bonus-txt">Tumhe <b style="color:var(--text)">50 free bonus coins</b> mile hain — ye sirf <b style="color:var(--text)">gifts bhejne</b> ke liye hain, cash mein nahi niklenge. Kisi bhi video ya LIVE par gift bhej kar try karo!</p>
@@ -4338,7 +4341,7 @@ grant execute on function public.redeem_refill_code(text) to authenticated;</spa
     <div class="gp-progress" aria-hidden="true"><i id="gp-progress-fill"></i></div>
     <p class="sub gp-sub" id="gift-sub">Creator ke liye tohfa chuno</p>
     <div class="gift-balance-row">
-      <img class="coin-ic" src="welgara-coin.webp" alt="Welgara coin" style="width:24px;height:24px;margin:0">
+      <img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" style="width:24px;height:24px;margin:0">
       <span id="gift-balance-txt" style="flex:1">Balance load ho raha hai…</span>
       <button class="btn btn-pink btn-sm" id="btn-recharge" type="button">Recharge</button>
     </div>
@@ -4358,13 +4361,13 @@ grant execute on function public.redeem_refill_code(text) to authenticated;</spa
       <button type="button" class="gift-tab" data-gtab="rivo">Welgara</button>
       <button type="button" class="gift-tab" data-gtab="interactive">Interactive</button>
       <button type="button" class="gift-tab gp-crown" data-gtab="exclusive" aria-label="Exclusive gifts">👑</button>
-      <button class="gp-recharge" id="btn-recharge2" type="button"><img class="coin-ic sm" src="welgara-coin.webp" alt="Welgara coin">Recharge ›</button>
+      <button class="gp-recharge" id="btn-recharge2" type="button"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Recharge ›</button>
     </div>
     <div id="gift-insufficient" class="hidden" style="margin-top:14px;border:1px dashed #4a3f16;background:#141106;border-radius:14px;padding:14px 16px">
       <p id="gift-insufficient-txt" style="margin:0 0 10px;font-size:13.5px;color:#d9cf9f;line-height:1.6">Balance kam hai.</p>
       <button class="btn btn-pink btn-sm" id="btn-gift-recharge" type="button">Recharge karo</button>
     </div>
-    <p class="gp-foot-note">Gift chuno → Send dabao — panel foran band ho jata hai, gift LIVE mein chal jata hai. 1 coin = Rs 2 · Combo: 5s ke andar phir Send dabane se ×2, ×3…</p>
+    <p class="gp-foot-note">Gift chuno → Send dabao — LIVE mein Send gulabi <b>COMBO</b> button ban jata hai: tap tap karke ×2, ×3, ×4, ×5… combo maro, bilkul TikTok ki tarah! Panel band karne par bhi LIVE screen par COMBO button se combo aage barh sakta hai. 1 coin = Rs 2</p>
   </div>
 </div>
 
@@ -4723,7 +4726,7 @@ function giftHistRow(h, mine, otherName){
   } else {
     detail = "<b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(coins)+" coins</b> bheje · Rs "+fmtFull(coins*COIN_RS);
   }
-  d.innerHTML = '<span style="font-size:26px">'+(h.gift_emoji||"🎁")+'</span><span class="meta"><p><b>'+esc(h.gift_name||"Gift")+'</b> ×'+(h.quantity||1)+' — '+(mine?("@"+esc(otherName)+" ne bheja"):("@"+esc(otherName)+" ko bheja"))+'</p><small>'+detail+'<br>'+esc(when)+'</small></span>';
+  d.innerHTML = '<span style="font-size:26px">'+(h.gift_emoji||"🎁")+'</span><span class="meta"><p><b>'+esc(typeof brandGiftName==="function"?brandGiftName(h.gift_name||"Gift"):(h.gift_name||"Gift"))+'</b> ×'+(h.quantity||1)+' — '+(mine?("@"+esc(otherName)+" ne bheja"):("@"+esc(otherName)+" ko bheja"))+'</p><small>'+detail+'<br>'+esc(when)+'</small></span>';
   return d;
 }
 async function loadGiftHistory(){
@@ -4802,7 +4805,7 @@ function splitMusicCap(cap){
   return {caption:c, music:null};
 }
 function creatorOf(v){ return profileMap[v.user_id] || {username:"rivo_creator", name:"Welgara Creator", verified:false}; }
-function verifiedSvg(){ return '<img class="verified" src="img-4a0d63f74c.webp" alt="Verified" title="Verified Creator — Welgara gold badge">'; }
+function verifiedSvg(){ return '<img class="verified" src="img-4a0d63f74cd8.webp" alt="Verified" title="Verified Creator — Welgara gold badge">'; }
 function blueTickSvg(){ return '<svg class="tk-vtick" viewBox="0 0 24 24" aria-label="Verified" role="img"><circle cx="12" cy="12" r="10" fill="#20d5ec"/><path d="M8.2 12.4l2.5 2.5 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
 function badgeForId(id){ var p = id && profileMap[id]; return (p && p.verified) ? verifiedSvg() : ""; }
 function badgeForUsername(uname){ if(!uname) return ""; for(var k in profileMap){ var p = profileMap[k]; if(p && p.username === uname && p.verified) return verifiedSvg(); } if(currentProfile && currentUser && currentProfile.username === uname && (currentProfile.is_verified || currentProfile.verified)) return verifiedSvg(); return ""; }
@@ -6145,7 +6148,7 @@ var VOICE_BASE_URL = "https://ocamapqoxsghxlmyruia.supabase.co/storage/v1/object
 var GIFT_VOICES = {};
 GIFTS.forEach(function(g){ g.voice = GIFT_VOICES[g.n] || ""; });
 /* ---------- Welgara 2027 New Year Gift — Special Events (built-in list se ALAG) ----------
-   ID "NY2027" · 2,027 coins · 6 second · aadha screen · sunehre "2027" balloon numbers + gold/silver/pink balloons (Welgara ki apni generated artwork: img-b847114688.webp).
+   ID "NY2027" · 2,027 coins · 6 second · aadha screen · sunehre "2027" balloon numbers + gold/silver/pink balloons (Welgara ki apni generated artwork: img-b8471146886d.webp).
    Voice line "Happy New Year!" — voice file gift-voices/ny2027.mp3 se lazy-load hoti hai; file na mile to sirf SFX, robotic speech kabhi nahi. */
 GIFTS.push({id:"NY2027", emoji:"🎉", name:"Welgara 2027", urdu:"Happy New Year Balloons", coins:2027, cat:"special", style:"gold", src:"rivo", dur:6000, baseCoins:2027, enabled:true, anim:"", custom:false, animFormat:"SVGA / MP4 + GLB", voice:"Happy New Year!", files:{icon:"", animation:"", model:"", preview:"", thumb:"", sound:"", voice:""}});
 var giftAudio = {ctx:null, muted:false, volume:0.9};
@@ -6337,7 +6340,7 @@ var SMALL_GIFT_MAX_COINS = 10;
 function isSmallGift(g){ return !!g && giftPrice(g) <= SMALL_GIFT_MAX_COINS; }
 var GIFT_CATS = [
   {id:"rivo", title:"💛 Welgara Originals", range:"Welgara ke apne gifts", note:"Welgara ke apne 11 gifts — har gift alag Welgara label ke saath dikhta hai."},
-  {id:"special", title:"★ Special Events", range:"Seasonal", note:"Welgara ke apne seasonal / event gifts — 🎉 Welgara 2027 (<img class=\"coin-ic sm\" src=\"welgara-coin.webp\" alt=\"Welgara coin\">2,027 coins): sunehre 2027 balloon numbers + gold/silver/pink balloons, aadha screen, voice line “Happy New Year!”"}
+  {id:"special", title:"★ Special Events", range:"Seasonal", note:"Welgara ke apne seasonal / event gifts — 🎉 Welgara 2027 (<img class=\"coin-ic sm\" src=\"img-99a28fc03119.webp\" alt=\"Welgara coin\">2,027 coins): sunehre 2027 balloon numbers + gold/silver/pink balloons, aadha screen, voice line “Happy New Year!”"}
 ];
 function giftInCat(g, c){
   if(c.id === "special") return g.cat === "special";
@@ -6350,12 +6353,12 @@ var sessionGifters = {}, tkLikes = 0;
 var tkHostFollowersTxt = ""; /* LIVE host ke asal followers — tk-host-sub mein "N followers" bankar rehta hai */
 function fmtFull(n){ return Number(n||0).toLocaleString("en-US"); }
 /* Welgara gold coin icon (user-approved design: gold coin, crown + R) — har coin display par yehi image */
-function coinIc(cls){ return '<img class="coin-ic' + (cls ? ' ' + cls : '') + '" src="welgara-coin.webp" alt="Welgara coin" loading="lazy">'; }
+function coinIc(cls){ return '<img class="coin-ic' + (cls ? ' ' + cls : '') + '" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy">'; }
 function giftTileInner(g, simple){
   var p = giftPrice(g), ev = p < g.coins;
   if(simple){
     var sThumb = giftFile(g, "thumb") || giftFile(g, "icon");
-    if(!sThumb && g.id === "NY2027") sThumb = "img-b847114688.webp";
+    if(!sThumb && g.id === "NY2027") sThumb = "img-b8471146886d.webp";
     var sIcon = sThumb ? '<img class="ge-img" src="' + esc(sThumb) + '" alt="' + esc(g.name) + ' gift icon" loading="lazy">' : '<span class="ge">' + g.emoji + '</span>';
     return sIcon + '<strong>' + esc(g.name) + '</strong><span class="coins">' + coinIc("sm") + fmtFull(p) + '</span>' + (ev ? '<span class="ev-badge">🎉 −' + giftEventState.discountPct + '%</span>' : '');
   }
@@ -6363,7 +6366,7 @@ function giftTileInner(g, simple){
   var animUrl = giftFile(g, "animation");
   var hasSvga = isSvgaUrl(animUrl);
   /* Welgara 2027 ki default artwork — sunehre 2027 balloons */
-  if(!thumb && g.id === "NY2027") thumb = "img-b847114688.webp";
+  if(!thumb && g.id === "NY2027") thumb = "img-b8471146886d.webp";
   var iconHtml;
   if(hasSvga){
     iconHtml = '<span class="gift-svga-stage" data-svga-url="' + esc(animUrl) + '" data-svga-gift="' + esc(g.id) + '"><span class="ge">' + g.emoji + '</span></span>';
@@ -6479,7 +6482,7 @@ function renderGpPinned(){
   list.forEach(function(g, i){
     var cell = document.createElement("div"); cell.className = "gp-pin-cell";
     var thumb = giftFile(g, "thumb") || giftFile(g, "icon");
-    if(!thumb && g.id === "NY2027") thumb = "img-b847114688.webp";
+    if(!thumb && g.id === "NY2027") thumb = "img-b8471146886d.webp";
     cell.innerHTML = '<span class="gp-pin-ic">' + (thumb ? '<img src="' + esc(thumb) + '" alt="">' : g.emoji) + '</span><strong>' + esc(g.name) + '</strong><span class="coins">' + coinIc("sm") + fmtFull(giftPrice(g)) + '</span>';
     cell.addEventListener("click", function(){
       selectedGift = g; giftQty = 1; var q = $("gift-qty"); if(q) q.textContent = "1";
@@ -6539,7 +6542,13 @@ function startComboWindow(){
   btn.innerHTML = "🔥 Combo ×" + comboState.count + " — phir dabao!<span class='combo-bar'></span>";
   comboState.timer = setTimeout(function(){ comboState.timer = null; resetCombo(); }, 5000);
 }
-function closeGiftSheet(){ resetCombo(); $("gift-overlay").classList.add("hidden"); }
+function closeGiftSheet(){
+  /* TikTok-style: panel band karne se combo KHATAM nahi hota — comboState apni 5s window tak
+     zinda rehta hai aur LIVE screen par floating COMBO button se aage barh sakta hai.
+     Window khatam hone par comboState.timer khud resetCombo() chala deta hai. */
+  $("gift-overlay").classList.add("hidden");
+  if(typeof tkComboTouch === "function") tkComboTouch();
+}
 /* HOST GIFT TEST MODE — ON (2026-11-26): user ne kaha "Live me gifting on karu ke gift Chak karu",
    is liye host gifting dobara ON hai: HOST apni hi LIVE par bhi gift button, right-rail GIFT, rose
    button, gift quick-bar aur "Gift bhejo" button dekh sakta hai aur khud gift bhej kar saare gifts,
@@ -6674,7 +6683,9 @@ $("gift-send").addEventListener("click", async function(){
   if(giftTarget.video){
     if(animOn) playGiftAnimation(giftTarget.cardEl ? giftTarget.cardEl.querySelector(".vstage") : null, g);
     cardGiftBanner(giftTarget.cardEl, myName, g, comboState.count);
-    toastRich(g.emoji + " " + esc(g.name) + " @" + esc(creatorOf(giftTarget.video).username) + " ko bheja ×" + qty + " — " + coinIc("sm") + fmtFull(totalCoins) + " coins kat gaye · Balance: " + coinIc("sm") + fmtFull(coinBalance) + " coins");
+    /* TikTok-style (user ka hukam, 2026-12-01): gift bhejne par screen par koi text receipt/toast
+       NAHI aata — sirf gift ki animation + banner + combo dikhta hai. Balance gift panel mein
+       pehle se nazar aata hai, is liye "coins kat gaye · Balance" wala bara bubble hata diya. */
   } else {
     /* Points: x2 event ke doran match score + gift goal + Gifter level XP ke points DOUBLE hote hain — coins ki keemat (totalCoins, balance deduction, kamai) waisi hi rehti hai.
        Self-gift (host apni hi LIVE ko): yahin se goal/score/level mein count hota hai; kamai creditGiftEarnings mein pehle se zero hai. */
@@ -6712,18 +6723,28 @@ $("gift-send").addEventListener("click", async function(){
       if(rav) rav.addEventListener("click", function(){ if(typeof openLiveProfile === "function") openLiveProfile(myName, rprof && rprof.id); });
       list.insertBefore(d, list.firstChild);
     }
-    toastRich(g.emoji + " " + esc(g.name) + " live mein bheja ×" + qty + " — " + coinIc("sm") + fmtFull(totalCoins) + " coins kat gaye · Balance: " + coinIc("sm") + fmtFull(coinBalance) + " coins");
+    /* TikTok-style (user ka hukam, 2026-12-01): LIVE mein gift bhejne par text receipt wala bara
+       toast screen par NAHI aayega — gift ki animation screen par chalti hai, saath banner,
+       combo count aur chat line pehle se dikhte hain. Receipt toast animation ko dhak deta tha. */
   }
-  /* Welgara-style gift send (user ka khaas hukam): Send dabate hi gift bheja jata hai AUR gift panel
-     usi waqt khud band ho jata hai — panel khula nahi rehta. Gift ki animation, banner aur combo
-     live room mein apni poori muddat chalte rehte hain; panel band hona unhe nahi rokta.
-     Combo ka hisaab (comboState) yahan reset NAHI hota — live room ke banner/effect mein count
-     waisa hi rehta hai; agla panel khulne par openGiftSheet khud fresh shuru karta hai. */
-  if(comboState.timer){ clearTimeout(comboState.timer); comboState.timer = null; }
-  var sendBtn2 = $("gift-send");
-  if(sendBtn2){ sendBtn2.classList.remove("combo-on"); var cbar2 = sendBtn2.querySelector(".combo-bar"); if(cbar2) cbar2.remove(); }
-  $("gift-overlay").classList.add("hidden");
-  updateGiftSendUI();
+  /* TikTok-style gift send + COMBO (user ka hukam, 2026-12-01 — "gift bheja aur phir idhar combo
+     mar raha hai 2 3 4 5 6 7 9 10, waisa hi karo"): LIVE room mein Send dabane par panel BAND
+     NAHI hota — Send button gulabi COMBO button ban jata hai (5 second ki window, har tap par
+     window refresh) aur user tap tap karke combo marta hai: ×2, ×3, ×4, ×5… har count LIVE
+     screen par gift chip/banner mein bara pop hokar dikhta hai, bilkul TikTok ki tarah.
+     Panel band karne par bhi LIVE screen par floating COMBO button window khatam hone tak
+     rehta hai — wahan tap karke bhi combo aage barh sakta hai (tkComboTouch neeche wali layer mein).
+     Feed ki video par gift bhejne par purana tareeqa hi hai: panel foran band ho jata hai. */
+  if(!giftTarget.video){
+    startComboWindow();
+    if(typeof tkComboTouch === "function") tkComboTouch();
+  } else {
+    if(comboState.timer){ clearTimeout(comboState.timer); comboState.timer = null; }
+    var sendBtn2 = $("gift-send");
+    if(sendBtn2){ sendBtn2.classList.remove("combo-on"); var cbar2 = sendBtn2.querySelector(".combo-bar"); if(cbar2) cbar2.remove(); }
+    $("gift-overlay").classList.add("hidden");
+    updateGiftSendUI();
+  }
 });
 $("btn-gift-room").addEventListener("click", function(){ openGiftSheet({room:true}); });
 
@@ -7027,7 +7048,7 @@ function processFxQueue(){
    files) scene engine se PEHLE chalte hain — ye engine un ki jagah nahi leta, baqi saare gifts ko
    un ki pehchan wali animation deta hai. */
 var SCENE_DEFS = {
-  universe:{bg:"space", bgimg:"img-a19d4ed51f.webp", pos:"center", hero:"zoom", stars:44, shoot:3, parts:{ch:["✦","✧","⭐"], mode:"twinkle", n:16, sz:[10,20]}},
+  universe:{bg:"space", bgimg:"img-a19d4ed51fb0.webp", pos:"center", hero:"zoom", stars:44, shoot:3, parts:{ch:["✦","✧","⭐"], mode:"twinkle", n:16, sz:[10,20]}},
   galaxy:{bg:"space", pos:"center", hero:"zoom", stars:40, shoot:2, parts:{ch:["⭐","✦","🌟"], mode:"fall", n:20, sz:[11,20]}},
   interstellar:{bg:"space", pos:"center", hero:"zoom", stars:42, shoot:2, parts:{ch:["✦","✧"], mode:"twinkle", n:14, sz:[9,17]}},
   stars:{bg:"night", pos:"center", hero:"spinin", stars:26, parts:{ch:["⭐","🌟","✦"], mode:"fall", n:20, sz:[12,22]}},
@@ -7035,14 +7056,14 @@ var SCENE_DEFS = {
   dragonflame:{bg:"ember", pos:"fly", extra:"firefloor", parts:{ch:["🔥","✦"], mode:"rise", n:24, sz:[12,22]}},
   rocket:{bg:"night", pos:"rocket", el:"wobble", sub:"flame", extra:"smoke", stars:16, parts:{ch:["✦"], mode:"twinkle", n:10, sz:[9,15]}},
   castle:{bg:"dusk", pos:"tower", extra:"rays", parts:{ch:["✦","⭐"], mode:"burst", n:18, sz:[11,19]}},
-  phoenix:{bg:"ember", pos:"center", hero:"zoom", img:"img-71db9dc32d.webp", extra:"firefloor", parts:{ch:["🔥","✦"], mode:"rise", n:22, sz:[11,20]}},
-  falcon:{bg:"sky", pos:"fly", img:"img-8616e49568.webp", extra:"clouds", parts:{ch:["💨","✦"], mode:"streak", n:8, sz:[12,19]}},
-  dragoncrown:{bg:"ember", pos:"center", hero:"zoom", img:"img-95cbea83be.webp", extra:"firefloor", parts:{ch:["🔥","✦"], mode:"rise", n:20, sz:[11,20]}},
+  phoenix:{bg:"ember", pos:"center", hero:"zoom", img:"img-71db9dc32dda.webp", extra:"firefloor", parts:{ch:["🔥","✦"], mode:"rise", n:22, sz:[11,20]}},
+  falcon:{bg:"sky", pos:"fly", img:"img-8616e49568fb.webp", extra:"clouds", parts:{ch:["💨","✦"], mode:"streak", n:8, sz:[12,19]}},
+  dragoncrown:{bg:"ember", pos:"center", hero:"zoom", img:"img-95cbea83becb.webp", extra:"firefloor", parts:{ch:["🔥","✦"], mode:"rise", n:20, sz:[11,20]}},
   zeus:{bg:"storm", pos:"center", hero:"punch", extra:"bolts", parts:{ch:["⚡","✦"], mode:"burst", n:14, sz:[11,18]}},
   whale:{bg:"ocean", pos:"breach", extra:"waves", parts:{ch:["💧","🫧"], mode:"burst", n:16, sz:[11,19]}},
   sealwhale:{bg:"ocean", pos:"breach", extra:"waves", hero2:"🦭", parts:{ch:["💧","🫧"], mode:"burst", n:16, sz:[11,19]}},
   gorilla:{bg:"jungle", pos:"center", hero:"pound", parts:{ch:["🍃","🌿"], mode:"fall", n:18, sz:[13,22]}},
-  car:{bg:"roadbg", pos:"drive", img:"img-7b6fe95e2d.webp", extra:"road", parts:{ch:["💨","✦"], mode:"streak", n:8, sz:[13,20]}},
+  car:{bg:"roadbg", pos:"drive", img:"img-7b6fe95e2d76.webp", extra:"road", parts:{ch:["💨","✦"], mode:"streak", n:8, sz:[13,20]}},
   sunsetcar:{bg:"dusk", pos:"drive", extra:"road", parts:{ch:["💨"], mode:"streak", n:7, sz:[13,19]}},
   convertible:{bg:"sky", pos:"drive", extra:"road", parts:{ch:["💨","✦"], mode:"streak", n:7, sz:[12,18]}},
   yacht:{bg:"ocean", pos:"sail", extra:"waves", parts:{ch:["✦","🫧"], mode:"twinkle", n:12, sz:[10,17]}},
@@ -7244,11 +7265,11 @@ var BIG_FX = {};
 var GD_SHOWCASE_IDS = ["NY2027"];
 var gdCurrentId = "NY2027";
 function gdImgFor(g){
-  if(!g) return "img-7b6fe95e2d.webp";
+  if(!g) return "img-7b6fe95e2d76.webp";
   var t = giftFile(g, "thumb") || giftFile(g, "icon"); if(t) return t;
   if(BIG_FX[g.id]) return BIG_FX[g.id].img;
-  if(g.id === "NY2027") return "img-b847114688.webp";
-  return "img-7b6fe95e2d.webp";
+  if(g.id === "NY2027") return "img-b8471146886d.webp";
+  return "img-7b6fe95e2d76.webp";
 }
 function setGiftDisplay(g){
   if(!g) return;
@@ -7416,7 +7437,9 @@ function giftRecipientLabel(){
   return hostLbl;
 }
 function showBigGiftBanner(who, g, totalCoins){
-  if(!(totalCoins >= 499)) return;
+  /* TikTok-style sender banner (2026-12-01): har gift (>10 coins) par upar banner — "X ne Gift bheja";
+     chhote gifts (≤10 coins) par sirf chhota chip/banner, ye bara banner nahi */
+  if(!(totalCoins >= 11)) return;
   var el = $("tk-biggift"); if(!el) return;
   var galleryDone = false;
   try{ galleryDone = !!window.__tkGalleryComplete && !window.__tkGalleryShown; }catch(e){}
@@ -7493,7 +7516,7 @@ function playNewYearFx(fx, g, who, done){
   }
   var wrap = document.createElement("div");
   wrap.className = "fx-halfx"; wrap.style.animationDuration = (dur / 1000) + "s";
-  wrap.innerHTML = '<img class="fx-media fx-img-ny" src="img-b847114688.webp" alt="Welgara 2027 — sunehre 2027 balloon numbers aur gold, silver, pink balloons">'
+  wrap.innerHTML = '<img class="fx-media fx-img-ny" src="img-b8471146886d.webp" alt="Welgara 2027 — sunehre 2027 balloon numbers aur gold, silver, pink balloons">'
     + '<div class="fx-topfade"></div><div class="lion-vignette"></div>' + balloons + fxParticles(22, 16, 72)
     + '<div class="lion-caption" style="animation-duration:' + (dur / 1000) + 's"><b>🎉 Happy New Year!</b><span>' + esc(g.name) + '</span><small>@' + esc(who || "Guest") + ' ne bheja · ' + coinIc("sm") + fmtFull(giftPrice(g)) + ' coins' + (fxComboFor(g) > 1 ? '<em class="cap-x">×' + fxComboFor(g) + '</em>' : '') + '</small></div>';
   fx.appendChild(wrap);
@@ -7635,7 +7658,7 @@ function renderTkQuickBar(){
     b.type = "button"; b.className = "tk-qg";
     b.setAttribute("aria-label", g.name + " gift — " + fmtFull(giftPrice(g)) + " coins");
     var thumb = giftFile(g, "thumb") || giftFile(g, "icon");
-    if(!thumb && g.id === "NY2027") thumb = "img-b847114688.webp";
+    if(!thumb && g.id === "NY2027") thumb = "img-b8471146886d.webp";
     b.innerHTML = '<span class="qe">' + (thumb ? '<img src="' + esc(thumb) + '" alt="">' : g.emoji) + '</span><span>' + esc(g.name) + '</span>' + (g.src === "rivo" ? '<span class="qsrc">Welgara</span>' : '') + '<span class="qp">' + coinIc("sm") + fmtFull(giftPrice(g)) + '</span>';
     b.addEventListener("click", function(){
       openGiftSheet({room:true});
@@ -7847,13 +7870,16 @@ function applyCreatorPct(pct){
   var cur = $("adm-pct-cur"); if(cur) cur.textContent = pct + "%";
   var inp = $("adm-pct"); if(inp) inp.value = pct;
 }
+/* Brand: DB catalog mein kuch purane gift naam "RIVO …" se save hain — app ab Welgara hai,
+   is liye display par naam hamesha Welgara brand se dikhe ga (maslan "RIVO Universe" → "Welgara Universe") */
+function brandGiftName(n){ return String(n == null ? "" : n).replace(/^RIVO(?=[\s—-]|$)/i, "Welgara"); }
 function applyGiftOverrides(){
   GIFTS.forEach(function(g){
     var o = giftOverrides[g.id]; if(!o) return;
     if(o.coins != null && Number(o.coins) > 0) g.coins = Number(o.coins);
     if(o.enabled != null) g.enabled = !!o.enabled;
     if(o.anim != null) g.anim = o.anim || "";
-    if(o.name) g.name = o.name;
+    if(o.name) g.name = brandGiftName(o.name);
     if(o.urdu) g.urdu = o.urdu;
     if(o.emoji) g.emoji = o.emoji;
     if(o.cat) g.cat = o.cat;
@@ -7920,7 +7946,7 @@ async function loadGiftAdminData(){
       /* NY2027 ki catalog row ka pata lagao — gift_id, id ya naam "Welgara 2027" se match */
       if(key === "NY2027" || row.id === "NY2027" || row.name === "Welgara 2027" || (match && match.id === "NY2027")) ny2027InDb = true;
       else if(row.custom && key){
-        var ng = {id:key, emoji:row.emoji || "🎁", name:row.name || "Gift", urdu:row.urdu || "", coins:Number(ov.coins) || 1, cat:ov.cat || "starter", style:row.style || "2d", baseCoins:Number(ov.coins) || 1, enabled:row.enabled !== false, anim:ov.anim, custom:true, dur:Number(row.dur) || 3600, files:{icon:"", animation:"", model:"", preview:"", thumb:"", sound:"", voice:""}, animFormat:"Lottie JSON"};
+        var ng = {id:key, emoji:row.emoji || "🎁", name:brandGiftName(row.name || "Gift"), urdu:row.urdu || "", coins:Number(ov.coins) || 1, cat:ov.cat || "starter", style:row.style || "2d", baseCoins:Number(ov.coins) || 1, enabled:row.enabled !== false, anim:ov.anim, custom:true, dur:Number(row.dur) || 3600, files:{icon:"", animation:"", model:"", preview:"", thumb:"", sound:"", voice:""}, animFormat:"Lottie JSON"};
         if(ov.files) ["icon","animation","model","preview","thumb","sound","voice"].forEach(function(k){ if(ov.files[k]) ng.files[k] = ov.files[k]; });
         ng.animFormat = GIFT_ANIM_FORMATS[ng.cat] || "Lottie JSON";
         GIFTS.push(ng);
@@ -8077,7 +8103,7 @@ function refreshNy2027Status(){
   var st = $("adm-ny2027-status"); if(!st) return;
   var btn = $("adm-ny2027-add");
   if(ny2027InDb){
-    st.innerHTML = "✅ <b style='color:var(--text)'>Welgara 2027 database catalog (Welgara gift catalog) mein maujood hai</b> — gift picker mein live hai, LIVE room aur feed ki video dono par bheja ja sakta hai (<img class='coin-ic sm' src='welgara-coin.webp' alt='Welgara coin'>2,027 coins).";
+    st.innerHTML = "✅ <b style='color:var(--text)'>Welgara 2027 database catalog (Welgara gift catalog) mein maujood hai</b> — gift picker mein live hai, LIVE room aur feed ki video dono par bheja ja sakta hai (<img class='coin-ic sm' src='img-99a28fc03119.webp' alt='Welgara coin'>2,027 coins).";
     if(btn) btn.textContent = "✓ Catalog mein hai — dobara Sync karo";
   } else {
     st.innerHTML = "🎉 <b style='color:var(--text)'>Welgara 2027 gift picker mein live hai</b> (app ki built-in list se — LIVE room aur video dono par bheja ja sakta hai), lekin <b style='color:var(--text)'>database catalog (Welgara gift catalog) mein abhi is ki koi row nahi hai</b>. Neeche wala button dabao — NY2027 catalog mein save ho jayega, phir is ki price aur on/off database se bhi control honge.";
@@ -8107,7 +8133,7 @@ async function loadAdminGiftHistory(){
       var d = document.createElement("div"); d.className = "adm-gift-row";
       var sn = (profileMap[h.sender_id] || {}).username || "user", rn = (profileMap[h.recipient_id] || {}).username || "user";
       var refunded = h.status === "refunded" || !!refundedGiftIds[h.id];
-      d.innerHTML = '<span style="font-size:24px">' + (h.gift_emoji || "🎁") + '</span><span class="agr-meta"><b>' + esc(h.gift_name || "Gift") + ' ×' + (h.quantity || 1) + ' — ' + coinIc("sm") + fmtFull(h.coins) + ' coins</b><small>@' + esc(sn) + ' → @' + esc(rn) + ' · ' + (h.created_at ? new Date(h.created_at).toLocaleString() : "") + (refunded ? ' · <span style="color:#ff8fab;font-weight:800">REFUNDED</span>' : '') + '</small></span>';
+      d.innerHTML = '<span style="font-size:24px">' + (h.gift_emoji || "🎁") + '</span><span class="agr-meta"><b>' + esc(typeof brandGiftName==="function"?brandGiftName(h.gift_name || "Gift"):(h.gift_name || "Gift")) + ' ×' + (h.quantity || 1) + ' — ' + coinIc("sm") + fmtFull(h.coins) + ' coins</b><small>@' + esc(sn) + ' → @' + esc(rn) + ' · ' + (h.created_at ? new Date(h.created_at).toLocaleString() : "") + (refunded ? ' · <span style="color:#ff8fab;font-weight:800">REFUNDED</span>' : '') + '</small></span>';
       if(!refunded){
         var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-ghost btn-sm"; b.textContent = "Refund";
         b.addEventListener("click", function(){ refundGiftAdmin(h, b); });
@@ -8166,7 +8192,7 @@ async function loadAdminFraud(){
     flags.slice(0, 30).forEach(function(f){
       var h = f.h, sn = (profileMap[h.sender_id] || {}).username || "user";
       var d = document.createElement("div"); d.className = "adm-gift-row";
-      d.innerHTML = '<span style="font-size:22px">⚠️</span><span class="agr-meta"><b>@' + esc(sn) + ' — ' + esc(h.gift_name || "Gift") + ' · ' + coinIc("sm") + fmtFull(h.coins) + ' coins</b><small>' + (h.created_at ? new Date(h.created_at).toLocaleString() : "") + '</small></span><span class="fraud-chip">' + esc(f.why) + '</span>';
+      d.innerHTML = '<span style="font-size:22px">⚠️</span><span class="agr-meta"><b>@' + esc(sn) + ' — ' + esc(typeof brandGiftName==="function"?brandGiftName(h.gift_name || "Gift"):(h.gift_name || "Gift")) + ' · ' + coinIc("sm") + fmtFull(h.coins) + ' coins</b><small>' + (h.created_at ? new Date(h.created_at).toLocaleString() : "") + '</small></span><span class="fraud-chip">' + esc(f.why) + '</span>';
       host.appendChild(d);
     });
   }catch(e){ host.innerHTML = '<p style="color:var(--muted)">Fraud check load nahi ho saka (' + esc(e.message || "") + ').</p>'; }
@@ -16691,7 +16717,7 @@ function tkRenderGoalRow(){
     d.className = "tk-ggrow-item" + (n > 0 ? "" : " dim");
     var thumb = "";
     try{ thumb = giftFile(g, "thumb") || giftFile(g, "icon") || ""; }catch(e){}
-    if(!thumb && g.id === "NY2027") thumb = "img-b847114688.webp";
+    if(!thumb && g.id === "NY2027") thumb = "img-b8471146886d.webp";
     d.innerHTML = (thumb ? '<img src="' + esc(thumb) + '" alt="">' : esc(g.emoji)) + '<span class="tk-ggrow-badge">' + n + '</span>';
     d.title = g.name + " — is LIVE mein " + n + " mile";
     host.appendChild(d);
@@ -16744,7 +16770,7 @@ function tkChipRender(who, g, count){
   }catch(e){}
   try{ mult = pointsMult(); }catch(e){}
   var thumb = ""; try{ thumb = giftFile(g, "thumb") || giftFile(g, "icon") || ""; }catch(e){}
-  if(!thumb && g.id === "NY2027") thumb = "img-b847114688.webp";
+  if(!thumb && g.id === "NY2027") thumb = "img-b8471146886d.webp";
   if(!chip){
     chip = document.createElement("div");
     chip.className = "tk-chip"; chip.setAttribute("data-chip", key);
@@ -16831,7 +16857,7 @@ function playLionFx(fx, g, who, done){
   if(mediaUrl && /\.(mp4|webm|mov)(\?|$)/i.test(mediaUrl)){
     inner = '<video class="lion-video" src="' + esc(mediaUrl) + '" autoplay muted loop playsinline></video>';
   } else {
-    var img = mediaUrl || "img-ee658819b3.webp";
+    var img = mediaUrl || "img-ee658819b38f.webp";
     inner = '<img class="lion-phase-img lion-ph-walk" src="' + esc(img) + '" alt="Golden Lion — walk-in">'
       + '<img class="lion-phase-img lion-ph-roar" src="' + esc(img) + '" alt="Golden Lion — roar">'
       + '<img class="lion-phase-img lion-ph-profile" src="' + esc(img) + '" alt="Golden Lion — profile">';
@@ -18501,7 +18527,7 @@ body.live-mini #tk-mini-expand{display:block}
 <div class="overlay tk-sheet-x hidden" id="liveuni-overlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Welgara Universe">
     <div class="row-head"><div><h3>🌌 Welgara Universe</h3><p class="sub">Explore the Galaxy — rooms, gaming, events aur top creators, sab isi LIVE ke andar se.</p></div><button class="x-btn" id="liveuni-close" aria-label="Close">✕</button></div>
-    <img src="img-a19d4ed51f.webp" alt="Welgara Universe — golden planet with rings in space" style="width:100%;border-radius:14px;margin-top:6px">
+    <img src="img-a19d4ed51fb0.webp" alt="Welgara Universe — golden planet with rings in space" style="width:100%;border-radius:14px;margin-top:6px">
     <div class="tk-uni-grid">
       <button class="tk-uni-tile" type="button" data-uni="creators"><span class="ic">👑</span>Top Creators</button>
       <button class="tk-uni-tile" type="button" data-uni="rankings"><span class="ic">🏆</span>Rankings</button>
@@ -20419,15 +20445,15 @@ syncCoinChip();
 
   /* ---------- Exclusive gifts (level-locked) — Welgara ki apni art, catalog se alag src ---------- */
   var EXCLUSIVE_GIFTS = [
-    {id:"ex-coin-shower", emoji:"💰", name:"Coin Shower", urdu:"Sikke ki Barish", coins:100, lockLv:10, art:"img-4f5e102160.webp"},
-    {id:"ex-golden-ride", emoji:"🏎️", name:"Golden Ride", urdu:"Sunehri Sawari", coins:500, lockLv:15, art:"img-7b6fe95e2d.webp"},
-    {id:"ex-royal-lion", emoji:"🦁", name:"Royal Lion", urdu:"Shahi Sher", coins:1000, lockLv:20, art:"img-ee658819b3.webp"},
-    {id:"ex-falcon-strike", emoji:"🦅", name:"Falcon Strike", urdu:"Baaz ka Hamla", coins:4888, lockLv:25, art:"img-8616e49568.webp"},
-    {id:"ex-universe-prime", emoji:"🪐", name:"Universe Prime", urdu:"Kainaat Prime", coins:20000, lockLv:30, art:"img-a19d4ed51f.webp"},
-    {id:"ex-dragon-crown", emoji:"👑", name:"Dragon Crown", urdu:"Dragon Taaj", coins:34999, lockLv:40, art:"img-95cbea83be.webp"},
-    {id:"ex-phoenix-rise", emoji:"🔥", name:"Phoenix Rise", urdu:"Phoenix ki Udaan", coins:39999, lockLv:43, art:"img-71db9dc32d.webp"},
-    {id:"ex-2027-celebration", emoji:"🎉", name:"2027 Celebration", urdu:"2027 ka Jashn", coins:41999, lockLv:46, art:"img-b847114688.webp"},
-    {id:"ex-galaxy-legend", emoji:"💎", name:"Galaxy Legend", urdu:"Galaxy Legend", coins:42999, lockLv:50, art:"img-a19d4ed51f.webp"}
+    {id:"ex-coin-shower", emoji:"💰", name:"Coin Shower", urdu:"Sikke ki Barish", coins:100, lockLv:10, art:"img-99a28fc03119.webp"},
+    {id:"ex-golden-ride", emoji:"🏎️", name:"Golden Ride", urdu:"Sunehri Sawari", coins:500, lockLv:15, art:"img-7b6fe95e2d76.webp"},
+    {id:"ex-royal-lion", emoji:"🦁", name:"Royal Lion", urdu:"Shahi Sher", coins:1000, lockLv:20, art:"img-ee658819b38f.webp"},
+    {id:"ex-falcon-strike", emoji:"🦅", name:"Falcon Strike", urdu:"Baaz ka Hamla", coins:4888, lockLv:25, art:"img-8616e49568fb.webp"},
+    {id:"ex-universe-prime", emoji:"🪐", name:"Universe Prime", urdu:"Kainaat Prime", coins:20000, lockLv:30, art:"img-a19d4ed51fb0.webp"},
+    {id:"ex-dragon-crown", emoji:"👑", name:"Dragon Crown", urdu:"Dragon Taaj", coins:34999, lockLv:40, art:"img-95cbea83becb.webp"},
+    {id:"ex-phoenix-rise", emoji:"🔥", name:"Phoenix Rise", urdu:"Phoenix ki Udaan", coins:39999, lockLv:43, art:"img-71db9dc32dda.webp"},
+    {id:"ex-2027-celebration", emoji:"🎉", name:"2027 Celebration", urdu:"2027 ka Jashn", coins:41999, lockLv:46, art:"img-b8471146886d.webp"},
+    {id:"ex-galaxy-legend", emoji:"💎", name:"Galaxy Legend", urdu:"Galaxy Legend", coins:42999, lockLv:50, art:"img-a19d4ed51fb0.webp"}
   ];
   var EX_BY_ID = {};
   try{
@@ -20459,7 +20485,7 @@ syncCoinChip();
     {lv:25, type:"spotlight", note:"during a LIVE with less than 100 viewers"},
     {lv:30, type:"badge"},
     {lv:30, type:"gift", giftId:"ex-universe-prime"},
-    {lv:30, type:"ship", name:"Level Ship Prime", img:"img-a19d4ed51f.webp"},
+    {lv:30, type:"ship", name:"Level Ship Prime", img:"img-a19d4ed51fb0.webp"},
     {lv:35, type:"badge"},
     {lv:35, type:"celebration", note:""},
     {lv:35, type:"spotlight", note:""},
@@ -20617,7 +20643,7 @@ syncCoinChip();
     var ovEl = $("tk-overlay"); if(!ovEl || ovEl.classList.contains("hidden")) return;
     var old = ovEl.querySelector(".lvp-ship"); if(old) old.remove();
     var d = document.createElement("div"); d.className = "lvp-ship";
-    d.innerHTML = (prime ? '<img src="img-a19d4ed51f.webp" alt="Level Ship Prime">' : '<span class="ship-emoji">🚀</span>') + '<span class="ship-tag">' + esc(tagTxt || (prime ? "Level Ship Prime" : "Level Ship")) + '</span>';
+    d.innerHTML = (prime ? '<img src="img-a19d4ed51fb0.webp" alt="Level Ship Prime">' : '<span class="ship-emoji">🚀</span>') + '<span class="ship-tag">' + esc(tagTxt || (prime ? "Level Ship Prime" : "Level Ship")) + '</span>';
     ovEl.appendChild(d);
     setTimeout(function(){ if(d.parentNode) d.remove(); }, 4000);
   }
@@ -20704,6 +20730,512 @@ syncCoinChip();
 #feed-list .ad-card img{max-height:55vh}
 #feed-list .card{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 </style>
+
+<style>
+/* ===== TIKTOK-STYLE LIVE SCREEN + COMBO (final layer — user ka hukam 2026-12-01) =====
+   LIVE screen bilkul TikTok jaisi: full-screen vertical video, upar host pill + top gifters +
+   viewers + ✕, neeche sirf comments aur Type... wali patti, right side par actions.
+   Gifting bhi TikTok jaisi: gift bhejte hi COMBO — screen par gift banner mein bara
+   italic ×N har tap par pop hota hai (×2 ×3 ×4 ×5…), panel mein Send gulabi COMBO button
+   banta hai, aur panel band karne par LIVE screen par floating COMBO button rehta hai. */
+/* --- Stage: poori screen wala vertical video --- */
+.zego-room-wrap{border:0!important;border-radius:0!important;background:#000}
+.zego-stage{border-radius:0;overflow:hidden;background:#000}
+#zego-container{height:min(94dvh,980px)!important}
+@media(max-width:820px){#zego-container{height:92dvh!important}}
+/* --- Upar wali patti: TikTok host pill (gulabi Follow) --- */
+.tk-overlay .tk-follow{background:#fe2c55!important;color:#fff!important;box-shadow:0 4px 14px rgba(254,44,85,.45)}
+.tk-overlay .tk-follow::before{color:#fff!important}
+.tk-overlay .tk-follow.on{background:rgba(255,255,255,.25)!important;color:#fff!important;box-shadow:none}
+/* --- Comments: TikTok style — dabba nahi, sirf saaye wala text --- */
+.tk-overlay .tk-cmt{background:transparent!important;backdrop-filter:none!important;border:0!important;border-radius:0;padding:3px 4px;text-shadow:0 1px 5px rgba(0,0,0,.95)}
+.tk-overlay .tk-cmt.sys{background:transparent!important;color:rgba(255,255,255,.72);font-size:11.5px}
+.tk-overlay .tk-cmt.gift{background:linear-gradient(90deg,rgba(254,44,85,.32),rgba(254,44,85,0) 85%)!important;border-radius:10px;padding:5px 8px}
+/* --- Gift combo banner (chip): TikTok wala gol gehra pill, bara italic count --- */
+.tk-overlay .tk-chip{background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.30))!important;border:0!important;border-radius:99px;padding:5px 15px 5px 5px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tk-overlay .tk-chip-x{font-size:25px;text-shadow:0 0 14px rgba(254,44,85,.95),0 2px 6px rgba(0,0,0,.8)}
+.tk-overlay .tk-chip-x.pop{animation:tkChipPop .32s ease}
+@keyframes tkChipPop{0%{transform:scale(1.65) rotate(-4deg)}55%{transform:scale(.94)}100%{transform:scale(1)}}
+/* --- Floating COMBO button — panel band hone par LIVE screen par, TikTok style --- */
+#tk-combo-btn{position:absolute;right:12px;bottom:208px;z-index:15;display:none;flex-direction:column;align-items:center;gap:0;width:76px;padding:10px 4px 12px;border:0;border-radius:22px;background:linear-gradient(165deg,#ff5e7a,#fe2c55 55%,#d81b45);color:#fff;cursor:pointer;pointer-events:auto;box-shadow:0 10px 30px rgba(254,44,85,.5),0 4px 12px rgba(0,0,0,.45);font-family:inherit;overflow:hidden}
+#tk-combo-btn .cb-emoji{font-size:30px;line-height:1.1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+#tk-combo-btn .cb-label{font-size:9.5px;font-weight:800;letter-spacing:.22em;margin-top:2px;opacity:.92}
+#tk-combo-btn .cb-count{font-family:Sora,sans-serif;font-weight:800;font-style:italic;font-size:25px;line-height:1.05;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#tk-combo-btn .cb-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.28)}
+#tk-combo-btn .cb-bar i{display:block;height:100%;width:100%;background:#ffe98a;border-radius:0 99px 99px 0}
+#tk-combo-btn.pop{animation:tkComboPop .3s ease}
+#tk-combo-btn:active{transform:scale(.93)}
+@keyframes tkComboPop{0%{transform:scale(1.14)}55%{transform:scale(.97)}100%{transform:scale(1)}}
+body:not(.host-gift-test) .tk-overlay.is-host #tk-combo-btn{display:none!important}
+@media(max-width:820px){#tk-combo-btn{bottom:200px;width:70px}}
+/* --- Gift panel: TikTok style selected tile (gulabi ring) + bara COMBO Send --- */
+#gift-overlay .gift-pick.sel{border-color:#fe2c55!important;box-shadow:0 0 0 1.5px #fe2c55;background:#2b1119!important}
+#gift-send.combo-on{font-family:Sora,sans-serif;font-size:16.5px;letter-spacing:.01em;animation:tkComboPulse 1s ease infinite}
+@keyframes tkComboPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+@media (prefers-reduced-motion: reduce){#gift-send.combo-on{animation:none}.tk-overlay .tk-chip-x.pop,#tk-combo-btn.pop{animation:none}}
+</style>
+<script>
+/* ===== TIKTOK-STYLE COMBO — floating COMBO button + chip count pop =====
+   Combo ka asal hisaab comboState mein rehta hai (gift-send handler har send par count
+   barhata hai aur startComboWindow 5s ki window rakhta hai). Ye layer sirf usi ko
+   TikTok style mein dikhati hai:
+   1) Panel band ho to LIVE screen par floating COMBO button (gift icon + COMBO + ×N +
+      countdown bar) — tap karne par wohi gift dobara bhejta hai, count ×N+1 ho jata hai.
+   2) Gift chip ke ×N par har naye count par pop animation.
+   Panel khula ho to floating button chhupta hai — wahan Send hi COMBO button hai. */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var btn = null, shownCount = 0, lastAt = 0;
+  function giftById(id){
+    var f = null;
+    try{ (typeof GIFTS !== "undefined" ? GIFTS : []).forEach(function(x){ if(x.id === id) f = x; }); }catch(e){}
+    return f;
+  }
+  function ensureBtn(){
+    var ov = $("tk-overlay"); if(!ov) return null;
+    if(btn && btn.isConnected) return btn;
+    btn = document.createElement("button");
+    btn.id = "tk-combo-btn"; btn.type = "button";
+    btn.setAttribute("aria-label", "Combo — wohi gift phir bhejo, combo aage barhao");
+    btn.innerHTML = '<span class="cb-emoji">🎁</span><span class="cb-label">COMBO</span><span class="cb-count">×1</span><span class="cb-bar"><i></i></span>';
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      comboTap();
+    });
+    ov.appendChild(btn);
+    return btn;
+  }
+  function comboTap(){
+    try{
+      if(typeof comboState === "undefined" || !comboState.giftId || comboState.targetKey !== "room") return;
+      var g = giftById(comboState.giftId); if(!g) return;
+      if(typeof currentUser === "undefined" || !currentUser){ if(typeof toast === "function") toast("Gift bhejne ke liye pehle log in karo"); return; }
+      selectedGift = g; giftQty = 1; giftTarget = {room:true};
+      var q = $("gift-qty"); if(q) q.textContent = "1";
+      var sb = $("gift-send"); if(sb) sb.click();
+    }catch(e){}
+  }
+  function hide(){ if(btn) btn.style.display = "none"; }
+  function render(){
+    try{
+      var ov = $("tk-overlay");
+      if(!ov || ov.classList.contains("hidden")){ hide(); shownCount = 0; return; }
+      var cs = (typeof comboState !== "undefined") ? comboState : null;
+      if(!cs || !cs.giftId || !cs.count || cs.targetKey !== "room"){ hide(); shownCount = 0; return; }
+      if(cs.count !== shownCount){ shownCount = cs.count; lastAt = Date.now(); popChip(); }
+      var remain = 5000 - (Date.now() - lastAt);
+      var sheet = $("gift-overlay");
+      var sheetOpen = !!(sheet && !sheet.classList.contains("hidden"));
+      if(remain <= 0 || sheetOpen){ hide(); return; }
+      var b = ensureBtn(); if(!b) return;
+      var g = giftById(cs.giftId);
+      var em = b.querySelector(".cb-emoji"); if(em) em.textContent = g ? g.emoji : "🎁";
+      var ct = b.querySelector(".cb-count"); if(ct) ct.textContent = "×" + cs.count;
+      var bar = b.querySelector(".cb-bar i"); if(bar) bar.style.width = Math.max(0, remain / 50) + "%";
+      if(b.style.display !== "flex"){
+        b.style.display = "flex";
+        b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      }
+    }catch(e){}
+  }
+  function popChip(){
+    try{
+      var host = $("tk-chips"); if(!host) return;
+      var xs = host.querySelectorAll(".tk-chip-x");
+      for(var i = 0; i < xs.length; i++){
+        xs[i].classList.remove("pop"); void xs[i].offsetWidth; xs[i].classList.add("pop");
+      }
+    }catch(e){}
+  }
+  /* Har naye gift send par handler ye bulata hai — render() count ki tabdili dekh kar
+     countdown window khud refresh kar deta hai (panel band karne par window NAHI barhti,
+     comboState ki asal 5s window hi chalti hai) */
+  window.tkComboTouch = function(){ render(); };
+  setInterval(render, 120);
+})();
+</script>
+
+<style>
+/* ===== TIKTOK GIFT LAYER — FINAL (user ka hukam 2026-12-01) =====
+   (a) Gift animation FULL-SCREEN upar wali layer mein — aadha screen (neeche) wala design khatam.
+       Sirf chhote gifts (≤10 coins) mini rehte hain: chhota banner/scene, full-screen kabhi nahi.
+   (b) Level-up = sirf ek line ka chhota dismissible pill — Gift Test Mode / Shrink / End LIVE
+       buttons ko kabhi nahi dhakta (screen ke darmiyan/top par slim pill, click = band).
+   (d) Double-tap dil tap point se urh kar host DP ki taraf jata hai, wahan fade — static dil nahi.
+   (f) Sender banner gift chip se alag, left column mein — "@X ne Gift bheja" + live combo ×N. */
+/* --- (a) Full-screen gift stage --- */
+.tk-overlay .tk-fx{z-index:24!important}
+.tk-fx .fx-halfx:not(.mini),.tk-fx .fx-lionfx,.tk-fx .fx-lambofx,.tk-fx .fx-halfemoji:not(.mini),.tk-fx .fx-universex,.tk-fx .fx-lionstage{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:none!important;transform:none!important;border-top:0!important;border-radius:0!important;box-shadow:none!important}
+.tk-fx .fx-scene:not(.mini){left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;border-top:0!important;box-shadow:none!important}
+.tk-fx .fx-halfemoji:not(.mini) .he-emoji{font-size:clamp(120px,36vw,190px)}
+.tk-fx .fx-scene:not(.mini) .sc-hero-el{font-size:clamp(118px,34vw,168px)}
+.tk-fx .fx-scene:not(.mini) .sc-hero-img{width:min(560px,92%)}
+.tk-fx .lion-caption{bottom:21%!important}
+/* Banners / combo / chips animation ke UPAR rahen — TikTok mein bhi gift banner animation par dikhta hai */
+.tk-overlay .tk-leftcol{z-index:26!important}
+.tk-overlay .tk-biggift{z-index:28!important}
+#tk-combo-btn{z-index:30!important}
+/* --- (f) Sender banner --- */
+#tk-sender-banner{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.30));border-radius:99px;padding:5px 15px 5px 5px;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:100%;margin-bottom:7px;pointer-events:none}
+#tk-sender-banner.hidden{display:none}
+#tk-sender-banner .sb-meta{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+#tk-sender-banner .sb-meta b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tk-sender-banner .sb-meta small{font-size:11px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tk-sender-banner .sb-emoji{font-size:24px;line-height:1}
+#tk-sender-banner .sb-x{font-family:Sora,sans-serif;font-weight:800;font-style:italic;font-size:22px;color:#fff;text-shadow:0 0 12px rgba(254,44,85,.95),0 2px 6px rgba(0,0,0,.8)}
+#tk-sender-banner.pop{animation:sbPop .3s ease}
+@keyframes sbPop{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* --- (b) Level-up pill — ek line, dismissible --- */
+.lv-toast.tk-lvl-pill{top:74px!important;font-size:13px!important;padding:8px 15px!important;border-width:1.5px!important;border-radius:99px!important;display:flex!important;align-items:center;gap:8px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;pointer-events:auto!important;cursor:pointer;max-width:94vw}
+.lv-toast.tk-lvl-pill .lvl-x{opacity:.75;font-size:12px;margin-left:2px}
+.tk-overlay .tk-levelup{top:44%!important;left:50%;transform:translateX(-50%);z-index:40!important;pointer-events:auto!important;cursor:pointer;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px!important;padding:7px 14px!important;border-radius:99px!important;display:flex;align-items:center;gap:7px;justify-content:center}
+.tk-overlay .tk-levelup .lvl-x{opacity:.75;font-size:11px}
+/* --- (d) Double-tap heart — DP ki taraf flight --- */
+.dt-live-heart{animation:dtHeartFlyTk 1.15s ease-out forwards!important}
+@keyframes dtHeartFlyTk{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-10deg)}16%{opacity:1;transform:translate(calc(-50% + var(--dt-midx,0px)),calc(-50% - 72px)) scale(1.18) rotate(5deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dt-dx,0px)),calc(-50% + var(--dt-dy,-40vh))) scale(.55) rotate(-6deg)}}
+@media (prefers-reduced-motion: reduce){.dt-live-heart{display:none}#tk-sender-banner.pop{animation:none}}
+/* --- (e) Gaming LIVE — room ke andar ke controls --- */
+.tk-bar2-row{overflow-x:auto;scrollbar-width:none}
+.tk-bar2-row::-webkit-scrollbar{display:none}
+.tk-bar2-row .tk-bb{flex-shrink:0}
+.zego-stage{position:relative}
+#tk-game-pop{position:absolute;right:10px;bottom:150px;z-index:42;width:min(302px,86vw);background:rgba(10,10,13,.95);border:1px solid rgba(245,197,24,.55);border-radius:16px;padding:12px 14px;color:#fff;pointer-events:auto;backdrop-filter:blur(8px);box-shadow:0 16px 44px rgba(0,0,0,.6);font-size:13px}
+#tk-game-pop.hidden{display:none}
+#tk-game-pop .gp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#tk-game-pop .gp-head b{font-family:Sora,sans-serif;font-size:14px}
+#tk-game-pop .gp-x{background:rgba(255,255,255,.14);border:0;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px}
+#tk-game-pop .gp-share{width:100%;background:linear-gradient(135deg,#ff5e7a,#fe2c55);color:#fff;border:0;border-radius:11px;padding:11px 12px;font-family:Sora,sans-serif;font-weight:800;font-size:13.5px;cursor:pointer}
+#tk-game-pop .gp-hint{color:rgba(255,255,255,.78);font-size:12px;line-height:1.5;margin:9px 0}
+#tk-game-pop .gp-hint b{color:#ffe98a}
+#tk-game-pop .gp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+#tk-game-pop .gp-row b{color:var(--gold2);font-family:Sora,sans-serif}
+#tk-game-pop input[type=range]{width:100%;accent-color:#fe2c55;margin-top:6px;height:28px}
+#tk-game-pop .gp-mute{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
+#tk-game-pop .gp-state{color:rgba(255,255,255,.75);font-size:11.5px;text-align:right;flex:1}
+#tk-screen-preview{position:absolute;inset:0;z-index:6;background:#000}
+#tk-screen-preview video{width:100%;height:100%;object-fit:contain;display:block}
+#tk-screen-preview .sp-badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.72);border:1px solid rgba(245,197,24,.6);color:#ffe98a;border-radius:99px;padding:5px 12px;font-size:11.5px;font-weight:800}
+@media(max-width:480px){#tk-game-pop{bottom:142px}}
+</style>
+<script>
+/* ===== TIKTOK GIFT LAYER — FINAL WIRING (2026-12-01) =====
+   Combo system (comboState / Send COMBO / 5s window / floating button) ko NAHI chhera —
+   ye layer sirf usi ke gird display theek karti hai:
+   (a) queued gift FX full-screen CSS se; queue mein same gift dobara enqueue nahi hota —
+       chalti hui animation ka caption ×N live update hota hai (×2 ×3 ×4 har repeat par).
+   (b) showLevelUpAnim ab sirf ek-line pill hai (dismissible, auto-hide ~3.2s).
+   (c) "RIVO Universe" → "Welgara Universe" toast/toastRich + live overlay/chat/history sweep.
+   (d) spawnTapHeart ab dil ko host DP ki taraf urata hai.
+   (e) Gaming: host bar mein Share Screen + Game Audio buttons, popover mein asal
+       getDisplayMedia / ZEGO room screen-share + game-audio level/mute.
+   (f) tkShowBanner ke saath alag sender banner (left column) — naam + gift + live ×N. */
+(function(){
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- (c) Naam: RIVO Universe → Welgara Universe ---------- */
+  function brandStr(s){ return typeof s === "string" ? s.split("RIVO Universe").join("Welgara Universe") : s; }
+  try{ if(typeof toast === "function"){ var _toastB = toast; toast = function(m){ return _toastB(brandStr(m)); }; } }catch(e){}
+  try{ if(typeof toastRich === "function"){ var _toastR = toastRich; toastRich = function(h){ return _toastR(brandStr(h)); }; } }catch(e){}
+  function brandSweep(root){
+    if(!root || !document.createTreeWalker) return;
+    try{
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+      while((n = w.nextNode())){ if(n.nodeValue && n.nodeValue.indexOf("RIVO Universe") > -1) list.push(n); }
+      list.forEach(function(x){ x.nodeValue = brandStr(x.nodeValue); });
+    }catch(e){}
+  }
+  setInterval(function(){ brandSweep($("tk-overlay")); brandSweep($("room-gift-list")); brandSweep($("toast")); brandSweep(document.querySelector(".lv-toast")); }, 1600);
+
+  /* ---------- (b) Level-up pill ---------- */
+  var lvlTimer = null;
+  function lvlPillHtml(name, lv){
+    var info = null; try{ info = lvInfo(lv); }catch(e){}
+    var badge = info ? '<span class="lv-badge" style="background:' + info.bg + '">Lv ' + lv + '</span>' : ('Lv ' + lv);
+    var nm = info ? ' <span style="color:' + info.color + '">' + esc(info.name) + '</span>' : '';
+    return '⬆ ' + badge + nm + ' · @' + esc(name || "Guest") + ' Level Up! <span class="lvl-x" aria-hidden="true">✕</span>';
+  }
+  function dismissLvl(){
+    var el = document.querySelector(".lv-toast"); if(el){ el.classList.remove("show"); el.style.opacity = "0"; }
+    var tk = $("tk-levelup"); if(tk){ tk.classList.remove("show"); tk.style.opacity = "0"; }
+    if(lvlTimer){ clearTimeout(lvlTimer); lvlTimer = null; }
+  }
+  try{
+    showLevelUpAnim = function(name, lv){
+      if(!lv || lv < 1) return;
+      var html = lvlPillHtml(name, lv);
+      var el = document.querySelector(".lv-toast");
+      if(!el){ el = document.createElement("div"); el.className = "lv-toast"; document.body.appendChild(el); }
+      el.classList.add("tk-lvl-pill"); el.classList.remove("mile");
+      el.innerHTML = html;
+      el.style.opacity = ""; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+      if(!el.__pillBound){ el.__pillBound = true; el.addEventListener("click", dismissLvl); }
+      var tk = $("tk-levelup");
+      var inRoom = false; try{ inRoom = (typeof zegoState !== "undefined" && !!zegoState.roomID); }catch(e){}
+      if(tk && inRoom){
+        tk.innerHTML = html;
+        tk.style.opacity = ""; tk.classList.remove("show"); void tk.offsetWidth; tk.classList.add("show");
+        if(!tk.__pillBound){ tk.__pillBound = true; tk.addEventListener("click", dismissLvl); }
+      }
+      if(lvlTimer) clearTimeout(lvlTimer);
+      lvlTimer = setTimeout(dismissLvl, 3200);
+    };
+  }catch(e){}
+
+  /* ---------- (a)+(f) FX caption live combo · queue dedupe · sender banner ---------- */
+  function fxComboElsUpdate(){
+    try{
+      if(typeof comboState === "undefined" || !comboState.giftId) return;
+      var n = comboState.count || 0; if(n < 1) return;
+      var els = document.querySelectorAll("#tk-fx [data-fxcombo]");
+      for(var i = 0; i < els.length; i++) els[i].textContent = "×" + n;
+      var sb = $("tk-sender-banner");
+      if(sb && !sb.classList.contains("hidden")){ var cx = sb.querySelector(".sb-x"); if(cx) cx.textContent = "×" + n; }
+    }catch(e){}
+  }
+  try{
+    var _fxCap = fxCaptionHtml;
+    fxCaptionHtml = function(g, who){
+      var html = _fxCap(g, who);
+      try{
+        var c = (typeof fxComboFor === "function") ? fxComboFor(g) : 0;
+        if(c >= 1){
+          if(html.indexOf("cap-x") > -1) html = html.replace('class="cap-x"', 'class="cap-x" data-fxcombo="1"');
+          else html = html.replace("</small>", '<em class="cap-x" data-fxcombo="1">×' + c + '</em></small>');
+        }
+      }catch(e){}
+      return html;
+    };
+  }catch(e){}
+  var fxNowId = null;
+  try{
+    var _pfq = processFxQueue;
+    processFxQueue = function(){
+      try{ if(!fxBusy && fxQueue.length) fxNowId = fxQueue[0].g.id; }catch(e){}
+      var r = _pfq.apply(null, arguments);
+      try{ if(!fxBusy) fxNowId = null; }catch(e){}
+      return r;
+    };
+    var _qgf = queueGiftFx;
+    queueGiftFx = function(g, who){
+      try{
+        if(g && typeof isSmallGift === "function" && !isSmallGift(g)){
+          if(fxNowId === g.id){ fxComboElsUpdate(); return; }
+          for(var i = 0; i < fxQueue.length; i++){ if(fxQueue[i].g && fxQueue[i].g.id === g.id){ fxComboElsUpdate(); return; } }
+        }
+      }catch(e){}
+      return _qgf(g, who);
+    };
+  }catch(e){}
+  try{
+    var _tct = window.tkComboTouch;
+    window.tkComboTouch = function(){ if(_tct) _tct(); fxComboElsUpdate(); };
+  }catch(e){}
+  setInterval(fxComboElsUpdate, 350);
+
+  var sbTimer = null;
+  function ensureSenderBanner(){
+    var lc = document.querySelector(".tk-leftcol"); if(!lc) return null;
+    var b = $("tk-sender-banner"); if(b) return b;
+    b = document.createElement("div"); b.id = "tk-sender-banner"; b.className = "hidden";
+    b.innerHTML = '<span class="avatar sb-av" style="width:34px;height:34px;font-size:14px;flex-shrink:0"></span><span class="sb-meta"><b></b><small></small></span><span class="sb-emoji"></span><span class="sb-x"></span>';
+    var chips = $("tk-chips");
+    lc.insertBefore(b, chips || lc.firstChild);
+    return b;
+  }
+  function renderSenderBanner(who, g){
+    var b = ensureSenderBanner(); if(!b || !g) return;
+    var av = b.querySelector(".sb-av");
+    av.textContent = (who || "U").charAt(0).toUpperCase();
+    try{
+      var prof = (typeof tkProfFor === "function") ? tkProfFor(who, null) : null;
+      if(prof && typeof applyAvatarTo === "function") applyAvatarTo(av, prof);
+      if(prof){
+        av.style.pointerEvents = "auto"; av.style.cursor = "pointer"; av.title = "@" + who + " — profile dekho";
+        av.onclick = function(ev){ ev.stopPropagation(); if(typeof openLiveProfile === "function") openLiveProfile(who, prof.id); };
+      }
+    }catch(e){}
+    b.querySelector(".sb-meta b").textContent = "@" + (who || "Guest");
+    b.querySelector(".sb-meta small").textContent = "ne " + (typeof brandGiftName === "function" ? brandGiftName(g.name) : g.name) + " bheja";
+    b.querySelector(".sb-emoji").textContent = g.emoji || "🎁";
+    var cnt = 1;
+    try{ if(typeof comboState !== "undefined" && comboState.giftId === g.id) cnt = Math.max(1, comboState.count || 1); }catch(e){}
+    b.querySelector(".sb-x").textContent = "×" + cnt;
+    b.classList.remove("hidden"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+    if(sbTimer) clearTimeout(sbTimer);
+    sbTimer = setTimeout(function(){ b.classList.add("hidden"); }, 4200);
+  }
+  try{
+    var _tsb = tkShowBanner;
+    tkShowBanner = function(who, g, qty){
+      var r = _tsb.apply(null, arguments);
+      try{ renderSenderBanner(who, g); }catch(e){}
+      return r;
+    };
+  }catch(e){}
+
+  /* ---------- (d) Double-tap heart — host DP ki taraf ---------- */
+  try{
+    spawnTapHeart = function(cx, cy){
+      try{
+        if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var stage = document.querySelector(".zego-stage"); if(!stage) return;
+        var r = stage.getBoundingClientRect(); if(!r.width) return;
+        var tx = r.left + 46, ty = r.top + 46;
+        var dp = $("tk-host-av");
+        if(dp){ var dr = dp.getBoundingClientRect(); if(dr.width){ tx = dr.left + dr.width / 2; ty = dr.top + dr.height / 2; } }
+        var h = document.createElement("span");
+        h.className = "dt-live-heart"; h.textContent = "♥"; h.setAttribute("aria-hidden", "true");
+        h.style.left = (cx - r.left) + "px";
+        h.style.top = (cy - r.top) + "px";
+        h.style.setProperty("--dt-dx", (tx - cx).toFixed(0) + "px");
+        h.style.setProperty("--dt-dy", (ty - cy).toFixed(0) + "px");
+        h.style.setProperty("--dt-midx", ((tx - cx) * 0.22).toFixed(0) + "px");
+        stage.appendChild(h);
+        setTimeout(function(){ if(h.parentNode) h.remove(); }, 1250);
+      }catch(e){}
+    };
+  }catch(e){}
+
+  /* ---------- (e) Gaming LIVE — screen share + game audio ---------- */
+  var gameVol = 80, gameMuted = false, screenStream = null, screenSharing = false, shareMode = "", gameCtx = null, gameGain = null;
+  function paintGameState(t){
+    var st = $("tk-game-state"); if(st && t) st.textContent = t;
+  }
+  function setGameVol(v){
+    gameVol = Math.max(0, Math.min(100, v | 0));
+    var lbl = $("tk-game-vol-val"); if(lbl) lbl.textContent = (gameMuted ? 0 : gameVol) + "%";
+    if(gameGain){ try{ gameGain.gain.value = gameMuted ? 0 : gameVol / 100; }catch(e){} }
+    if(screenStream){ try{ screenStream.getAudioTracks().forEach(function(t){ t.enabled = !gameMuted && gameVol > 0; }); }catch(e){} }
+  }
+  function toggleGameMute(){
+    gameMuted = !gameMuted;
+    var b = $("tk-game-mute"); if(b) b.textContent = gameMuted ? "🔇 Unmute" : "🔊 Mute";
+    setGameVol(gameVol);
+    if(typeof toast === "function") toast(gameMuted ? "Game audio MUTE" : "Game audio ON — " + gameVol + "%");
+  }
+  function zegoScreenBtnClick(){
+    var roots = document.querySelectorAll("#zego-container, .zego-room-wrap, .zego-stage");
+    for(var i = 0; i < roots.length; i++){
+      var els = roots[i].querySelectorAll("button, [role='button'], a");
+      for(var j = 0; j < els.length; j++){
+        var el = els[j];
+        var t = ((el.textContent || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("title") || "")).toLowerCase();
+        if(/screen.?share|share.?screen|share my screen/.test(t)){ el.click(); return true; }
+      }
+    }
+    return false;
+  }
+  function paintShareBtn(){
+    var sb = $("tk-game-share-btn");
+    if(sb) sb.textContent = screenSharing ? "⏹ Screen Share band karo" : "🖥️ Screen Share shuru karo";
+  }
+  function stopScreenShare(){
+    if(shareMode === "zego"){ try{ zegoScreenBtnClick(); }catch(e){} }
+    try{ if(screenStream) screenStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    screenStream = null; screenSharing = false; shareMode = "";
+    var pv = $("tk-screen-preview"); if(pv) pv.remove();
+    try{ if(gameCtx) gameCtx.close(); }catch(e){}
+    gameCtx = null; gameGain = null;
+    paintGameState("Share band hai");
+    paintShareBtn();
+  }
+  async function startScreenShare(){
+    if(screenSharing){ stopScreenShare(); return; }
+    toggleGamePop(true);
+    if(zegoScreenBtnClick()){
+      screenSharing = true; shareMode = "zego";
+      paintGameState("ZEGO share khul gaya — game/screen chuno, “Share audio” ON rakhna");
+      var hint = $("tk-game-hint");
+      if(hint) hint.innerHTML = "ZEGO wala screen-share khul gaya hai — browser ki list se apni <b>game/screen</b> chuno aur game ki awaz ke liye <b>“Share audio”</b> bhi ON karna.";
+      paintShareBtn();
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+      paintGameState("Is browser mein screen share support nahi");
+      if(typeof toast === "function") toast("Screen share is browser mein nahi chalta — Chrome/Edge mein kholo");
+      return;
+    }
+    try{
+      screenStream = await navigator.mediaDevices.getDisplayMedia({video: true, audio: (!gameMuted && gameVol > 0)});
+      screenSharing = true; shareMode = "local";
+      var stage = document.querySelector(".zego-stage");
+      if(stage){
+        var old = $("tk-screen-preview"); if(old) old.remove();
+        var wrap = document.createElement("div"); wrap.id = "tk-screen-preview";
+        wrap.innerHTML = '<video autoplay muted playsinline></video><span class="sp-badge">🖥️ Screen share preview — tumhari screen</span>';
+        wrap.querySelector("video").srcObject = screenStream;
+        stage.appendChild(wrap);
+      }
+      var atracks = screenStream.getAudioTracks();
+      if(atracks.length){
+        try{
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if(AC){
+            gameCtx = new AC();
+            var src = gameCtx.createMediaStreamSource(new MediaStream(atracks));
+            gameGain = gameCtx.createGain(); gameGain.gain.value = gameMuted ? 0 : gameVol / 100;
+            src.connect(gameGain); gameGain.connect(gameCtx.destination);
+            if(gameCtx.state === "suspended") gameCtx.resume();
+          }
+        }catch(e){}
+        paintGameState("Share chal raha hai — game audio bhi ja raha hai");
+      } else {
+        paintGameState("Share chal raha hai — game audio NAHI gaya (prompt mein “Share audio” on karna tha)");
+        var hint2 = $("tk-game-hint");
+        if(hint2) hint2.innerHTML = "Screen share chal raha hai, lekin <b>game audio share nahi hua</b> — share band karke dobara karo aur browser prompt mein <b>“Share audio”</b> lazmi ON karna.";
+      }
+      screenStream.getVideoTracks().forEach(function(t){ t.addEventListener("ended", stopScreenShare); });
+      paintShareBtn();
+    }catch(e){
+      paintGameState("Share nahi mila — permission cancel/roka gaya");
+      var hint3 = $("tk-game-hint");
+      if(hint3) hint3.innerHTML = "Screen share <b>cancel ya block</b> ho gaya. Dobara dabao aur browser ke prompt mein apni screen/game chuno — wahan <b>“Share audio”</b> bhi ON karna.";
+    }
+  }
+  function toggleGamePop(force){
+    ensureGameUI();
+    var pop = $("tk-game-pop"); if(!pop) return;
+    if(force === true) pop.classList.remove("hidden");
+    else pop.classList.toggle("hidden");
+  }
+  function ensureGameUI(){
+    var ov = $("tk-overlay"); if(!ov) return;
+    var hostRow = document.querySelector(".tk-bar2-row.hostbar");
+    if(hostRow && !$("tk-bb-screenshare")){
+      var endBtn = $("tk-end-live2");
+      var b1 = document.createElement("button");
+      b1.type = "button"; b1.className = "tk-bb"; b1.id = "tk-bb-screenshare";
+      b1.innerHTML = '<span class="bic">🖥️</span>Share Screen';
+      b1.addEventListener("click", function(e){ e.stopPropagation(); startScreenShare(); });
+      var b2 = document.createElement("button");
+      b2.type = "button"; b2.className = "tk-bb"; b2.id = "tk-bb-gameaudio";
+      b2.innerHTML = '<span class="bic">🔊</span>Game Audio';
+      b2.addEventListener("click", function(e){ e.stopPropagation(); toggleGamePop(); });
+      hostRow.insertBefore(b1, endBtn || null);
+      hostRow.insertBefore(b2, endBtn || null);
+    }
+    if(!$("tk-game-pop")){
+      var pop = document.createElement("div");
+      pop.id = "tk-game-pop"; pop.className = "hidden";
+      pop.innerHTML = '<div class="gp-head"><b>🎮 Gaming LIVE</b><button type="button" class="gp-x" aria-label="Gaming panel band karo">✕</button></div>'
+        + '<button type="button" class="gp-share" id="tk-game-share-btn">🖥️ Screen Share shuru karo</button>'
+        + '<p class="gp-hint" id="tk-game-hint">Browser ki list se apni game/screen chuno. Game ki awaz ke liye usi prompt mein <b>“Share audio”</b> bhi ON karna — warna sirf screen jayegi, awaz nahi.</p>'
+        + '<div class="gp-row"><span>🔊 Game Audio level</span><b id="tk-game-vol-val">80%</b></div>'
+        + '<input type="range" id="tk-game-vol" min="0" max="100" value="80" aria-label="Game audio level">'
+        + '<div class="gp-row"><button type="button" class="gp-mute" id="tk-game-mute">🔊 Mute</button><span class="gp-state" id="tk-game-state">Share band hai</span></div>';
+      ov.appendChild(pop);
+      pop.querySelector(".gp-x").addEventListener("click", function(){ pop.classList.add("hidden"); });
+      pop.querySelector("#tk-game-share-btn").addEventListener("click", function(){ startScreenShare(); });
+      var vol = pop.querySelector("#tk-game-vol");
+      vol.addEventListener("input", function(){ setGameVol(parseInt(vol.value, 10) || 0); });
+      pop.querySelector("#tk-game-mute").addEventListener("click", function(){ toggleGameMute(); });
+      pop.addEventListener("click", function(e){ e.stopPropagation(); });
+    }
+  }
+  ensureGameUI();
+  setInterval(ensureGameUI, 1500);
+})();
+</script>
 
 </body>
 </html>
