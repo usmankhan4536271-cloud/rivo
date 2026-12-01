@@ -2135,6 +2135,16 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-topg{color:var(--gold2);font-size:13px;font-weight:800;margin-top:12px;text-shadow:0 1px 5px rgba(0,0,0,.7)}
       @media(max-width:520px){.tkl-tools{top:29%}.tkl-combo{width:74px;height:74px;bottom:112px}}
       @media (prefers-reduced-motion: reduce){.tkl-heartpop{animation:none;opacity:0}.tkl-fill-a{transition:none}}
+      /* Asal-data halat: khali screens + join button (koi demo value nahi) */
+      .tkl-nolive{position:absolute;inset:0;z-index:6;background:rgba(6,5,2,.9);display:none;place-items:center;text-align:center;padding:24px}
+      .tkl-nolive.show{display:grid}
+      .tkl-nolive .nl-ic{font-size:40px;display:block;margin-bottom:10px}
+      .tkl-nolive strong{font-family:Sora,sans-serif;font-size:19px;color:var(--gold2);display:block;margin-bottom:6px}
+      .tkl-nolive p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 16px}
+      .tkl-nolive .tkl-follow{padding:12px 24px;font-size:13.5px}
+      .tkl-banner[hidden],.tkl-chip[hidden],.tkl-combo[hidden]{display:none!important}
+      .tkl-joinbtn{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:4;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;border:0;border-radius:99px;padding:13px 26px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.5);white-space:nowrap;cursor:pointer}
+      .tkl-joinbtn:active{transform:translateX(-50%) scale(.95)}
       </style>
       <div class="tkl-wrap" id="tkl-wrap">
         <div class="tkl-head">
@@ -2145,31 +2155,26 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <button class="tkl-tab" type="button" data-tkl-filter="host">Host</button>
             <button class="tkl-tab" type="button" data-tkl-filter="pk">PK Battle</button>
           </div>
-          <p>Viewer, Host aur PK Battle — teeno screens TikTok LIVE wali tartib mein, rang Welgara ke sunehri (gulabi nahi). Har screen asal mein chalti hai: Follow, comment, gift combo, host tools aur battle timer sab kaam karte hain.</p>
+          <p>Viewer, Host aur PK Battle — teeno screens TikTok LIVE wali tartib mein, rang Welgara ke sunehri (gulabi nahi). Ye teeno screens asal live data se chalti hain: jo live asal mein chal raha hai — host, viewers, likes, gifts, comments aur battle score — wahi yahan dikhta hai. Koi live na ho to screen saaf tor par khali dikhti hai.</p>
         </div>
         <div class="tkl-grid">
-          <!-- SCREEN 1 · VIEWER -->
+          <!-- SCREEN 1 · VIEWER — asal live data (rivo_live_sessions + ZEGO room) -->
           <div class="tkl-card" data-tkl-card="viewer">
             <div class="tkl-label">Screen 1 · <b>Viewer</b></div>
             <div class="tkl-phone" id="tkl-viewer">
               <div class="tkl-stage vw"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg></div>
               <div class="tkl-ui">
                 <div class="tkl-top">
-                  <div class="tkl-hostpill"><span class="tkl-av">AM</span><span class="tkl-hmeta"><b>Ayesha Music</b><small id="tkl-vw-likes">12.4K likes</small></span><button class="tkl-follow" id="tkl-vw-follow" type="button">Follow</button></div>
-                  <div class="tkl-topright"><span class="tkl-stack"><span class="tkl-av sm teal">S</span><span class="tkl-av sm rose">B</span></span><span class="tkl-count">248</span><button class="tkl-x" type="button" aria-label="Live band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                  <div class="tkl-hostpill"><span class="tkl-av" id="tkl-vw-av">?</span><span class="tkl-hmeta"><b id="tkl-vw-hostname">—</b><small id="tkl-vw-likes">—</small></span><button class="tkl-follow" id="tkl-vw-follow" type="button">Follow</button></div>
+                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-vw-stack"></span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><button class="tkl-x" type="button" aria-label="Live band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
                 </div>
                 <div class="tkl-chips">
-                  <span class="tkl-chip"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Top 3 gifters</span>
-                  <span class="tkl-chip"><svg class="fl" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Popular No. 5</span>
+                  <span class="tkl-chip" id="tkl-vw-chip-top3" hidden><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Top 3 gifters</span>
+                  <span class="tkl-chip" id="tkl-vw-chip-pop" hidden><svg class="fl" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="tkl-vw-pop-txt">Popular</span></span>
                 </div>
                 <div class="tkl-spacer"></div>
-                <div class="tkl-banner" id="tkl-vw-banner"><span class="tkl-av sm">BL</span><span class="bm"><b>Bilal</b><span id="tkl-vw-banner-txt">Golden Lion sent</span></span><span class="bg-ic" id="tkl-vw-banner-x">x5</span></div>
-                <div class="tkl-comments" id="tkl-vw-comments">
-                  <div class="tkl-cmt sys">Zara joined</div>
-                  <div class="tkl-cmt"><b>Sana</b>Awaaz kamaal hai</div>
-                  <div class="tkl-cmt"><b>Bilal</b>Agla gaana lagao</div>
-                  <div class="tkl-cmt"><b>Hamza</b>Salam sab ko</div>
-                </div>
+                <div class="tkl-banner" id="tkl-vw-banner" hidden><span class="tkl-av sm" id="tkl-vw-banner-av">?</span><span class="bm"><b id="tkl-vw-banner-name">—</b><span id="tkl-vw-banner-txt">gift bheja</span></span><span class="bg-ic" id="tkl-vw-banner-x">x1</span></div>
+                <div class="tkl-comments" id="tkl-vw-comments"></div>
                 <div class="tkl-bottom">
                   <form class="tkl-cform" id="tkl-vw-form"><input id="tkl-vw-input" maxlength="120" placeholder="Kuch likho..." autocomplete="off" aria-label="Viewer comment likho"></form>
                   <button class="tkl-ric gold" id="tkl-vw-gift" type="button" aria-label="Gift bhejo"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
@@ -2177,31 +2182,29 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                   <button class="tkl-ric" id="tkl-vw-like" type="button" aria-label="Like karo"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="lk-n hidden" id="tkl-vw-liken">0</span></button>
                 </div>
               </div>
-              <button class="tkl-combo" id="tkl-vw-combo" type="button" aria-label="Combo — wahi gift dobara bhejo"><b id="tkl-vw-combo-x">x5</b><span>COMBO</span></button>
+              <button class="tkl-joinbtn" id="tkl-vw-join" type="button" style="display:none">▶ LIVE Join Karo</button>
+              <button class="tkl-combo" id="tkl-vw-combo" type="button" hidden aria-label="Combo — wahi gift dobara bhejo"><b id="tkl-vw-combo-x">x1</b><span>COMBO</span></button>
+              <div class="tkl-nolive" id="tkl-vw-empty"><div><span class="nl-ic">📺</span><strong>Abhi koi live nahi hai</strong><p>Jab koi creator live aayega to us ka live — host, viewers, likes, gifts aur comments — asal data ke saath yahan dikhega.</p><button class="tkl-follow" id="tkl-vw-golive" type="button">Khud Go Live Karo</button></div></div>
             </div>
           </div>
-          <!-- SCREEN 2 · HOST -->
+          <!-- SCREEN 2 · HOST — asal ZEGO room se jurri hui -->
           <div class="tkl-card" data-tkl-card="host">
             <div class="tkl-label">Screen 2 · <b>Host</b></div>
             <div class="tkl-phone" id="tkl-host">
-              <div class="tkl-stage hs" id="tkl-hs-stage"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="tkl-fxstar" style="left:16%;top:20%">✦</span><span class="tkl-fxstar" style="right:20%;top:14%;font-size:22px">✦</span><span class="tkl-fxstar" style="left:38%;top:9%;font-size:18px">✦</span></div>
+              <div class="tkl-stage hs" id="tkl-hs-stage"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg></div>
               <div class="tkl-ui">
                 <div class="tkl-top">
-                  <span class="tkl-livebadge"><i></i>LIVE</span><span class="tkl-timer" id="tkl-hs-timer">12:45</span>
-                  <div class="tkl-topright"><span class="tkl-stack"><span class="tkl-av sm teal">S</span><span class="tkl-av sm rose">B</span></span><span class="tkl-count">248</span></div>
+                  <span class="tkl-livebadge"><i></i>LIVE</span><span class="tkl-timer" id="tkl-hs-timer">00:00</span>
+                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-hs-stack"></span><span class="tkl-count" id="tkl-hs-count">0</span></div>
                 </div>
                 <div class="tkl-stats">
-                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="tkl-hs-likes">1,320</span></span>
-                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>6,200 coins</span>
-                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 11.3-7"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg>+34</span>
+                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="tkl-hs-likes">0</span></span>
+                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span id="tkl-hs-coins">0 coins</span></span>
+                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 11.3-7"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg><span id="tkl-hs-newfol">+0</span></span>
                 </div>
                 <div class="tkl-spacer"></div>
                 <div class="tkl-pinned hidden" id="tkl-hs-pinned"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3H7l3-7-1-7z"/></svg><span id="tkl-hs-pinned-txt"></span></div>
-                <div class="tkl-comments" id="tkl-hs-comments" style="max-width:92%">
-                  <div class="tkl-cmt" data-tkl-hcmt><b>Sana</b><span class="ct">Awaaz kamaal hai</span><span class="acts"><button type="button" data-act="pin" aria-label="Comment pin karo"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3H7l3-7-1-7z"/></svg></button><button type="button" data-act="del" aria-label="Comment delete karo"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button><button type="button" data-act="mute" aria-label="Viewer mute karo"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="m3 3 18 18"/></svg></button></span></div>
-                  <div class="tkl-cmt"><b>Bilal</b>Agla gaana lagao</div>
-                  <div class="tkl-cmt follow">Hamza followed you</div>
-                </div>
+                <div class="tkl-comments" id="tkl-hs-comments" style="max-width:92%"></div>
                 <div class="tkl-hostbar">
                   <button class="tkl-hbtn" id="tkl-hs-guest" type="button" aria-label="Guests"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
                   <button class="tkl-hbtn" id="tkl-hs-battle" type="button" aria-label="PK Battle"><svg viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/></svg></button>
@@ -2215,130 +2218,494 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                 <button class="tkl-tool" type="button" data-tkl-tool="effects"><span class="tic"><svg viewBox="0 0 24 24"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h0"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg></span>Effects</button>
                 <button class="tkl-tool" type="button" data-tkl-tool="mic"><span class="tic"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><span class="tkl-tool-lbl">Mic</span></button>
               </div>
-              <div class="tkl-ended" id="tkl-hs-ended"><div><strong>LIVE khatam ho gaya</strong><p>Timer 12:45 · 1,320 likes · 6,200 coins · +34 naye followers</p><button class="tkl-follow" id="tkl-hs-restart" type="button" style="padding:11px 22px;font-size:13.5px">Dobara LIVE shuru karo</button></div></div>
+              <div class="tkl-ended" id="tkl-hs-ended"><div><strong>LIVE khatam ho gaya</strong><p id="tkl-hs-ended-txt">—</p><button class="tkl-follow" id="tkl-hs-restart" type="button" style="padding:11px 22px;font-size:13.5px">Dobara LIVE shuru karo</button></div></div>
+              <div class="tkl-nolive" id="tkl-hs-empty"><div><span class="nl-ic">🎙️</span><strong>Tum abhi LIVE nahi ho</strong><p>Jab tum Go Live karoge to ye screen tumhare asal ZEGO room se jur jayegi — asal timer, likes, coins, comments aur host tools ke saath.</p><button class="tkl-follow" id="tkl-hs-golive" type="button">Go Live Karo</button></div></div>
             </div>
           </div>
-          <!-- SCREEN 3 · PK BATTLE -->
+          <!-- SCREEN 3 · PK BATTLE — asal battle state se -->
           <div class="tkl-card" data-tkl-card="pk" id="tkl-pk-card">
             <div class="tkl-label">Screen 3 · <b>PK Battle</b></div>
             <div class="tkl-phone" id="tkl-pk" style="background:linear-gradient(180deg,#14110a,#0a0906)">
               <div class="tkl-ui">
                 <div class="tkl-top">
-                  <div class="tkl-hostpill"><span class="tkl-av">AM</span><span class="tkl-hmeta tkl-pk-vs"><b>Ayesha</b><small>vs Bilal</small></span></div>
-                  <div class="tkl-topright"><span class="tkl-count">248</span><button class="tkl-x" type="button" aria-label="Battle band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                  <div class="tkl-hostpill"><span class="tkl-av" id="tkl-pk-av">?</span><span class="tkl-hmeta tkl-pk-vs"><b id="tkl-pk-a-name">—</b><small id="tkl-pk-vs-txt">vs —</small></span></div>
+                  <div class="tkl-topright"><span class="tkl-count" id="tkl-pk-count">0</span><button class="tkl-x" type="button" aria-label="Battle band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
                 </div>
                 <div class="tkl-scorebar">
-                  <div class="tkl-track"><div class="tkl-fill-a" id="tkl-pk-fill-a" style="width:54%"><span id="tkl-pk-score-a">2,340</span></div><div class="tkl-fill-b"><span id="tkl-pk-score-b">1,980</span></div></div>
-                  <span class="tkl-pktimer" id="tkl-pk-timer">03:45</span>
+                  <div class="tkl-track"><div class="tkl-fill-a" id="tkl-pk-fill-a" style="width:50%"><span id="tkl-pk-score-a">0</span></div><div class="tkl-fill-b"><span id="tkl-pk-score-b">0</span></div></div>
+                  <span class="tkl-pktimer" id="tkl-pk-timer">--:--</span>
                 </div>
                 <div class="tkl-split">
-                  <div class="tkl-half a"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm">Ayesha</span></div>
-                  <div class="tkl-half b"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm">Bilal</span></div>
+                  <div class="tkl-half a"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm" id="tkl-pk-half-a">—</span></div>
+                  <div class="tkl-half b"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm" id="tkl-pk-half-b">—</span></div>
                   <span class="tkl-vs">VS</span>
                 </div>
                 <div class="tkl-spacer"></div>
-                <div class="tkl-topg">Top gifters: Bilal, Sana, Zara</div>
-                <div class="tkl-comments" id="tkl-pk-comments" style="max-width:92%">
-                  <div class="tkl-cmt"><b>Sana</b>Ayesha jeet rahi hai</div>
-                  <div class="tkl-cmt"><b>Hamza</b>Gift bhejo sab</div>
-                </div>
+                <div class="tkl-topg" id="tkl-pk-topg" style="display:none">Top gifters: —</div>
+                <div class="tkl-comments" id="tkl-pk-comments" style="max-width:92%"></div>
                 <div class="tkl-bottom">
                   <form class="tkl-cform" id="tkl-pk-form"><input id="tkl-pk-input" maxlength="120" placeholder="Kuch likho..." autocomplete="off" aria-label="Battle comment likho"></form>
-                  <button class="tkl-ric gold" id="tkl-pk-gift" type="button" aria-label="Ayesha ko gift bhejo — battle score barhega"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
+                  <button class="tkl-ric gold" id="tkl-pk-gift" type="button" aria-label="Gift bhejo — battle score barhega"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
                   <button class="tkl-ric" id="tkl-pk-like" type="button" aria-label="Like karo"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
                 </div>
               </div>
+              <div class="tkl-nolive" id="tkl-pk-empty"><div><span class="nl-ic">⚔️</span><strong>Abhi koi PK match live nahi hai</strong><p>Host apne LIVE mein Match shuru kare to battle yahan asal score, timer aur top gifters ke saath dikhega.</p></div></div>
             </div>
           </div>
         </div>
       </div>
       <script>
+      /* ===== LIVE SCREENS — ASAL DATA (demo khatam) =====
+         Teenon screens ab asal sources se chalti hain:
+         · Viewer: ZEGO room mein ho to wahi room (host, tkLikes, liveViewerCount,
+           sessionGifters, tk-comments, tk-banner); room mein na ho to Directory ka
+           pehla asal session (rivo_live_sessions) + us ke asal gifts (rivo_gifts).
+         · Host: sirf tab jab tum khud Host ho aur live ho — timer/likes/coins/comments
+           asal room se, tools asal ZEGO controls ko dabate hain, LIVE band asal flow hai.
+         · PK: sirf tab jab asal battle state active ho (battle.scoreA/scoreB/opp/endsAt).
+         Koi live/match na ho to saaf khali halat — koi hardcoded naam ya number nahi. */
       (function(){
         function $(id){ return document.getElementById(id); }
-        function say(m){ try{ if(typeof toast==="function") toast(m); }catch(e){} }
-        function fmt(n){ return n.toLocaleString("en-US"); }
-        function addCmt(box, name, text, sys){
-          if(!box) return;
-          var d = document.createElement("div");
-          d.className = "tkl-cmt" + (sys ? " sys" : "");
-          var b = document.createElement("b"); b.textContent = name;
-          d.appendChild(b); d.appendChild(document.createTextNode(text));
-          box.appendChild(d);
-          while(box.children.length > 5) box.removeChild(box.firstChild);
+        function gv(n){ try{ return window[n]; }catch(e){ return undefined; } }
+        function say(m){ try{ if(typeof toast === "function") toast(m); }catch(e){} }
+        function fmtN(n){ try{ if(typeof fmt === "function") return fmt(n); }catch(e){} return String(n); }
+        function fmtFullN(n){ try{ if(typeof fmtFull === "function") return fmtFull(n); }catch(e){} return Number(n || 0).toLocaleString("en-US"); }
+        function escT(s){ try{ if(typeof esc === "function") return esc(s); }catch(e){} return String(s == null ? "" : s); }
+        function initials(name){ name = String(name || "?").trim(); var p = name.split(/\s+/); var s = (p[0] || "?").charAt(0); if(p.length > 1) s += p[p.length - 1].charAt(0); return s.toUpperCase(); }
+        function setAv(el, name, prof){ if(!el) return; el.textContent = initials(name); el.style.backgroundImage = ""; try{ if(prof && typeof applyAvatarTo === "function") applyAvatarTo(el, prof); }catch(e){} }
+        function mmss(ms){ if(ms < 0) ms = 0; var s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+        function scrollToCreate(){ var c = $("create-live"); if(c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        function inRoom(){ var z = gv("zegoState"); return !!(z && z.roomID); }
+        function roomRole(){ var z = gv("zegoState"); return z ? z.role : ""; }
+        function dirSession(){ var ls = gv("liveSessions") || []; for(var i = 0; i < ls.length; i++){ if(ls[i] && ls[i].is_live !== false && ls[i].room_id) return ls[i]; } return null; }
+        function profOf(sess){ var pm = gv("profileMap") || {}; return (sess && sess.host_id && pm[sess.host_id]) ? pm[sess.host_id] : null; }
+        function hostNameOf(sess, prof){ if(prof) return prof.name || prof.full_name || prof.username || "Creator"; if(sess) return sess.host_username || "Creator"; return "Creator"; }
+        function viewerCount(){ try{ if(typeof liveViewerCount === "function") return liveViewerCount(); }catch(e){} return 1; }
+        function topGifters(){ var sg = gv("sessionGifters") || {}; return Object.keys(sg).map(function(k){ return sg[k]; }).filter(function(x){ return x && x.coins > 0; }).sort(function(a, b){ return b.coins - a.coins; }).slice(0, 3); }
+        function renderStack(el, gifters){
+          if(!el) return;
+          var sig = gifters.map(function(g){ return g.name; }).join(",");
+          if(el.getAttribute("data-sig") === sig) return;
+          el.setAttribute("data-sig", sig);
+          el.innerHTML = "";
+          var cls = ["", "teal", "rose"];
+          gifters.slice(0, 3).forEach(function(g, i){
+            var s = document.createElement("span");
+            s.className = "tkl-av sm" + (cls[i] ? " " + cls[i] : "");
+            s.textContent = initials(g.name);
+            s.title = "@" + g.name + " · " + fmtFullN(g.coins) + " coins";
+            el.appendChild(s);
+          });
         }
-        /* Tabs — Teenon / Viewer / Host / PK */
+        /* ---------- asal room comments ka mirror ---------- */
+        function readRoomComments(){
+          var host = $("tk-comments"); var out = [];
+          if(!host) return out;
+          for(var i = 0; i < host.children.length; i++){
+            var c = host.children[i];
+            if(!c.classList || !c.classList.contains("tk-cmt")) continue;
+            var kind = c.classList.contains("sys") ? "sys" : (c.classList.contains("gift") ? "gift" : "chat");
+            var name = "", text = "";
+            if(kind === "sys"){ text = c.textContent.trim(); }
+            else {
+              var b = c.querySelector("b"); if(b) name = b.textContent.trim();
+              var spans = c.querySelectorAll("span"), body = "";
+              for(var j = 0; j < spans.length; j++){ if(!spans[j].classList.contains("cmt-av") && spans[j].querySelector("b")){ body = spans[j].textContent; break; } }
+              if(!body) body = c.textContent;
+              text = body;
+              if(name && text.indexOf(name) === 0) text = text.slice(name.length);
+              text = text.trim();
+            }
+            if(text || name) out.push({ name: name, text: text, kind: kind, node: c });
+          }
+          return out;
+        }
+        var cmtSig = {};
+        function mirrorComments(key, box, withActs){
+          if(!box) return;
+          var list = readRoomComments();
+          var sig = list.map(function(it){ return it.kind + "|" + it.name + "|" + it.text; }).join("¦");
+          if(cmtSig[key] === sig) return;
+          cmtSig[key] = sig;
+          box.innerHTML = "";
+          list.slice(-5).forEach(function(it){
+            var d = document.createElement("div");
+            d.className = "tkl-cmt" + (it.kind === "sys" ? " sys" : "");
+            if(it.kind === "sys"){ d.textContent = it.text; }
+            else {
+              var b = document.createElement("b"); b.textContent = it.name;
+              d.appendChild(b); d.appendChild(document.createTextNode(it.text));
+              if(withActs && it.kind === "chat"){
+                var acts = document.createElement("span"); acts.className = "acts";
+                var pinB = document.createElement("button"); pinB.type = "button"; pinB.setAttribute("aria-label", "Comment pin karo");
+                pinB.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3H7l3-7-1-7z"/></svg>';
+                pinB.addEventListener("click", function(){
+                  var pin = $("tk-pinned");
+                  if(pin){ pin.innerHTML = "📌 <b>@" + escT(it.name || "Guest") + ":</b> " + escT(it.text); pin.classList.remove("hidden"); }
+                  var lp = $("tkl-hs-pinned"), lt = $("tkl-hs-pinned-txt");
+                  if(lp && lt){ lt.textContent = it.name + ": " + it.text; lp.classList.remove("hidden"); }
+                  say("Comment pin ho gaya");
+                });
+                var delB = document.createElement("button"); delB.type = "button"; delB.setAttribute("aria-label", "Comment delete karo");
+                delB.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+                delB.addEventListener("click", function(){ if(it.node && it.node.parentNode) it.node.remove(); cmtSig.hs = ""; say("Comment delete ho gaya"); });
+                acts.appendChild(pinB); acts.appendChild(delB);
+                d.appendChild(acts);
+              }
+            }
+            box.appendChild(d);
+          });
+        }
+        function cmtNote(box, txt){
+          if(!box || box.getAttribute("data-note") === txt) return;
+          box.setAttribute("data-note", txt);
+          box.innerHTML = "";
+          var d = document.createElement("div"); d.className = "tkl-cmt sys"; d.textContent = txt;
+          box.appendChild(d);
+        }
+        /* ---------- Directory session ke asal gifts (rivo_gifts) ---------- */
+        var dirGiftCache = { room: "", at: 0, top: [], latest: null };
+        var dirGiftBusy = false;
+        async function fetchDirGifts(sess){
+          var db = gv("db");
+          if(!db || !sess || !sess.host_id || dirGiftBusy) return;
+          if(dirGiftCache.room === sess.room_id && Date.now() - dirGiftCache.at < 20000) return;
+          dirGiftBusy = true;
+          try{
+            var r = await db.from("rivo_gifts").select("sender_id,gift_name,gift_emoji,quantity,coins,created_at").eq("recipient_id", sess.host_id).gte("created_at", sess.started_at || "1970-01-01T00:00:00Z").order("created_at", { ascending: false }).limit(120);
+            if(r.error || !r.data) return;
+            var rows = r.data, pm = gv("profileMap") || {}, missing = [];
+            rows.forEach(function(x){ if(x.sender_id && !pm[x.sender_id] && missing.indexOf(x.sender_id) < 0) missing.push(x.sender_id); });
+            if(missing.length){ var pr = await db.from("profiles").select("id,username,full_name").in("id", missing); (pr.data || []).forEach(function(p){ pm[p.id] = { id: p.id, username: p.username, name: p.full_name || p.username }; }); }
+            function sName(x){ var p = x.sender_id && pm[x.sender_id]; return p ? (p.username || p.name) : "Viewer"; }
+            var agg = {};
+            rows.forEach(function(x){ var nm = sName(x); if(!agg[nm]) agg[nm] = { name: nm, coins: 0 }; agg[nm].coins += Number(x.coins) || 0; });
+            var top = Object.keys(agg).map(function(k){ return agg[k]; }).filter(function(x){ return x.coins > 0; }).sort(function(a, b){ return b.coins - a.coins; }).slice(0, 3);
+            var latest = rows.length ? { name: sName(rows[0]), gift: rows[0].gift_name || "Gift", emoji: rows[0].gift_emoji || "", qty: rows[0].quantity || 1 } : null;
+            dirGiftCache = { room: sess.room_id, at: Date.now(), top: top, latest: latest };
+          }catch(e){}
+          dirGiftBusy = false;
+        }
+        var folCache = {};
+        function followersTxt(hostId){
+          var c = folCache[hostId];
+          if(c && Date.now() - c.at < 30000) return c.txt;
+          if(!c){ folCache[hostId] = { at: Date.now(), txt: "" };
+            try{ if(typeof hubFollowers === "function") hubFollowers(hostId).then(function(n){ folCache[hostId] = { at: Date.now(), txt: fmtN(n) + " followers" }; }).catch(function(){}); }catch(e){}
+          }
+          return c ? c.txt : "";
+        }
+        function readPopular(){
+          var el = $("tk-rank-popular"); if(!el) return "";
+          var m = /Popular No\. (\d+)/.exec(el.textContent || "");
+          return m ? "Popular No. " + m[1] : "";
+        }
+        function joinRoom(sess){
+          if(!sess) return;
+          var jf = gv("joinZegoRoom");
+          if(typeof jf !== "function"){ say("Live join abhi tayyar nahi — page reload karo"); return; }
+          var prof = profOf(sess), name = hostNameOf(sess, prof);
+          jf(sess.room_id, "Audience", { id: sess.host_id, name: name, username: sess.host_username || (prof && prof.username) || "" }, sess)
+            .then(function(){ say("@" + (sess.host_username || "host") + " ke live mein join ho gaye"); var w = $("zego-room-wrap"); if(w) w.scrollIntoView({ behavior: "smooth", block: "start" }); })
+            .catch(function(e){ say("Join nahi ho saka: " + (e.message || "")); });
+        }
+        function shareRoom(roomID){
+          if(!roomID){ say("Share ke liye pehle koi live kholo"); return; }
+          var txt = "Welgara LIVE join karo — Room ID: " + roomID + " (Welgara ke LIVE page par ye ID dalo)";
+          if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ say("Room ID copy ho gaya — doston ko bhejo"); }, function(){ say(txt); });
+          else say(txt);
+        }
+        function sendRoomComment(text){
+          var inp = $("tk-comment-input"), form = $("tk-comment-form");
+          if(!inp || !form) return false;
+          inp.value = text;
+          form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+          return true;
+        }
+        function likeRoom(btn){
+          var lb = $("tk-like-btn"); if(lb) lb.click();
+          if(btn){
+            btn.classList.add("liked");
+            var phone = btn.closest(".tkl-phone");
+            if(phone){
+              var h = document.createElement("span"); h.className = "tkl-heartpop";
+              h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+              h.style.right = (18 + Math.random() * 30) + "px";
+              phone.appendChild(h); setTimeout(function(){ h.remove(); }, 1150);
+            }
+          }
+        }
+        /* ---------- VIEWER ---------- */
+        var vwHostId = null;
+        function paintFollow(btn, hostId){
+          if(!btn) return;
+          if(!hostId || (gv("currentUser") && gv("currentUser").id === hostId)){ btn.style.display = "none"; return; }
+          btn.style.display = "";
+          var on = !!((gv("followedSet") || {})[hostId]);
+          btn.textContent = on ? "Following" : "Follow";
+          btn.classList.toggle("on", on);
+        }
+        function renderViewer(){
+          var empty = $("tkl-vw-empty"), joinBtn = $("tkl-vw-join");
+          if(!empty) return;
+          if(inRoom()){
+            empty.classList.remove("show");
+            joinBtn.style.display = "none";
+            var z = gv("zegoState"), isHost = roomRole() === "Host";
+            var hi = z.hostInfo || {}, name, uname, hostId, prof = null;
+            if(isHost){
+              var cu = gv("currentUser"), cp = gv("currentProfile");
+              hostId = cu && cu.id; name = cp ? (cp.full_name || cp.username || "Tum") : "Tum"; uname = cp ? cp.username : ""; prof = cp;
+            } else {
+              hostId = hi.id; name = hi.name || "Welgara Live"; uname = hi.username || "";
+              var pm = gv("profileMap") || {}; prof = hostId ? pm[hostId] : null;
+            }
+            vwHostId = hostId || null;
+            setAv($("tkl-vw-av"), name, prof);
+            $("tkl-vw-hostname").textContent = uname ? "@" + uname : name;
+            $("tkl-vw-likes").textContent = fmtN(gv("tkLikes") || 0) + " likes";
+            paintFollow($("tkl-vw-follow"), hostId);
+            var cnt = $("tkl-vw-count"); cnt.style.display = ""; cnt.textContent = fmtN(viewerCount());
+            var tg = topGifters();
+            renderStack($("tkl-vw-stack"), tg);
+            $("tkl-vw-chip-top3").hidden = !tg.length;
+            var pop = readPopular();
+            $("tkl-vw-chip-pop").hidden = !pop;
+            if(pop) $("tkl-vw-pop-txt").textContent = pop;
+            /* gift banner — asal room banner (tk-banner) ka mirror */
+            var tb = $("tk-banner"), bn = $("tkl-vw-banner");
+            if(tb && tb.classList.contains("show")){
+              var who = tb.querySelector("b") ? tb.querySelector("b").textContent : "Viewer";
+              var em = tb.querySelector(".tb-emoji") ? tb.querySelector(".tb-emoji").textContent : "";
+              var xx = tb.querySelector(".tb-x") ? tb.querySelector(".tb-x").textContent : "×1";
+              $("tkl-vw-banner-av").textContent = initials(who);
+              $("tkl-vw-banner-name").textContent = who;
+              $("tkl-vw-banner-txt").textContent = (em ? em + " " : "") + "gift bheja";
+              $("tkl-vw-banner-x").textContent = xx;
+              bn.hidden = false;
+            } else bn.hidden = true;
+            mirrorComments("vw", $("tkl-vw-comments"), false);
+            /* COMBO — asal combo state se */
+            var cs = gv("comboState"), cb = $("tkl-vw-combo");
+            if(cs && cs.giftId && cs.targetKey === "room" && cs.count > 0){ cb.hidden = false; $("tkl-vw-combo-x").textContent = "x" + cs.count; }
+            else cb.hidden = true;
+            var lk = gv("tkLikes") || 0, ln = $("tkl-vw-liken");
+            if(lk > 0){ ln.textContent = fmtN(lk); ln.classList.remove("hidden"); }
+            return;
+          }
+          var sess = dirSession();
+          if(!sess){ vwHostId = null; empty.classList.add("show"); joinBtn.style.display = "none"; return; }
+          empty.classList.remove("show");
+          joinBtn.style.display = "";
+          vwHostId = sess.host_id || null;
+          var prof = profOf(sess), name = hostNameOf(sess, prof);
+          setAv($("tkl-vw-av"), name, prof);
+          $("tkl-vw-hostname").textContent = sess.host_username ? "@" + sess.host_username : name;
+          var ft = sess.host_id ? followersTxt(sess.host_id) : "";
+          $("tkl-vw-likes").textContent = (sess.title || "LIVE") + (ft ? " · " + ft : "");
+          paintFollow($("tkl-vw-follow"), sess.host_id);
+          $("tkl-vw-count").style.display = "none";
+          $("tkl-vw-combo").hidden = true;
+          fetchDirGifts(sess);
+          if(dirGiftCache.room === sess.room_id){
+            renderStack($("tkl-vw-stack"), dirGiftCache.top);
+            $("tkl-vw-chip-top3").hidden = !dirGiftCache.top.length;
+            var bn2 = $("tkl-vw-banner"), lt = dirGiftCache.latest;
+            if(lt){
+              $("tkl-vw-banner-av").textContent = initials(lt.name);
+              $("tkl-vw-banner-name").textContent = lt.name;
+              $("tkl-vw-banner-txt").textContent = (lt.emoji ? lt.emoji + " " : "") + lt.gift + " bheja";
+              $("tkl-vw-banner-x").textContent = "x" + lt.qty;
+              bn2.hidden = false;
+            } else bn2.hidden = true;
+          }
+          var ls = gv("liveSessions") || [], rank = 1;
+          ls.forEach(function(s){ if(s !== sess && (Number(s.gift_received_coins) || 0) > (Number(sess.gift_received_coins) || 0)) rank++; });
+          $("tkl-vw-chip-pop").hidden = false;
+          $("tkl-vw-pop-txt").textContent = "Popular No. " + rank;
+          cmtNote($("tkl-vw-comments"), "Comments is LIVE ke room mein aayenge — Join dabao, phir yahin se comment karo.");
+        }
+        /* ---------- HOST ---------- */
+        var hsWasLive = false, hsSnap = null, hsFolBase = null, hsFolLast = 0, hsFolAt = 0;
+        function renderHost(){
+          var empty = $("tkl-hs-empty"), ended = $("tkl-hs-ended");
+          if(!empty) return;
+          var hosting = inRoom() && roomRole() === "Host" && !!gv("isLiveNow");
+          if(hosting){
+            empty.classList.remove("show");
+            ended.classList.remove("show");
+            hsWasLive = true;
+            var cs = gv("currentLiveSession");
+            var started = gv("liveStartedAt") || (cs && cs.started_at ? new Date(cs.started_at).getTime() : Date.now());
+            $("tkl-hs-timer").textContent = mmss(Date.now() - started);
+            $("tkl-hs-count").textContent = fmtN(viewerCount());
+            renderStack($("tkl-hs-stack"), topGifters());
+            $("tkl-hs-likes").textContent = fmtFullN(gv("tkLikes") || 0);
+            $("tkl-hs-coins").textContent = fmtFullN(gv("roomGiftCoins") || 0) + " coins";
+            var cu = gv("currentUser");
+            if(cu && Date.now() - hsFolAt > 15000){
+              hsFolAt = Date.now();
+              try{ if(typeof hubFollowers === "function") hubFollowers(cu.id).then(function(n){ if(hsFolBase === null) hsFolBase = n; hsFolLast = n; }).catch(function(){}); }catch(e){}
+            }
+            var gained = Math.max(0, hsFolLast - (hsFolBase === null ? hsFolLast : hsFolBase));
+            $("tkl-hs-newfol").textContent = "+" + fmtN(gained);
+            mirrorComments("hs", $("tkl-hs-comments"), true);
+            var pin = $("tk-pinned"), lp = $("tkl-hs-pinned");
+            if(pin && !pin.classList.contains("hidden") && pin.textContent.trim()){ $("tkl-hs-pinned-txt").textContent = pin.textContent.replace("📌", "").trim(); lp.classList.remove("hidden"); }
+            else lp.classList.add("hidden");
+            var micB = $("tk-bb-mic"), micT = document.querySelector('[data-tkl-tool="mic"]');
+            if(micB && micT){ var off = micB.classList.contains("off"); micT.classList.toggle("off", off); micT.querySelector(".tkl-tool-lbl").textContent = off ? "Mic off" : "Mic"; }
+            hsSnap = { dur: $("tkl-hs-timer").textContent, likes: gv("tkLikes") || 0, coins: gv("roomGiftCoins") || 0, fol: gained };
+            return;
+          }
+          if(hsWasLive){
+            hsWasLive = false;
+            if(hsSnap) $("tkl-hs-ended-txt").textContent = "Timer " + hsSnap.dur + " · " + fmtFullN(hsSnap.likes) + " likes · " + fmtFullN(hsSnap.coins) + " coins · +" + fmtN(hsSnap.fol) + " naye followers";
+            ended.classList.add("show");
+            hsFolBase = null; hsFolLast = 0;
+          }
+          empty.classList.toggle("show", !ended.classList.contains("show"));
+        }
+        /* ---------- PK BATTLE ---------- */
+        function renderPk(){
+          var empty = $("tkl-pk-empty");
+          if(!empty) return;
+          var b = gv("battle");
+          if(b && b.active){
+            empty.classList.remove("show");
+            var aName = "Host", tan = $("tk-battle-a-name");
+            if(tan && tan.textContent.trim()) aName = tan.textContent.trim();
+            else { var cp = gv("currentProfile"); if(cp) aName = "@" + cp.username; }
+            var bName = b.opp || "Guest";
+            setAv($("tkl-pk-av"), aName.replace(/^@/, ""), gv("currentProfile"));
+            $("tkl-pk-a-name").textContent = aName;
+            $("tkl-pk-vs-txt").textContent = "vs " + bName;
+            $("tkl-pk-half-a").textContent = aName;
+            $("tkl-pk-half-b").textContent = bName;
+            var sa = Number(b.scoreA) || 0, sb = Number(b.scoreB) || 0, tot = sa + sb;
+            $("tkl-pk-score-a").textContent = fmtFullN(sa);
+            $("tkl-pk-score-b").textContent = fmtFullN(sb);
+            $("tkl-pk-fill-a").style.width = (tot > 0 ? Math.max(18, Math.round(sa / tot * 100)) : 50) + "%";
+            $("tkl-pk-timer").textContent = mmss((Number(b.endsAt) || 0) - Date.now());
+            $("tkl-pk-count").textContent = fmtN(viewerCount());
+            var sg = gv("tkSideGifters") || { A: {}, B: {} }, all = {};
+            ["A", "B"].forEach(function(sd){ Object.keys(sg[sd] || {}).forEach(function(k){ var g0 = sg[sd][k]; if(g0 && g0.coins > 0){ if(!all[g0.name]) all[g0.name] = { name: g0.name, coins: 0 }; all[g0.name].coins += g0.coins; } }); });
+            var tops = Object.keys(all).map(function(k){ return all[k]; }).sort(function(x, y){ return y.coins - x.coins; }).slice(0, 3);
+            var tg = $("tkl-pk-topg");
+            if(tops.length){ tg.style.display = ""; tg.textContent = "Top gifters: " + tops.map(function(t){ return t.name; }).join(", "); }
+            else tg.style.display = "none";
+            mirrorComments("pk", $("tkl-pk-comments"), false);
+            return;
+          }
+          empty.classList.add("show");
+        }
+        function renderAll(){
+          try{ renderViewer(); }catch(e){}
+          try{ renderHost(); }catch(e){}
+          try{ renderPk(); }catch(e){}
+        }
+        /* ---------- Tabs ---------- */
         var tabs = document.querySelectorAll("[data-tkl-filter]");
         tabs.forEach(function(t){ t.addEventListener("click", function(){
           tabs.forEach(function(x){ x.classList.remove("on"); }); t.classList.add("on");
           var f = t.getAttribute("data-tkl-filter");
           document.querySelectorAll("[data-tkl-card]").forEach(function(c){ c.hidden = !(f === "all" || c.getAttribute("data-tkl-card") === f); });
         }); });
-        document.querySelectorAll("[data-tkl-close]").forEach(function(x){ x.addEventListener("click", function(){ say("Live se bahar — Directory se dobara join kar sakte ho"); var v = $("view-live"); }); });
-        /* ===== Viewer ===== */
-        var combo = 5, vwLikes = 0;
-        var followBtn = $("tkl-vw-follow");
-        if(followBtn) followBtn.addEventListener("click", function(){ var on = followBtn.classList.toggle("on"); followBtn.textContent = on ? "Following" : "Follow"; say(on ? "Ayesha Music ko follow kar liya" : "Follow hata diya"); });
-        function sendLion(){
-          combo++;
-          $("tkl-vw-combo-x").textContent = "x" + combo;
-          $("tkl-vw-banner-x").textContent = "x" + combo;
-          $("tkl-vw-banner-txt").textContent = "Golden Lion sent";
-          var bn = $("tkl-vw-banner"); bn.style.transform = "scale(1.04)"; setTimeout(function(){ bn.style.transform = ""; }, 180);
-        }
-        var comboBtn = $("tkl-vw-combo"); if(comboBtn) comboBtn.addEventListener("click", sendLion);
-        var giftBtn = $("tkl-vw-gift"); if(giftBtn) giftBtn.addEventListener("click", sendLion);
-        var likeBtn = $("tkl-vw-like");
-        if(likeBtn) likeBtn.addEventListener("click", function(){
-          vwLikes++; likeBtn.classList.add("liked");
-          var n = $("tkl-vw-liken"); n.textContent = vwLikes; n.classList.remove("hidden");
-          var h = document.createElement("span"); h.className = "tkl-heartpop";
-          h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
-          h.style.right = (18 + Math.random() * 30) + "px";
-          $("tkl-viewer").appendChild(h); setTimeout(function(){ h.remove(); }, 1150);
-        });
-        var shareBtn = $("tkl-vw-share"); if(shareBtn) shareBtn.addEventListener("click", function(){ say("Share — LIVE ka link doston ko bhejo"); });
-        var vwForm = $("tkl-vw-form");
-        if(vwForm) vwForm.addEventListener("submit", function(e){ e.preventDefault(); var inp = $("tkl-vw-input"); var v = inp.value.trim(); if(!v) return; inp.value = ""; addCmt($("tkl-vw-comments"), "Tum", v); });
-        /* ===== Host ===== */
-        var hsSec = 765, hsRun = true;
-        setInterval(function(){ if(!hsRun) return; var el = $("tkl-hs-timer"); if(!el) return; hsSec++; el.textContent = String(Math.floor(hsSec / 60)).padStart(2, "0") + ":" + String(hsSec % 60).padStart(2, "0"); }, 1000);
-        var stage = $("tkl-hs-stage");
-        document.querySelectorAll("[data-tkl-tool]").forEach(function(btn){ btn.addEventListener("click", function(){
-          var k = btn.getAttribute("data-tkl-tool");
-          if(k === "flip"){ stage.classList.toggle("flip"); btn.classList.toggle("on"); say("Camera flip " + (stage.classList.contains("flip") ? "ON" : "OFF")); }
-          if(k === "beauty"){ stage.classList.toggle("beauty"); btn.classList.toggle("on"); say("Beauty " + (stage.classList.contains("beauty") ? "ON" : "OFF")); }
-          if(k === "effects"){ stage.classList.toggle("fx"); btn.classList.toggle("on"); say("Effects " + (stage.classList.contains("fx") ? "ON" : "OFF")); }
-          if(k === "mic"){ var off = btn.classList.toggle("off"); btn.classList.toggle("on", !off); btn.querySelector(".tkl-tool-lbl").textContent = off ? "Mic off" : "Mic"; say(off ? "Mic band — viewers ko awaz nahi jayegi" : "Mic on"); }
+        document.querySelectorAll("[data-tkl-close]").forEach(function(x){ x.addEventListener("click", function(){
+          if(inRoom()){ var tc = $("tk-close"); if(tc) tc.click(); }
+          else { var g = $("live-grid"); if(g) g.scrollIntoView({ behavior: "smooth", block: "start" }); }
         }); });
-        var hsBox = $("tkl-hs-comments");
-        if(hsBox) hsBox.addEventListener("click", function(e){
-          var b = e.target.closest("[data-act]"); if(!b) return;
-          var row = b.closest("[data-tkl-hcmt]"); if(!row) return;
-          var act = b.getAttribute("data-act");
-          var txt = row.querySelector(".ct") ? row.querySelector(".ct").textContent : "";
-          if(act === "pin"){ var p = $("tkl-hs-pinned"); $("tkl-hs-pinned-txt").textContent = "Sana: " + txt; p.classList.remove("hidden"); say("Comment pin ho gaya"); }
-          if(act === "del"){ row.remove(); say("Comment delete ho gaya"); }
-          if(act === "mute"){ var m = row.classList.toggle("muted"); say(m ? "Sana mute — us ke comments ab nahi dikhenge" : "Sana unmute ho gayi"); }
+        /* ---------- Viewer actions ---------- */
+        var followBtn = $("tkl-vw-follow");
+        if(followBtn) followBtn.addEventListener("click", function(){
+          if(!vwHostId){ say("Follow ke liye pehle koi live kholo"); return; }
+          var pm = gv("profileMap") || {};
+          if(!pm[vwHostId]){ say("Host ki profile abhi load nahi hui — ek lamha ruk kar dobara dabao"); return; }
+          try{ toggleFollow(vwHostId); }catch(e){}
+          setTimeout(renderAll, 700);
         });
-        var gBtn = $("tkl-hs-guest"); if(gBtn) gBtn.addEventListener("click", function(){ gBtn.classList.toggle("on"); say("Guest panel — LIVE room ke andar se guests join karte hain"); });
-        var btBtn = $("tkl-hs-battle"); if(btBtn) btBtn.addEventListener("click", function(){ var pk = $("tkl-pk-card"); if(pk){ pk.hidden = false; pk.scrollIntoView({ behavior: "smooth", block: "center" }); } say("PK Battle screen — neeche dekho"); });
-        var mdBtn = $("tkl-hs-mod"); if(mdBtn) mdBtn.addEventListener("click", function(){ mdBtn.classList.toggle("on"); say("Moderator tools — comment par pin, delete aur mute ke button hain"); });
+        var joinBtn = $("tkl-vw-join");
+        if(joinBtn) joinBtn.addEventListener("click", function(){ joinRoom(dirSession()); });
+        var goLiveV = $("tkl-vw-golive"); if(goLiveV) goLiveV.addEventListener("click", scrollToCreate);
+        var goLiveH = $("tkl-hs-golive"); if(goLiveH) goLiveH.addEventListener("click", scrollToCreate);
+        var rsBtn = $("tkl-hs-restart"); if(rsBtn) rsBtn.addEventListener("click", function(){ $("tkl-hs-ended").classList.remove("show"); scrollToCreate(); });
+        function needRoom(action){
+          if(inRoom()) return true;
+          var sess = dirSession();
+          if(sess){ joinRoom(sess); say("Pehle LIVE join karo — phir " + action + " yahin se hoga"); }
+          else say("Abhi koi live nahi hai");
+          return false;
+        }
+        var giftBtn = $("tkl-vw-gift");
+        if(giftBtn) giftBtn.addEventListener("click", function(){ if(needRoom("gift bhejna")){ try{ openGiftSheet({ room: true }); }catch(e){} } });
+        var comboBtn = $("tkl-vw-combo");
+        if(comboBtn) comboBtn.addEventListener("click", function(){
+          var rb = $("tk-combo-btn");
+          if(rb && rb.style.display !== "none"){ rb.click(); return; }
+          try{
+            var cs = gv("comboState"); if(!cs || !cs.giftId) return;
+            var g = null; (gv("GIFTS") || []).forEach(function(x){ if(x.id === cs.giftId) g = x; });
+            if(!g) return;
+            if(!gv("currentUser")){ say("Gift bhejne ke liye pehle log in karo"); return; }
+            window.selectedGift = g; window.giftQty = 1; window.giftTarget = { room: true };
+            var sb = $("gift-send"); if(sb) sb.click();
+          }catch(e){}
+        });
+        var likeBtn = $("tkl-vw-like");
+        if(likeBtn) likeBtn.addEventListener("click", function(){ if(needRoom("like karna")) likeRoom(likeBtn); });
+        var vwPhone = $("tkl-viewer");
+        if(vwPhone) vwPhone.addEventListener("dblclick", function(e){ if(e.target.closest("button, input, form, a")) return; if(inRoom()) likeRoom(likeBtn); });
+        var shareBtn = $("tkl-vw-share");
+        if(shareBtn) shareBtn.addEventListener("click", function(){
+          var z = gv("zegoState"), sess = dirSession();
+          shareRoom((z && z.roomID) || (sess && sess.room_id) || "");
+        });
+        var vwForm = $("tkl-vw-form");
+        if(vwForm) vwForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          var inp = $("tkl-vw-input"), v = inp.value.trim(); if(!v) return;
+          if(!inRoom()){ needRoom("comment karna"); return; }
+          inp.value = "";
+          sendRoomComment(v);
+        });
+        /* ---------- Host actions — asal ZEGO controls ---------- */
+        function clickReal(sel){ var el = document.querySelector(sel); if(el){ el.click(); return true; } return false; }
+        document.querySelectorAll("[data-tkl-tool]").forEach(function(btn){ btn.addEventListener("click", function(){
+          if(!(inRoom() && roomRole() === "Host")){ say("Ye tool tumhare asal LIVE room par kaam karta hai — pehle Go Live karo"); return; }
+          var k = btn.getAttribute("data-tkl-tool");
+          if(k === "flip"){ if(!clickReal('[data-stool="flip"]')) say("Flip ZEGO room ke Audio/Video settings se hota hai"); }
+          if(k === "beauty"){ if(!clickReal('[data-stool="beauty"]')) say("Beauty asal room ke Host Panel se khulta hai"); }
+          if(k === "effects"){ if(!clickReal('[data-stool="effects"]')) say("Effects asal room ke Fun Kit se khulte hain"); }
+          if(k === "mic"){ var mb = $("tk-bb-mic"); if(mb) mb.click(); }
+        }); });
+        var gBtn = $("tkl-hs-guest"); if(gBtn) gBtn.addEventListener("click", function(){ if(inRoom()){ var pb = $("tk-people-btn"); if(pb) pb.click(); } else say("Guests asal LIVE room ke andar se join karte hain"); });
+        var btBtn = $("tkl-hs-battle"); if(btBtn) btBtn.addEventListener("click", function(){ var bs = $("battle-status"); if(bs) bs.scrollIntoView({ behavior: "smooth", block: "center" }); say("Match asal LIVE Studio ke Match card se shuru hota hai"); });
+        var mdBtn = $("tkl-hs-mod"); if(mdBtn) mdBtn.addEventListener("click", function(){ try{ if(typeof showOv === "function") showOv("liveset-overlay"); }catch(e){} });
         var endBtn = $("tkl-hs-end"), endArmed = false, endTimer = null;
         if(endBtn) endBtn.addEventListener("click", function(){
+          if(!(inRoom() && roomRole() === "Host")){ say("Tum abhi LIVE nahi ho"); return; }
           if(!endArmed){ endArmed = true; endBtn.classList.add("confirm"); endBtn.textContent = "Pakka? Band karo"; endTimer = setTimeout(function(){ endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band"; }, 3000); return; }
-          clearTimeout(endTimer); endArmed = false; hsRun = false; $("tkl-hs-ended").classList.add("show"); say("LIVE band ho gaya");
+          clearTimeout(endTimer); endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band";
+          var cz = $("btn-zego-close"); if(cz) cz.click();
         });
-        var rsBtn = $("tkl-hs-restart"); if(rsBtn) rsBtn.addEventListener("click", function(){ $("tkl-hs-ended").classList.remove("show"); hsSec = 0; hsRun = true; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band"; say("LIVE dobara shuru"); });
-        /* ===== PK Battle ===== */
-        var pkSec = 225, pkA = 2340, pkB = 1980;
-        function pkRender(){ $("tkl-pk-score-a").textContent = fmt(pkA); $("tkl-pk-score-b").textContent = fmt(pkB); var tot = pkA + pkB; $("tkl-pk-fill-a").style.width = Math.max(18, Math.round(pkA / tot * 100)) + "%"; }
-        setInterval(function(){ var el = $("tkl-pk-timer"); if(!el || pkSec <= 0) return; pkSec--; el.textContent = String(Math.floor(pkSec / 60)).padStart(2, "0") + ":" + String(pkSec % 60).padStart(2, "0"); if(pkSec === 0) say("Battle khatam — Ayesha jeet gayi " + fmt(pkA) + " vs " + fmt(pkB)); }, 1000);
-        var pkGift = $("tkl-pk-gift"); if(pkGift) pkGift.addEventListener("click", function(){ pkA += 60; pkRender(); say("Gift gaya — Ayesha +60 points"); });
-        var pkLike = $("tkl-pk-like"); if(pkLike) pkLike.addEventListener("click", function(){ pkLike.classList.add("liked"); pkA += 10; pkRender(); });
+        /* ---------- PK actions ---------- */
+        var pkGift = $("tkl-pk-gift");
+        if(pkGift) pkGift.addEventListener("click", function(){ if(needRoom("gift bhejna")){ try{ openGiftSheet({ room: true }); }catch(e){} } });
+        var pkLike = $("tkl-pk-like");
+        if(pkLike) pkLike.addEventListener("click", function(){ if(inRoom()) likeRoom(pkLike); else say("Like ke liye pehle LIVE join karo"); });
         var pkForm = $("tkl-pk-form");
-        if(pkForm) pkForm.addEventListener("submit", function(e){ e.preventDefault(); var inp = $("tkl-pk-input"); var v = inp.value.trim(); if(!v) return; inp.value = ""; addCmt($("tkl-pk-comments"), "Tum", v); });
+        if(pkForm) pkForm.addEventListener("submit", function(e){
+          e.preventDefault();
+          var inp = $("tkl-pk-input"), v = inp.value.trim(); if(!v) return;
+          if(!inRoom()){ say("Comment ke liye pehle LIVE join karo"); return; }
+          inp.value = "";
+          sendRoomComment(v);
+        });
+        setInterval(renderAll, 1000);
+        setTimeout(renderAll, 400);
       })();
       </script>
+
 
       <!-- CREATE LIVE — Welgara style saaf screen: preview + title + mode + bara GO LIVE (asal ZEGO flow) -->
       <div class="create-live" id="create-live">
