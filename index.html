@@ -9831,10 +9831,34 @@ function paintShareSheet(){
   var nat = $("shc-native"); if(nat) nat.classList.toggle("hidden", !navigator.share);
   if(typeof paintRefDetails === "function") paintRefDetails();
 }
+var shcWired = false;
 async function openShareSheet(){
   if(!currentUser){ openAuth("signup"); toast("Share karne ke liye pehle account banao — tumhara apna unique code tabhi bane ga"); return; }
   if(!myRefCode() && typeof ensureMyCreatorCode === "function") await ensureMyCreatorCode();
   paintShareSheet();
+  if(!shcWired){ shcWired = true;
+    var shcClose = $("shc-close"); if(shcClose) shcClose.addEventListener("click", closeShareSheet);
+    var shcOv = $("sharecode-overlay"); if(shcOv) shcOv.addEventListener("click", function(e){ if(e.target === this) closeShareSheet(); });
+    var shcCopyCode = $("shc-copy-code");
+    if(shcCopyCode) shcCopyCode.addEventListener("click", function(){
+      var code = myRefCode();
+      if(!code){ toast("Tumhara code banaya ja raha hai — ek pal ruko, phir copy karo"); if(typeof ensureMyCreatorCode === "function") ensureMyCreatorCode().then(paintShareSheet); return; }
+      if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ toast("Referral code copy ho gaya: " + code); }, function(){ toast("Tumhara code: " + code); });
+      else toast("Tumhara code: " + code);
+    });
+    var shcCopyMsg = $("shc-copy-msg");
+    if(shcCopyMsg) shcCopyMsg.addEventListener("click", function(){
+      var t = refInviteText();
+      if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast("Share message copy ho gaya — doston ko bhej do"); }, function(){ toast(t); });
+      else toast(t);
+    });
+    var shcWa = $("shc-wa");
+    if(shcWa) shcWa.addEventListener("click", function(){ window.open("https://wa.me/?text=" + encodeURIComponent(refInviteText()), "_blank", "noopener"); });
+    var shcNat = $("shc-native");
+    if(shcNat) shcNat.addEventListener("click", function(){
+      if(navigator.share) navigator.share({title: "Welgara — Watch. Create. Earn.", text: refInviteText()}).catch(function(){});
+    });
+  }
   var ovEl = $("sharecode-overlay"); if(ovEl) ovEl.classList.remove("hidden");
 }
 function closeShareSheet(){ var ovEl = $("sharecode-overlay"); if(ovEl) ovEl.classList.add("hidden"); }
@@ -9867,28 +9891,6 @@ try{
     if(!code || code === "—"){ toast("Pehle code banao"); return; }
     if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ toast("Refill code copy ho gaya: " + code); }, function(){ toast("Refill code: " + code); });
     else toast("Refill code: " + code);
-  });
-  /* Share sheet ke buttons */
-  var shcClose = $("shc-close"); if(shcClose) shcClose.addEventListener("click", closeShareSheet);
-  var shcOv = $("sharecode-overlay"); if(shcOv) shcOv.addEventListener("click", function(e){ if(e.target === this) closeShareSheet(); });
-  var shcCopyCode = $("shc-copy-code");
-  if(shcCopyCode) shcCopyCode.addEventListener("click", function(){
-    var code = myRefCode();
-    if(!code){ toast("Tumhara code banaya ja raha hai — ek pal ruko, phir copy karo"); if(typeof ensureMyCreatorCode === "function") ensureMyCreatorCode().then(paintShareSheet); return; }
-    if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ toast("Referral code copy ho gaya: " + code); }, function(){ toast("Tumhara code: " + code); });
-    else toast("Tumhara code: " + code);
-  });
-  var shcCopyMsg = $("shc-copy-msg");
-  if(shcCopyMsg) shcCopyMsg.addEventListener("click", function(){
-    var t = refInviteText();
-    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast("Share message copy ho gaya — doston ko bhej do"); }, function(){ toast(t); });
-    else toast(t);
-  });
-  var shcWa = $("shc-wa");
-  if(shcWa) shcWa.addEventListener("click", function(){ window.open("https://wa.me/?text=" + encodeURIComponent(refInviteText()), "_blank", "noopener"); });
-  var shcNat = $("shc-native");
-  if(shcNat) shcNat.addEventListener("click", function(){
-    if(navigator.share) navigator.share({title: "Welgara — Watch. Create. Earn.", text: refInviteText()}).catch(function(){});
   });
   /* Signup — Skip button: code khaali karke wahi form submit kar do. Signup code ke
      baghair bhi poora hota hai — koi rok nahi. Code likha ho to Create account dabane
