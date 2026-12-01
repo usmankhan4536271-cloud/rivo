@@ -3855,7 +3855,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
     <!-- WITHDRAWAL VIEW -->
     <section id="view-withdrawal" class="view hidden">
-      <div class="view-head"><h2>Creator <span>Withdrawal</span></h2><p>Gifts se mili kamai yahan se JazzCash ya Easypaisa par nikalo — bilkul Welgara jaisa manual system. Rate: gifts ke <b style="color:var(--gold2)">1 coin = Rs 1.40</b> tumhe milta hai (70%); Welgara ka hissa 30% hai (1 coin = Rs 0.60). Recharge price 1 coin = Rs 2 hai. <b style="color:var(--text)">Minimum withdrawal Rs 500</b> hai.</p></div>
+      <div class="view-head"><h2>Creator <span>Withdrawal</span></h2><p>Gifts se mili kamai yahan se JazzCash, Easypaisa ya SadaPay par nikalo — bilkul Welgara jaisa manual system. Rate: gifts ke <b style="color:var(--gold2)">1 coin = Rs 1.40</b> tumhe milta hai (70%); Welgara ka hissa 30% hai (1 coin = Rs 0.60). Recharge price 1 coin = Rs 2 hai. <b style="color:var(--text)">Minimum withdrawal Rs 500</b> hai.</p></div>
       <div id="withdrawal-guest" class="card hidden" style="text-align:center;padding:36px 22px">
         <div style="font-size:44px;line-height:1">💸</div>
         <h3 style="font-size:22px;margin-top:10px">Withdrawal ke liye log in karo</h3>
@@ -3874,7 +3874,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="card"><h3>Withdrawal kaise hota hai</h3>
             <div class="toggle-row"><p><b>1.</b> Gift = kamai<small>Jab koi tumhari video ya LIVE par gift bhejta hai, gift ke coins tumhare <b style="color:var(--text)">earnings</b> mein jama ho jate hain — ye spend wale coins se alag hain.</small></p></div>
             <div class="toggle-row"><p><b>2.</b> Rate 70 / 30<small>Har gift coin par tumhe <b style="color:var(--gold2)">Rs 1.40</b> (70%), Welgara ko Rs 0.60 (30%).</small></p></div>
-            <div class="toggle-row"><p><b>3.</b> Request bhejo<small>Coins likho (kam az kam <b style="color:var(--text)">Rs 500</b> ke barabar), JazzCash / Easypaisa chuno aur apna payment number likho.</small></p></div>
+            <div class="toggle-row"><p><b>3.</b> Request bhejo<small>Coins likho (kam az kam <b style="color:var(--text)">Rs 500</b> ke barabar), JazzCash / Easypaisa / SadaPay chuno aur apna payment number likho.</small></p></div>
             <div class="toggle-row"><p><b>4.</b> Paise mil jayenge<small>Admin pehle tumhare number par paise bhejega, phir Approve karega — Approve hote hi coins tumhari kamai mein se kat jayenge.</small></p></div>
           </div>
         </div>
@@ -3886,6 +3886,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div class="pay-grid" id="wd-pays">
               <button type="button" class="pay-opt" data-wpay="JazzCash"><strong>JazzCash</strong><span>Apna JazzCash number neeche likho</span></button>
               <button type="button" class="pay-opt" data-wpay="Easypaisa"><strong>Easypaisa</strong><span>Apna Easypaisa number neeche likho</span></button>
+              <button type="button" class="pay-opt" data-wpay="SadaPay"><strong>SadaPay</strong><span>Apna SadaPay number neeche likho</span></button>
             </div>
             <label class="f">Apna payment number<input id="wd-number" type="tel" inputmode="tel" maxlength="20" placeholder="03XX-XXXXXXX — paise isi number par aayenge" autocomplete="off"></label>
             <button class="btn btn-gold" type="submit" id="wd-submit" style="margin-top:16px;width:100%">Withdrawal request bhejo</button>
@@ -3897,7 +3898,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </div>
         <div class="card hidden" id="admin-withdrawal-card" style="margin-top:16px">
           <h3>Admin — Withdrawal Requests</h3>
-          <p style="color:var(--muted);font-size:13.5px;margin:6px 0 6px;line-height:1.6">Sirf admin (Usman) ko dikhta hai. <b style="color:var(--gold2)">⚠ Pehle creator ke diye hue JazzCash / Easypaisa number par paise bhejo, phir hi Approve dabao.</b> Approve dabate hi creator ki kamai (earnings_coins) mein se coins ek hi dafa kat jayenge — dobara approve nahi hoga. Paise na bhejne hon to <b style="color:var(--text)">Reject</b> dabao — coins nahi kat-enge.</p>
+          <p style="color:var(--muted);font-size:13.5px;margin:6px 0 6px;line-height:1.6">Sirf admin (Usman) ko dikhta hai. <b style="color:var(--gold2)">⚠ Pehle creator ke diye hue JazzCash / Easypaisa / SadaPay number par paise bhejo, phir hi Approve dabao.</b> Approve dabate hi creator ki kamai (earnings_coins) mein se coins ek hi dafa kat jayenge — dobara approve nahi hoga. Paise na bhejne hon to <b style="color:var(--text)">Reject</b> dabao — coins nahi kat-enge.</p>
           <div id="admin-wd-list"><p style="color:var(--muted)">Loading…</p></div>
         </div>
         <div class="card hidden" id="admin-superfan-card" style="margin-top:16px">
@@ -10024,10 +10025,10 @@ $("withdrawal-form").addEventListener("submit", async function(e){
   var rs = wdAmountRs(coins);
   if(rs < MIN_WITHDRAW_RS){ fail("Minimum withdrawal Rs " + fmtFull(MIN_WITHDRAW_RS) + " hai — " + fmtFull(coins) + " coins sirf Rs " + fmtRs(rs) + " bante hain. Kam az kam " + fmtFull(MIN_WITHDRAW_COINS) + " coins likho."); return; }
   if(coins > earningsBalance){ fail("Tumhari kamai sirf " + fmtFull(earningsBalance) + " coins (Rs " + fmtRs(earningsBalance * EARN_RS_PER_COIN) + ") hai — is se zyada nahi nikal sakte."); return; }
-  if(!wdPayMethod){ fail("Payment method chuno — JazzCash ya Easypaisa."); return; }
+  if(!wdPayMethod){ fail("Payment method chuno — JazzCash, Easypaisa ya SadaPay."); return; }
   var num = $("wd-number").value.trim();
   var digits = num.replace(/\D/g, "");
-  if(digits.length < 10 || digits.length > 15){ fail("Apna sahi JazzCash / Easypaisa number likho — paise isi number par aayenge."); return; }
+  if(digits.length < 10 || digits.length > 15){ fail("Apna sahi JazzCash / Easypaisa / SadaPay number likho — paise isi number par aayenge."); return; }
   var btn = $("wd-submit"); btn.disabled = true; btn.textContent = "Request bheji ja rahi hai…";
   m.textContent = ""; m.classList.remove("err");
   try{
