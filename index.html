@@ -21859,5 +21859,10 @@ body:not(.host-gift-test) .tk-overlay.is-host #tk-combo-btn{display:none!importa
 })();
 </script>
 
+<script>
+/* PWA: service worker registration (sw.js) — Chrome install ke liye zaroori */
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+</script>
+
 </body>
 </html>
