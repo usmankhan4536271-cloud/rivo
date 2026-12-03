@@ -522,7 +522,7 @@ button.gift-pick.sel{border-color:var(--gold);background:#241d08;box-shadow:0 0 
 /* Combo milestone badge — x10 / x50 / x100 par bada badge, Welgara ke 100 Lions combo jaisa */
 .tk-combo{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);z-index:6;text-align:center;pointer-events:none;opacity:0}
 .tk-combo.show{animation:comboBadge 1.7s ease forwards}
-.tk-combo .cb-x{display:block;font-family:Sora,sans-serif;font-weight:800;font-style:italic;font-size:clamp(42px,11vw,74px);color:#fff;text-shadow:0 0 28px rgba(254,44,85,.95),0 4px 18px rgba(0,0,0,.85);line-height:1.05}
+.tk-combo .cb-x{display:block;font-family:Sora,sans-serif;font-weight:800;font-style:italic;font-size:clamp(42px,11vw,74px);color:#fff;text-shadow:0 0 28px rgba(245,197,24,.95),0 4px 18px rgba(0,0,0,.85);line-height:1.05}
 .tk-combo .cb-t{display:block;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(15px,4.4vw,23px);letter-spacing:.3em;color:var(--gold2);text-shadow:0 2px 12px rgba(0,0,0,.95);margin-top:2px}
 @keyframes comboBadge{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}32%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1.05)}}
 /* Most sent — is live mein sab se zyada gift bhejne wala */
@@ -706,7 +706,7 @@ button.gift-pick.sel{border-color:var(--gold);background:#241d08;box-shadow:0 0 
 .gift-qty button{width:36px;height:36px;border-radius:50%;border:0;background:#24231a;color:var(--gold2);font-size:18px;font-weight:800}
 .gift-qty span{min-width:30px;text-align:center;font-weight:800;font-family:Sora,sans-serif}
 #gift-send{position:relative;overflow:hidden}
-#gift-send.combo-on{background:linear-gradient(135deg,#ff5f6d,#fe2c55);color:#fff}
+#gift-send.combo-on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00}
 #gift-send .combo-bar{position:absolute;left:0;bottom:0;height:4px;background:rgba(255,255,255,.9);animation:comboDrain 5s linear forwards}
 @keyframes comboDrain{from{width:100%}to{width:0%}}
 @media(max-width:820px){.tk-leftcol{bottom:140px}.tk-comments{max-height:132px}.tk-bottom{bottom:80px}.fx-emoji{font-size:88px}.fx-name{font-size:20px}.tk-hearts{bottom:150px;height:180px}}
@@ -2333,7 +2333,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-tool{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.8);cursor:pointer;font-family:inherit}
       .tkl-tool .tic{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;backdrop-filter:blur(5px)}
       .tkl-tool.on .tic{background:rgba(36,29,8,.85);border-color:var(--gold)}
-      .tkl-tool.off .tic{color:#ff8fab;border-color:rgba(255,77,94,.55)}
+      .tkl-tool.off .tic{color:var(--red);border-color:rgba(255,77,94,.55)}
       .tkl-cmt .acts{display:inline-flex;gap:4px;margin-left:7px;vertical-align:-4px}
       .tkl-cmt .acts button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(245,197,24,.45);background:rgba(20,16,2,.8);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0}
       .tkl-cmt .acts svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -2399,11 +2399,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <div class="tkl-ui">
                 <div class="tkl-top">
                   <div class="tkl-hostpill"><span class="tkl-av" id="tkl-vw-av">?</span><span class="tkl-hmeta"><b id="tkl-vw-hostname">—</b><small id="tkl-vw-likes">—</small></span><button class="tkl-follow" id="tkl-vw-follow" type="button">Follow</button></div>
-                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-vw-stack"></span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><button class="tkl-x" type="button" aria-label="Live band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-vw-stack"></span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><button class="tkl-count" id="tkl-vw-addnow" type="button" title="Add now — LIVE goal lagao" style="display:none">◎ Add now</button><button class="tkl-x" type="button" aria-label="Live band karo" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
                 </div>
                 <div class="tkl-chips">
                   <span class="tkl-chip" id="tkl-vw-chip-top3" hidden><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Top 3 gifters</span>
                   <span class="tkl-chip" id="tkl-vw-chip-pop" hidden><svg class="fl" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="tkl-vw-pop-txt">Popular</span></span>
+                  <button class="tkl-chip tkl-goalchip" id="tkl-vw-goalchip" type="button" title="LIVE goal — dabao aur goal lagao" hidden>◎ LIVE goal: <b id="tkl-vw-goal-txt">off</b></button>
                 </div>
                 <div class="tkl-spacer"></div>
                 <div class="tkl-banner" id="tkl-vw-banner" hidden><span class="tkl-av sm" id="tkl-vw-banner-av">?</span><span class="bm"><b id="tkl-vw-banner-name">—</b><span id="tkl-vw-banner-txt">gift bheja</span></span><span class="bg-ic" id="tkl-vw-banner-x">x1</span></div>
@@ -2434,14 +2435,19 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                   <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="tkl-hs-likes">0</span></span>
                   <span class="tkl-stat"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span id="tkl-hs-coins">0 coins</span></span>
                   <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 11.3-7"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg><span id="tkl-hs-newfol">+0</span></span>
+                  <button class="tkl-stat tkl-gallerychip" id="tkl-hs-gallery" type="button" title="Gift Gallery kholo">🖼 Gallery <span id="tkl-hs-gallery-txt">—/—</span></button>
                 </div>
                 <div class="tkl-spacer"></div>
                 <div class="tkl-pinned hidden" id="tkl-hs-pinned"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 3h6l-1 7 3 3H7l3-7-1-7z"/></svg><span id="tkl-hs-pinned-txt"></span></div>
+                <div class="tkl-invite" id="tkl-hs-invite" hidden><span>🔗 Invite another host and Go LIVE Together!</span><button type="button" id="tkl-hs-invite-btn">Invite</button></div>
+                <div class="tkl-sysmsg" id="tkl-hs-sysmsg" hidden></div>
+                <div class="tkl-guestprompt" id="tkl-hs-guestprompt" hidden></div>
                 <div class="tkl-comments" id="tkl-hs-comments" style="max-width:92%"></div>
                 <div class="tkl-hostbar">
                   <button class="tkl-hbtn" id="tkl-hs-guest" type="button" aria-label="Guests"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
                   <button class="tkl-hbtn" id="tkl-hs-battle" type="button" aria-label="PK Battle"><svg viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/></svg></button>
                   <button class="tkl-hbtn" id="tkl-hs-mod" type="button" aria-label="Moderator tools"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></button>
+                  <button class="tkl-hbtn" id="tkl-hs-more" type="button" aria-label="Host settings">⋯</button>
                   <button class="tkl-end" id="tkl-hs-end" type="button">LIVE band</button>
                 </div>
               </div>
@@ -2605,7 +2611,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           if(dirGiftCache.room === sess.room_id && Date.now() - dirGiftCache.at < 20000) return;
           dirGiftBusy = true;
           try{
-            var r = await db.from("rivo_gifts").select("sender_id,gift_name,gift_emoji,quantity,coins,created_at").eq("recipient_id", sess.host_id).gte("created_at", sess.started_at || "1970-01-01T00:00:00Z").order("created_at", { ascending: false }).limit(120);
+            var r = await db.from("rivo_gifts").select("sender_id,gift_name,gift_emoji,quantity,coins,created_at").eq("receiver_id", sess.host_id).gte("created_at", sess.started_at || "1970-01-01T00:00:00Z").order("created_at", { ascending: false }).limit(120);
             if(r.error || !r.data) return;
             var rows = r.data, pm = gv("profileMap") || {}, missing = [];
             rows.forEach(function(x){ if(x.sender_id && !pm[x.sender_id] && missing.indexOf(x.sender_id) < 0) missing.push(x.sender_id); });
@@ -2908,10 +2914,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           var k = btn.getAttribute("data-tkl-tool");
           if(k === "flip"){ if(!clickReal('[data-stool="flip"]')) say("Flip ZEGO room ke Audio/Video settings se hota hai"); }
           if(k === "beauty"){ if(!clickReal('[data-stool="beauty"]')) say("Beauty asal room ke Host Panel se khulta hai"); }
-          if(k === "effects"){ if(!clickReal('[data-stool="effects"]')) say("Effects asal room ke Fun Kit se khulte hain"); }
+          if(k === "effects"){ if(window.tkl2) window.tkl2.openFx(); else if(!clickReal('[data-stool="effects"]')) say("Effects asal room ke Fun Kit se khulte hain"); }
           if(k === "mic"){ var mb = $("tk-bb-mic"); if(mb) mb.click(); }
         }); });
-        var gBtn = $("tkl-hs-guest"); if(gBtn) gBtn.addEventListener("click", function(){ if(inRoom()){ var pb = $("tk-people-btn"); if(pb) pb.click(); } else say("Guests asal LIVE room ke andar se join karte hain"); });
+        var gBtn = $("tkl-hs-guest"); if(gBtn) gBtn.addEventListener("click", function(){ if(inRoom()){ if(window.tkl2) window.tkl2.openCohost(); else { var pb = $("tk-people-btn"); if(pb) pb.click(); } } else say("Guests asal LIVE room ke andar se join karte hain"); });
         var btBtn = $("tkl-hs-battle"); if(btBtn) btBtn.addEventListener("click", function(){ var bs = $("battle-status"); if(bs) bs.scrollIntoView({ behavior: "smooth", block: "center" }); say("Match asal LIVE Studio ke Match card se shuru hota hai"); });
         var mdBtn = $("tkl-hs-mod"); if(mdBtn) mdBtn.addEventListener("click", function(){ try{ if(typeof showOv === "function") showOv("liveset-overlay"); }catch(e){} });
         var endBtn = $("tkl-hs-end"), endArmed = false, endTimer = null;
@@ -2940,6 +2946,976 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </script>
 
 
+<!-- TKL v123 — TikTok LIVE sheets + setup (Welgara black-gold, TikTok pink nahi) -->
+      <style>
+      /* --- LIVE setup (screenshot 3): rewards banner + tools grid + title/goal row --- */
+      .tkl-rewards{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#241c05,#171204);border:1px solid rgba(245,197,24,.5);border-radius:14px;padding:11px 13px;margin-top:12px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--text)}
+      .tkl-rewards .rw-ic{font-size:20px;flex-shrink:0}
+      .tkl-rewards b{color:var(--gold2);font-size:13.5px;display:block;line-height:1.3}
+      .tkl-rewards span{color:#e8dfc2;font-size:12.5px;line-height:1.35;display:block}
+      .tkl-rewards .rw-x{margin-left:auto;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:6px;flex-shrink:0}
+      .tkl-setup-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px;margin-top:14px}
+      .tkl-setup-tool{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;padding:4px 1px;min-width:0}
+      .tkl-setup-tool .tic{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:21px}
+      .tkl-setup-tool .tic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tkl-setup-tool.on .tic{background:rgba(245,197,24,.18);border-color:var(--gold)}
+      .tkl-setup-tool:active .tic{transform:scale(.93)}
+      .tkl-setup-tool small{font-size:11px;white-space:nowrap}
+      .tkl-setup-title{display:flex;align-items:center;gap:10px;margin-top:14px;background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:8px 12px}
+      .tkl-setup-title .tkl-av{width:34px;height:34px;font-size:12.5px}
+      .tkl-setup-title input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:14px;min-width:0;font-family:inherit}
+      .tkl-setup-title input::placeholder{color:rgba(255,255,255,.55)}
+      .tkl-setup-goal{flex-shrink:0;background:rgba(245,197,24,.14);border:1px solid rgba(245,197,24,.5);color:var(--gold2);border-radius:99px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+      /* --- Viewer/Host screen additions (screenshot 4) --- */
+      .tkl-goalchip{cursor:pointer}
+      .tkl-goalchip b{color:var(--gold2)}
+      .tkl-invite{display:flex;align-items:center;gap:8px;background:rgba(10,8,2,.82);border:1px solid rgba(245,197,24,.45);border-radius:12px;padding:8px 10px;margin-top:10px;backdrop-filter:blur(5px)}
+      .tkl-invite span{flex:1;min-width:0;color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
+      .tkl-invite button{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:7px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+      .tkl-sysmsg{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--gold2);font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.75)}
+      .tkl-sysmsg small{display:block;color:#e8dfc2;font-weight:600}
+      .tkl-guestprompt{display:flex;align-items:center;gap:8px;background:rgba(10,8,2,.82);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px;margin-top:8px;backdrop-filter:blur(5px)}
+      .tkl-guestprompt .bm{flex:1;min-width:0;color:#fff;font-size:12.5px;line-height:1.35}
+      .tkl-guestprompt .bm b{color:var(--gold2)}
+      .tkl-guestprompt button{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:7px 13px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+      .tkl-gallerychip{background:rgba(0,0,0,.55);border:1px solid rgba(245,197,24,.45);color:var(--gold2);font-weight:800;font-size:12px;border-radius:99px;padding:7px 11px;cursor:pointer;font-family:inherit;white-space:nowrap}
+      /* --- Bottom sheets (screenshots 5-11) — dark Welgara sheets, gold buttons --- */
+      .tkl-sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998;backdrop-filter:blur(2px)}
+      .tkl-sheet-backdrop[hidden]{display:none}
+      .tkl-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:82dvh;overflow-y:auto;background:#141310;border:1px solid rgba(245,197,24,.35);border-bottom:0;border-radius:22px 22px 0 0;z-index:9999;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.6);animation:tklSheetIn .25s ease}
+      .tkl-sheet[hidden]{display:none}
+      @keyframes tklSheetIn{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+      .tkl-sheet .sh-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+      .tkl-sheet .sh-head h3{margin:0;font-family:Sora,sans-serif;font-size:18px;color:#fff;flex:1;min-width:0}
+      .tkl-sheet .sh-head p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:4px 0 0}
+      .tkl-sheet .sh-x{background:rgba(255,255,255,.08);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex-shrink:0}
+      .tkl-sheet .sh-x2{background:none;border:0;color:var(--muted);width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;flex-shrink:0}
+      .tkl-sheet .sh-sec{color:#ddd6c2;font-size:13.5px;font-weight:800;margin:16px 0 6px}
+      .tkl-sheet .sh-sec span{color:var(--muted);font-weight:700}
+      .tkl-sheet .sh-empty{color:var(--muted);font-size:13px;padding:6px 0;line-height:1.6}
+      .tkl-quick{display:flex;align-items:center;gap:10px;background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:12px;margin-top:12px}
+      .tkl-quick b{flex:1;font-size:14.5px;color:#fff}
+      .tkl-quick .q{color:var(--muted);font-size:11px}
+      .tkl-bigbtn{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:11px 26px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(245,197,24,.3)}
+      .tkl-bigbtn:active{transform:scale(.96)}
+      .tkl-bigbtn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+      .tkl-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+      .tkl-row:last-child{border-bottom:0}
+      .tkl-row .avatar{width:44px;height:44px;font-size:16px;flex-shrink:0}
+      .tkl-row .meta{flex:1;min-width:0}
+      .tkl-row .meta b{display:block;color:#fff;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .tkl-row .meta small{color:var(--muted);font-size:12px;display:block;line-height:1.4}
+      .tkl-row .meta small .on-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px}
+      .tkl-row .meta small .live-tag{color:var(--gold2);font-weight:800}
+      .tkl-mini-btn{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+      .tkl-mini-btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+      .tkl-mini-btn:disabled{opacity:.55;cursor:default}
+      .tkl-benefit{background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-top:16px}
+      .tkl-benefit b{color:#fff;font-size:13.5px}
+      .tkl-benefit p{color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 0}
+      .tkl-hostbar{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.08);margin-top:14px;padding-top:12px}
+      .tkl-hostbar .avatar{width:42px;height:42px;font-size:15px;flex-shrink:0}
+      .tkl-hostbar .meta{flex:1;min-width:0}
+      .tkl-hostbar .meta b{display:block;color:#fff;font-size:14px}
+      .tkl-hostbar .meta small{color:var(--muted);font-size:12px}
+      .tkl-hostbar .hb{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+      .tkl-hostbar .hb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      /* Host settings sheet rows (screenshot 7) */
+      .tkl-hs2-top{display:flex;justify-content:center;gap:22px;padding:8px 0 4px}
+      .tkl-hs2-top button{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+      .tkl-hs2-top button.on{border-color:var(--gold);background:rgba(245,197,24,.18)}
+      .tkl-hs2-top button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .tkl-hs2-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;padding:14px 2px;cursor:pointer;font-family:inherit;text-align:left}
+      .tkl-hs2-row:last-of-type{border-bottom:0}
+      .tkl-hs2-row .ric{font-size:20px;width:28px;flex-shrink:0;text-align:center}
+      .tkl-hs2-row .tx{flex:1;min-width:0;font-size:15px;font-weight:700}
+      .tkl-hs2-row .tx small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+      .tkl-hs2-row .val{color:var(--muted);font-size:13px;font-weight:700;flex-shrink:0}
+      .tkl-hs2-row .val.gold{color:var(--gold2)}
+      .tkl-hs2-row .arr{color:var(--muted);font-size:18px;flex-shrink:0}
+      .tkl-switch{position:relative;width:48px;height:28px;flex-shrink:0;cursor:pointer}
+      .tkl-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+      .tkl-switch .tr{position:absolute;inset:0;background:rgba(255,255,255,.18);border-radius:99px;transition:.2s;pointer-events:none}
+      .tkl-switch .tr::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+      .tkl-switch input:checked + .tr{background:var(--gold)}
+      .tkl-switch input:checked + .tr::after{left:23px}
+      .tkl-hs2-edit{display:flex;gap:8px;padding:10px 2px 4px}
+      .tkl-hs2-edit input{flex:1;background:#0d0c09;border:1px solid var(--line2);border-radius:12px;color:#fff;padding:11px 13px;font-size:14px;font-family:inherit;min-width:0;outline:0}
+      .tkl-hs2-edit input:focus{border-color:var(--gold)}
+      /* Effects panel (screenshot 8) */
+      .tkl-fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:14px}
+      .tkl-fx-tile{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 2px}
+      .tkl-fx-tile .fic{font-size:26px;line-height:1}
+      .tkl-fx-tile.on .fic{filter:drop-shadow(0 0 10px rgba(245,197,24,.9))}
+      .tkl-fx-tile small{font-size:11px;color:var(--muted);font-weight:600}
+      .tkl-fx-note{color:var(--muted);font-size:12px;line-height:1.6;margin:14px 0 0;text-align:center}
+      /* Share sheet (screenshot 9) */
+      .tkl-share-friends{display:flex;gap:14px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}
+      .tkl-share-friends::-webkit-scrollbar{display:none}
+      .tkl-share-friend{flex-shrink:0;width:64px;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
+      .tkl-share-friend .avatar{width:56px;height:56px;font-size:19px;margin:0 auto}
+      .tkl-share-friend span{display:block;color:#fff;font-size:11.5px;font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+      .tkl-share-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 4px;margin-top:10px}
+      .tkl-share-cell{background:none;border:0;cursor:pointer;font-family:inherit;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:700}
+      .tkl-share-cell .sic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff}
+      .tkl-share-cell small{font-size:11.5px}
+      /* Interact sheet (screenshot 10) */
+      .tkl-fc-banner{display:flex;align-items:center;gap:10px;background:#0d0c09;border:1px solid rgba(245,197,24,.45);border-radius:14px;padding:11px 13px;margin-top:12px}
+      .tkl-fc-banner .fic{font-size:20px}
+      .tkl-fc-banner p{flex:1;min-width:0;color:#fff;font-size:13px;font-weight:700;line-height:1.45;margin:0}
+      .tkl-fc-banner button{flex-shrink:0;background:none;border:0;border-left:1px solid rgba(255,255,255,.16);color:var(--gold2);font-weight:800;font-size:14px;cursor:pointer;padding:6px 0 6px 12px;font-family:inherit}
+      .tkl-ia-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:14px}
+      .tkl-ia-tile{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 2px;position:relative;text-align:center}
+      .tkl-ia-tile .fic{font-size:26px;line-height:1;position:relative}
+      .tkl-ia-tile .dot{position:absolute;top:-4px;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #141310}
+      .tkl-ia-tile small{font-size:11px;color:var(--muted);font-weight:600}
+      .tkl-ia-panel{margin-top:14px;background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:13px}
+      .tkl-ia-panel h4{margin:0 0 4px;font-family:Sora,sans-serif;font-size:15px;color:#fff}
+      .tkl-ia-panel p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 10px}
+      .tkl-ia-panel input[type=text]{width:100%;background:#141310;border:1px solid var(--line2);border-radius:11px;color:#fff;padding:11px 12px;font-size:14px;font-family:inherit;outline:0;margin-bottom:8px}
+      .tkl-ia-panel input[type=text]:focus{border-color:var(--gold)}
+      .tkl-poll-opt{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:#141310;color:#fff;border-radius:11px;padding:11px 12px;margin-top:8px;font-weight:700;font-size:13.5px;cursor:pointer;position:relative;overflow:hidden;font-family:inherit}
+      .tkl-poll-opt .pf{position:absolute;inset:0;background:rgba(245,197,24,.18);z-index:0}
+      .tkl-poll-opt span{position:relative;z-index:1}
+      .tkl-poll-opt.mine{border-color:var(--gold)}
+      .tkl-wall-swatches{display:flex;gap:10px;margin-top:10px}
+      .tkl-wall-sw{width:52px;height:52px;border-radius:12px;border:2px solid transparent;cursor:pointer;padding:0}
+      .tkl-wall-sw.on{border-color:var(--gold)}
+      .tkl-wish-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px;color:#fff}
+      .tkl-wish-row:last-child{border-bottom:0}
+      .tkl-wish-row span{flex:1;min-width:0}
+      .tkl-wish-row small{color:var(--muted)}
+      /* Gift Gallery (screenshot 11) */
+      .tkl-gl-head{display:flex;align-items:center;gap:9px;margin-top:6px}
+      .tkl-gl-head .heart{color:var(--red);font-size:22px}
+      .tkl-gl-head h3{margin:0;font-family:Sora,sans-serif;font-size:19px;color:#fff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .tkl-gl-count{background:rgba(245,197,24,.16);border:1px solid rgba(245,197,24,.5);color:var(--gold2);font-weight:800;font-size:13px;border-radius:8px;padding:4px 9px;flex-shrink:0}
+      .tkl-gl-help{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:var(--muted);font-size:15px;cursor:pointer;flex-shrink:0}
+      .tkl-gl-sub{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 0}
+      .tkl-gl-sec{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#241c05,#171204);border:1px solid rgba(245,197,24,.35);border-radius:10px;padding:10px 13px;margin-top:14px}
+      .tkl-gl-sec b{font-family:Sora,sans-serif;font-size:14px;color:var(--gold2)}
+      .tkl-gl-sec span{color:var(--gold2);font-weight:800;font-size:14px}
+      .tkl-gl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+      .tkl-gl-tile{background:linear-gradient(180deg,#241c05,#14110a);border:1px solid rgba(245,197,24,.3);border-radius:14px;padding:14px 8px 10px;text-align:center}
+      .tkl-gl-tile.off{opacity:.45}
+      .tkl-gl-tile .ge{font-size:38px;line-height:1.2;display:block}
+      .tkl-gl-tile b{display:block;color:#fff;font-size:12.5px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .tkl-gl-tile .cnt{color:var(--gold2);font-weight:800;font-size:13px;margin-top:3px}
+      .tkl-gl-tile .top{color:var(--muted);font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .tkl-gl-tile .top b{display:inline;color:var(--gold2);font-size:11px}
+      .tkl-gl-foot{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:14px;text-align:center}
+      @media(max-width:520px){.tkl-setup-grid{grid-template-columns:repeat(5,1fr)}.tkl-setup-tool .tic{width:46px;height:46px}}
+      @media (prefers-reduced-motion: reduce){.tkl-sheet{animation:none}}
+      </style>
+
+<!-- TKL v123 SHEETS — TikTok LIVE sheets (black-gold, real data only) -->
+      <div class="tkl-sheet-backdrop" id="tkl-sheet-backdrop" hidden></div>
+
+      <!-- 1) Co-host sheet (screenshot 5) -->
+      <div class="tkl-sheet" id="tkl-sheet-cohost" role="dialog" aria-modal="true" aria-label="Co-host with creators" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Co-host with creators</h3><p>Invite creators to co-host with you in this LIVE session. Guests camera + mic ke saath join karte hain.</p></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="tkl-quick"><div style="flex:1;min-width:0"><b>Quick invites</b><div class="q">Abhi live creators ko ek saath invite bhejo</div></div><button class="tkl-bigbtn" type="button" id="tkl-ch-quick">Invite</button></div>
+        <div class="sh-sec">Friends (<span id="tkl-ch-fcount">0</span>)</div>
+        <div id="tkl-ch-friends"><p class="sh-empty">Koi friend nahi mila — pehle kisi creator ko follow karo.</p></div>
+        <div class="sh-sec">Suggested creators</div>
+        <div id="tkl-ch-suggested"><p class="sh-empty">Abhi koi suggested creator nahi.</p></div>
+        <div class="tkl-benefit"><b>Co-hosting ke fayde</b><p>• Apni audience barhao — guest ke viewers bhi tumhara live dekhte hain.<br>• Zyada gifts — do hosts par gifts double maza.<br>• Naye viewers tak pahuncho — Suggested mein tumhara live upar aata hai.</p></div>
+        <button class="tkl-bigbtn ghost" type="button" id="tkl-ch-zegogrid" style="width:100%;margin-top:14px">ZEGO guests grid kholo</button>
+      </div>
+
+      <!-- 2) Go LIVE with guests sheet (screenshot 6) -->
+      <div class="tkl-sheet" id="tkl-sheet-guests" role="dialog" aria-modal="true" aria-label="Go LIVE with guests" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Go LIVE with guests</h3><p>Friends not watching this LIVE — invite bhejo, wo guest ban kar join karenge.</p></div><button class="sh-x2" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="sh-sec">Friends not watching this LIVE</div>
+        <div id="tkl-guests-list"><p class="sh-empty">Koi friend nahi mila — pehle kisi creator ko follow karo.</p></div>
+        <div class="tkl-hostbar"><span class="avatar" id="tkl-guests-av">W</span><div class="meta"><b id="tkl-guests-name">Host</b><small>Host — ye tumhara live hai</small></div><button class="hb" type="button" id="tkl-guests-cam" aria-label="Camera on/off">📷</button><button class="hb" type="button" id="tkl-guests-flip" aria-label="Camera flip karo">🔄</button><button class="hb" type="button" id="tkl-guests-full" aria-label="Full screen">⛶</button></div>
+      </div>
+
+      <!-- 3) Host settings sheet (screenshot 7) -->
+      <div class="tkl-sheet" id="tkl-sheet-hostset" role="dialog" aria-modal="true" aria-label="Host settings" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Host settings</h3></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="tkl-hs2-top">
+          <button type="button" id="tkl-hs2-flip" aria-label="Camera flip karo"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 01-4 4H3"/></svg></button>
+          <button type="button" id="tkl-hs2-mirror" aria-label="Mirror on/off"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg></button>
+          <button type="button" id="tkl-hs2-mic" aria-label="Microphone on/off"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3"/></svg></button>
+          <button type="button" id="tkl-hs2-pause" aria-label="Video pause/play"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+        </div>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-gifts"><span class="ric">🎁</span><span class="tx">LIVE Gifts<small>Gift bhejne ki setting aur gift panel</small></span><span class="arr">›</span></button>
+        <div class="tkl-hs2-row" role="button" tabindex="0" id="tkl-hs2-comments-row"><span class="ric">💬</span><span class="tx">Comment<small>Viewers ke comments dikhao ya band karo</small></span><label class="tkl-switch"><input type="checkbox" id="tkl-hs2-comments" checked><span class="tr"></span></label></div>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-about"><span class="ric">👤</span><span class="tx">About me<small id="tkl-hs2-about-txt">Bio likho — viewers ko apne baare mein batao</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-title"><span class="ric">✏️</span><span class="tx">LIVE title<small id="tkl-hs2-title-txt">Title abhi nahi likha</small></span><span class="arr">›</span></button>
+        <div class="tkl-hs2-edit" id="tkl-hs2-title-edit" hidden><input type="text" id="tkl-hs2-title-input" maxlength="100" placeholder="Live ka title likho" aria-label="Live ka title"><button class="tkl-mini-btn" type="button" id="tkl-hs2-title-save">Save</button></div>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-highlights"><span class="ric">⭐</span><span class="tx">LIVE highlights<small>Khatam hue LIVE ki replay list dekho</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-campaigns"><span class="ric">📣</span><span class="tx">Campaigns<small>Brand deals aur ads — Brand Deals &amp; Ads page</small></span><span class="arr">›</span></button>
+        <div class="tkl-hs2-row" role="button" tabindex="0" id="tkl-hs2-noise-row"><span class="ric">🔇</span><span class="tx">Remove background noise<small>Shor hata kar awaz saaf karo</small></span><label class="tkl-switch"><input type="checkbox" id="tkl-hs2-noise"><span class="tr"></span></label></div>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-settings"><span class="ric">⚙️</span><span class="tx">Settings<small>LIVE settings — topic, cover, moderators, gifts, comments</small></span><span class="arr">›</span></button>
+      </div>
+
+      <!-- 4) Effects panel (screenshot 8) -->
+      <div class="tkl-sheet" id="tkl-sheet-fx" role="dialog" aria-modal="true" aria-label="Effects" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Effects</h3><p>Apne live ko aur behtar banao — beauty, stickers, music aur background.</p></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="tkl-fx-grid">
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="enhance"><span class="fic">✨</span>Enhance<small>Beauty filter</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="effects"><span class="fic">🎭</span>Effects<small>Face effects</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="stickers"><span class="fic">😀</span>Stickers<small>Fun stickers</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="music"><span class="fic">🎵</span>Music<small>Sound lagao</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="voice"><span class="fic">🎙️</span>Voice effects<small>Awaz badlo</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="sound"><span class="fic">🔊</span>Sound effects<small>Fun sounds</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="background"><span class="fic">🖼️</span>Background<small>Stage rang</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="boards"><span class="fic">📌</span>Boards<small>Noticeboard</small></button>
+        </div>
+        <p class="tkl-fx-note">Effects sirf live ke dauran lagte hain — live band karne par wapas normal ho jata hai.</p>
+      </div>
+
+      <!-- 5) Share sheet (screenshot 9) -->
+      <div class="tkl-sheet" id="tkl-sheet-share" role="dialog" aria-modal="true" aria-label="Share live" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Share</h3><p>Apna live doston aur bahar share karo — jitne zyada viewers, utne zyada gifts.</p></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="tkl-share-friends" id="tkl-share-friends"></div>
+        <div class="tkl-share-grid">
+          <button class="tkl-share-cell" type="button" data-tkl-share="copy"><span class="sic" style="background:#3a3a32">🔗</span><small>Copy link</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="whatsapp"><span class="sic" style="background:#25D366">💬</span><small>WhatsApp</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="messenger"><span class="sic" style="background:#0084FF">💬</span><small>Messenger</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="sms"><span class="sic" style="background:#34C759">✉️</span><small>SMS</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="facebook"><span class="sic" style="background:#1877F2;font-weight:900">f</span><small>Facebook</small></button>
+        </div>
+        <div class="tkl-share-grid" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
+          <button class="tkl-share-cell" type="button" data-tkl-share="story"><span class="sic" style="background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00">➕</span><small>Add to Story</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="feedback"><span class="sic" style="background:#3a3a32">⚑</span><small>Feedback</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="promote"><span class="sic" style="background:#3a3a32">📣</span><small>Promote</small></button>
+        </div>
+      </div>
+
+      <!-- 6) Interact sheet (screenshot 10) -->
+      <div class="tkl-sheet" id="tkl-sheet-interact" role="dialog" aria-modal="true" aria-label="Interact" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Interact</h3><p>Viewers ke saath khelo — poll, guess, wishes aur rewards.</p></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="tkl-fc-banner"><span class="fic">💛</span><p>You can now customize the badge and emotes for your Fan Club!</p><button type="button" id="tkl-ia-fc-go">Go</button></div>
+        <div class="tkl-ia-grid">
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="poll"><span class="fic">🗳️</span>Poll &amp; Gift vote<small>Viewers se rai lo</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="draw"><span class="fic">✏️</span>Draw &amp; Guess<small>Lafz guess karo</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="playbook"><span class="fic">📖</span>Playbook<small>Live playbook</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="treasure"><span class="fic">🎁<span class="dot" id="tkl-ia-treasure-dot"></span></span>Treasure Box<small>Daily bonus</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="superfan"><span class="fic">💎</span>Super Fan Box<small>Super Fan</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="wall"><span class="fic">🖼️</span>AI wallpaper<small>Stage rang</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="wishes"><span class="fic">💭</span>Viewer Wishes<small>Khwahishein</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="songs"><span class="fic">🎵</span>Songs of LIVE<small>Music lagao</small></button>
+        </div>
+        <div class="tkl-ia-panel" id="tkl-ia-poll" hidden>
+          <h4>🗳️ Poll &amp; Gift vote</h4>
+          <p>Ek sawal poochho — viewers vote karenge, result live dikhega. Gift vote: jis option par zyada gifts aayen, wo jeetega.</p>
+          <div id="tkl-ia-poll-form">
+            <input type="text" id="tkl-ia-poll-q" maxlength="100" placeholder="Sawal likho — Masalan: Agla game kaunsa khelun?">
+            <input type="text" id="tkl-ia-poll-o1" maxlength="40" placeholder="Option 1">
+            <input type="text" id="tkl-ia-poll-o2" maxlength="40" placeholder="Option 2">
+            <button class="tkl-bigbtn" type="button" id="tkl-ia-poll-start" style="width:100%">Poll shuru karo</button>
+          </div>
+          <div id="tkl-ia-poll-live" hidden></div>
+        </div>
+        <div class="tkl-ia-panel" id="tkl-ia-draw" hidden>
+          <h4>✏️ Draw &amp; Guess</h4>
+          <p>Host ek lafz chunta hai — viewers comment mein guess karte hain. Sahi guess par host reveal karta hai.</p>
+          <div id="tkl-ia-draw-form">
+            <input type="text" id="tkl-ia-draw-word" maxlength="30" placeholder="Lafz likho — Masalan: Billi">
+            <button class="tkl-bigbtn" type="button" id="tkl-ia-draw-start" style="width:100%">Game shuru karo</button>
+          </div>
+          <div id="tkl-ia-draw-live" hidden></div>
+        </div>
+        <div class="tkl-ia-panel" id="tkl-ia-wall" hidden>
+          <h4>🖼️ AI wallpaper</h4>
+          <p>Live stage ka rang badlo — ye sirf tumhari screen par dikhega.</p>
+          <div class="tkl-wall-swatches">
+            <button class="tkl-wall-sw" type="button" data-tkl-wall="gold" style="background:linear-gradient(135deg,#f5c518,#241c05)" aria-label="Gold"></button>
+            <button class="tkl-wall-sw" type="button" data-tkl-wall="green" style="background:linear-gradient(135deg,#1e7a4c,#0a1f14)" aria-label="Green"></button>
+            <button class="tkl-wall-sw" type="button" data-tkl-wall="purple" style="background:linear-gradient(135deg,#7b2fbe,#1a0a2e)" aria-label="Purple"></button>
+            <button class="tkl-wall-sw" type="button" data-tkl-wall="blue" style="background:linear-gradient(135deg,#1e5fd6,#0a1730)" aria-label="Blue"></button>
+          </div>
+        </div>
+        <div class="tkl-ia-panel" id="tkl-ia-wishes" hidden>
+          <h4>💭 Viewer Wishes</h4>
+          <p>Viewers apni khwahish likhte hain — host poori karta hai. Har wish live comment mein bhi aati hai.</p>
+          <input type="text" id="tkl-ia-wish-input" maxlength="100" placeholder="Apni wish likho — Masalan: Naat sunao">
+          <button class="tkl-bigbtn" type="button" id="tkl-ia-wish-send" style="width:100%">Wish bhejo</button>
+          <div id="tkl-ia-wish-list" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <!-- 7) Gift Gallery sheet (screenshot 11) -->
+      <div class="tkl-sheet" id="tkl-sheet-gallery" role="dialog" aria-modal="true" aria-label="Gift Gallery" hidden>
+        <div class="sh-head"><div style="flex:1;min-width:0"><h3>Gift Gallery</h3></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
+        <div class="tkl-gl-head"><span class="heart">❤</span><h3 id="tkl-gl-name">Host's Gift Gallery</h3><span class="tkl-gl-count" id="tkl-gl-count">0/11</span><button class="tkl-gl-help" type="button" id="tkl-gl-help" aria-label="Gift Gallery ke baare mein">?</button></div>
+        <p class="tkl-gl-sub">Title gifters for each Gift will be reset every Monday.</p>
+        <div class="tkl-gl-sec"><b>Classic Gifts</b><span id="tkl-gl-sec-count">0/11</span></div>
+        <div class="tkl-gl-grid" id="tkl-gl-grid"><p class="sh-empty" style="grid-column:1/-1">Gallery load ho rahi hai…</p></div>
+        <p class="tkl-gl-foot" id="tkl-gl-foot">Is hafte (Monday se) mile gifts ginay ja rahe hain.</p>
+      </div>
+
+      <script>
+      /* ===== TKL v123 — TikTok LIVE sheets: co-host / guests / host settings / effects / share / interact / gift gallery =====
+         Black-gold theme. Data 100% asli (Supabase + followed users + live sessions). Koi demo naam/number nahi.
+         ZEGO room wiring, COMBO, Host Gift Test Mode, match/boosters/ranking ko nahi chhedta. */
+      (function(){
+        "use strict";
+        function $(id){ return document.getElementById(id); }
+        function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+        function say(m){ try{ if(typeof toast==="function") toast(m); }catch(e){} }
+        function initials(name){ var p=String(name||"W").trim().split(/\s+/); return (p[0]?p[0][0]:"W").toUpperCase()+(p.length>1&&p[1]?p[1][0].toUpperCase():""); }
+        function fmtN(n){ n=Number(n)||0; if(n>=1000000) return (n/1000000).toFixed(1).replace(/\.0$/,"")+"M"; if(n>=1000) return (n/1000).toFixed(1).replace(/\.0$/,"")+"K"; return String(n); }
+        function myId(){ try{ return (typeof currentUser!=="undefined" && currentUser) ? currentUser.id : null; }catch(e){ return null; } }
+        function myName(){ try{ if(typeof currentProfile!=="undefined" && currentProfile) return currentProfile.full_name || currentProfile.username || "Host"; }catch(e){} return "Host"; }
+        function myUname(){ try{ if(typeof currentProfile!=="undefined" && currentProfile && currentProfile.username) return currentProfile.username; }catch(e){} return "host"; }
+        function roomID(){ try{ if(typeof zegoState!=="undefined" && zegoState.roomID) return zegoState.roomID; }catch(e){} return ""; }
+        function hostNameNow(){ var h=$("tkl-vw-hostname"); if(h && (h.textContent||"").trim() && h.textContent.trim()!=="—") return h.textContent.trim(); return myName(); }
+        function hostIdNow(){ try{ if(typeof curRoomHostId==="function"){ var h=curRoomHostId(); if(h) return h; } }catch(e){} return myId(); }
+        function isInRoom(){ try{ if(typeof zegoState!=="undefined" && zegoState.roomID) return true; }catch(e){} var ov=$("tk-overlay"); return !!(ov && !ov.classList.contains("hidden")); }
+        function isHostNow(){ try{ if(typeof zegoState!=="undefined") return zegoState.role==="Host" && !!zegoState.roomID; }catch(e){} return false; }
+        function viewingLive(){ if(isInRoom()) return true; var h=$("tkl-vw-hostname"); return !!(h && (h.textContent||"").trim() && h.textContent.trim()!=="—"); }
+        function inviteText(){ return "Welgara LIVE join karo — Room ID: " + (roomID()||"—") + " (Welgara ke LIVE page par ye ID dalo) — https://welgara.com"; }
+        function postLiveComment(text){
+          var inp=$("tk-comment-input"), form=$("tk-comment-form");
+          if(!inp || !form) return false;
+          try{ inp.value=text; form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true})); return true; }catch(e){ return false; }
+        }
+        function clickEl(el){ if(!el) return false; try{ el.click(); return true; }catch(e){ return false; } }
+        function clickSel(sel){ var el=document.querySelector(sel); return clickEl(el); }
+
+        /* ---------- real data: friends + suggested creators ---------- */
+        function friendsList(){
+          var out=[];
+          try{
+            if(typeof followedSet!=="undefined" && typeof profileMap!=="undefined"){
+              followedSet.forEach(function(uid){
+                var p=profileMap[uid]; if(!p) return;
+                out.push({id:uid, name:p.full_name||p.username||"User", username:p.username||"", avatar:p.avatar_url||null, online:!!p.is_live});
+              });
+            }
+          }catch(e){}
+          return out.slice(0,8);
+        }
+        function liveHostIds(){
+          var s={};
+          try{ if(typeof liveSessions!=="undefined") liveSessions.forEach(function(x){ if(x && x.user_id) s[x.user_id]=1; }); }catch(e){}
+          return s;
+        }
+        function suggestedList(){
+          var out=[], seen={}, live=liveHostIds(), me=myId();
+          try{
+            if(typeof liveSessions!=="undefined"){
+              liveSessions.forEach(function(x){
+                if(!x || !x.user_id || x.user_id===me || seen[x.user_id]) return;
+                seen[x.user_id]=1;
+                out.push({id:x.user_id, name:x.username||x.host_name||"Host", username:x.username||"", live:true, title:x.title||""});
+              });
+            }
+            friendsList().forEach(function(f){
+              if(seen[f.id]) return; seen[f.id]=1;
+              out.push({id:f.id, name:f.name, username:f.username, live:!!live[f.id], title:""});
+            });
+          }catch(e){}
+          return out.slice(0,8);
+        }
+        function avatarHTML(p, cls){
+          var c=cls||"avatar";
+          if(p && p.avatar){ return '<span class="'+c+'" style="background-image:url('+esc(p.avatar)+');background-size:cover;background-position:center;color:transparent">'+esc(initials(p.name))+'</span>'; }
+          return '<span class="'+c+'">'+esc(initials(p?p.name:"W"))+'</span>';
+        }
+        function rowHTML(c, opts){
+          opts=opts||{};
+          var sub=[];
+          if(c.live) sub.push('<span class="live-tag">● LIVE now</span>');
+          else if(c.online) sub.push('<span><span class="on-dot"></span>Online</span>');
+          if(c.title) sub.push(esc(c.title));
+          if(c.username) sub.push("@"+esc(c.username));
+          var btn="";
+          if(opts.state==="guest") btn='<button class="tkl-mini-btn ghost" type="button" disabled>Co-hosting ✓</button>';
+          else if(opts.state==="pending") btn='<button class="tkl-mini-btn ghost" type="button" disabled>Pending…</button>';
+          else if(opts.join) btn='<button class="tkl-mini-btn" type="button" data-tkl-join="'+esc(c.id||"")+'" data-tkl-name="'+esc(c.name||"")+'">Join</button>';
+          else btn='<button class="tkl-mini-btn" type="button" data-tkl-invite="'+esc(c.id||"")+'" data-tkl-uname="'+esc(c.username||c.name||"")+'">Invite</button>';
+          return '<div class="tkl-row">'+avatarHTML(c)+'<div class="meta"><b>'+esc(c.name)+'</b><small>'+(sub.join(" · ")||"Welgara creator")+'</small></div>'+btn+'</div>';
+        }
+        function isGuest(username){
+          try{ if(typeof liveGuests!=="undefined") return liveGuests.some(function(g){ return g.username===username; }); }catch(e){}
+          return false;
+        }
+        function isPending(username){
+          try{ if(typeof guestRequests!=="undefined") return guestRequests.some(function(r){ return r.username===username; }); }catch(e){}
+          return false;
+        }
+
+        /* ---------- sheets open/close ---------- */
+        var openId=null, inviteBusy=false;
+        function openSheet(id){
+          closeSheets(true);
+          var sh=$(id), bd=$("tkl-sheet-backdrop");
+          if(!sh) return;
+          sh.hidden=false; if(bd) bd.hidden=false; openId=id;
+          if(id==="tkl-sheet-cohost") renderCohostLists();
+          if(id==="tkl-sheet-guests") renderGuestsList();
+          if(id==="tkl-sheet-share") renderShareFriends();
+          if(id==="tkl-sheet-gallery") renderGallerySheet();
+          if(id==="tkl-sheet-interact") refreshTreasureDot();
+          if(id==="tkl-sheet-hostset") refreshHostSet();
+        }
+        function closeSheets(keepBd){
+          ["tkl-sheet-cohost","tkl-sheet-guests","tkl-sheet-hostset","tkl-sheet-fx","tkl-sheet-share","tkl-sheet-interact","tkl-sheet-gallery"].forEach(function(id){ var el=$(id); if(el) el.hidden=true; });
+          if(!keepBd){ var bd=$("tkl-sheet-backdrop"); if(bd) bd.hidden=true; }
+          openId=null;
+        }
+        document.addEventListener("click", function(e){
+          var c=e.target.closest("[data-tkl-close]"); if(c){ closeSheets(); return; }
+          var inv=e.target.closest("[data-tkl-invite]");
+          if(inv){ inviteCohost({id:inv.getAttribute("data-tkl-invite"), username:inv.getAttribute("data-tkl-uname"), name:inv.getAttribute("data-tkl-uname")}, inv); return; }
+          var jn=e.target.closest("[data-tkl-join]");
+          if(jn){ closeSheets(); say("Join karne ke liye LIVE directory mein @"+jn.getAttribute("data-tkl-name")+" ka live kholo"); try{ if(typeof showView==="function") showView("live"); }catch(err){} var dir=$("live-studio"); if(dir) setTimeout(function(){ dir.scrollIntoView({behavior:"smooth",block:"start"}); },300); return; }
+        });
+        var bd=$("tkl-sheet-backdrop"); if(bd) bd.addEventListener("click", function(){ closeSheets(); });
+        document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheets(); });
+
+        /* ---------- co-host invite (asal flow: notifyUser + requestGuest) ---------- */
+        function inviteCohost(c, btn){
+          if(!c || !c.username){ say("Invite ke liye @username chahiye"); return; }
+          if(isGuest(c.username)){ say("@"+c.username+" pehle se guest hai"); return; }
+          if(isPending(c.username)){ say("@"+c.username+" ki request pehle se pending hai"); return; }
+          try{ if(typeof notifyUser==="function") notifyUser(c.id, "cohost_invite"); }catch(e){}
+          try{ if(typeof requestGuest==="function") requestGuest(c.id, c.username); }catch(e){}
+          say("Invite bhej diya — @"+c.username);
+          if(btn){
+            inviteBusy=true; var orig=btn.textContent, left=15; btn.disabled=true;
+            btn.textContent="Withdraw "+left+"s";
+            var iv=setInterval(function(){
+              left--;
+              if(left<=0){
+                clearInterval(iv); inviteBusy=false;
+                try{ if(typeof guestRequests!=="undefined"){ var i=guestRequests.findIndex(function(r){ return r.username===c.username; }); if(i>-1){ guestRequests.splice(i,1); if(typeof renderGuestPending==="function") renderGuestPending(); } } }catch(e){}
+                if(btn.isConnected){ btn.disabled=false; btn.textContent=orig; }
+                if(openId==="tkl-sheet-cohost") renderCohostLists();
+                if(openId==="tkl-sheet-guests") renderGuestsList();
+              } else if(btn.isConnected){ btn.textContent="Withdraw "+left+"s"; }
+            },1000);
+          }
+          if(openId==="tkl-sheet-cohost") setTimeout(renderCohostLists, 600);
+          if(openId==="tkl-sheet-guests") setTimeout(renderGuestsList, 600);
+        }
+
+        /* ---------- renders ---------- */
+        function renderCohostLists(){
+          var f=friendsList(), s=suggestedList();
+          var fc=$("tkl-ch-fcount"); if(fc) fc.textContent=String(f.length);
+          var fh=$("tkl-ch-friends");
+          if(fh){
+            fh.innerHTML = f.length ? f.map(function(x){ return rowHTML(x, {state: isGuest(x.username)?"guest":(isPending(x.username)?"pending":null)}); }).join("") : '<p class="sh-empty">Koi friend nahi mila — pehle kisi creator ko follow karo.</p>';
+          }
+          var sh=$("tkl-ch-suggested");
+          if(sh){
+            sh.innerHTML = s.length ? s.map(function(x){ return rowHTML(x, {join: !!x.live, state: isGuest(x.username)?"guest":(isPending(x.username)?"pending":null)}); }).join("") : '<p class="sh-empty">Abhi koi suggested creator nahi.</p>';
+          }
+        }
+        function renderGuestsList(){
+          var live=liveHostIds(), me=myId();
+          var list=friendsList().filter(function(f){ return f.id!==me && !live[f.id] && !isGuest(f.username); });
+          var host=$("tkl-guests-list");
+          if(host){
+            host.innerHTML = list.length ? list.map(function(x){ return rowHTML(x, {state: isPending(x.username)?"pending":null}); }).join("") : '<p class="sh-empty">Abhi koi friend live nahi dekh raha — sab friends ya to live hain ya guest ban chuke hain.</p>';
+          }
+          var av=$("tkl-guests-av"), nm=$("tkl-guests-name");
+          if(av){ var p=myProfile(); if(typeof applyAvatarTo==="function" && p) applyAvatarTo(av, p); else av.textContent=initials(myName()); }
+          if(nm) nm.textContent="❤"+myName()+"❤";
+        }
+        function renderShareFriends(){
+          var host=$("tkl-share-friends");
+          if(!host) return;
+          var f=friendsList();
+          host.innerHTML = f.length ? f.map(function(x){
+            return '<button class="tkl-share-friend" type="button" data-tkl-sharefriend="'+esc(x.id||"")+'">'+avatarHTML(x)+'<span>'+esc(x.name)+'</span></button>';
+          }).join("") : '<p class="sh-empty" style="padding:8px 2px">Koi friend nahi mila — pehle kisi creator ko follow karo.</p>';
+        }
+
+        /* ---------- gift gallery (screenshot 11, weekly Monday reset, real rivo_gifts) ---------- */
+        var GL_TARGETS={rose:20,heart:15,teddy:15,car:12,diamond:12,lion:10,dragon:8,crown:6,rocket:6,universe:3,"2027":5};
+        var glCache={done:0,total:0};
+        function mondayISO(){
+          var now=new Date();
+          var pkt=new Date(now.getTime()+(5*60+now.getTimezoneOffset())*60000);
+          var day=pkt.getUTCDay(), diff=(day+6)%7;
+          var mon=new Date(Date.UTC(pkt.getUTCFullYear(), pkt.getUTCMonth(), pkt.getUTCDate()-diff, 0,0,0));
+          mon.setUTCHours(mon.getUTCHours()-5);
+          return mon.toISOString();
+        }
+        function glTarget(g){
+          var key=String(g.id||g.name||"").toLowerCase();
+          var found=null;
+          Object.keys(GL_TARGETS).forEach(function(k){ if(key.indexOf(k)>-1 && found===null) found=GL_TARGETS[k]; });
+          return found||10;
+        }
+        async function renderGallerySheet(){
+          var grid=$("tkl-gl-grid"), cnt=$("tkl-gl-count"), sec=$("tkl-gl-sec-count"), foot=$("tkl-gl-foot"), nm=$("tkl-gl-name");
+          var hid=hostIdNow();
+          if(nm) nm.textContent=hostNameNow()+"'s Gift Gallery";
+          if(!hid || typeof db==="undefined" || !db){ if(grid) grid.innerHTML='<p class="sh-empty" style="grid-column:1/-1">Gallery dekhne ke liye log in karo.</p>'; return; }
+          var set=(typeof GIFTS!=="undefined"?GIFTS:[]).filter(function(g){ return g.enabled!==false; });
+          if(!set.length){ if(grid) grid.innerHTML='<p class="sh-empty" style="grid-column:1/-1">Gallery ke gifts abhi catalog mein nahi aaye.</p>'; return; }
+          try{
+            var r=await db.from("rivo_gifts").select("gift_id,gift_name,sender_id,created_at").eq("receiver_id", hid).gte("created_at", mondayISO()).limit(5000);
+            if(r.error) throw r.error;
+            var counts={}, tops={};
+            (r.data||[]).forEach(function(x){
+              var k=x.gift_id||x.gift_name; if(!k) return;
+              counts[k]=(counts[k]||0)+1;
+              if(x.sender_id){ tops[k]=tops[k]||{}; tops[k][x.sender_id]=(tops[k][x.sender_id]||0)+1; }
+            });
+            var senderIds=[]; Object.keys(tops).forEach(function(k){ Object.keys(tops[k]).forEach(function(s){ if(senderIds.indexOf(s)<0) senderIds.push(s); }); });
+            var names={};
+            try{
+              if(typeof profileMap!=="undefined") senderIds.forEach(function(s){ var p=profileMap[s]; if(p) names[s]=p.username||p.full_name; });
+              var missing=senderIds.filter(function(s){ return !names[s]; });
+              if(missing.length && db){ var pr=await db.from("profiles").select("id,username,full_name").in("id", missing.slice(0,50)); (pr.data||[]).forEach(function(p){ names[p.id]=p.username||p.full_name; }); }
+            }catch(e){}
+            var done=0;
+            grid.innerHTML=set.map(function(g){
+              var c=counts[g.id]||counts[g.name]||0, t=glTarget(g), has=c>0; if(has) done++;
+              var topId=null, topN=0;
+              var tk=tops[g.id]||tops[g.name]||{};
+              Object.keys(tk).forEach(function(s){ if(tk[s]>topN){ topN=tk[s]; topId=s; } });
+              var topTxt=topId ? "👑 @"+esc(names[topId]||"user") : "—";
+              return '<div class="tkl-gl-tile'+(has?"":" off")+'"><span class="ge">'+esc(g.emoji||"🎁")+'</span><b>'+esc(g.name)+'</b><div class="cnt">'+c+"/"+t+'</div><div class="top">'+topTxt+'</div></div>';
+            }).join("");
+            glCache={done:done,total:set.length};
+            if(cnt) cnt.textContent=done+"/"+set.length;
+            if(sec) sec.textContent=done+"/"+set.length;
+            var hs=$("tkl-hs-gallery-txt"); if(hs) hs.textContent=done+"/"+set.length;
+            if(foot){
+              if(done>=set.length){
+                foot.innerHTML="🏆 <b style='color:var(--gold2)'>Gallery POORI!</b> Is hafte ke sab "+set.length+" gifts mil gaye.";
+                if(hid===myId()){
+                  try{
+                    var cr=await db.from("rivo_gallery_rewards").select("id").eq("user_id", myId()).eq("gallery_key","core").maybeSingle();
+                    if(!cr.data){
+                      var cb=document.createElement("button"); cb.className="tkl-bigbtn"; cb.type="button"; cb.style.marginTop="10px"; cb.textContent="🏆 Reward Badge Claim Karo";
+                      cb.addEventListener("click", async function(){
+                        cb.disabled=true;
+                        try{ await db.from("rivo_gallery_rewards").insert({user_id:myId(), gallery_key:"core"}); say("🏆 Gallery reward badge claim ho gaya!"); renderGallerySheet(); }
+                        catch(e){ say("Claim save nahi ho saka — SQL file 15 check karo"); cb.disabled=false; }
+                      });
+                      foot.appendChild(document.createElement("br")); foot.appendChild(cb);
+                    } else foot.innerHTML+=" ✅ Reward badge claimed hai.";
+                  }catch(e){}
+                }
+              } else {
+                foot.textContent="Progress: "+done+" / "+set.length+" gifts — baaki "+(set.length-done)+" milein to reward badge milega. Monday ko counts reset hote hain.";
+              }
+            }
+          }catch(e){
+            if(grid) grid.innerHTML='<p class="sh-empty" style="grid-column:1/-1">Gallery load nahi ho saki ('+esc(e.message||"") +').</p>';
+          }
+        }
+
+        /* ---------- share actions (screenshot 9) ---------- */
+        function copyText(t){
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ say("Live link copy ho gaya"); }, function(){ say("Copy nahi ho saka — link: "+t); }); }
+          else { var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); say("Live link copy ho gaya"); }catch(e){ say("Copy nahi ho saka"); } document.body.removeChild(ta); }
+        }
+        function shareLive(kind){
+          var txt=inviteText(), url="https://welgara.com";
+          if(kind==="copy"){ copyText(txt); return; }
+          if(kind==="whatsapp"){ window.open("https://wa.me/?text="+encodeURIComponent(txt), "_blank"); return; }
+          if(kind==="messenger"){
+            if(navigator.share){ navigator.share({text:txt, url:url}).catch(function(){}); }
+            else { copyText(txt); say("Messenger ke liye link copy ho gaya — paste karke bhejo"); }
+            return;
+          }
+          if(kind==="sms"){ window.location.href="sms:?&body="+encodeURIComponent(txt); return; }
+          if(kind==="facebook"){ window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url), "_blank"); return; }
+          if(kind==="story"){ copyText(txt); say("Story ke liye link copy ho gaya — apni story mein paste karo"); return; }
+          if(kind==="feedback"){
+            if(typeof openReportSheet==="function"){ closeSheets(); openReportSheet("live", roomID(), hostNameNow()); }
+            else say("Feedback ka form abhi yahan nahi khulta");
+            return;
+          }
+          if(kind==="promote"){ closeSheets(); try{ if(typeof showView==="function") showView("rewards"); }catch(e){} say("Rewards se apna live promote karo"); return; }
+        }
+        document.addEventListener("click", function(e){
+          var sc=e.target.closest("[data-tkl-share]");
+          if(sc){ shareLive(sc.getAttribute("data-tkl-share")); return; }
+          var sf=e.target.closest("[data-tkl-sharefriend]");
+          if(sf){
+            closeSheets();
+            var ov=$("sharefriends-overlay");
+            if(ov){ ov.classList.remove("hidden"); var rf=$("sf2-refresh"); if(rf) rf.click(); }
+            say("Dost chuno — DM se live link jayega");
+            return;
+          }
+        });
+
+        /* ---------- effects panel (screenshot 8) ---------- */
+        var WALLS={gold:"linear-gradient(135deg,#f5c518,#241c05)", green:"linear-gradient(135deg,#1e7a4c,#0a1f14)", purple:"linear-gradient(135deg,#7b2fbe,#1a0a2e)", blue:"linear-gradient(135deg,#1e5fd6,#0a1730)"};
+        var wallKeys=["gold","green","purple","blue"];
+        function applyWall(key){
+          var w=WALLS[key]; if(!w) return;
+          document.querySelectorAll(".tkl-stage").forEach(function(el){ el.style.backgroundImage=w; });
+          try{ localStorage.setItem("tkl-wall", key); }catch(e){}
+          document.querySelectorAll("[data-tkl-wall]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tkl-wall")===key); });
+        }
+        function cycleWall(){
+          var cur=""; try{ cur=localStorage.getItem("tkl-wall")||"gold"; }catch(e){ cur="gold"; }
+          var i=wallKeys.indexOf(cur); applyWall(wallKeys[(i+1)%wallKeys.length]); say("Stage background badal diya");
+        }
+        function openFunkit(){
+          if(clickEl($("hp-fun"))) return;
+          if(clickEl($("btn-funkit"))) return;
+          var ov=$("funkit-overlay");
+          if(ov){ ov.classList.remove("hidden"); say("Fun kit khula — Noticeboard, showdown, vibe check"); return; }
+          say("Fun kit room menu se khulta hai — ⋯ dabao");
+        }
+        document.addEventListener("click", function(e){
+          var fx=e.target.closest("[data-tkl-fx]");
+          if(!fx) return;
+          var k=fx.getAttribute("data-tkl-fx");
+          if(k==="enhance"){ clickEl($("btn-beauty")); fx.classList.toggle("on"); say("Enhance (beauty) badal diya"); }
+          else if(k==="effects" || k==="stickers"){ clickEl($("btn-stickers")); say("Effects / Stickers panel khula"); }
+          else if(k==="music" || k==="sound"){ var s=$("post-add-sound")||$("cam-sound"); if(s){ s.click(); } else say("Sound sheet abhi yahan se nahi khulti — upload screen se sound chuno"); }
+          else if(k==="voice"){ say("Voice effects abhi LIVE mein nahi — upload ke waqt sound effects milte hain"); }
+          else if(k==="background"){ cycleWall(); }
+          else if(k==="boards"){ closeSheets(); openFunkit(); }
+        });
+
+        /* ---------- interact sheet (screenshot 10) ---------- */
+        window.tklPoll=null; window.tklDraw=null; window.tklWishes=[];
+        function showIaPanel(id){
+          ["tkl-ia-poll","tkl-ia-draw","tkl-ia-wall","tkl-ia-wishes"].forEach(function(pid){ var el=$(pid); if(el) el.hidden=(pid!==id); });
+        }
+        function refreshTreasureDot(){
+          var dot=$("tkl-ia-treasure-dot"); if(!dot) return;
+          var btn=$("btn-daily-bonus");
+          dot.style.display=(btn && !btn.disabled) ? "" : "none";
+        }
+        function claimDailyBonusNow(){
+          var btn=$("btn-daily-bonus");
+          if(btn && !btn.disabled){ btn.click(); say("Treasure Box khola — daily bonus claim ho raha hai, Rewards mein status dekho"); }
+          else say("Aaj ka bonus pehle hi claim ho chuka hai — kal phir aana");
+        }
+        function renderPollLive(){
+          var host=$("tkl-ia-poll-live"), form=$("tkl-ia-poll-form");
+          if(!window.tklPoll){ if(host) host.hidden=true; if(form) form.hidden=false; return; }
+          if(form) form.hidden=true; if(!host) return;
+          host.hidden=false;
+          var total=window.tklPoll.opts.reduce(function(a,o){ return a+o.v; },0)||0;
+          host.innerHTML='<b style="color:#fff;font-size:14px">🗳️ '+esc(window.tklPoll.q)+'</b><div style="color:var(--muted);font-size:12px;margin-top:4px">'+total+' votes · Host: '+esc(window.tklPoll.by)+'</div>'+
+            window.tklPoll.opts.map(function(o,i){
+              var pct=total?Math.round(o.v/total*100):0;
+              return '<button class="tkl-poll-opt'+(window.tklPoll.voted===i?" mine":"")+'" type="button" data-tkl-vote="'+i+'"><span class="pf" style="width:'+pct+'%"></span><span>'+esc(o.t)+' — '+o.v+' votes ('+pct+'%)</span></button>';
+            }).join("")+
+            (isHostNow()?'<button class="tkl-bigbtn ghost" type="button" id="tkl-ia-poll-end" style="width:100%;margin-top:10px">Poll band karo</button>':"");
+          var end=$("tkl-ia-poll-end");
+          if(end) end.addEventListener("click", function(){
+            var win=window.tklPoll.opts.slice().sort(function(a,b){ return b.v-a.v; })[0];
+            postLiveComment("🗳️ Poll khatam — jeeta: "+(win?win.t:"—"));
+            window.tklPoll=null; renderPollLive(); say("Poll band ho gaya");
+          });
+        }
+        function renderDrawLive(){
+          var host=$("tkl-ia-draw-live"), form=$("tkl-ia-draw-form");
+          if(!window.tklDraw){ if(host) host.hidden=true; if(form) form.hidden=false; return; }
+          if(form) form.hidden=true; if(!host) return;
+          host.hidden=false;
+          host.innerHTML='<b style="color:#fff;font-size:14px">✏️ Draw &amp; Guess chal raha hai</b><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">Comment mein apna guess likho — host reveal karega.</p>'+
+            (isHostNow()?'<button class="tkl-bigbtn" type="button" id="tkl-ia-draw-reveal" style="width:100%;margin-top:10px">Lafz reveal karo</button>':"");
+          var rv=$("tkl-ia-draw-reveal");
+          if(rv) rv.addEventListener("click", function(){
+            postLiveComment("✏️ Lafz tha: "+window.tklDraw.word);
+            window.tklDraw=null; renderDrawLive(); say("Lafz reveal kar diya");
+          });
+        }
+        function renderWishes(){
+          var host=$("tkl-ia-wish-list"); if(!host) return;
+          host.innerHTML = window.tklWishes.length ? window.tklWishes.map(function(w,i){
+            return '<div class="tkl-wish-row"><span>'+(w.done?"✅ ":"💭 ")+esc(w.text)+'</span><small>@'+esc(w.by)+'</small>'+(isHostNow() && !w.done?'<button class="tkl-mini-btn" type="button" data-tkl-wishdone="'+i+'">Poori hui</button>':"")+'</div>';
+          }).join("") : '<p class="sh-empty">Abhi koi wish nahi — pehli wish tum bhejo.</p>';
+        }
+        document.addEventListener("click", function(e){
+          var tile=e.target.closest("[data-tkl-ia]");
+          if(tile){
+            var k=tile.getAttribute("data-tkl-ia");
+            if(k==="poll"){ showIaPanel("tkl-ia-poll"); renderPollLive(); }
+            else if(k==="draw"){ showIaPanel("tkl-ia-draw"); renderDrawLive(); }
+            else if(k==="wall"){ showIaPanel("tkl-ia-wall"); }
+            else if(k==="wishes"){ showIaPanel("tkl-ia-wishes"); renderWishes(); }
+            else if(k==="playbook"){ closeSheets(); openFunkit(); }
+            else if(k==="treasure"){ claimDailyBonusNow(); }
+            else if(k==="superfan"){ clickEl($("btn-superfan")); say("Super Fan panel khula"); }
+            else if(k==="songs"){ var s=$("post-add-sound")||$("cam-sound"); if(s){ s.click(); } else say("Sound sheet abhi yahan se nahi khulti — upload screen se sound chuno"); }
+            return;
+          }
+          var vote=e.target.closest("[data-tkl-vote]");
+          if(vote && window.tklPoll){
+            var i=parseInt(vote.getAttribute("data-tkl-vote"),10);
+            if(window.tklPoll.voted===null || window.tklPoll.voted===undefined){ window.tklPoll.opts[i].v++; window.tklPoll.voted=i; postLiveComment("🗳️ Maine vote diya: "+window.tklPoll.opts[i].t); renderPollLive(); }
+            else say("Tum pehle hi vote de chuke ho");
+            return;
+          }
+          var wd=e.target.closest("[data-tkl-wishdone]");
+          if(wd){ var wi=parseInt(wd.getAttribute("data-tkl-wishdone"),10); var w=window.tklWishes[wi]; if(w){ w.done=true; postLiveComment("✅ Wish poori: "+w.text); renderWishes(); } return; }
+          var wl=e.target.closest("[data-tkl-wall]");
+          if(wl){ applyWall(wl.getAttribute("data-tkl-wall")); say("Stage background badal diya"); return; }
+        });
+        var ps=$("tkl-ia-poll-start");
+        if(ps) ps.addEventListener("click", function(){
+          if(!isHostNow()){ say("Poll sirf host shuru kar sakta hai"); return; }
+          var q=($("tkl-ia-poll-q")||{}).value||"", o1=($("tkl-ia-poll-o1")||{}).value||"", o2=($("tkl-ia-poll-o2")||{}).value||"";
+          if(!q.trim() || !o1.trim() || !o2.trim()){ say("Sawal aur dono options likho"); return; }
+          window.tklPoll={q:q.trim(), opts:[{t:o1.trim(),v:0},{t:o2.trim(),v:0}], by:myName(), voted:null};
+          postLiveComment("🗳️ Poll: "+q.trim()+" — vote karo!");
+          renderPollLive(); say("Poll shuru ho gaya");
+        });
+        var ds=$("tkl-ia-draw-start");
+        if(ds) ds.addEventListener("click", function(){
+          if(!isHostNow()){ say("Game sirf host shuru kar sakta hai"); return; }
+          var w=($("tkl-ia-draw-word")||{}).value||"";
+          if(!w.trim()){ say("Pehle lafz likho"); return; }
+          window.tklDraw={word:w.trim(), active:true, by:myName()};
+          postLiveComment("✏️ Draw & Guess shuru! Lafz guess karo — comment mein likho.");
+          renderDrawLive(); say("Game shuru ho gaya");
+        });
+        var ws=$("tkl-ia-wish-send");
+        if(ws) ws.addEventListener("click", function(){
+          var inp=$("tkl-ia-wish-input"); var t=inp?inp.value.trim():"";
+          if(!t){ say("Pehle wish likho"); return; }
+          window.tklWishes.push({by:myUname(), text:t, done:false});
+          postLiveComment("💭 Wish: "+t);
+          if(inp) inp.value="";
+          renderWishes(); say("Wish bhej di");
+        });
+        var fcGo=$("tkl-ia-fc-go");
+        if(fcGo) fcGo.addEventListener("click", function(){
+          closeSheets();
+          try{ if(typeof showView==="function") showView("settings"); }catch(e){}
+          setTimeout(function(){ var c=$("pf-fanclub-card"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); },400);
+          say("Settings mein Fan Club card khula");
+        });
+
+        /* ---------- host settings sheet (screenshot 7) ---------- */
+        function refreshHostSet(){
+          var bio=""; try{ var pb=$("profile-bio"); if(pb && pb.value) bio=pb.value; else if(typeof currentProfile!=="undefined" && currentProfile && currentProfile.bio) bio=currentProfile.bio; }catch(e){}
+          var at=$("tkl-hs2-about-txt"); if(at) at.textContent=bio?bio:"Bio likho — viewers ko apne baare mein batao";
+          var tt=($("cl-title")||{}).value||($("ls-title")||{}).value||"";
+          var tx=$("tkl-hs2-title-txt"); if(tx) tx.textContent=tt?tt:"Title abhi nahi likha";
+          var ti=$("tkl-hs2-title-input"); if(ti) ti.value=tt;
+          var cm=$("tkl-hs2-comments"); if(cm){ var off=false; try{ off=localStorage.getItem("tkl-comments-off")==="1"; }catch(e){} cm.checked=!off; }
+          var nz=$("tkl-hs2-noise"); if(nz){ var non=false; try{ non=localStorage.getItem("tkl-noise")==="1"; }catch(e){} nz.checked=non; }
+        }
+        var hsFlip=$("tkl-hs2-flip");
+        if(hsFlip) hsFlip.addEventListener("click", function(){ if(isInRoom()){ clickSel('[data-stool="flip"]'); } else { var v=$("cl-preview-video"); if(v) v.style.transform=(v.style.transform==="scaleX(-1)"?"":"scaleX(-1)"); } say("Camera flip kar di"); });
+        var hsMir=$("tkl-hs2-mirror");
+        if(hsMir) hsMir.addEventListener("click", function(){
+          hsMir.classList.toggle("on");
+          var on=hsMir.classList.contains("on");
+          document.querySelectorAll(".tkl-stage").forEach(function(el){ el.style.transform=on?"scaleX(-1)":""; });
+          say(on?"Mirror ON":"Mirror OFF");
+        });
+        var hsMic=$("tkl-hs2-mic");
+        if(hsMic) hsMic.addEventListener("click", function(){ if(clickEl($("tk-bb-mic"))) say("Mic badal diya"); else say("Mic ka button abhi nahi mila"); });
+        var hsPause=$("tkl-hs2-pause");
+        if(hsPause) hsPause.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Video pause/play — camera band/khula"); else say("Camera ka button abhi nahi mila"); });
+        var hsGifts=$("tkl-hs2-gifts");
+        if(hsGifts) hsGifts.addEventListener("click", function(){ closeSheets(); if(!clickEl($("btn-gift-room"))){ try{ if(typeof openGiftSheet==="function") openGiftSheet(); }catch(e){} } });
+        var hsCm=$("tkl-hs2-comments");
+        if(hsCm) hsCm.addEventListener("change", function(){
+          var ov=$("tk-overlay");
+          try{ localStorage.setItem("tkl-comments-off", hsCm.checked?"0":"1"); }catch(e){}
+          if(ov) ov.classList.toggle("chat-overlay-off", !hsCm.checked);
+          say(hsCm.checked?"Comments ON":"Comments OFF");
+        });
+        var hsCmRow=$("tkl-hs2-comments-row");
+        if(hsCmRow) hsCmRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-comments"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
+        var hsAbout=$("tkl-hs2-about");
+        if(hsAbout) hsAbout.addEventListener("click", function(){
+          closeSheets();
+          try{ if(typeof showView==="function") showView("settings"); }catch(e){}
+          setTimeout(function(){ var pb=$("profile-bio"); if(pb){ pb.scrollIntoView({behavior:"smooth",block:"center"}); pb.focus(); } },400);
+          say("Settings mein apni bio likho");
+        });
+        var hsTitle=$("tkl-hs2-title");
+        if(hsTitle) hsTitle.addEventListener("click", function(){ var ed=$("tkl-hs2-title-edit"); if(ed){ ed.hidden=!ed.hidden; var inp=$("tkl-hs2-title-input"); if(!ed.hidden && inp) inp.focus(); } });
+        var hsTitleSave=$("tkl-hs2-title-save");
+        if(hsTitleSave) hsTitleSave.addEventListener("click", async function(){
+          var inp=$("tkl-hs2-title-input"); var t=inp?inp.value.trim():"";
+          if(!t){ say("Pehle title likho"); return; }
+          var cl=$("cl-title"); if(cl) cl.value=t;
+          var ls=$("ls-title"); if(ls) ls.value=t;
+          var ed=$("tkl-hs2-title-edit"); if(ed) ed.hidden=true;
+          refreshHostSet();
+          try{
+            if(isInRoom() && isHostNow() && typeof db!=="undefined" && db && roomID()){
+              await db.from("rivo_live_sessions").update({title:t}).eq("room_id", roomID());
+            }
+          }catch(e){}
+          say("LIVE title update ho gaya");
+        });
+        var hsHi=$("tkl-hs2-highlights");
+        if(hsHi) hsHi.addEventListener("click", function(){
+          closeSheets();
+          clickSel('[data-ltab="settings"]');
+          setTimeout(function(){ var rl=$("replay-list"); if(rl) rl.scrollIntoView({behavior:"smooth",block:"start"}); },400);
+          say("Replay list khuli — khatam hue LIVE yahan dikhte hain");
+        });
+        var hsCamp=$("tkl-hs2-campaigns");
+        if(hsCamp) hsCamp.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Brand Deals & Ads page khula"); });
+        var hsNoise=$("tkl-hs2-noise");
+        if(hsNoise) hsNoise.addEventListener("change", function(){
+          try{ localStorage.setItem("tkl-noise", hsNoise.checked?"1":"0"); }catch(e){}
+          say(hsNoise.checked?"Background noise hatane ka mode ON":"Background noise mode OFF");
+        });
+        var hsNoiseRow=$("tkl-hs2-noise-row");
+        if(hsNoiseRow) hsNoiseRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-noise"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
+        var hsSet=$("tkl-hs2-settings");
+        if(hsSet) hsSet.addEventListener("click", function(){ closeSheets(); clickSel('[data-ltab="settings"]'); say("LIVE settings tab khula"); });
+
+        /* ---------- guests sheet host bar ---------- */
+        var gCam=$("tkl-guests-cam");
+        if(gCam) gCam.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Camera band/khula"); else say("Camera ka button abhi nahi mila"); });
+        var gFlip=$("tkl-guests-flip");
+        if(gFlip) gFlip.addEventListener("click", function(){ clickSel('[data-stool="flip"]'); say("Camera flip kar di"); });
+        var gFull=$("tkl-guests-full");
+        if(gFull) gFull.addEventListener("click", function(){
+          var el=$("zego-room-wrap")||$("tk-overlay");
+          if(el && el.requestFullscreen){ el.requestFullscreen().catch(function(){ say("Full screen nahi khul saka"); }); }
+          else say("Full screen is browser mein nahi khulta");
+        });
+
+        /* ---------- co-host quick invites + ZEGO grid link ---------- */
+        var chQuick=$("tkl-ch-quick");
+        if(chQuick) chQuick.addEventListener("click", function(){
+          var live=liveHostIds(), me=myId();
+          var targets=friendsList().filter(function(f){ return f.id!==me && live[f.id] && !isGuest(f.username) && !isPending(f.username); }).slice(0,3);
+          if(!targets.length){ say("Abhi koi followed creator live nahi — Suggested se invite bhejo"); return; }
+          targets.forEach(function(t){ inviteCohost({id:t.id, username:t.username, name:t.name}, null); });
+        });
+        var chGrid=$("tkl-ch-zegogrid");
+        if(chGrid) chGrid.addEventListener("click", function(){ closeSheets(); clickEl($("tk-people-btn")); say("ZEGO guests grid khula"); });
+
+        /* ---------- host screen: gallery chip + more button + invite banner ---------- */
+        var hsGal=$("tkl-hs-gallery");
+        if(hsGal) hsGal.addEventListener("click", function(){ openSheet("tkl-sheet-gallery"); });
+        var hsMore=$("tkl-hs-more");
+        if(hsMore) hsMore.addEventListener("click", function(){ openSheet("tkl-sheet-hostset"); });
+        var hsInvBtn=$("tkl-hs-invite-btn");
+        if(hsInvBtn) hsInvBtn.addEventListener("click", function(){ openSheet("tkl-sheet-cohost"); });
+        var vwInvBtn=$("tkl-vw-invite-btn");
+        if(vwInvBtn) vwInvBtn.addEventListener("click", function(){ openSheet("tkl-sheet-cohost"); });
+        var glHelp=$("tkl-gl-help");
+        if(glHelp) glHelp.addEventListener("click", function(){ say("Har Monday subah har gift ka top gifter reset hota hai — is hafte ke counts yahan dikhte hain"); });
+
+        /* ---------- LIVE setup screen (screenshot 3) ---------- */
+        var rwX=$("tkl-setup-rewards-x");
+        if(rwX) rwX.addEventListener("click", function(e){ e.stopPropagation(); var b=$("tkl-setup-rewards"); if(b) b.style.display="none"; try{ localStorage.setItem("tkl-rewards-hide","1"); }catch(err){} });
+        var rw=$("tkl-setup-rewards");
+        if(rw){
+          try{ if(localStorage.getItem("tkl-rewards-hide")==="1") rw.style.display="none"; }catch(e){}
+          rw.addEventListener("click", function(){ try{ if(typeof showView==="function") showView("games"); }catch(e){} say("Weekly Missions — Games tab khula"); });
+        }
+        var sg=$("tkl-setup-goal");
+        if(sg) sg.addEventListener("click", function(){
+          if(isHostNow() || !isInRoom()){ var chip=$("gl-goal-chip"); if(chip){ chip.click(); say("LIVE goal lagao — gift goal ki raqam likho"); } else say("Goal editor abhi nahi khula"); }
+          else say("Sirf host LIVE goal laga sakta hai");
+        });
+        var addNow=$("tkl-vw-addnow");
+        if(addNow) addNow.addEventListener("click", function(){
+          if(isHostNow()){ var chip=$("gl-goal-chip"); if(chip) chip.click(); else say("Goal editor abhi nahi khula"); }
+          else say("Sirf host LIVE goal laga sakta hai");
+        });
+        var goalChip=$("tkl-vw-goalchip");
+        if(goalChip) goalChip.addEventListener("click", function(){
+          if(isHostNow()){ var chip=$("gl-goal-chip"); if(chip) chip.click(); }
+          else say("LIVE goal sirf host lagata hai");
+        });
+        document.addEventListener("click", function(e){
+          var tool=e.target.closest("[data-tkl-setup-tool]");
+          if(!tool) return;
+          var k=tool.getAttribute("data-tkl-setup-tool");
+          if(k==="flip"){
+            if(isInRoom()) clickSel('[data-stool="flip"]');
+            else { var v=$("cl-preview-video"); if(v) v.style.transform=(v.style.transform==="scaleX(-1)"?"":"scaleX(-1)"); }
+            tool.classList.toggle("on"); say("Camera flip kar di");
+          }
+          else if(k==="enhance"){ clickEl($("btn-beauty")); tool.classList.toggle("on"); say("Enhance (beauty) badal diya"); }
+          else if(k==="effects"){ openSheet("tkl-sheet-fx"); }
+          else if(k==="settings"){ clickSel('[data-ltab="settings"]'); say("LIVE settings tab khula"); }
+          else if(k==="multiguest"){ openSheet("tkl-sheet-cohost"); }
+          else if(k==="service"){ try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace khula"); }
+          else if(k==="fanclub"){
+            try{ if(typeof showView==="function") showView("settings"); }catch(e){}
+            setTimeout(function(){ var c=$("pf-fanclub-card"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); },400);
+            say("Settings mein Fan Club card khula");
+          }
+          else if(k==="interact"){ openSheet("tkl-sheet-interact"); }
+          else if(k==="share"){ openSheet("tkl-sheet-share"); }
+          else if(k==="promote"){ try{ if(typeof showView==="function") showView("rewards"); }catch(e){} say("Rewards se apna live promote karo"); }
+          else if(k==="partnership"){ try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page khula"); }
+        });
+
+        /* ---------- live refresh tick (goal chip, invite banner, sysmsg, guest prompt) ---------- */
+        function goalText(){
+          var v=0; try{ var inp=$("live-gift-goal"); if(inp) v=parseInt(inp.value,10)||0; }catch(e){}
+          return v>0 ? fmtN(v)+" coins" : "off";
+        }
+        function tick(){
+          var gt=goalText();
+          var s1=$("tkl-setup-goal-txt"); if(s1) s1.textContent=gt;
+          var s2=$("tkl-vw-goal-txt"); if(s2) s2.textContent=gt;
+          var gc=$("tkl-vw-goalchip"); if(gc) gc.hidden=!(viewingLive());
+          var an=$("tkl-vw-addnow"); if(an) an.style.display=viewingLive()?"":"none";
+          var av=$("tkl-setup-av");
+          if(av){ try{ var p=myProfile(); if(p && typeof applyAvatarTo==="function") applyAvatarTo(av, p); else if(p) av.textContent=initials(myName()); }catch(e){} }
+          if(!isInRoom() || !isHostNow()){
+            var iv=$("tkl-hs-invite"); if(iv) iv.hidden=true;
+            var sm=$("tkl-hs-sysmsg"); if(sm) sm.hidden=true;
+            var gp=$("tkl-hs-guestprompt"); if(gp) gp.hidden=true;
+            return;
+          }
+          var guestCount=0; try{ if(typeof liveGuests!=="undefined") guestCount=liveGuests.length; }catch(e){}
+          var inv=$("tkl-hs-invite"); if(inv) inv.hidden=(guestCount>0);
+          var viewers=0, likes=0;
+          try{ var vc=$("tkl-hs-count"); if(vc) viewers=parseInt((vc.textContent||"").replace(/\D/g,""),10)||0; }catch(e){}
+          try{ var lk=$("tkl-hs-likes"); if(lk) likes=parseInt((lk.textContent||"").replace(/\D/g,""),10)||0; }catch(e){}
+          var sm2=$("tkl-hs-sysmsg");
+          if(sm2){
+            var lines=[];
+            if(viewers<5) lines.push("Keep going! We're letting more viewers know you're LIVE.");
+            if(likes<10) lines.push("<small>More likes can attract viewers. Keep it up!</small>");
+            if(lines.length){ sm2.innerHTML=lines.join("<br>"); sm2.hidden=false; } else sm2.hidden=true;
+          }
+          var gp2=$("tkl-hs-guestprompt");
+          if(gp2){
+            if(inviteBusy){ gp2.hidden=true; }
+            else {
+              var cand=friendsList().find(function(f){ return !isGuest(f.username) && !isPending(f.username); });
+              if(cand){
+                gp2.innerHTML='<span class="avatar" style="width:34px;height:34px;font-size:12px;flex-shrink:0">'+esc(initials(cand.name))+'</span><span class="bm"><b>'+esc(cand.name)+'</b> ko guest bulao?</span><button type="button" data-tkl-invite="'+esc(cand.id||"")+'" data-tkl-uname="'+esc(cand.username||cand.name||"")+'">Invite</button>';
+                gp2.hidden=false;
+              } else gp2.hidden=true;
+            }
+          }
+          if(openId==="tkl-sheet-cohost" && !inviteBusy) renderCohostLists();
+          if(openId==="tkl-sheet-guests") renderGuestsList();
+        }
+        try{ var savedWall=localStorage.getItem("tkl-wall"); if(savedWall && WALLS[savedWall]) applyWall(savedWall); }catch(e){}
+        try{
+          var off=false; try{ off=localStorage.getItem("tkl-comments-off")==="1"; }catch(e){}
+          if(off){ var ov=$("tk-overlay"); if(ov) ov.classList.add("chat-overlay-off"); }
+        }catch(e){}
+        setInterval(tick, 1500);
+        tick();
+
+        window.tkl2={
+          openSheet:openSheet, closeSheets:closeSheets,
+          openCohost:function(){ openSheet("tkl-sheet-cohost"); },
+          openGuests:function(){ openSheet("tkl-sheet-guests"); },
+          openHostSet:function(){ openSheet("tkl-sheet-hostset"); },
+          openFx:function(){ openSheet("tkl-sheet-fx"); },
+          openShare:function(){ openSheet("tkl-sheet-share"); },
+          openInteract:function(){ openSheet("tkl-sheet-interact"); },
+          openGallery:function(){ openSheet("tkl-sheet-gallery"); }
+        };
+      })();
+      </script>
+
       <!-- CREATE LIVE — Welgara style saaf screen: preview + title + mode + bara GO LIVE (asal ZEGO flow) -->
       <div class="create-live" id="create-live">
         <div class="cl-head"><span class="cl-dot"></span><h3>Create LIVE</h3><span class="cl-live-badge hidden" id="cl-live-badge">● LIVE <span id="cl-live-timer">00:00</span></span></div>
@@ -2948,11 +3924,25 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="cl-preview-empty" id="cl-preview-empty"><div><strong>📷 Camera preview</strong><span>“Camera Check Karo” dabao — tumhari asal preview yahan aayegi.<br>Phir bara wala GO LIVE dabao, live foran shuru.</span></div></div>
           <span class="cl-preview-status" id="cl-preview-status">Not live</span>
         </div>
-        <label class="f" style="margin:12px 0 0">Live ka title<input id="cl-title" maxlength="100" placeholder="Add a title — Masalan: Sham ki chai, gapshap aur sawal jawab" autocomplete="off"></label>
+        <div class="tkl-rewards" id="tkl-setup-rewards" role="button" tabindex="0"><span class="rw-ic">💰</span><span><b>Scaled LIVE Rewards</b><span>Weekly Missions poori karo aur rewards jeeto!</span></span><span class="rw-x" id="tkl-setup-rewards-x" role="button" aria-label="Band karo">✕</span></div>
+        <div class="tkl-setup-grid" role="group" aria-label="LIVE tools">
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="flip"><span class="tic">🔄</span><small>Flip</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="enhance"><span class="tic">✨</span><small>Enhance</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="effects"><span class="tic">🎭</span><small>Effects</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="settings"><span class="tic">⚙️</span><small>Settings</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="multiguest"><span class="tic">👥</span><small>Multi-guest</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="service"><span class="tic">🛎️</span><small>Service+</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="fanclub"><span class="tic">💛</span><small>Fan Club</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="interact"><span class="tic">🎲</span><small>Interact</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="share"><span class="tic">↗️</span><small>Share</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="promote"><span class="tic">📣</span><small>Promote</small></button>
+          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="partnership"><span class="tic">🤝</span><small>Partnership</small></button>
+        </div>
+        <div class="tkl-setup-title"><span class="tkl-av" id="tkl-setup-av">W</span><input id="cl-title" maxlength="100" placeholder="Add a title — Masalan: Sham ki chai, gapshap aur sawal jawab" autocomplete="off" aria-label="Live ka title"><button class="tkl-setup-goal" id="tkl-setup-goal" type="button">◎ LIVE goal: <span id="tkl-setup-goal-txt">off</span></button></div>
         <div class="cl-modes" role="group" aria-label="LIVE mode chuno">
-          <button class="cl-mode on" type="button" data-clmode="camera">📷 Camera</button>
+          <button class="cl-mode on" type="button" data-clmode="camera">📷 Device camera</button>
           <button class="cl-mode" type="button" data-clmode="voice">🎙 Voice chat</button>
-          <button class="cl-mode" type="button" data-clmode="game">🎮 Live Gaming</button>
+          <button class="cl-mode" type="button" data-clmode="game">🎮 Mobile game</button>
         </div>
         <label class="f" style="margin:10px 0 0">Audience
           <select id="cl-audience"><option value="public">Public — sab ko Directory mein dikhega</option><option value="private">Private — sirf bulaye hue viewers</option></select>
@@ -5913,7 +6903,7 @@ async function loadModerators(){
 async function recordGiftHistory(g, qty, totalCoins, recipientId, videoId){
   if(!db || !currentUser || !recipientId) return;
   try{
-    await db.from("rivo_gifts").insert({sender_id:currentUser.id, recipient_id:recipientId, video_id:videoId||null, gift_id:g.id, gift_name:g.name, gift_emoji:g.emoji, quantity:qty, coins:totalCoins});
+    await db.from("rivo_gifts").insert({sender_id:currentUser.id, receiver_id:recipientId, video_id:videoId||null, gift_id:g.id, gift_name:g.name, gift_emoji:g.emoji, quantity:qty, coins:totalCoins});
     if(typeof notifyUser === "function") notifyUser(recipientId, "gift"); /* paane wale ko "gift mila" notification */
   }catch(e){ /* rivo_gifts table/SQL baaki ho to gift phir bhi chala jata hai, history nahi banti */ }
 }
@@ -5934,10 +6924,10 @@ async function loadGiftHistory(){
   var rw = $("gift-hist-received"), sw = $("gift-hist-sent"), sum = $("gift-hist-received-sum");
   if(!rw || !currentUser || !db) return;
   try{
-    var rec = await db.from("rivo_gifts").select("*").eq("recipient_id", currentUser.id).order("created_at",{ascending:false}).limit(50);
+    var rec = await db.from("rivo_gifts").select("*").eq("receiver_id", currentUser.id).order("created_at",{ascending:false}).limit(50);
     if(rec.error) throw rec.error;
     var sent = await db.from("rivo_gifts").select("*").eq("sender_id", currentUser.id).order("created_at",{ascending:false}).limit(50);
-    var ids = []; (rec.data||[]).concat(sent.data||[]).forEach(function(h){ [h.sender_id,h.recipient_id].forEach(function(x){ if(x && ids.indexOf(x)<0) ids.push(x); }); });
+    var ids = []; (rec.data||[]).concat(sent.data||[]).forEach(function(h){ [h.sender_id,h.receiver_id].forEach(function(x){ if(x && ids.indexOf(x)<0) ids.push(x); }); });
     if(ids.length){ var pr = await db.from("profiles").select("id,username").in("id", ids); (pr.data||[]).forEach(function(p){ profileMap[p.id] = profileMap[p.id] || {id:p.id, username:p.username, name:p.username}; }); }
     rw.innerHTML = ""; sw.innerHTML = "";
     var totCoins = 0;
@@ -5945,7 +6935,7 @@ async function loadGiftHistory(){
     (rec.data||[]).forEach(function(h){ totCoins += Number(h.coins)||0; rw.appendChild(giftHistRow(h, true, (profileMap[h.sender_id]||{}).username||"user")); });
     if(sum) sum.innerHTML = rec.data && rec.data.length ? ("Kul mile: <b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(totCoins)+" coins</b> · Tumhara hissa ("+CREATOR_PCT+"%) = <b>Rs "+fmtRs(totCoins*EARN_RS_PER_COIN)+"</b> · Welgara ka hissa ("+(100-CREATOR_PCT)+"%) = Rs "+fmtRs(totCoins*RIVO_RS_PER_COIN)+" · Kamai Withdrawal page se nikalo.") : "";
     if(!sent.data || !sent.data.length) sw.innerHTML = '<p style="color:var(--muted)">Abhi koi gift nahi bheja.</p>';
-    (sent.data||[]).forEach(function(h){ sw.appendChild(giftHistRow(h, false, (profileMap[h.recipient_id]||{}).username||"user")); });
+    (sent.data||[]).forEach(function(h){ sw.appendChild(giftHistRow(h, false, (profileMap[h.receiver_id]||{}).username||"user")); });
   }catch(e){
     rw.innerHTML = '<p style="color:var(--muted)">Gift history load nahi ho saki ('+esc(e.message||"")+') — Welgara gifts table/SQL check karo.</p>';
     sw.innerHTML = "";
@@ -8743,10 +9733,10 @@ async function refreshRankBadges(force){
     } else hEl.textContent = "🔥 Hourly No. —";
   }catch(e){ hEl.textContent = "🔥 Hourly No. —"; }
   try{
-    var gr = await db.from("rivo_gifts").select("recipient_id,coins").limit(1000);
+    var gr = await db.from("rivo_gifts").select("receiver_id,coins").limit(1000);
     if(gr.error) throw gr.error;
     var tot = {};
-    (gr.data || []).forEach(function(r){ if(r.recipient_id) tot[r.recipient_id] = (tot[r.recipient_id] || 0) + (Number(r.coins) || 0); });
+    (gr.data || []).forEach(function(r){ if(r.receiver_id) tot[r.receiver_id] = (tot[r.receiver_id] || 0) + (Number(r.coins) || 0); });
     var my = tot[hostId] || 0;
     if(my > 0){
       var betterL = 0; Object.keys(tot).forEach(function(k){ if(tot[k] > my) betterL++; });
@@ -9424,13 +10414,13 @@ async function loadAdminGiftHistory(){
     var r = await db.from("rivo_gifts").select("*").order("created_at", {ascending:false}).limit(30);
     if(r.error) throw r.error;
     var rows = r.data || [];
-    var ids = []; rows.forEach(function(h){ [h.sender_id, h.recipient_id].forEach(function(x){ if(x && ids.indexOf(x) < 0) ids.push(x); }); });
+    var ids = []; rows.forEach(function(h){ [h.sender_id, h.receiver_id].forEach(function(x){ if(x && ids.indexOf(x) < 0) ids.push(x); }); });
     if(ids.length){ var pr = await db.from("profiles").select("id,username").in("id", ids); (pr.data || []).forEach(function(p){ profileMap[p.id] = profileMap[p.id] || {id:p.id, username:p.username, name:p.username}; }); }
     host.innerHTML = "";
     if(!rows.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi gift send nahi hua.</p>'; return; }
     rows.forEach(function(h){
       var d = document.createElement("div"); d.className = "adm-gift-row";
-      var sn = (profileMap[h.sender_id] || {}).username || "user", rn = (profileMap[h.recipient_id] || {}).username || "user";
+      var sn = (profileMap[h.sender_id] || {}).username || "user", rn = (profileMap[h.receiver_id] || {}).username || "user";
       var refunded = h.status === "refunded" || !!refundedGiftIds[h.id];
       d.innerHTML = '<span style="font-size:24px">' + (h.gift_emoji || "🎁") + '</span><span class="agr-meta"><b>' + esc(typeof brandGiftName==="function"?brandGiftName(h.gift_name || "Gift"):(h.gift_name || "Gift")) + ' ×' + (h.quantity || 1) + ' — ' + coinIc("sm") + fmtFull(h.coins) + ' coins</b><small>@' + esc(sn) + ' → @' + esc(rn) + ' · ' + (h.created_at ? new Date(h.created_at).toLocaleString() : "") + (refunded ? ' · <span style="color:#ff8fab;font-weight:800">REFUNDED</span>' : '') + '</small></span>';
       if(!refunded){
@@ -9468,7 +10458,7 @@ async function loadAdminFraud(){
     if(ids.length){ var pr = await db.from("profiles").select("id,username").in("id", ids); (pr.data || []).forEach(function(p){ profileMap[p.id] = profileMap[p.id] || {id:p.id, username:p.username, name:p.username}; }); }
     var flags = [], bySender = {};
     rows.forEach(function(h){
-      if(h.sender_id && h.sender_id === h.recipient_id) flags.push({h:h, why:"Self-gift — khud ko khud gift"});
+      if(h.sender_id && h.sender_id === h.receiver_id) flags.push({h:h, why:"Self-gift — khud ko khud gift"});
       if((Number(h.coins) || 0) >= 30000) flags.push({h:h, why:"Bohat bara single send (" + fmtFull(h.coins) + " coins) — review karo"});
       if(h.sender_id){ if(!bySender[h.sender_id]) bySender[h.sender_id] = []; bySender[h.sender_id].push(h); }
     });
@@ -13161,7 +14151,7 @@ async function loadCreatorDashboard(){
     setTxt("cd-likes", fmtFull(likes)); setTxt("cd-comments", fmtFull(comments));
     setTxt("cd-shares", "—");
     var gsum = 0;
-    try{ var gr = await db.from("rivo_gifts").select("coins").eq("recipient_id", currentUser.id).limit(1000); (gr.data || []).forEach(function(r){ gsum += Number(r.coins) || 0; }); }catch(e){}
+    try{ var gr = await db.from("rivo_gifts").select("coins").eq("receiver_id", currentUser.id).limit(1000); (gr.data || []).forEach(function(r){ gsum += Number(r.coins) || 0; }); }catch(e){}
     var cgEl = $x("cd-gifts"); if(cgEl) cgEl.innerHTML = coinIc() + fmtFull(gsum);
     var mins = 0, sessCount = 0;
     try{
@@ -13285,7 +14275,7 @@ async function loadCreatorHub(){
     }
   }
   var giftCoins = 0;
-  try{ var gr = await db.from("rivo_gifts").select("coins").eq("recipient_id", uid).limit(1000); (gr.data || []).forEach(function(r){ giftCoins += Number(r.coins) || 0; }); }catch(e){}
+  try{ var gr = await db.from("rivo_gifts").select("coins").eq("receiver_id", uid).limit(1000); (gr.data || []).forEach(function(r){ giftCoins += Number(r.coins) || 0; }); }catch(e){}
   (function(){ var e = $("hub-giftcoins"); if(e) e.innerHTML = coinIc() + fmtFull(giftCoins); })();
   setTxt("hub-giftrs", "Rs " + fmtRs(giftCoins * EARN_RS_PER_COIN));
   var refUsd = 0, refMilestones = 0;
@@ -13952,8 +14942,8 @@ async function loadAccFraud(){
     }catch(e){}
     try{
       var day = new Date(Date.now() - 864e5).toISOString();
-      var sg = await db.from("rivo_gifts").select("sender_id,recipient_id").gte("created_at", day).limit(5000);
-      var self = {}; (sg.data || []).forEach(function(x){ if(x.sender_id && x.sender_id === x.recipient_id) self[x.sender_id] = (self[x.sender_id] || 0) + 1; });
+      var sg = await db.from("rivo_gifts").select("sender_id,receiver_id").gte("created_at", day).limit(5000);
+      var self = {}; (sg.data || []).forEach(function(x){ if(x.sender_id && x.sender_id === x.receiver_id) self[x.sender_id] = (self[x.sender_id] || 0) + 1; });
       Object.keys(self).forEach(function(uid){ if(self[uid] >= 3) flags.push({icon: "🪞", text: "Self-gift pattern: pichhle 24 ghante mein khud ko " + self[uid] + " gifts", uid: uid}); });
     }catch(e){}
     try{
@@ -15284,7 +16274,7 @@ async function gmLoadCompetitions(){
 async function gmMyCompetitionScore(c){
   var start = c.start_at || new Date(0).toISOString(), end = c.end_at || new Date().toISOString(), s, i;
   if(c.type === "gifts"){
-    var r = await db.from("rivo_gifts").select("coins").eq("recipient_id", currentUser.id).gte("created_at", start).lte("created_at", end).limit(2000);
+    var r = await db.from("rivo_gifts").select("coins").eq("receiver_id", currentUser.id).gte("created_at", start).lte("created_at", end).limit(2000);
     if(r.error) throw r.error;
     s = 0; (r.data || []).forEach(function(x){ s += Number(x.coins) || 0; }); return s;
   }
@@ -17410,9 +18400,9 @@ async function renderRanking(){
     var since;
     if(rankState.tf === "daily"){ since = new Date(); since.setHours(0,0,0,0); }
     else { since = new Date(Date.now() - 7*24*3600*1000); }
-    var r = await db.from("rivo_gifts").select("recipient_id,coins").gte("created_at", since.toISOString()).limit(5000);
+    var r = await db.from("rivo_gifts").select("receiver_id,coins").gte("created_at", since.toISOString()).limit(5000);
     if(r.error) throw r.error;
-    var tot = {}; (r.data||[]).forEach(function(x){ if(x.recipient_id) tot[x.recipient_id] = (tot[x.recipient_id]||0) + (Number(x.coins)||0); });
+    var tot = {}; (r.data||[]).forEach(function(x){ if(x.receiver_id) tot[x.receiver_id] = (tot[x.receiver_id]||0) + (Number(x.coins)||0); });
     var ids = Object.keys(tot);
     if(!ids.length){ list.innerHTML = '<div class="note" style="text-align:center;padding:22px 16px">🎁 <b>Abhi is period mein koi gifting nahi hui</b><br><span style="color:var(--muted)">Pehla gift milte hi creator yahan rank par aayega.</span></div>'; if(note) note.textContent = (rankState.tf==="daily" ? "Daily ranking — roz raat 12 baje reset." : "Weekly ranking — pichhle 7 din."); return; }
     var pr = await db.from("profiles").select("id,username,full_name,avatar_url,country").in("id", ids);
@@ -17727,7 +18717,7 @@ async function fcLoadFor(hostId){
     fcState.joined[hostId] = !!m.data;
   }catch(e){ fcState.joined[hostId] = !!fcState.joined[hostId]; }
   try{
-    var g = await db.from("rivo_gifts").select("coins").eq("sender_id", currentUser.id).eq("recipient_id", hostId).limit(2000);
+    var g = await db.from("rivo_gifts").select("coins").eq("sender_id", currentUser.id).eq("receiver_id", hostId).limit(2000);
     var t = 0; (g.data||[]).forEach(function(x){ t += Number(x.coins)||0; });
     fcState.support[hostId] = t;
   }catch(e){}
@@ -17774,8 +18764,8 @@ async function renderFanClubs(){
   try{
     var jm = await db.from("rivo_fan_club").select("creator_id,created_at").eq("user_id", currentUser.id).order("created_at", {ascending:false}).limit(50);
     if(jm.error) throw jm.error;
-    var sent = await db.from("rivo_gifts").select("recipient_id,coins").eq("sender_id", currentUser.id).limit(5000);
-    var sup = {}; (sent.data||[]).forEach(function(x){ if(x.recipient_id) sup[x.recipient_id] = (sup[x.recipient_id]||0) + (Number(x.coins)||0); });
+    var sent = await db.from("rivo_gifts").select("receiver_id,coins").eq("sender_id", currentUser.id).limit(5000);
+    var sup = {}; (sent.data||[]).forEach(function(x){ if(x.receiver_id) sup[x.receiver_id] = (sup[x.receiver_id]||0) + (Number(x.coins)||0); });
     var ids = (jm.data||[]).map(function(x){ return x.creator_id; });
     if(ids.length){ var pr = await db.from("profiles").select("id,username").in("id", ids); (pr.data||[]).forEach(function(p){ profileMap[p.id] = profileMap[p.id] || {id:p.id, username:p.username, name:p.username}; }); }
     mine.innerHTML = ids.length ? "" : '<p style="color:var(--muted);font-size:13px">Abhi kisi Fan Club ke member nahi — kisi creator ke live mein Fan Club button dabao.</p>';
@@ -17789,7 +18779,7 @@ async function renderFanClubs(){
   try{
     var fm = await db.from("rivo_fan_club").select("user_id,created_at").eq("creator_id", currentUser.id).order("created_at", {ascending:false}).limit(50);
     if(fm.error) throw fm.error;
-    var rec = await db.from("rivo_gifts").select("sender_id,coins").eq("recipient_id", currentUser.id).limit(5000);
+    var rec = await db.from("rivo_gifts").select("sender_id,coins").eq("receiver_id", currentUser.id).limit(5000);
     var sup2 = {}; (rec.data||[]).forEach(function(x){ if(x.sender_id) sup2[x.sender_id] = (sup2[x.sender_id]||0) + (Number(x.coins)||0); });
     var ids2 = (fm.data||[]).map(function(x){ return x.user_id; });
     if(ids2.length){ var pr2 = await db.from("profiles").select("id,username").in("id", ids2); (pr2.data||[]).forEach(function(p){ profileMap[p.id] = profileMap[p.id] || {id:p.id, username:p.username, name:p.username}; }); }
@@ -17808,7 +18798,7 @@ async function renderGallery(){
   var host = $("pf-gallery-list"), status = $("pf-gallery-status");
   if(!host || !currentUser || !db) return;
   try{
-    var r = await db.from("rivo_gifts").select("gift_id,gift_name,gift_emoji").eq("recipient_id", currentUser.id).limit(5000);
+    var r = await db.from("rivo_gifts").select("gift_id,gift_name,gift_emoji").eq("receiver_id", currentUser.id).limit(5000);
     if(r.error) throw r.error;
     var got = {}; (r.data||[]).forEach(function(x){ var k = x.gift_id || x.gift_name; if(k) got[k] = (got[k]||0) + 1; });
     var set = (typeof GIFTS !== "undefined" ? GIFTS : []).filter(function(g){ return g.enabled !== false; });
@@ -18315,7 +19305,7 @@ async function refreshGalleryPill(){
   var total = 0; try{ total = (typeof GIFTS !== "undefined" ? GIFTS : []).filter(function(x){ return x.enabled !== false; }).length; }catch(e){}
   if(!hostId || typeof db === "undefined" || !db || !total){ el.textContent = "🖼 Gallery —/—"; return; }
   try{
-    var r = await db.from("rivo_gifts").select("gift_id").eq("recipient_id", hostId).limit(5000);
+    var r = await db.from("rivo_gifts").select("gift_id").eq("receiver_id", hostId).limit(5000);
     if(r.error) throw r.error;
     var got = {};
     (r.data || []).forEach(function(x){ if(x.gift_id) got[x.gift_id] = true; });
@@ -19723,7 +20713,7 @@ body.live-mini #tk-mini-expand{display:block}
   <div class="modal" role="dialog" aria-modal="true" aria-label="Quick invites confirm">
     <h3 style="font-size:18px">Send quick invites?</h3>
     <p style="color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 16px">Your previous co-host invite will be automatically withdrawn.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" id="ch-confirm-yes" type="button" style="background:#fe2c55;color:#fff;border-color:#fe2c55">Withdraw and pair</button><button class="btn btn-ghost btn-sm" id="ch-confirm-no" type="button">Cancel</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" id="ch-confirm-yes" type="button" style="background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border-color:var(--gold)">Withdraw and pair</button><button class="btn btn-ghost btn-sm" id="ch-confirm-no" type="button">Cancel</button></div>
   </div>
 </div>
 <!-- HOST CONTROL PANEL -->
@@ -20902,9 +21892,9 @@ body.live-mini .tk-bar2{display:none!important}
     if(designRankBusy) return; designRankBusy = true;
     try{
       var since = new Date(); since.setHours(0, 0, 0, 0);
-      var r = await db.from("rivo_gifts").select("recipient_id,coins").gte("created_at", since.toISOString()).limit(5000);
+      var r = await db.from("rivo_gifts").select("receiver_id,coins").gte("created_at", since.toISOString()).limit(5000);
       if(r.error) throw r.error;
-      var tot = {}; (r.data || []).forEach(function(x){ if(x.recipient_id) tot[x.recipient_id] = (tot[x.recipient_id] || 0) + (Number(x.coins) || 0); });
+      var tot = {}; (r.data || []).forEach(function(x){ if(x.receiver_id) tot[x.receiver_id] = (tot[x.receiver_id] || 0) + (Number(x.coins) || 0); });
       if(tot[hostId] != null && tot[hostId] > 0){
         var better = 0; Object.keys(tot).forEach(function(k){ if(tot[k] > tot[hostId]) better++; });
         t.textContent = "Top " + (better + 1);
@@ -20924,9 +21914,9 @@ body.live-mini .tk-bar2{display:none!important}
       var since;
       if(lrState.tf === "daily"){ since = new Date(); since.setHours(0, 0, 0, 0); }
       else { since = new Date(Date.now() - 7 * 24 * 3600 * 1000); }
-      var r = await db.from("rivo_gifts").select("recipient_id,coins").gte("created_at", since.toISOString()).limit(5000);
+      var r = await db.from("rivo_gifts").select("receiver_id,coins").gte("created_at", since.toISOString()).limit(5000);
       if(r.error) throw r.error;
-      var tot = {}; (r.data || []).forEach(function(x){ if(x.recipient_id) tot[x.recipient_id] = (tot[x.recipient_id] || 0) + (Number(x.coins) || 0); });
+      var tot = {}; (r.data || []).forEach(function(x){ if(x.receiver_id) tot[x.receiver_id] = (tot[x.receiver_id] || 0) + (Number(x.coins) || 0); });
       var ids = Object.keys(tot);
       if(!ids.length){ list.innerHTML = '<div class="note" style="text-align:center;padding:22px 16px">🎁 <b>Abhi is period mein koi gifting nahi hui</b><br><span style="color:var(--muted)">Pehla gift milte hi creator yahan rank par aayega.</span></div>'; if(note) note.textContent = (lrState.tf === "daily" ? "Daily ranking — roz raat 12 baje reset." : "Weekly ranking — pichhle 7 din."); return; }
       var pr = await db.from("profiles").select("id,username,full_name,avatar_url,country").in("id", ids);
@@ -21059,8 +22049,8 @@ body.live-mini .tk-bar2{display:none!important}
 .create-live{border:1px solid rgba(245,197,24,.4);border-radius:20px;background:linear-gradient(180deg,#14110a,#0b0b0b);padding:16px;margin-bottom:18px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .cl-head{display:flex;align-items:center;gap:9px}
 .cl-head h3{margin:0;font-family:Sora,sans-serif;font-size:19px;color:#fff}
-.cl-dot{width:10px;height:10px;border-radius:50%;background:#fe2c55;box-shadow:0 0 10px rgba(254,44,85,.8);flex-shrink:0}
-.cl-live-badge{margin-left:auto;background:#fe2c55;color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:12px;border-radius:99px;padding:5px 12px}
+.cl-dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(255,77,94,.8);flex-shrink:0}
+.cl-live-badge{margin-left:auto;background:var(--red);color:#fff;font-family:Sora,sans-serif;font-weight:800;font-size:12px;border-radius:99px;padding:5px 12px}
 .cl-live-badge.hidden{display:none}
 .cl-preview{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/10;max-height:430px;margin-top:12px;border:1px solid rgba(255,255,255,.1)}
 .cl-preview video{width:100%;height:100%;object-fit:cover;display:block}
@@ -21071,10 +22061,10 @@ body.live-mini .tk-bar2{display:none!important}
 .cl-preview-status{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;padding:5px 11px;backdrop-filter:blur(6px)}
 .cl-modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cl-mode{border:1px solid var(--line2);background:#101010;color:var(--text);border-radius:99px;padding:9px 16px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;min-height:42px}
-.cl-mode.on{border-color:#fe2c55;color:#fff;background:rgba(254,44,85,.16)}
+.cl-mode.on{border-color:var(--gold);color:var(--gold2);background:rgba(245,197,24,.14)}
 .cl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:stretch}
 .cl-actions .btn{min-height:52px}
-.cl-golive{flex:1;min-width:190px;background:#fe2c55;background-image:none;color:#fff;border:0;border-radius:14px;font-family:Sora,sans-serif;font-weight:800;font-size:17px;letter-spacing:.02em;cursor:pointer;min-height:52px;box-shadow:0 10px 26px rgba(254,44,85,.4)}
+.cl-golive{flex:1;min-width:190px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold-deep));color:#241a00;border:0;border-radius:14px;font-family:Sora,sans-serif;font-weight:800;font-size:17px;letter-spacing:.02em;cursor:pointer;min-height:52px;box-shadow:0 10px 26px rgba(245,197,24,.35)}
 .cl-golive:active{transform:scale(.98)}
 .cl-golive:disabled{opacity:.6}
 .cl-golive.onair{background:#1d7a3a;box-shadow:0 10px 26px rgba(29,122,58,.4)}
