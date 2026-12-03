@@ -1863,6 +1863,121 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 /* Moderator wala username input flex row mein rehta hai — poori width wali rule use na toray */
 #live-settings-panel #mod-username{width:auto}
 </style>
+<style>
+/* ===== NAYE FEATURES: Share sheet (Duet/Stitch) · Templates · Shoppable ===== */
+.vs-friends{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
+.vs-friends::-webkit-scrollbar{display:none}
+.vs-friend{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--text);min-width:64px;padding:0;cursor:pointer}
+.vs-friend .avatar{width:52px;height:52px;font-size:19px;border:2px solid var(--line2)}
+.vs-friend small{font-size:11px;color:var(--muted);max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-friend .vs-send{font-size:10px;font-weight:800;color:#1a1400;background:var(--gold);border-radius:99px;padding:2px 9px}
+.vs-friend.sent .vs-send{background:#2a2a24;color:var(--gold2)}
+.vs-sec{font-size:11px;letter-spacing:.16em;color:var(--muted2);font-weight:800;margin:10px 0 8px}
+.vs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.vs-opt{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--text);cursor:pointer;padding:4px 0;font-size:11.5px;font-weight:700}
+.vs-opt .vs-ic{width:52px;height:52px;border-radius:50%;background:#1d1d17;border:1px solid var(--line2);display:grid;place-items:center;font-size:23px}
+.vs-opt:active .vs-ic{transform:scale(.93)}
+.vs-opt.gold .vs-ic{background:linear-gradient(135deg,#2b2410,#171204);border-color:var(--gold-deep)}
+.vs-opt.off{opacity:.38;pointer-events:none}
+.vs-opt small{display:block;color:var(--muted2);font-size:9.5px;font-weight:600}
+.feat-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.04em}
+.shop-pill{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;background:rgba(20,17,4,.88);border:1px solid var(--gold-deep);color:#fff;border-radius:12px;padding:9px 11px;cursor:pointer;text-align:left;backdrop-filter:blur(6px)}
+.shop-pill .sp-ic{font-size:19px;flex-shrink:0}
+.shop-pill .sp-meta{flex:1;min-width:0}
+.shop-pill .sp-meta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-pill .sp-meta small{color:var(--gold2);font-size:11.5px;font-weight:700}
+.shop-pill .sp-buy{background:var(--gold);color:#1a1400;font-weight:800;font-size:12px;border-radius:99px;padding:7px 13px;flex-shrink:0}
+.duet-stage{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line2)}
+.duet-stage.layout-top{grid-template-columns:1fr}
+.duet-stage.layout-react{position:relative;display:block}
+.duet-pane{position:relative;aspect-ratio:9/13;background:#0a0a08;display:grid;place-items:center;overflow:hidden}
+.duet-stage.layout-top .duet-pane{aspect-ratio:16/8.4}
+.duet-stage.layout-react .duet-pane.main{aspect-ratio:9/12.4}
+.duet-stage.layout-react .duet-pane.mini{position:absolute;right:10px;bottom:10px;width:34%;aspect-ratio:9/12;border-radius:12px;border:2px solid var(--gold-deep);z-index:3}
+.duet-pane video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.duet-pane .dp-tag{position:absolute;top:8px;left:8px;z-index:4;background:rgba(0,0,0,.66);border:1px solid var(--gold-deep);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:99px}
+.duet-pane .dp-empty{text-align:center;color:var(--muted);padding:14px;font-size:12.5px;line-height:1.55}
+.duet-pane .dp-empty b{color:var(--gold2);display:block;font-size:14px;margin-bottom:4px}
+.duet-ctl{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.duet-ctl .chipbtn{border:1px solid var(--line2);background:#141410;color:var(--muted);border-radius:99px;padding:8px 14px;font-weight:800;font-size:12.5px;min-height:38px;cursor:pointer}
+.duet-ctl .chipbtn.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.duet-rec{width:64px;height:64px;border-radius:50%;border:4px solid var(--gold);background:#c22434;color:#fff;font-size:0;cursor:pointer;flex-shrink:0}
+.duet-rec.rec{animation:pulse 1.1s infinite;background:#ff4d5e}
+.stitch-bar{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.stitch-bar label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.stitch-bar input[type=range]{width:100%;accent-color:var(--gold)}
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.tpl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tpl-grid{grid-template-columns:1fr}.vs-grid{grid-template-columns:repeat(4,1fr)}}
+.tpl-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;padding:0;color:var(--text);width:100%;cursor:pointer}
+.tpl-thumb{position:relative;aspect-ratio:16/9.5;background:linear-gradient(140deg,#2b2110,#0d0d0b 65%);display:flex;align-items:flex-end;gap:4px;padding:12px}
+.tpl-thumb .slotbar{flex:1;height:34px;border-radius:7px;background:rgba(245,197,24,.16);border:1px dashed rgba(245,197,24,.55);display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--gold2)}
+.tpl-thumb .tpl-fx{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);border:1px solid var(--gold-deep);color:var(--gold2);font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;letter-spacing:.08em}
+.tpl-body{padding:14px 15px 15px}
+.tpl-body h3{margin:0 0 5px;font-size:16px}
+.tpl-body p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0}
+.tpl-body .tpl-music{color:var(--gold2);font-size:12.5px;font-weight:700;margin-top:8px;display:block}
+.tpl-slots{display:grid;gap:10px;margin-top:6px}
+.tpl-slot{display:flex;gap:11px;align-items:center;background:var(--panel);border:1px dashed var(--line2);border-radius:14px;padding:10px}
+.tpl-slot.filled{border-style:solid;border-color:var(--gold-deep)}
+.tpl-slot .ts-prev{width:52px;height:64px;border-radius:9px;background:#0a0a08;display:grid;place-items:center;font-size:19px;overflow:hidden;flex-shrink:0;color:var(--gold2);font-weight:800}
+.tpl-slot .ts-prev img,.tpl-slot .ts-prev video{width:100%;height:100%;object-fit:cover}
+.tpl-slot .ts-meta{flex:1;min-width:0}
+.tpl-slot .ts-meta b{display:block;font-size:13.5px}
+.tpl-slot .ts-meta small{color:var(--muted);font-size:12px}
+.tpl-preview{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line2);aspect-ratio:9/11;max-height:52vh;margin-top:14px}
+.tpl-preview img,.tpl-preview video{width:100%;height:100%;object-fit:cover;display:block}
+.tpl-preview .tp-fx{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.66);border:1px solid var(--gold-deep);color:var(--gold2);font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.08em}
+.tpl-preview .tp-music{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:10px}
+.shop-tag-box{border:1px solid #4a3f16;background:#12100a;border-radius:14px;padding:14px;margin-top:14px}
+.shop-tag-box h4{margin:0 0 4px;font-size:14.5px;color:var(--gold2)}
+.shop-tag-box p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:0 0 8px}
+.shop-tag-chip{display:none;align-items:center;gap:8px;background:#241d08;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:700;margin-top:9px}
+.shop-tag-chip.show{display:flex}
+.shop-tag-chip button{margin-left:auto;background:none;border:0;color:var(--gold2);font-size:15px;cursor:pointer}
+/* ===== FEATURES 4–10: Deals · Channels · Series · Ads · CC/Dub · Clip · Add Yours ===== */
+.deal-tabs,.ch-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.deal-tab{border:1px solid var(--line2);background:#141410;color:var(--muted);border-radius:99px;padding:9px 17px;font-weight:800;font-size:13px;min-height:40px;cursor:pointer}
+.deal-tab.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.deal-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:13px}
+.deal-card h3{margin:0 0 5px;font-size:16.5px}
+.deal-card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.deal-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.status-chip{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:#24231a;color:var(--gold2);border:1px solid #3d3517;text-transform:uppercase}
+.status-chip.green{background:rgba(46,204,113,.14);color:#5fd97a;border-color:rgba(46,204,113,.4)}
+.status-chip.red{background:rgba(255,77,94,.12);color:#ff8b96;border-color:rgba(255,77,94,.4)}
+.app-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #1e1e19;flex-wrap:wrap}
+.app-row .meta{flex:1;min-width:180px}
+.app-row .meta p{margin:2px 0 0;font-size:13px}
+.cc-sub{position:absolute;left:12px;right:84px;bottom:118px;z-index:7;text-align:center;pointer-events:none}
+.cc-sub span{display:inline-block;background:rgba(0,0,0,.78);color:#fff;font-size:15px;font-weight:700;line-height:1.45;padding:6px 12px;border-radius:9px}
+.series-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.series-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.series-grid{grid-template-columns:1fr}}
+.series-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.series-card h3{margin:0 0 6px;font-size:17px}
+.ep-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #1e1e19}
+.ep-row .meta{flex:1;min-width:0}
+.ep-row .meta b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-row .meta small{color:var(--muted);font-size:12px}
+.ch-post{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px}
+.ch-post .ch-body{font-size:14.5px;line-height:1.6;white-space:pre-wrap}
+.ch-reacts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.ch-react{border:1px solid var(--line2);background:#171712;color:var(--text);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.ch-react.on{border-color:var(--gold);background:#241d08}
+.poll-opt{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:#12120e;color:var(--text);border-radius:11px;padding:10px 12px;margin-top:8px;font-weight:700;font-size:13.5px;cursor:pointer;position:relative;overflow:hidden}
+.poll-opt .poll-fill{position:absolute;inset:0;background:rgba(245,197,24,.16);z-index:0}
+.poll-opt span{position:relative;z-index:1}
+.poll-opt.mine{border-color:var(--gold)}
+.ad-card{border:1px dashed var(--gold-deep)!important}
+.ay-chain{display:flex;gap:11px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:11px;flex-wrap:wrap}
+.ay-chain .meta{flex:1;min-width:180px}
+.ay-chain .meta b{display:block;font-size:14.5px}
+.ay-chain .meta small{color:var(--muted);font-size:12.5px}
+.setup-note{border:1px dashed #6b5510;background:#171204;border-radius:14px;padding:14px 16px;color:#e8dfae;font-size:13px;line-height:1.65}
+.setup-note b{color:var(--gold2)}
+.setup-note code{font-family:monospace;color:var(--gold2);font-size:12px}
+</style>
 </head>
 <body>
 
@@ -1907,11 +2022,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <button class="nav-item" data-nav="discover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg>Discover</button>
       <button class="nav-item" data-nav="live"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>LIVE</button>
       <button class="nav-item" data-nav="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create / Upload</button>
+      <button class="nav-item" data-nav="templates"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>Templates<span style="margin-left:auto;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px">1-TAP</span></button>
       <div class="nav-label">CREATOR</div>
       <button class="nav-item" data-nav="rewards"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14.5 5.5A6 6 0 1 1 6 17.6M12 21l-1.5-3L8 19l1-3.5L6.5 14 10 13.5 12 10l2 3.5L17.5 14 15 15.5 16 19l-2.5-1z" stroke-linejoin="round"/></svg>Rewards &amp; Earn</button>
       <button class="nav-item" data-nav="recharge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 9.2c-.7-1.1-2-1.7-3.5-1.7-2 0-3.5 1-3.5 2.4 0 3.3 7 1.9 7 4.5 0 1.4-1.5 2.5-3.5 2.5-1.5 0-2.8-.6-3.5-1.7M12 5.8v12.4"/></svg>Coin Recharge</button>
       <button class="nav-item" data-nav="withdrawal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 19h16"/></svg>Withdrawal</button>
       <button class="nav-item" data-nav="hub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Creator Hub</button>
+      <button class="nav-item" data-nav="deals"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Brand Deals &amp; Ads</button>
+      <button class="nav-item" data-nav="channels"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13h4"/></svg>Broadcast Channels</button>
+      <button class="nav-item" data-nav="series"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M8 5v14"/></svg>Series<span style="margin-left:auto;background:#24231a;color:var(--gold2);border:1px solid #3d3517;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px">PAID</span></button>
       <button class="nav-item" data-nav="leaderboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg>Leaderboard</button>
       <button class="nav-item" data-nav="ranking"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Gifting Ranking</button>
       <button class="nav-item" data-nav="games"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6A3 3 0 0 0 7.3 17L9 15.4h5.9L16.6 17a3 3 0 0 0 4.3-1.8l.9-4.6A4.7 4.7 0 0 0 17.3 5z" stroke-linejoin="round"/></svg>Games &amp; Challenges</button>
@@ -2027,6 +2146,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="grid grid-3" id="disc-grid"></div>
       <h3 style="margin:26px 0 12px">Creators to follow</h3>
       <div class="grid grid-3" id="disc-creators"></div>
+      <h3 style="margin:26px 0 12px">🔗 Add Yours — prompt chains</h3>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 12px">Ek prompt, darjanon jawab videos. Kisi chain par “Add yours” dabao — tumhari video usi prompt ke saath chain mein jud jayegi.</p>
+      <div id="ay-chains"><p style="color:var(--muted)">Chains load ho rahi hain…</p></div>
     </section>
 
     <!-- LONG VIDEO VIEW — YouTube jaisi lambi videos (30 min · 1 ghanta tak), Home ke shorts se alag hissa -->
@@ -2062,6 +2184,23 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .up-type small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:3px}
       .up-type.on{border-color:var(--gold);background:#241d08;box-shadow:0 0 0 1px var(--gold)}
       .up-type.on small{color:var(--gold2)}
+      .up-ratio-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+      @media(max-width:520px){.up-ratio-row{grid-template-columns:repeat(2,1fr);gap:8px}}
+      .ratio-box .rborg{width:24px;height:24px;border-radius:50%}
+      .up-ratio{border:1.5px solid var(--line2);background:#101010;color:var(--text);border-radius:14px;padding:12px 10px;text-align:center;font-weight:800;font-size:15px;cursor:pointer;line-height:1.3}
+      .up-ratio small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;margin-top:4px;line-height:1.4}
+      .up-ratio.on{border-color:var(--gold);background:#241d08;box-shadow:0 0 0 1px var(--gold)}
+      .up-ratio.on small{color:var(--gold2)}
+      .up-ratio.locked{cursor:default;opacity:.55}
+      .ratio-box{display:flex;align-items:flex-end;justify-content:center;height:30px;margin-bottom:7px}
+      .ratio-box i{display:block;border:2px solid var(--gold2);border-radius:3px;background:rgba(245,197,24,.12)}
+      .ratio-box .rb916{width:15px;height:27px}
+      .ratio-box .rb169{width:28px;height:16px}
+      .ratio-box .rb34{width:20px;height:27px}
+      .up-ratio .sugg{display:none;margin-top:6px;font-size:11px;font-weight:800;color:#1a1400;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));border-radius:20px;padding:3px 9px;line-height:1.3}
+      .up-ratio .sugg.show{display:inline-block}
+      #upload-preview-lbl{color:var(--gold2);font-size:13px;font-weight:800;margin:14px 0 0}
+      #upload-preview-lbl small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:2px;line-height:1.5}
       </style>
       <div class="view-head"><h2>Long <span>Video</span></h2><p>YouTube jaisi lambi videos — <b style="color:var(--text)">30 minute, 45 minute, 1 ghante tak</b>. Home par TikTok-style short videos chalti hain, aur yahan aram se lambi videos dekho. <b style="color:var(--gold2)">Ek hi account</b> se short video bhi upload hoti hai aur long video bhi — limit sirf <b style="color:var(--text)">1 ghanta (60 minute)</b> hai.</p></div>
       <div class="lv-player hidden" id="lv-player">
@@ -2069,6 +2208,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="lv-player-meta">
           <h3 id="lv-title">Long video</h3>
           <div class="lv-sub"><span class="avatar" id="lv-av" style="width:30px;height:30px;font-size:13px">W</span><b id="lv-creator" style="color:var(--text)">@creator</b><span id="lv-meta">—</span></div>
+          <button class="btn btn-gold btn-sm" type="button" id="lv-clip-btn" style="margin-top:12px">✂️ Is video se Clip (Short) banao</button>
+          <span style="color:var(--muted);font-size:12.5px;margin-left:8px">Best hissa kaato — Short ban kar Home feed mein jayega aur poori video ki taraf log aayenge.</span>
         </div>
       </div>
       <div class="lv-upload-band">
@@ -2096,6 +2237,17 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <!-- LIVE VIEW -->
     <section id="view-live" class="view hidden">
       <div class="view-head"><h2>LIVE <span>— Asli Live</span></h2><p>Welgara live <b style="color:var(--gold2)">ZEGOCLOUD</b> par chalta hai (AppID connected) — <b style="color:var(--text)">Android aur iPhone dono</b> ke browser mein. Title likho, Go Live dabao, aur tumhara live neeche Directory mein aa jayega jahan se koi bhi isi page se join kar sakta hai.</p></div>
+
+      <div class="card" style="margin-bottom:18px;border-color:#4a3f16">
+        <h3>🛍️ LIVE par product tag karo — Shoppable LIVE</h3>
+        <p style="margin-bottom:10px">LIVE ke doran apna product pin karo: viewers ko LIVE screen par product dikhega, sale par tumhein wahi commission milega jo tum set karo ge. Product Shop listings se aata hai.</p>
+        <div class="gm-form-grid">
+          <label class="f">Product (Shop listing)<select id="live-prod-select"><option value="">— Listings load hongi —</option></select></label>
+          <label class="f">Commission %<input id="live-prod-comm" type="number" min="5" max="20" step="1" value="10"></label>
+        </div>
+        <button class="btn btn-gold btn-sm" type="button" id="live-prod-pin">📌 LIVE room mein pin karo</button>
+        <span id="live-prod-status" style="color:var(--muted);font-size:12.5px;margin-left:8px">LIVE shuru karne ke baad pin karna — product LIVE screen ke pinned area mein dikhega.</span>
+      </div>
 
       <!-- TIKTOK-STYLE LIVE SCREENS — Viewer · Host · PK Battle (Welgara gold, TikTok pink nahi) -->
       <style>
@@ -3613,12 +3765,21 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <button type="button" class="up-type" data-uptype="long">▭ Long Video<small>YouTube style (16:9) · Long Video tab mein jayegi · 1 ghante tak</small></button>
           </div>
           <p id="up-type-note" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">Short video Home (For You) feed mein jayegi — TikTok style vertical feed.</p>
+          <p style="color:#ddd6c2;font-size:13.5px;margin:16px 0 0;font-weight:700">Aspect ratio — video kis shape mein post hogi</p>
+          <div class="up-ratio-row" id="up-ratio-row">
+            <button type="button" class="up-ratio on" data-ratio="original"><span class="ratio-box"><i class="rborg"></i></span>Original<small>Asal ratio — koi crop nahi, video jaisi hai waisi</small></button>
+            <button type="button" class="up-ratio" data-ratio="9:16"><span class="ratio-box"><i class="rb916"></i></span>9:16<small>Portrait — full-screen vertical</small><span class="sugg">✓ Suggested — video ki apni ratio</span></button>
+            <button type="button" class="up-ratio" data-ratio="16:9"><span class="ratio-box"><i class="rb169"></i></span>16:9<small>Landscape — widescreen</small><span class="sugg">✓ Suggested — video ki apni ratio</span></button>
+            <button type="button" class="up-ratio" data-ratio="3:4"><span class="ratio-box"><i class="rb34"></i></span>3:4<small>Portrait — thoda chaura frame</small><span class="sugg">✓ Suggested — video ki apni ratio</span></button>
+          </div>
+          <p id="up-ratio-note" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">Abhi <b style="color:var(--text)">Original</b> select hai — video apni asal ratio mein, bina crop ke post hogi. Koi ratio (9:16, 16:9 ya 3:4) chuno ge to Post dabane par video <b style="color:var(--text)">asal mein usi ratio mein crop/render</b> ho kar post hogi — feed aur profile par bhi wahi frame dikhega, sirf tag nahi lagega.</p>
           <div class="dropzone" id="dropzone" style="margin-top:12px">
             <strong>Tap to choose a video</strong>
             <p style="margin:6px 0 0" id="dropzone-note">MP4, WebM or MOV · max 50 MB<br>Vertical (9:16) looks best</p>
             <input id="video-file" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
           </div>
-          <video id="upload-preview" class="hidden" controls playsinline style="width:100%;border-radius:14px;margin-top:14px;max-height:340px;background:#000"></video>
+          <p id="upload-preview-lbl" class="hidden">👁 Preview — video <span id="upload-preview-ratio">Original</span> frame mein aisi dikhegi<small>Upar kisi ratio par tap karo — preview foran usi frame mein badal jayega, aur Post par video asal mein usi ratio mein crop/render ho kar jayegi. Original rakho to video jaisi hai waisi, bina crop ke post hogi.</small></p>
+          <video id="upload-preview" class="hidden" controls playsinline style="width:100%;border-radius:14px;margin-top:8px;max-height:340px;background:#000"></video>
           <label class="f">Caption<textarea id="video-caption" maxlength="300" placeholder="Write a caption…"></textarea></label>
           <div class="cap-chips">
             <button class="cap-chip" type="button" id="cap-hashtags"># Hashtags</button>
@@ -3631,6 +3792,41 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <label class="f">Category
             <select id="video-cat"><option>Entertainment</option><option>Comedy</option><option>Music</option><option>Education</option><option>Food</option><option>Travel</option><option>Sports</option><option>Tech</option><option>Islamic</option><option>Kids &amp; Family</option></select>
           </label>
+          <div class="shop-tag-box" id="shop-tag-box">
+            <h4>🛍️ Shoppable Video — product tag karo</h4>
+            <p>Is video mein product tag karo: viewer video se seedha Shop mein ja kar khareed sakta hai, aur <b style="color:var(--text)">har sale par tumhein commission</b> milega (seller-set, aam tor par 5–20%). Product Shop ki asal listings se chuno ya apna product likho.</p>
+            <label class="f" style="margin-top:4px">Shop listing se product
+              <select id="shop-prod-select"><option value="">— Pehle listings load hongi —</option></select>
+            </label>
+            <label class="f">Ya apna product naam<input id="shop-prod-name" maxlength="80" placeholder="Masalan: Handmade khussa — Lahore"></label>
+            <div class="gm-form-grid">
+              <label class="f">Price (Welgara coins)<input id="shop-prod-price" type="number" min="1" step="1" placeholder="Masalan: 1500"></label>
+              <label class="f">Tumhara commission: <span id="shop-comm-lbl" style="color:var(--gold2)">10%</span><input id="shop-commission" type="range" min="5" max="20" step="1" value="10" style="width:100%;accent-color:var(--gold)"></label>
+            </div>
+            <p id="shop-comm-preview" style="margin:2px 0 0">Price aur commission lagao — sale par tumhari kamai yahan pehle se dikhe gi.</p>
+            <button class="btn btn-gold btn-sm" type="button" id="shop-tag-apply" style="margin-top:9px">🏷️ Product tag lagao</button>
+            <span class="shop-tag-chip" id="shop-tag-chip"><span id="shop-tag-chip-txt"></span><button type="button" id="shop-tag-x" aria-label="Product tag hatao">✕</button></span>
+          </div>
+          <div class="shop-tag-box" style="border-color:var(--line2);background:var(--panel)">
+            <h4 style="color:var(--text)">🤝 Collab — co-author ko credit + invite</h4>
+            <p>Co-author ka @username likho: post ke caption mein <b style="color:var(--text)">dono ke naam ka collab credit</b> lagega (feed par 🤝 COLLAB badge ke saath), aur agar wo creator Welgara par mila to use <b style="color:var(--text)">DM se asal invite</b> bhi jayega taake wo apni taraf se jawab/duet bana sake.</p>
+            <label class="f" style="margin-top:4px">Co-author ka @username<input id="collab-user" maxlength="30" placeholder="Masalan: dost_creator"></label>
+            <button class="btn btn-ghost btn-sm" type="button" id="collab-apply">🤝 Collab credit lagao</button>
+            <span class="shop-tag-chip" id="collab-chip"><span id="collab-chip-txt"></span><button type="button" id="collab-x" aria-label="Collab credit hatao">✕</button></span>
+          </div>
+          <div class="shop-tag-box" style="border-color:var(--line2);background:var(--panel)">
+            <h4 style="color:var(--text)">🔗 Add Yours — prompt chain shuru karo</h4>
+            <p>Ek prompt likho (masalan “Apna street food dikhao”) — jo bhi is prompt par apni video banayega, wo isi chain mein jud jayega aur prompt us ke followers tak jayega. Chain Discover page par dikhti hai.</p>
+            <label class="f" style="margin-top:4px">Prompt<input id="ay-prompt" maxlength="80" placeholder="Masalan: Apna sheher dikhao"></label>
+            <button class="btn btn-ghost btn-sm" type="button" id="ay-apply">🔗 Prompt caption mein lagao</button>
+            <span class="shop-tag-chip" id="ay-chip"><span id="ay-chip-txt"></span><button type="button" id="ay-x" aria-label="Prompt hatao">✕</button></span>
+          </div>
+          <div class="shop-tag-box" style="border-color:var(--line2);background:var(--panel)">
+            <h4 style="color:var(--text)">🎙️ Auto Captions — bol kar caption likho</h4>
+            <p>Mic dabao aur bolo — tumhari awaaz device ki speech recognition se text ban kar caption mein jud jayegi. Yahi caption video par CC (subtitles) ke tor par bhi chalega aur doosri zuban mein dub sunane ke kaam aayega.</p>
+            <button class="btn btn-ghost btn-sm" type="button" id="cap-voice">🎙️ Bol kar caption likho</button>
+            <span id="cap-voice-status" style="color:var(--muted);font-size:12.5px;margin-left:8px"></span>
+          </div>
           <p style="color:#ddd6c2;font-size:13.5px;margin:16px 0 0;font-weight:700">Video settings — Welgara jaisi</p>
           <label class="f">Who can watch this video
             <select id="video-audience"><option value="everyone">Everyone — sab dekh sakte hain</option><option value="friends">Friends — sirf followers</option><option value="only_me">Only me — sirf main</option></select>
@@ -3663,6 +3859,84 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
     </section>
 
+    <!-- TEMPLATES VIEW — One-tap templates: music, effects, timing khud lag jati hai -->
+    <section id="view-templates" class="view hidden">
+      <div class="view-head"><h2>One-Tap <span>Templates</span></h2><p>Ek tap mein tayyar video — template chuno, apni photos/clips slots mein daalo, aur <b style="color:var(--text)">music, effects aur timing khud lag jati hai</b>. Pehli dafa post karne walon ke liye sab se asaan tareeqa, aur har reuse par original template ka naam saath jata hai — yahi trend banta hai.</p></div>
+      <div class="note" style="margin-bottom:18px"><b>Kaise kaam karta hai:</b> Template ki har slot ki timing pehle se set hai (masalan 0.8s, 1.2s…). Tum sirf media daalo — preview mein wahi timing, wahi effect aur wahi music ke saath video banti dikhegi. Kisi video par <b>Share → Use template</b> se us video ka template bhi bann sakta hai.</div>
+      <h3 style="margin:0 0 10px;font-size:17px">🔥 Trending sounds — is hafte ke mashhoor sounds</h3>
+      <div id="tpl-sounds" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px"></div>
+      <div class="tpl-grid" id="tpl-grid"></div>
+    </section>
+
+    <!-- BRAND DEALS & ADS VIEW — Creator Hub ka hissa: brands ↔ creators matching + ad campaigns -->
+    <section id="view-deals" class="view hidden">
+      <div class="view-head"><h2>Brand Deals <span>&amp; Ads</span></h2><p>Pakistan mein creators ki asal kamai <b style="color:var(--text)">brand deals</b> se aati hai. Brands yahan apna project post karte hain, creators apply karte hain, brand approve karta hai — aur video par <b style="color:var(--gold2)">Paid partnership</b> label lagta hai. Payment Shop ki tarah brand aur creator ke darmiyan tay hoti hai (coins / JazzCash / Easypaisa); Welgara deal ka har status yahan track karta hai.</p></div>
+      <div class="deal-tabs" role="tablist" aria-label="Deals tabs">
+        <button class="deal-tab on" type="button" data-dealtab="browse">🔍 Deals dekho</button>
+        <button class="deal-tab" type="button" data-dealtab="applied">📨 Meri applications</button>
+        <button class="deal-tab" type="button" data-dealtab="post">🏢 Brand: deal post karo</button>
+        <button class="deal-tab" type="button" data-dealtab="mydeals">📋 Mere deals &amp; applicants</button>
+        <button class="deal-tab" type="button" data-dealtab="ads">📣 Ad campaigns</button>
+      </div>
+      <div id="deals-body"><p style="color:var(--muted)">Deals load ho rahe hain…</p></div>
+    </section>
+
+    <!-- BROADCAST CHANNELS VIEW — creator ki one-way awaaz: posts, polls, reactions -->
+    <section id="view-channels" class="view hidden">
+      <div class="view-head"><h2>Broadcast <span>Channels</span></h2><p>Creator apna public channel kholta hai — sirf creator post kar sakta hai: text, photo-announcement, voice-note wali khabar aur <b style="color:var(--text)">polls</b>. Followers join karke reactions aur poll votes de sakte hain. Nayi video ke baghair bhi fans roz wapas aate hain.</p></div>
+      <div class="grid grid-2" style="align-items:start">
+        <div>
+          <h3 style="margin:0 0 12px">Channels</h3>
+          <div id="ch-list"><p style="color:var(--muted)">Channels load ho rahe hain…</p></div>
+        </div>
+        <div class="card">
+          <h3>📣 Apna channel banao</h3>
+          <label class="f">Channel ka naam<input id="ch-new-name" maxlength="60" placeholder="Masalan: Usman ke Updates"></label>
+          <label class="f">Channel ke baare mein<textarea id="ch-new-about" rows="2" maxlength="240" placeholder="Yahan kya milega — nayi videos, LIVE ki khabar, polls…"></textarea></label>
+          <button class="btn btn-gold" type="button" id="ch-create" style="margin-top:10px;width:100%">Channel banao</button>
+          <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:9px 0 0">Channel tumhare profile se juda rahega — followers Profile aur Creator Hub se bhi yahan aa sakte hain.</p>
+        </div>
+      </div>
+      <div id="ch-open" class="hidden" style="margin-top:20px">
+        <div class="row-head" style="margin-bottom:12px"><div><h3 id="ch-open-name" style="font-size:21px">Channel</h3><p class="sub" id="ch-open-meta"></p></div><button class="btn btn-ghost btn-sm" type="button" id="ch-back">← Saare channels</button></div>
+        <div id="ch-posts"></div>
+        <div class="card hidden" id="ch-composer">
+          <h3>Nayi post</h3>
+          <label class="f">Post<textarea id="ch-post-body" rows="3" maxlength="1000" placeholder="Apne followers ko khabar do…"></textarea></label>
+          <div class="toggle-row"><p>Poll lagao<small>Sawal + options — followers vote karenge</small></p><label class="switch"><input type="checkbox" id="ch-poll-on"><span class="tr"></span></label></div>
+          <div id="ch-poll-fields" class="hidden">
+            <label class="f">Option 1<input id="ch-poll-1" maxlength="60"></label>
+            <label class="f">Option 2<input id="ch-poll-2" maxlength="60"></label>
+            <label class="f">Option 3 (ikhtiyari)<input id="ch-poll-3" maxlength="60"></label>
+            <label class="f">Option 4 (ikhtiyari)<input id="ch-poll-4" maxlength="60"></label>
+          </div>
+          <button class="btn btn-gold" type="button" id="ch-post-btn" style="margin-top:10px">Post karo</button>
+        </div>
+        <p class="note hidden" id="ch-viewer-note"><b>Tum is channel ke member ho.</b> Sirf channel ka creator post kar sakta hai — tum reactions aur poll votes de sakte ho.</p>
+      </div>
+    </section>
+
+    <!-- SERIES VIEW — paywalled collections: courses, drama, tutorials -->
+    <section id="view-series" class="view hidden">
+      <div class="view-head"><h2>Welgara <span>Series</span></h2><p>Apni videos ko ek <b style="color:var(--text)">collection</b> mein band karo aur one-time price par becho — course, drama episodes ya tutorial series. Kharidar ki request creator ke paas jati hai; payment Shop ki tarah dono ke darmiyan tay hoti hai (coins / JazzCash / Easypaisa), creator confirm kare to saari episodes unlock ho jati hain.</p></div>
+      <div class="grid grid-2" style="align-items:start;margin-bottom:20px">
+        <div class="card">
+          <h3>🎬 Nayi Series banao</h3>
+          <label class="f">Series ka title<input id="sr-new-title" maxlength="80" placeholder="Masalan: English Seekho — 10 Lessons"></label>
+          <label class="f">Price (Welgara coins)<input id="sr-new-price" type="number" min="1" step="1" placeholder="Masalan: 500"></label>
+          <label class="f">Description<textarea id="sr-new-desc" rows="2" maxlength="400" placeholder="Is series mein kya milega…"></textarea></label>
+          <button class="btn btn-gold" type="button" id="sr-create" style="margin-top:10px;width:100%">Series banao</button>
+        </div>
+        <div class="card">
+          <h3>📥 Meri Series ki khareed requests</h3>
+          <div id="sr-requests"><p style="color:var(--muted)">Log in ke baad tumhari series ki requests yahan aayengi.</p></div>
+        </div>
+      </div>
+      <h3 style="margin:0 0 12px">Saari Series</h3>
+      <div class="series-grid" id="sr-grid"><p style="color:var(--muted)">Series load ho rahi hain…</p></div>
+      <div id="sr-open" class="hidden" style="margin-top:20px"></div>
+    </section>
+
     <!-- REWARDS VIEW -->
     <section id="view-rewards" class="view hidden">
       <div class="view-head"><h2>Creator <span>Rewards</span></h2><p>Watch your growth turn into rewards: video views, gifts and referrals all count. Join free, post consistently, invite friends.</p></div>
@@ -3693,6 +3967,20 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <progress id="goal-progress" max="50000" value="0" style="margin-top:8px"></progress>
           <small id="goal-txt" style="color:var(--muted)">0% of goal</small>
         </div>
+      </div>
+      <div class="card" id="adshare-card" style="margin-bottom:18px;border-color:#4a3f16">
+        <span class="chip">AD REVENUE SHARE</span>
+        <h3 style="font-size:19px;margin-top:9px">📣 Shorts par ads — views ke hisaab se hissa</h3>
+        <p style="margin-bottom:10px">Brands jo ad campaigns chalate hain un ka budget ek <b style="color:var(--text)">pool</b> banta hai. Pool ka <b style="color:var(--gold2)">45% creators</b> ko un ke engaged views ke hisaab se milta hai (YouTube Shorts wala model). Neeche ke number Welgara ke asal data se hain — campaigns na hon to pool Rs 0 jaisa saaf dikhega, koi nakli rakam nahi.</p>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px">
+          <div class="stat-box"><div class="num" id="ads-pool">—</div><div class="lbl">ACTIVE AD POOL (COINS)</div></div>
+          <div class="stat-box"><div class="num" id="ads-myviews">—</div><div class="lbl">MERI VIDEOS KE VIEWS</div></div>
+          <div class="stat-box"><div class="num" id="ads-myest">—</div><div class="lbl">MERA ESTIMATED HISSA (COINS)</div></div>
+        </div>
+        <p id="ads-note" style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 10px">Campaigns load ho rahi hain…</p>
+        <button class="btn btn-gold btn-sm" type="button" id="ads-claim">Mera hissa claim karo</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-nav="deals">Brand ke tor par ad chalao ›</button>
+        <p style="color:var(--muted);font-size:12px;line-height:1.55;margin:9px 0 0">Claim admin review ke baad approve hota hai — bilkul referral rewards ki tarah; approve hone par coins wallet mein aate hain.</p>
       </div>
       <div class="stat-grid">
         <div class="stat-box"><div class="num" id="sb-earnings">$0</div><div class="lbl">TOTAL EARNINGS</div></div>
@@ -4348,6 +4636,21 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="note" style="margin-bottom:18px"><b>Saaf baat — payment:</b> Saari qeematein <b>Welgara coins</b> mein hain. Welgara koi real-money escrow nahi rakhta — payment buyer aur seller ke darmiyan khud tay hoti hai; Welgara sirf order aur us ka status track karta hai. Yahan koi nakli listing, nakli order ya nakli review nahi hai.</div>
 
       <div class="card" style="margin-bottom:18px">
+        <h3>🎬 Shoppable Videos — video se seedha khareedo</h3>
+        <p style="color:var(--muted);font-size:13px;margin:6px 0 4px;line-height:1.6">Creators ne apni videos mein jo products tag kiye hain, wo yahan aate hain. Sale hone par tag karne wale creator ko caption mein likha commission milta hai — creator ko inventory rakhne ki zaroorat nahi.</p>
+        <div id="shopvid-list"><p style="color:var(--muted)">Loading…</p></div>
+        <div style="border-top:1px dashed var(--line2);margin-top:14px;padding-top:14px">
+          <h4 style="margin:0 0 6px;font-size:14.5px">💰 Commission calculator</h4>
+          <div class="gm-form-grid">
+            <label class="f">Product price (coins)<input id="calc-prod-price" type="number" min="0" step="1" value="1500"></label>
+            <label class="f">Commission: <span id="calc-comm-lbl" style="color:var(--gold2)">10%</span><input id="calc-commission" type="range" min="5" max="20" step="1" value="10" style="width:100%;accent-color:var(--gold)"></label>
+          </div>
+          <p id="calc-comm-out" style="color:var(--gold2);font-weight:800;font-size:15px;margin:4px 0 0">Har sale par creator ko 150 coins commission</p>
+          <p style="color:var(--muted);font-size:12px;line-height:1.55;margin:5px 0 0">Benchmark: TikTok Shop par commission aam tor par 5–20% hota hai, seller set karta hai. Welgara par payout Shop ke order system se hota hai.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
         <h3>🛍️ Listings</h3>
         <div id="mk-filters" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px"></div>
         <div id="mk-listings"><p style="color:var(--muted)">Loading…</p></div>
@@ -4455,12 +4758,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </button>
         <div class="pf-tabs" role="tablist" aria-label="Profile videos">
           <button type="button" class="pf-tab active" id="pf-tab-mine" role="tab" aria-label="My videos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg></button>
+          <button type="button" class="pf-tab" id="pf-tab-short" role="tab" aria-label="Short Video tab — sirf short videos">▶ Short Video</button>
+          <button type="button" class="pf-tab" id="pf-tab-long" role="tab" aria-label="Long Video tab — sirf long videos">▭ Long Video</button>
           <button type="button" class="pf-tab" id="pf-tab-private" role="tab" aria-label="Private videos — sirf main"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-reposts" role="tab" aria-label="Reposts"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a3 3 0 0 1 3-3h15M7 21.5 3 17.5l4-4"/><path d="M21 11.5v1a3 3 0 0 1-3 3H3"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-saved" role="tab" aria-label="Saved — Favorites"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1z"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-liked" role="tab" aria-label="Liked videos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6 16.6 3 13.2 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.6-3 7-9 11.1z"/></svg></button>
         </div>
         <div class="grid grid-3" id="my-videos"></div>
+        <div class="grid grid-3 hidden" id="long-videos"></div>
         <div class="grid grid-3 hidden" id="private-videos"></div>
         <div class="grid grid-3 hidden" id="saved-videos"></div>
         <div class="grid grid-3 hidden" id="liked-videos"></div>
@@ -4900,7 +5206,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     </div>
     <p class="cr-bio hidden" id="cr-bio"></p>
     <button class="btn btn-pink" id="cr-follow" type="button">Follow</button>
+    <div class="pf-tabs" role="tablist" aria-label="Creator video types" style="margin:16px 0 0">
+      <button type="button" class="pf-tab active" id="cr-tab-short" role="tab">▶ Short Video</button>
+      <button type="button" class="pf-tab" id="cr-tab-long" role="tab">▭ Long Video</button>
+    </div>
     <div class="grid grid-3" id="cr-grid" style="margin-top:16px"></div>
+    <div class="grid grid-3 hidden" id="cr-long-grid" style="margin-top:16px"></div>
     <p class="cr-empty hidden" id="cr-empty">Is creator ki abhi koi video nahi.</p>
   </div>
 </div>
@@ -5079,8 +5390,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="row-head"><div><h3>Video options</h3><p class="sub" id="vmenu-sub">Creator ki video</p></div><button class="x-btn" id="vmenu-close" aria-label="Close menu">✕</button></div>
     <div class="vmenu-grid">
-      <button type="button" id="vm-duet"><span class="vm-ic">🎬</span><span>Duet<small>Is video ke saath side-by-side apni video banao — Create khul jayega</small></span></button>
-      <button type="button" id="vm-stitch"><span class="vm-ic">✂️</span><span>Stitch<small>Is video ke jawab mein apni video banao — Create khul jayega</small></span></button>
+      <button type="button" id="vm-duet"><span class="vm-ic">↗️</span><span>Share — Duet · Stitch<small>TikTok ki tarah: Share sheet khulegi — Duet, Stitch aur doston ko bhejna sab usi sheet mein hai</small></span></button>
+      <button type="button" id="vm-stitch" style="display:none"><span class="vm-ic">✂️</span><span>Stitch</span></button>
       <button type="button" id="vm-download"><span class="vm-ic">⬇️</span><span>Download video<small>Creator ne downloads band kiye hon to download nahi hoga</small></span></button>
       <button type="button" id="vm-tts"><span class="vm-ic">🔊</span><span>Text-to-Speech — caption suno<small>Caption awaaz mein parh kar sunaya jayega</small></span></button>
       <button type="button" id="vm-notint"><span class="vm-ic">🚫</span><span>Not Interested<small>Ye video tumhari feed se hat jayegi</small></span></button>
@@ -5088,6 +5399,129 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <button type="button" id="vm-repost"><span class="vm-ic">🔁</span><span>Repost<small id="vm-repost-sub">Apni profile ke Reposts tab mein dikhao</small></span></button>
       <button type="button" id="vm-report"><span class="vm-ic">🚩</span><span>Report<small>Video report karo — admin review karega</small></span></button>
     </div>
+  </div>
+</div>
+
+<!-- DUB OVERLAY — caption ko doosri zuban mein awaaz mein suno -->
+<div class="overlay hidden" id="dub-overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Dub — doosri zuban mein suno" style="max-width:440px">
+    <div class="row-head"><div><h3>🌐 Dub — caption dub</h3><p class="sub">Video ka caption translate ho kar tumhari chuni zuban mein awaaz mein sunaya jayega (device ki awaaz). Original video ki awaaz band ho jayegi.</p></div><button class="x-btn" id="dub-close" aria-label="Dub band karo">✕</button></div>
+    <div class="vmenu-grid">
+      <button type="button" data-dublang="ur"><span class="vm-ic">🇵🇰</span><span>Urdu<small>اردو</small></span></button>
+      <button type="button" data-dublang="en"><span class="vm-ic">🇬🇧</span><span>English<small>English</small></span></button>
+      <button type="button" data-dublang="hi"><span class="vm-ic">🇮🇳</span><span>Hindi<small>हिन्दी</small></span></button>
+      <button type="button" data-dublang="pa"><span class="vm-ic">🌾</span><span>Punjabi<small>ਪੰਜਾਬੀ</small></span></button>
+      <button type="button" data-dublang="ar"><span class="vm-ic">🇸🇦</span><span>Arabic<small>العربية</small></span></button>
+      <button type="button" data-dublang="ps"><span class="vm-ic">🏔️</span><span>Pashto<small>پښتو</small></span></button>
+    </div>
+    <button class="btn btn-ghost" type="button" id="dub-stop" style="width:100%;margin-top:12px">🔇 Dub band karo</button>
+  </div>
+</div>
+
+<!-- CLIP STUDIO — long video / LIVE ki video se Short kaato -->
+<div class="overlay hidden" id="clip-overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Clip studio" style="max-width:560px">
+    <div class="row-head"><div><h3>✂️ Clip banao — Short</h3><p class="sub" id="clip-sub">Video ka best hissa chuno</p></div><button class="x-btn" id="clip-close" aria-label="Clip studio band karo">✕</button></div>
+    <video id="clip-video" playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;max-height:46vh"></video>
+    <div class="stitch-bar">
+      <label>Clip kahan se shuru ho?</label>
+      <input type="range" id="clip-start" min="0" max="0" step="0.5" value="0">
+      <p style="margin:6px 0 8px;font-size:12.5px;color:var(--muted)">Start: <b id="clip-range-lbl" style="color:var(--gold2)">0.0s</b></p>
+      <label>Clip ki lambai</label>
+      <div class="duet-ctl" style="margin-top:2px">
+        <button type="button" class="chipbtn" data-cliplen="15">15s</button>
+        <button type="button" class="chipbtn on" data-cliplen="30">30s</button>
+        <button type="button" class="chipbtn" data-cliplen="60">60s</button>
+      </div>
+    </div>
+    <p id="clip-status" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:10px 0 0">“Clip record karo” dabane par video usi hisse se chalegi aur bilkul utne hi second ki asal clip file bane gi — phir wo Upload screen par Short ke tor par post hogi.</p>
+    <button class="btn btn-gold" type="button" id="clip-record" style="width:100%;margin-top:12px">🎬 Clip record karo</button>
+  </div>
+</div>
+
+<!-- VIDEO SHARE SHEET — TikTok style: doston ko bhejo + Duet / Stitch / Template sab isi sheet mein -->
+<div class="overlay hidden" id="vshare-overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Share video">
+    <div class="row-head"><div><h3>Share</h3><p class="sub" id="vshare-sub">Video share karo</p></div><button class="x-btn" id="vshare-close" aria-label="Share sheet band karo">✕</button></div>
+    <p class="vs-sec">SEND TO FRIENDS — DOSTON KO BHEJO</p>
+    <div class="vs-friends" id="vshare-friends"></div>
+    <p class="vs-sec">CREATE — IS VIDEO SE BANAAO</p>
+    <div class="vs-grid">
+      <button type="button" class="vs-opt gold" id="vs-duet"><span class="vs-ic">🎬</span>Duet<small>side-by-side</small></button>
+      <button type="button" class="vs-opt gold" id="vs-stitch"><span class="vs-ic">✂️</span>Stitch<small>5s clip + jawab</small></button>
+      <button type="button" class="vs-opt" id="vs-template"><span class="vs-ic">🪄</span>Use template<small>music · timing</small></button>
+      <button type="button" class="vs-opt" id="vs-collab"><span class="vs-ic">🤝</span>Collab<small>credit + invite</small></button>
+      <button type="button" class="vs-opt" id="vs-addyours"><span class="vs-ic">🔗</span>Add Yours<small>prompt chain</small></button>
+      <button type="button" class="vs-opt" id="vs-clip"><span class="vs-ic">✂️</span>Clip banao<small>Short kaato</small></button>
+      <button type="button" class="vs-opt" id="vs-cc"><span class="vs-ic">CC</span>Captions<small>auto CC on/off</small></button>
+      <button type="button" class="vs-opt" id="vs-dub"><span class="vs-ic">🌐</span>Dub suno<small>doosri zuban</small></button>
+    </div>
+    <p class="vs-sec">SHARE — BAHAR BHEJO</p>
+    <div class="vs-grid">
+      <button type="button" class="vs-opt" id="vs-whatsapp"><span class="vs-ic">🟢</span>WhatsApp</button>
+      <button type="button" class="vs-opt" id="vs-copy"><span class="vs-ic">📋</span>Copy caption</button>
+      <button type="button" class="vs-opt" id="vs-native"><span class="vs-ic">↗️</span>More apps</button>
+      <button type="button" class="vs-opt" id="vs-sms"><span class="vs-ic">💬</span>SMS</button>
+      <button type="button" class="vs-opt" id="vs-repost"><span class="vs-ic">🔁</span>Repost</button>
+      <button type="button" class="vs-opt" id="vs-download"><span class="vs-ic">⬇️</span>Save video</button>
+      <button type="button" class="vs-opt" id="vs-notint"><span class="vs-ic">🚫</span>Not interested</button>
+      <button type="button" class="vs-opt" id="vs-report"><span class="vs-ic">🚩</span>Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- DUET / STITCH STUDIO — original video ke saath apni video -->
+<div class="overlay hidden" id="duet-overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Duet aur Stitch studio" style="max-width:560px">
+    <div class="row-head"><div><h3 id="duet-title">🎬 Duet</h3><p class="sub" id="duet-sub">Original video ke saath apni video banao</p></div><button class="x-btn" id="duet-close" aria-label="Studio band karo">✕</button></div>
+    <div class="stitch-bar hidden" id="stitch-bar">
+      <label>✂️ Stitch clip — original video ka kaunsa <b style="color:var(--gold2)">5 second</b> ka hissa pehle chalega?</label>
+      <input type="range" id="stitch-start" min="0" max="0" step="0.5" value="0">
+      <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">Clip: <b id="stitch-range-lbl" style="color:var(--gold2)">0.0s – 5.0s</b> · Preview mein sirf yehi hissa loop hoga, phir tumhari jawab wali video chalegi.</p>
+    </div>
+    <div class="duet-stage" id="duet-stage" style="margin-top:12px">
+      <div class="duet-pane main" id="duet-pane-orig">
+        <span class="dp-tag" id="duet-orig-tag">ORIGINAL</span>
+        <video id="duet-orig-video" playsinline loop preload="metadata"></video>
+      </div>
+      <div class="duet-pane" id="duet-pane-mine">
+        <span class="dp-tag">TUMHARI VIDEO</span>
+        <video id="duet-my-video" playsinline loop preload="metadata" class="hidden"></video>
+        <div class="dp-empty" id="duet-my-empty"><b>Apni side tayyar karo</b>Camera se record karo ya gallery se video chuno — dono videos saath saath chalengi.</div>
+      </div>
+    </div>
+    <div class="duet-ctl" id="duet-layout-row">
+      <button type="button" class="chipbtn on" data-dlayout="side">⬌ Side-by-side</button>
+      <button type="button" class="chipbtn" data-dlayout="top">⬍ Upar-neeche</button>
+      <button type="button" class="chipbtn" data-dlayout="react">▣ React (chhoti window)</button>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">
+      <button class="duet-rec" id="duet-record" type="button" aria-label="Camera se record karo">●</button>
+      <div style="flex:1;min-width:180px">
+        <button class="btn btn-ghost btn-sm" type="button" id="duet-cam-open">📷 Camera kholo</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="duet-upload-btn">⬆ Gallery se video</button>
+        <input type="file" id="duet-file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
+        <p id="duet-status" style="color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.5">Record dabao to camera wali video record hogi; rukne par take yahin preview hoga.</p>
+      </div>
+    </div>
+    <button class="btn btn-gold" type="button" id="duet-post" style="width:100%;margin-top:14px">Post ki taraf jao →</button>
+    <p style="color:var(--muted);font-size:12px;line-height:1.55;margin:8px 0 0">Post screen par caption mein original creator ka credit khud lag jayega — wahan apni video file confirm karke Post dabana hai.</p>
+  </div>
+</div>
+
+<!-- TEMPLATE STUDIO — slots bharo, timing/music/effect khud -->
+<div class="overlay hidden" id="tpl-overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Template studio" style="max-width:560px">
+    <div class="row-head"><div><h3 id="tpl-title">🪄 Template</h3><p class="sub" id="tpl-sub">Slots mein apni photos/clips daalo — baaki sab khud lag jayega</p></div><button class="x-btn" id="tpl-close" aria-label="Template studio band karo">✕</button></div>
+    <div class="tpl-slots" id="tpl-slots"></div>
+    <div class="tpl-preview hidden" id="tpl-preview">
+      <img id="tpl-prev-img" class="hidden" alt="Template preview">
+      <video id="tpl-prev-vid" class="hidden" playsinline muted loop></video>
+      <span class="tp-fx" id="tpl-prev-fx">EFFECT</span>
+      <span class="tp-music" id="tpl-prev-music">♪ Music</span>
+    </div>
+    <p id="tpl-status" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:10px 0 0">Har slot ki timing template se set hai — preview bilkul waisi chalegi jaisi final video bane gi.</p>
+    <button class="btn btn-gold" type="button" id="tpl-post" style="width:100%;margin-top:12px">Is template se post karo →</button>
   </div>
 </div>
 
@@ -5631,7 +6065,7 @@ document.addEventListener("touchend", unmuteOnGesture, true);
 document.addEventListener("keydown", unmuteOnGesture, true);
 
 /* ---------- Navigation ---------- */
-var VIEWS = ["feed","longvideo","discover","live","upload","rewards","recharge","withdrawal","hub","leaderboard","ranking","games","studio","learn","marketplace","universe","profile","settings"];
+var VIEWS = ["feed","longvideo","discover","live","upload","templates","deals","channels","series","rewards","recharge","withdrawal","hub","leaderboard","ranking","games","studio","learn","marketplace","universe","profile","settings"];
 function showView(name){
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==name); });
   document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
@@ -5710,6 +6144,13 @@ function videoCard(v){
         '<button class="post-search" data-searchpill type="button" aria-label="Search: '+esc(topic)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search · '+esc(topic)+'</span><span class="ps-arrow">›</span></button>' +
       '</div>' +
     '</div>';
+  /* Post-ratio wala frame: video jis ratio mein asal post hui hai (#Ratio tag = asal file ki ratio),
+     feed stage bhi usi frame ka ho — 16:9 video widescreen stage mein, 3:4 video 3:4 stage mein
+     poori dikhegi, CSS cover se dobara crop nahi hogi. 9:16 par maujooda tall stage hi rehta hai. */
+  var wgStage = el.querySelector(".vstage");
+  var wgRatio = (typeof wgVideoRatioOf === "function") ? wgVideoRatioOf(v) : "";
+  if(wgStage && !photo && wgRatio === "16:9"){ wgStage.style.aspectRatio = "16 / 9"; wgStage.style.maxHeight = "none"; }
+  else if(wgStage && !photo && wgRatio === "3:4"){ wgStage.style.aspectRatio = "3 / 4"; wgStage.style.maxHeight = "72vh"; }
   /* fix follow plus label (avoid odd char) */
   var plus = el.querySelector(".rail-plus"); if(plus) plus.textContent = following ? "✓" : "+";
   el.querySelectorAll("[data-act]").forEach(function(btn){
@@ -5783,20 +6224,10 @@ function handleAction(act, v, cardEl){
   else if(act==="report"){ if(typeof openReportSheet==="function") openReportSheet("video", v.id, "@"+creatorOf(v).username+" ki video"); else toast("Report ke liye page reload karo"); }
   else if(act==="gift"){ openGiftSheet({video:v, cardEl:cardEl}); }
   else if(act==="share"){
-    var txt = "Watch on Welgara: "+(v.caption||"").slice(0,80);
-    /* Asal share count: pehle UI mein +1, phir rivo_video_shares mein record — table/record fail ho to wapas */
-    shareCounts[v.id] = (shareCounts[v.id]||0)+1;
-    refreshCard(v, cardEl); syncAllCards(v);
-    if(!v.demo && !v.isDraft && db){
-      var shp = {video_id:v.id}; if(currentUser) shp.user_id = currentUser.id;
-      try{
-        db.from("rivo_video_shares").insert(shp).then(function(r){
-          if(r && r.error){ shareCounts[v.id] = Math.max(0,(shareCounts[v.id]||1)-1); syncAllCards(v); }
-        }, function(){ shareCounts[v.id] = Math.max(0,(shareCounts[v.id]||1)-1); syncAllCards(v); });
-      }catch(e){ shareCounts[v.id] = Math.max(0,(shareCounts[v.id]||1)-1); syncAllCards(v); }
-    }
-    if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ toast("Caption copied — share it anywhere"); }, function(){ toast("Share: "+txt); }); }
-    else toast("Share: "+txt);
+    /* TikTok-style: Share dabane par share sheet khulti hai — doston ko bhejo, WhatsApp/copy,
+       aur usi sheet ke andar Duet / Stitch / Template. Share count sheet khulte hi ek dafa gina jata hai. */
+    if(typeof openVideoShare === "function") openVideoShare(v, cardEl);
+    else toast("Share sheet load nahi hui — page refresh karo");
   }
   else if(act==="music"){ toast("🎵 "+(v.music||"Original Sound · Welgara")+" · @"+creatorOf(v).username); }
 }
@@ -5819,8 +6250,8 @@ function vmenuCreate(kind){
   toast(kind === "duet" ? "🎬 Duet mode: apni video record/upload karo — caption mein original creator ka naam laga diya hai" : "✂️ Stitch mode: apni jawab wali video banao — caption tayyar hai");
 }
 $("vmenu-close").addEventListener("click", closeVideoMenu);
-$("vm-duet").addEventListener("click", function(){ vmenuCreate("duet"); });
-$("vm-stitch").addEventListener("click", function(){ vmenuCreate("stitch"); });
+$("vm-duet").addEventListener("click", function(){ var v = vmenuVideo, ce = vmenuCard; closeVideoMenu(); if(v && typeof openVideoShare === "function") openVideoShare(v, ce); });
+$("vm-stitch").addEventListener("click", function(){ var v = vmenuVideo, ce = vmenuCard; closeVideoMenu(); if(v && typeof openVideoShare === "function") openVideoShare(v, ce); });
 $("vm-download").addEventListener("click", function(){
   var v = vmenuVideo; if(!v) return;
   var c = creatorOf(v);
@@ -5885,7 +6316,11 @@ function avatarInner(c, initial){
 /* Grid tile ki thumbnail = video ka apna frame (#t=0.1) — alag tasveer nahi; photo post ho to wahi photo */
 function tileMediaHtml(v){
   if(isPhotoPost(v)) return '<img class="thumb-img" src="'+esc(v.url)+'" alt="" loading="lazy">';
-  return '<video src="'+esc(v.url)+'#t=0.1" muted preload="metadata" playsinline></video>';
+  /* Profile/Discover tile mein bhi video apne asal post-ratio frame mein poori dikhe:
+     16:9 wali video tile mein letterbox (contain) — dobara crop nahi hoti */
+  var tr = (typeof wgVideoRatioOf === "function") ? wgVideoRatioOf(v) : "";
+  var tStyle = tr === "16:9" ? ' style="object-fit:contain;background:#000"' : (tr === "3:4" ? ' style="object-fit:cover;background:#000"' : '');
+  return '<video src="'+esc(v.url)+'#t=0.1" muted preload="metadata" playsinline'+tStyle+'></video>';
 }
 function syncAllCards(v){
   if(!v) return;
@@ -10839,10 +11274,23 @@ $("video-file").addEventListener("change", function(){
         $("upload-message").classList.add("err");
         return;
       }
-      $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB · Duration: "+durTxt+" — ready to post." + (kind0 === "long" ? " Ye Long Video tab mein jayegi." : "");
+      /* Asal video ki ratio sirf maloomat ke liye check hoti hai — ratio ki wajah se video KABHI reject nahi hoti.
+         User ne khud ratio na chuna ho to sab se qareeb wali ratio khud select ho jati hai. */
+      var sizeTxt = "", vw = probe.videoWidth || 0, vh = probe.videoHeight || 0;
+      if(vw > 0 && vh > 0){
+        sizeTxt = " · Size: " + vw + "×" + vh;
+        var ar = vw / vh, best = null, bestDiff = 1e9;
+        Object.keys(WG_RATIOS).forEach(function(k){ var df = Math.abs(Math.log(ar / WG_RATIOS[k])); if(df < bestDiff){ bestDiff = df; best = k; } });
+        if(kind0 === "long") best = "16:9";
+        /* Video ki apni ratio sirf "Suggested" ke tor par nishan-zada hoti hai — khud select NAHI hoti.
+           Ratio sirf tab apply (crop/render) hota hai jab user khud koi ratio chune; warna asal ratio. */
+        if(typeof wgSuggestRatio === "function") wgSuggestRatio(best);
+      }
+      if(typeof wgApplyPreviewRatio === "function") wgApplyPreviewRatio();
+      $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB · Duration: "+durTxt+sizeTxt+" · Ratio: "+(window.WG_ratioChosen ? (window.WG_uploadRatio + " (post par asal crop/render hogi)") : "Original — apni asal ratio mein post hogi")+" — ready to post." + (kind0 === "long" ? " Ye Long Video tab mein jayegi." : "");
       $("upload-message").classList.remove("err");
     };
-    probe.onerror = function(){ $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB — ready to post."; };
+    probe.onerror = function(){ if(typeof wgApplyPreviewRatio === "function") wgApplyPreviewRatio(); $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB — ready to post."; };
   }catch(e){}
   if(window.RIVO_SOUND && window.RIVO_SOUND.kind === "voice"){ toast("🎤 Note: apni awaaz (voice-over) sirf camera recording mein judti hai — gallery video ke liye sound library ka sound chuno, ya camera se record karo."); }
 });
@@ -10922,6 +11370,49 @@ $("upload-form").addEventListener("submit", async function(e){
   bar.value = 0; txt.textContent = "Upload shuru ho rahi hai…";
   m.textContent = ""; m.classList.remove("err");
   try{
+    /* ===== RATIO ASAL APPLY — sirf #Ratio tag nahi =====
+       User ne khud koi ratio chuna ho (ya Long Video ho, jo hamesha 16:9 hai) to video pehle
+       USI ratio mein asal crop/render hoti hai aur wahi nayi file upload hoti hai — feed/profile
+       par video ke asal pixels hi us frame ke hote hain. Ratio select na kiya ho to asal file
+       jaisi hai waisi jati hai (koi crop/render nahi) — video apne asal ratio mein post hoti hai. */
+    var upRatio = "", needsCrop = false, uploadFile = file, uploadBase = 0;
+    var nativeRatio = "";
+    try{
+      var dims0 = await new Promise(function(res){
+        var u = URL.createObjectURL(file); var pr = document.createElement("video"); pr.preload = "metadata"; pr.src = u;
+        var finDone = false;
+        function fin(w, h){ if(finDone) return; finDone = true; try{ URL.revokeObjectURL(u); }catch(e){} res({ w:w, h:h }); }
+        pr.onloadedmetadata = function(){ fin(pr.videoWidth || 0, pr.videoHeight || 0); };
+        pr.onerror = function(){ fin(0, 0); };
+        setTimeout(function(){ fin(0, 0); }, 2500);
+      });
+      if(dims0.w > 0 && dims0.h > 0){
+        var ar0 = dims0.w / dims0.h, b0 = null, bd0 = 1e9;
+        Object.keys(WG_RATIOS).forEach(function(k){ var df = Math.abs(Math.log(ar0 / WG_RATIOS[k])); if(df < bd0){ bd0 = df; b0 = k; } });
+        nativeRatio = b0 || "";
+        if(nativeRatio && typeof wgSuggestRatio === "function") wgSuggestRatio(nativeRatio);
+      }
+    }catch(e0){}
+    if(upKind === "long"){ upRatio = "16:9"; needsCrop = true; }
+    else if(window.WG_ratioChosen && typeof WG_RATIOS !== "undefined" && WG_RATIOS[window.WG_uploadRatio]){ upRatio = window.WG_uploadRatio; needsCrop = true; }
+    else { upRatio = nativeRatio; needsCrop = false; }
+    if(needsCrop && typeof wgRenderCroppedVideo !== "function") throw new Error("Video render wala hissa load nahi hua — page refresh karke dobara Post karo.");
+    if(needsCrop && typeof wgRenderCroppedVideo === "function"){
+      btn.textContent = "Video render ho rahi hai…";
+      txt.textContent = "🎬 Video " + upRatio + " ratio mein crop/render ho rahi hai… 0%";
+      uploadFile = await wgRenderCroppedVideo(file, upRatio, function(p){
+        bar.value = Math.round(p * 0.45);
+        txt.textContent = "🎬 Video " + upRatio + " ratio mein crop/render ho rahi hai… " + p + "% — asal video isi frame mein post hogi";
+      });
+      if(uploadFile !== file){
+        uploadBase = 46;
+        if(uploadFile.size > maxBytes) throw new Error("Render ke baad file " + (upKind === "long" ? "500 MB" : "50 MB") + " se bari ho gayi — chhoti video chuno.");
+        bar.value = 46; txt.textContent = "✔ Video " + upRatio + " mein render ho gayi — ab upload ho rahi hai…";
+      } else {
+        txt.textContent = "Video pehle se " + upRatio + " ratio ki hai — asal file upload ho rahi hai…";
+      }
+      btn.textContent = "Uploading…";
+    }
     /* Pehle session taza karo — lambi upload se pehle token expire ho to beech mein fail pakki thi */
     var token = "";
     try{
@@ -10931,18 +11422,18 @@ $("upload-form").addEventListener("submit", async function(e){
       token = (s && s.access_token) || "";
     }catch(e2){}
     if(!token) throw new Error("Login session nahi mila (session) — dobara log in karo");
-    var fileKey = file.name + "|" + file.size + "|" + (file.lastModified || 0);
+    var fileKey = file.name + "|" + file.size + "|" + (file.lastModified || 0) + "|ratio:" + (needsCrop ? upRatio : "original") + "|" + uploadFile.size;
     var publicUrl = "";
     if(pendingUpload && pendingUpload.fileKey === fileKey){
       publicUrl = pendingUpload.url; /* file pehle hi server par hai — sirf post wala hissa dobara hoga */
       bar.value = 92; txt.textContent = "Video server par pehle se hai — post ki ja rahi hai…";
     } else {
-      var ext = (file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"") || "mp4";
+      var ext = (uploadFile.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"") || "mp4";
       var path = currentUser.id+"/"+Date.now()+"."+ext;
       var done = null;
       for(var attempt = 1; attempt <= 3; attempt++){
-        if(attempt > 1){ txt.textContent = "Connection ruk gaya — dobara koshish " + attempt + "/3…"; bar.value = 0; await new Promise(function(r){ setTimeout(r, 2000 * attempt); }); }
-        done = await xhrUploadOnce(path, file, token, function(p){ bar.value = Math.min(92, Math.round(p * 0.92)); txt.textContent = "Uploading… " + bar.value + "%"; });
+        if(attempt > 1){ txt.textContent = "Connection ruk gaya — dobara koshish " + attempt + "/3…"; bar.value = uploadBase; await new Promise(function(r){ setTimeout(r, 2000 * attempt); }); }
+        done = await xhrUploadOnce(path, uploadFile, token, function(p){ bar.value = Math.min(92, uploadBase + Math.round(p * (92 - uploadBase) / 100)); txt.textContent = "Uploading… " + bar.value + "%"; });
         if(done.ok) break;
         if(!done.retryable) break;
       }
@@ -10955,7 +11446,10 @@ $("upload-form").addEventListener("submit", async function(e){
     var cat = $("video-cat").value;
     var locTxt = $("video-location") ? $("video-location").value.trim() : "";
     var sndSel = (typeof window !== "undefined" && window.RIVO_SOUND) ? window.RIVO_SOUND : null;
-    var fullCaption = caption + (cat ? " · "+cat : "") + (locTxt ? " 📍 "+locTxt : "") + (sndSel && sndSel.name ? " ♪ "+sndSel.name : "") + (upKind === "long" ? " #LongVideo" : "");
+    /* upRatio upar tay ho chuka hai: chuni hui ratio par video asal crop/render ho kar upload hui hai;
+       ratio na chuna ho to asal file gayi hai aur upRatio video ki apni asal ratio hai (tag sirf maloomat ke liye).
+       #Ratio tag ab asal post-shuda frame ki ratio batata hai — feed/profile usi frame mein dikhate hain. */
+    var fullCaption = caption + (cat ? " · "+cat : "") + (locTxt ? " 📍 "+locTxt : "") + (sndSel && sndSel.name ? " ♪ "+sndSel.name : "") + (upKind === "long" ? " #LongVideo" : "") + (upRatio ? " " + wgRatioTag(upRatio) : "");
     var vRow = {user_id:currentUser.id, video_url:publicUrl, caption:fullCaption, audience:$("video-audience").value||"everyone", allow_comments:$("video-allow-comments").checked};
     var ins = null, insTry = 0;
     while(insTry < 3){
@@ -10973,11 +11467,11 @@ $("upload-form").addEventListener("submit", async function(e){
     if(!$("video-captions").checked) urlCaptionsOff[publicUrl] = true;
     bar.value=100; txt.textContent="Posted!";
     m.textContent="Video uploaded successfully — it is live in the feed."; m.classList.remove("err");
-    $("upload-form").reset(); $("upload-preview").classList.add("hidden"); chosenFile=null;
+    $("upload-form").reset(); $("upload-preview").classList.add("hidden"); var upl = $("upload-preview-lbl"); if(upl) upl.classList.add("hidden"); if(typeof wgSuggestRatio === "function") wgSuggestRatio(""); window.WG_ratioManual = false; window.WG_ratioChosen = false; window.WG_shortRatioChosen = false; if(typeof setUploadRatio === "function") setUploadRatio(upKind === "long" ? "16:9" : "original", false); chosenFile=null;
     if(window.RIVO_SOUND){ window.RIVO_SOUND.name=null; window.RIVO_SOUND.kind=null; window.RIVO_SOUND.id=null; window.RIVO_SOUND.voiceUrl=null; if(typeof window.__rivoSoundUI==="function") window.__rivoSoundUI(); }
     btn.textContent = "Post";
-    if(saveDeviceFlag && file){
-      try{ var dlUrl = URL.createObjectURL(file); var dlA = document.createElement("a"); dlA.href = dlUrl; dlA.download = file.name || "welgara-video.mp4"; document.body.appendChild(dlA); dlA.click(); dlA.remove(); setTimeout(function(){ URL.revokeObjectURL(dlUrl); }, 4000); }catch(e){}
+    if(saveDeviceFlag && uploadFile){
+      try{ var dlUrl = URL.createObjectURL(uploadFile); var dlA = document.createElement("a"); dlA.href = dlUrl; dlA.download = uploadFile.name || "welgara-video.mp4"; document.body.appendChild(dlA); dlA.click(); dlA.remove(); setTimeout(function(){ URL.revokeObjectURL(dlUrl); }, 4000); }catch(e){}
     }
     await loadRealFeed();
     if(upKind === "long"){ showView("longvideo"); toast("Tumhari Long Video live hai — Long Video tab mein dekho"); }
@@ -11036,6 +11530,7 @@ function renderDrafts(){
     use.addEventListener("click", function(){
       chosenFile = d.file;
       var pv = $("upload-preview"); if(pv && d.file){ pv.src = URL.createObjectURL(d.file); pv.classList.remove("hidden"); }
+      if(typeof wgApplyPreviewRatio === "function") wgApplyPreviewRatio();
       $("video-caption").value = d.caption; $("video-cat").value = d.cat;
       if($("video-location")) $("video-location").value = d.location || "";
       toast("📝 Draft load ho gaya — ab Post video dabao");
@@ -18542,7 +19037,7 @@ try{ tkRenderGoalRow(); }catch(e){}
   var upb = el("cam-upload-btn");
   if(upb) upb.addEventListener("click", function(){ var i = el("video-file"); if(i) i.click(); });
   var ctl = el("cam-tab-live"); if(ctl) ctl.addEventListener("click", function(){ go("live"); });
-  var ctt = el("cam-tab-templates"); if(ctt) ctt.addEventListener("click", function(){ go("studio"); toast2("Templates aur creator tools — AI Studio"); });
+  var ctt = el("cam-tab-templates"); if(ctt) ctt.addEventListener("click", function(){ go("templates"); toast2("One-tap Templates — music, effects aur timing khud lag jati hai"); });
   var durs = el("cam-durs");
   if(durs) durs.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -22140,6 +22635,205 @@ body:not(.host-gift-test) .tk-overlay.is-host #tk-combo-btn{display:none!importa
    Duration hamesha asal video file se (metadata) check hoti hai — koi jaali duration nahi. */
 window.WG_uploadKind = "short";
 window.WG_chosenDuration = 0;
+/* ===== Aspect ratio — Short Video: 9:16 / 16:9 / 3:4 (teeno allowed, koi reject nahi).
+   Long Video: sirf 16:9 — doosre options band/lock. ===== */
+window.WG_uploadRatio = "original";   /* Default: koi ratio select nahi — video apni asal ratio mein post hogi */
+window.WG_shortRatio = "9:16";   /* Short ke liye user ki pasand yaad rehti hai */
+window.WG_shortRatioChosen = false;   /* Short ke liye user ne asal mein koi ratio chuna hai ya nahi */
+window.WG_ratioManual = false;   /* user ne khud ratio chuna ho to auto-detect use nahi badlega */
+window.WG_ratioChosen = false;   /* TRUE ho tab hi Post par asal crop/render hota hai; warna asal file jaisi hai waisi jati hai */
+var WG_RATIOS = { "9:16": 9/16, "16:9": 16/9, "3:4": 3/4 };
+function wgRatioTag(r){ return "#Ratio" + String(r || "9:16").replace(":", "x"); }
+/* Kisi posted video ke caption se us ki asal post-ratio parho (feed/profile usi frame mein dikhane ke liye) */
+function wgVideoRatioOf(v){
+  var m = String((v && v.caption) || "").match(/#Ratio(9x16|16x9|3x4)/i);
+  return m ? m[1].toLowerCase().replace("x", ":") : "";
+}
+function wgApplyPreviewRatio(){
+  var pv = document.getElementById("upload-preview"); if(!pv) return;
+  var r = window.WG_uploadRatio || "original";
+  var lblTxt = r;
+  if(r === "original" || !WG_RATIOS.hasOwnProperty(r)){
+    /* Original: preview video ki apni asal shape mein — koi crop nahi */
+    pv.style.aspectRatio = (pv.videoWidth > 0 && pv.videoHeight > 0) ? (pv.videoWidth + " / " + pv.videoHeight) : "";
+    pv.style.objectFit = "contain";
+    pv.style.width = "100%";
+    pv.style.maxHeight = "340px";
+    lblTxt = "Original (asal ratio)";
+  } else {
+    /* Chuni hui ratio: preview asal center-crop jaisa hi dikhta hai (object-fit cover usi frame mein) */
+    pv.style.aspectRatio = r.replace(":", " / ");
+    pv.style.objectFit = "cover";
+    pv.style.width = "100%";
+    pv.style.maxHeight = r === "9:16" ? "420px" : (r === "3:4" ? "380px" : "300px");
+  }
+  /* Preview label — user ko dikhe ke video is ratio mein kaisi lagegi */
+  var lbl = document.getElementById("upload-preview-lbl");
+  if(lbl){
+    var hasVideo = !pv.classList.contains("hidden") && !!pv.getAttribute("src");
+    lbl.classList.toggle("hidden", !hasVideo);
+    var rt = document.getElementById("upload-preview-ratio"); if(rt) rt.textContent = lblTxt;
+  }
+}
+/* Preview video ke asal size load hote hi Original-mode ki shape theek karo */
+(function(){ var pv0 = document.getElementById("upload-preview"); if(pv0) pv0.addEventListener("loadedmetadata", function(){ wgApplyPreviewRatio(); }); })();
+/* ===== ASAL CROP/RENDER — chuni hui ratio sirf tag nahi: video file khud usi ratio mein dobara banti hai =====
+   Canvas par video ko chuni hui ratio ke frame mein center-crop karke chalaya jata hai, awaaz ke saath
+   MediaRecorder se nayi video file banti hai, aur WAHI file upload hoti hai — is liye feed/profile par
+   video ke asal pixels hi us ratio ke hote hain. Video pehle se usi ratio ki ho to re-render nahi hota. */
+function wgCropMime(){
+  if(typeof MediaRecorder === "undefined") return "";
+  var cands = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4"];
+  for(var i = 0; i < cands.length; i++){ try{ if(MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }catch(e){} }
+  return "";
+}
+function wgRenderCroppedVideo(file, ratioStr, onProg){
+  return new Promise(function(resolve, reject){
+    var target = WG_RATIOS[ratioStr];
+    if(!target) return resolve(file);
+    var mime = wgCropMime();
+    if(!mime) return reject(new Error("Is browser mein video crop/render support nahi hai (MediaRecorder nahi mila) — Chrome ya Edge se Post karo, ya ratio 'Original' chuno taake video asal halat mein post ho jaye."));
+    var url = URL.createObjectURL(file);
+    var vid = document.createElement("video");
+    vid.playsInline = true; vid.preload = "auto"; vid.src = url;
+    var settled = false;
+    function cleanup(){ try{ URL.revokeObjectURL(url); }catch(e){} }
+    function failRender(msg){ if(settled) return; settled = true; cleanup(); reject(new Error(msg)); }
+    vid.onerror = function(){ failRender("Video file parhi nahi ja saki — is liye crop/render nahi ho saka. Dobara koshish karo."); };
+    vid.onloadedmetadata = function(){
+      var sw = vid.videoWidth || 0, sh = vid.videoHeight || 0, dur = vid.duration || 0;
+      if(!sw || !sh){ settled = true; cleanup(); return resolve(file); }
+      var srcAR = sw / sh;
+      /* Video pehle se (qareeb qareeb) usi ratio ki hai — asal file hi sahi hai, bekaar re-render nahi */
+      if(Math.abs(Math.log(srcAR / target)) < 0.02){ settled = true; cleanup(); return resolve(file); }
+      /* Center-crop ka hissa: jo hissa frame se bahir hai wo kat jata hai, bilkul preview jaisa */
+      var cropW, cropH;
+      if(srcAR > target){ cropH = sh; cropW = Math.round(sh * target); } else { cropW = sw; cropH = Math.round(sw / target); }
+      var sx = Math.round((sw - cropW) / 2), sy = Math.round((sh - cropH) / 2);
+      var scale = Math.min(1, 1280 / Math.max(cropW, cropH));
+      var outW = Math.max(2, Math.round(cropW * scale / 2) * 2), outH = Math.max(2, Math.round(cropH * scale / 2) * 2);
+      var canvas = document.createElement("canvas"); canvas.width = outW; canvas.height = outH;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, outW, outH);
+      try{ ctx.drawImage(vid, sx, sy, cropW, cropH, 0, 0, outW, outH); }catch(e){}
+      /* Awaaz: WebAudio se capture (speaker khamosh rehta hai, awaaz sirf nayi file mein jati hai);
+         wo na ho to video ke apne stream ki audio track */
+      var audioTracks = [], actx = null;
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(AC){
+          actx = new AC();
+          var srcNode = actx.createMediaElementSource(vid);
+          var destNode = actx.createMediaStreamDestination();
+          srcNode.connect(destNode);
+          audioTracks = destNode.stream.getAudioTracks();
+          if(actx.resume) actx.resume();
+        }
+      }catch(e){ actx = null; audioTracks = []; }
+      if(!audioTracks.length){
+        try{ var cs = vid.captureStream ? vid.captureStream() : (vid.mozCaptureStream ? vid.mozCaptureStream() : null); if(cs) audioTracks = cs.getAudioTracks(); }catch(e){}
+      }
+      var recStream;
+      try{ recStream = new MediaStream(canvas.captureStream(30).getVideoTracks().concat(audioTracks)); }
+      catch(e){ failRender("Is browser mein video render shuru nahi ho saka — Chrome/Edge se koshish karo."); return; }
+      /* Bitrate duration ke hisaab se — cropped file size limit ke andar rahe */
+      var vb = dur > 0 ? Math.min(6000000, Math.max(1200000, Math.floor((38 * 8 * 1024 * 1024) / dur))) : 4500000;
+      var rec = null;
+      try{ rec = new MediaRecorder(recStream, { mimeType: mime, videoBitsPerSecond: vb, audioBitsPerSecond: 128000 }); }
+      catch(e){ try{ rec = new MediaRecorder(recStream, { mimeType: mime }); }catch(e2){} }
+      if(!rec){ failRender("Is browser mein video render support nahi hai — Chrome/Edge se koshish karo, ya ratio 'Original' chuno."); return; }
+      var chunks = [], rafId = 0, watchdog = 0;
+      rec.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+      rec.onstop = function(){
+        if(settled) return; settled = true;
+        if(rafId) cancelAnimationFrame(rafId);
+        if(watchdog) clearInterval(watchdog);
+        if(actx){ try{ actx.close(); }catch(e){} }
+        var type = mime.split(";")[0];
+        var blob = new Blob(chunks, { type: type });
+        cleanup();
+        if(!blob.size){ reject(new Error("Render se khaali file bani — dobara koshish karo, ya ratio 'Original' chuno.")); return; }
+        var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+        var base = String(file.name || "welgara-video").replace(/\.[^.]+$/, "");
+        resolve(new File([blob], base + "-" + ratioStr.replace(":", "x") + "." + ext, { type: type }));
+      };
+      function draw(){
+        if(settled) return;
+        try{ ctx.drawImage(vid, sx, sy, cropW, cropH, 0, 0, outW, outH); }catch(e){}
+        if(onProg && dur > 0) onProg(Math.min(99, Math.round(vid.currentTime / dur * 100)));
+        if(!vid.ended) rafId = requestAnimationFrame(draw);
+      }
+      function stopRec(){ try{ if(rec.state !== "inactive") rec.stop(); }catch(e){} }
+      vid.onended = function(){ setTimeout(stopRec, 300); };
+      watchdog = setInterval(function(){
+        if(settled){ clearInterval(watchdog); return; }
+        if(vid.ended || (dur > 0 && vid.currentTime >= dur - 0.05 && !vid.paused)) stopRec();
+      }, 700);
+      /* Hifazati hadd: render asal waqt se zyada latke to rok do */
+      setTimeout(function(){ if(!settled && rec.state !== "inactive") stopRec(); }, (dur > 0 ? dur * 1000 : 60000) + 20000);
+      try{ vid.currentTime = 0; }catch(e){}
+      rec.start(250);
+      var pp = vid.play();
+      if(pp && pp.catch) pp.catch(function(){ failRender("Video chala kar render nahi ho saka — dobara koshish karo."); });
+      requestAnimationFrame(draw);
+    };
+  });
+}
+/* Video ki apni (native) ratio par "✓ Suggested" nishan — sirf mashwara hai, user koi bhi ratio choose kar sakta hai */
+window.WG_nativeRatio = "";
+function wgSuggestRatio(r){
+  window.WG_nativeRatio = r || "";
+  document.querySelectorAll("#up-ratio-row .up-ratio").forEach(function(b){
+    var sg = b.querySelector(".sugg"); if(!sg) return;
+    sg.classList.toggle("show", !!r && b.getAttribute("data-ratio") === r && window.WG_uploadKind !== "long");
+  });
+}
+function setUploadRatio(r, manual){
+  var isLong = window.WG_uploadKind === "long";
+  if(isLong) r = "16:9";                                   /* Long = sirf 16:9 */
+  if(r === "original" && !isLong){
+    /* Original: koi crop nahi — asal file jaisi hai waisi post hogi */
+    window.WG_uploadRatio = "original";
+    window.WG_ratioChosen = false;
+    window.WG_shortRatioChosen = false;
+    if(manual) window.WG_ratioManual = false;
+    document.querySelectorAll("#up-ratio-row .up-ratio").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-ratio") === "original");
+      b.style.display = "";
+      b.classList.remove("locked");
+    });
+    var rn0 = document.getElementById("up-ratio-note");
+    if(rn0) rn0.textContent = "Original select hai — koi ratio select nahi kiya gaya, is liye video apni asal ratio mein hi post hogi, bina crop ke (jaisi hai waisi). Koi ratio chuno ge to video asal mein usi ratio mein crop/render ho kar post hogi.";
+    wgApplyPreviewRatio();
+    return;
+  }
+  if(!WG_RATIOS.hasOwnProperty(r)) r = "9:16";
+  window.WG_uploadRatio = r;
+  window.WG_ratioChosen = true;                            /* asal crop/render Post par hoga */
+  if(!isLong){ window.WG_shortRatio = r; window.WG_shortRatioChosen = true; }
+  if(manual) window.WG_ratioManual = true;
+  document.querySelectorAll("#up-ratio-row .up-ratio").forEach(function(b){
+    var br = b.getAttribute("data-ratio");
+    b.classList.toggle("on", br === r);
+    if(isLong){
+      b.style.display = br === "16:9" ? "" : "none";        /* Long mein baaki options dikhte hi nahi */
+      b.classList.toggle("locked", br === "16:9");
+    } else {
+      b.style.display = "";
+      b.classList.remove("locked");
+    }
+  });
+  var rn = document.getElementById("up-ratio-note");
+  if(rn) rn.textContent = isLong
+    ? "Long Video ke liye sirf 16:9 ratio hai — koi aur option nahi. Post par video asal mein 16:9 mein crop/render ho kar isi widescreen frame mein post hogi."
+    : "Chuni hui ratio: " + r + " — Post dabane par video asal mein isi ratio mein crop/render ho kar post hogi (sirf tag nahi lagega), aur feed/profile par bhi yahi frame dikhega. Video pehle se isi ratio ki ho to asal file hi jayegi. Original par wapas jao to koi crop nahi hoga.";
+  wgApplyPreviewRatio();
+}
+document.querySelectorAll("#up-ratio-row .up-ratio").forEach(function(b){
+  b.addEventListener("click", function(){ setUploadRatio(b.getAttribute("data-ratio"), true); });
+});
+/* Shuru mein koi ratio select nahi — Original (video apni asal ratio mein post hogi) */
+setUploadRatio("original", false);
 function wgFmtDur(sec){
   sec = Math.max(0, Math.floor(Number(sec) || 0));
   var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
@@ -22156,8 +22850,14 @@ function setUploadKind(kind){
     : "Short video Home (For You) feed mein jayegi — TikTok style vertical feed.";
   var dz = document.getElementById("dropzone-note");
   if(dz) dz.innerHTML = isLong
-    ? "MP4, WebM or MOV · max 500 MB<br>Horizontal (16:9) best · duration 1 ghante tak"
-    : "MP4, WebM or MOV · max 50 MB<br>Vertical (9:16) looks best";
+    ? "MP4, WebM or MOV · max 500 MB<br>Sirf 16:9 (widescreen) · duration 1 ghante tak"
+    : "MP4, WebM or MOV · max 50 MB<br>9:16, 16:9 ya 3:4 — teeno ratios chalti hain";
+  /* Ratio: Long par sirf 16:9 lock; Short par — user ne ratio chuna ho to wahi wapas, warna Original (koi crop nahi) */
+  if(typeof setUploadRatio === "function"){
+    if(isLong) setUploadRatio("16:9", false);
+    else if(window.WG_shortRatioChosen) setUploadRatio(window.WG_shortRatio || "9:16", false);
+    else setUploadRatio("original", false);
+  }
 }
 document.querySelectorAll("#up-type-row .up-type").forEach(function(b){
   b.addEventListener("click", function(){ setUploadKind(b.getAttribute("data-uptype")); });
@@ -22273,5 +22973,1749 @@ document.querySelectorAll("[data-lvfilter]").forEach(function(b){
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
 </script>
 
+<script>
+/* ===== NAYE FEATURES: Share sheet (Duet/Stitch) · Templates · Shoppable Video ===== */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function escH(s){ return (typeof esc === "function") ? esc(s) : String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast2(m){ try{ toast(m); }catch(e){} }
+function creator(v){ try{ return creatorOf(v); }catch(e){ return {username:"creator", name:"Creator"}; } }
+function findVideo(id){ try{ for(var i=0;i<allVideos.length;i++){ if(String(allVideos[i].id) === String(id)) return allVideos[i]; } }catch(e){} return null; }
+
+/* ---------- Share count (purani asal logic: UI +1, DB record, fail par wapas) ---------- */
+function countShare(v, cardEl){
+  try{
+    shareCounts[v.id] = (shareCounts[v.id]||0)+1;
+    if(typeof refreshCard === "function") refreshCard(v, cardEl);
+    if(typeof syncAllCards === "function") syncAllCards(v);
+    if(!v.demo && !v.isDraft && typeof db !== "undefined" && db){
+      var shp = {video_id:v.id}; if(typeof currentUser !== "undefined" && currentUser) shp.user_id = currentUser.id;
+      db.from("rivo_video_shares").insert(shp).then(function(r){
+        if(r && r.error){ shareCounts[v.id] = Math.max(0,(shareCounts[v.id]||1)-1); if(typeof syncAllCards === "function") syncAllCards(v); }
+      }, function(){ shareCounts[v.id] = Math.max(0,(shareCounts[v.id]||1)-1); if(typeof syncAllCards === "function") syncAllCards(v); });
+    }
+  }catch(e){}
+}
+
+/* ---------- VIDEO SHARE SHEET — TikTok style ---------- */
+var vsVideo = null, vsCard = null;
+function shareFriendsList(){
+  var out = [], seen = {};
+  try{
+    for(var id in followedSet){
+      if(followedSet[id] && profileMap[id] && (!currentUser || id !== currentUser.id)){
+        var p = profileMap[id];
+        out.push({id:id, username:p.username||"creator", name:p.name||p.username||"Creator", avatar_url:p.avatar_url||null});
+        seen[id] = 1;
+      }
+    }
+  }catch(e){}
+  if(!out.length){
+    try{
+      allVideos.forEach(function(v){
+        if(v.user_id && !seen[v.user_id] && (!currentUser || v.user_id !== currentUser.id)){
+          seen[v.user_id] = 1;
+          var c = creator(v);
+          out.push({id:v.user_id, username:c.username, name:c.name||c.username, avatar_url:c.avatar_url||null});
+        }
+      });
+    }catch(e){}
+  }
+  return out.slice(0, 14);
+}
+function paintShareFriends(){
+  var host = $("vshare-friends"); if(!host) return;
+  var list = shareFriendsList();
+  if(!list.length){ host.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:4px 0">Abhi koi dost nahi — pehle kisi creator ko follow karo, phir unhein yahan se seedha video bhej sakoge.</p>'; return; }
+  host.innerHTML = "";
+  list.forEach(function(f){
+    var b = document.createElement("button"); b.type = "button"; b.className = "vs-friend";
+    b.setAttribute("aria-label", "@" + f.username + " ko video bhejo");
+    b.innerHTML = '<span class="avatar">' + (f.avatar_url ? '<img src="' + escH(f.avatar_url) + '" alt="">' : escH((f.name||"C").charAt(0).toUpperCase())) + '</span><small>@' + escH(f.username) + '</small><span class="vs-send">Send</span>';
+    b.addEventListener("click", async function(){
+      if(!currentUser){ if(typeof openAuth === "function") openAuth("signup"); toast2("Video bhejne ke liye pehle log in karo"); return; }
+      if(b.classList.contains("sent")) return;
+      var sendEl = b.querySelector(".vs-send"); sendEl.textContent = "…";
+      try{
+        if(!db) throw new Error("connection nahi");
+        var conv = await ensureDirectConversation(f.id);
+        var body = "🎬 @" + creator(vsVideo).username + " ki video: " + String(vsVideo.caption||"").slice(0,120) + " — Welgara par dekho";
+        var r = await db.from("rivo_messages").insert({conversation_id: conv.id, sender_id: currentUser.id, body: body});
+        if(r.error) throw r.error;
+        b.classList.add("sent"); sendEl.textContent = "Sent ✓";
+        toast2("Video @" + f.username + " ko DM se bhej diya");
+      }catch(e){ sendEl.textContent = "Send"; toast2("DM nahi gaya: " + (e.message || "dobara koshish karo")); }
+    });
+    host.appendChild(b);
+  });
+}
+window.openVideoShare = function(v, cardEl){
+  if(!v) return;
+  vsVideo = v; vsCard = cardEl || null;
+  countShare(v, cardEl);
+  var sub = $("vshare-sub"); if(sub) sub.textContent = "@" + creator(v).username + " ki video" + (v.caption ? " · " + String(v.caption).slice(0, 60) : "");
+  var dBtn = $("vs-duet"), sBtn = $("vs-stitch");
+  var dOff = v.allow_duet === false, sOff = v.allow_stitch === false;
+  if(dBtn){ dBtn.classList.toggle("off", dOff); var ds = dBtn.querySelector("small"); if(ds) ds.textContent = dOff ? "creator ne band kiya" : "side-by-side"; }
+  if(sBtn){ sBtn.classList.toggle("off", sOff); var ss = sBtn.querySelector("small"); if(ss) ss.textContent = sOff ? "creator ne band kiya" : "5s clip + jawab"; }
+  paintShareFriends();
+  $("vshare-overlay").classList.remove("hidden");
+};
+function closeVideoShare(){ var o = $("vshare-overlay"); if(o) o.classList.add("hidden"); }
+function shareText(){ return "Watch on Welgara: " + String((vsVideo && vsVideo.caption) || "").slice(0, 120); }
+$("vshare-close").addEventListener("click", closeVideoShare);
+$("vshare-overlay").addEventListener("click", function(e){ if(e.target === this) closeVideoShare(); });
+$("vs-duet").addEventListener("click", function(){ var v = vsVideo; closeVideoShare(); openDuetStudio(v, "duet"); });
+$("vs-stitch").addEventListener("click", function(){ var v = vsVideo; closeVideoShare(); openDuetStudio(v, "stitch"); });
+$("vs-template").addEventListener("click", function(){
+  var v = vsVideo; closeVideoShare(); if(!v) return;
+  openTplStudio({name: "@" + creator(v).username + " ki video wala template", music: v.music || "Original sound · Welgara", effect: "Original Cut", fromVideo: true,
+    slots: [{dur: 3, label: "Pehli clip — hook"}, {dur: 4, label: "Doosri clip"}, {dur: 4, label: "Aakhri clip — end"}]});
+});
+$("vs-collab").addEventListener("click", function(){
+  var v = vsVideo; closeVideoShare(); if(!v) return;
+  showView("upload");
+  setTimeout(function(){
+    var cu = $("collab-user"); if(cu) cu.value = creator(v).username;
+    var box = $("shop-tag-box"); if(box) box.scrollIntoView({behavior:"smooth", block:"center"});
+    toast2("🤝 Collab: @" + creator(v).username + " ka naam bhar diya hai — 'Collab credit lagao' dabao");
+  }, 90);
+});
+$("vs-whatsapp").addEventListener("click", function(){ window.open("https://wa.me/?text=" + encodeURIComponent(shareText()), "_blank", "noopener"); });
+$("vs-copy").addEventListener("click", function(){
+  if(navigator.clipboard) navigator.clipboard.writeText(shareText()).then(function(){ toast2("Link text copy ho gaya — kahin bhi paste karke bhejo"); }, function(){ toast2(shareText()); });
+  else toast2(shareText());
+});
+$("vs-native").addEventListener("click", function(){
+  if(navigator.share) navigator.share({title: "Welgara — Watch. Create. Earn.", text: shareText()}).catch(function(){});
+  else if(navigator.clipboard) navigator.clipboard.writeText(shareText()).then(function(){ toast2("Copy ho gaya — apni pasand ki app mein paste karo"); });
+});
+$("vs-sms").addEventListener("click", function(){ window.open("sms:?&body=" + encodeURIComponent(shareText()), "_self"); });
+$("vs-repost").addEventListener("click", function(){
+  var v = vsVideo; if(!v) return;
+  repostedSet[v.id] = !repostedSet[v.id];
+  toast2(repostedSet[v.id] ? "🔁 Repost ho gaya — Profile ke Reposts tab mein dikhega" : "Repost hata diya");
+  if(typeof renderReposts === "function") renderReposts();
+  closeVideoShare();
+});
+$("vs-download").addEventListener("click", function(){
+  var v = vsVideo; if(!v) return;
+  if(creator(v).downloads_allowed === false){ toast2("Is creator ne downloads band kiye hue hain"); return; }
+  closeVideoShare();
+  var a = document.createElement("a"); a.href = v.url; a.setAttribute("download", ""); a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  toast2("⬇️ Download shuru ho gaya");
+});
+$("vs-notint").addEventListener("click", function(){
+  var v = vsVideo; closeVideoShare(); if(!v) return;
+  notInterestedSet[v.id] = true;
+  if(vsCard && vsCard.parentNode) vsCard.remove();
+  toast2("🚫 Samajh gaya — ye video ab feed mein nahi aayegi");
+});
+$("vs-report").addEventListener("click", function(){
+  var v = vsVideo; closeVideoShare(); if(!v) return;
+  if(typeof openReportSheet === "function") openReportSheet("video", v.id, "@" + creator(v).username + " ki video");
+  else toast2("Report ke liye page reload karo");
+});
+
+/* ---------- DUET / STITCH STUDIO ---------- */
+var duetVideo = null, duetMode = "duet", duetFile = null, duetStream = null, duetRec = null, duetChunks = [];
+function stopDuetCam(){ if(duetStream){ duetStream.getTracks().forEach(function(t){ t.stop(); }); duetStream = null; } }
+function openDuetStudio(v, mode){
+  if(!v){ toast2("Video nahi mili"); return; }
+  duetVideo = v; duetMode = mode; duetFile = null;
+  $("duet-title").textContent = mode === "duet" ? "🎬 Duet" : "✂️ Stitch";
+  $("duet-sub").textContent = mode === "duet"
+    ? "@" + creator(v).username + " ke saath side-by-side — dono videos ek saath chalengi"
+    : "@" + creator(v).username + " ki video ka 5s clip pehle, phir tumhara jawab";
+  $("duet-orig-tag").textContent = mode === "duet" ? "ORIGINAL · @" + creator(v).username : "STITCH CLIP · @" + creator(v).username;
+  $("stitch-bar").classList.toggle("hidden", mode !== "stitch");
+  $("duet-layout-row").classList.toggle("hidden", mode !== "duet");
+  var stage = $("duet-stage"); stage.className = "duet-stage";
+  var ov = $("duet-orig-video"); ov.src = v.url; ov.muted = false;
+  var mv = $("duet-my-video"); mv.classList.add("hidden"); mv.removeAttribute("src");
+  $("duet-my-empty").classList.remove("hidden");
+  $("duet-status").textContent = "Record dabao to camera wali video record hogi; rukne par take yahin preview hoga.";
+  $("duet-overlay").classList.remove("hidden");
+  var p = ov.play(); if(p && p.catch) p.catch(function(){});
+  ov.onloadedmetadata = function(){
+    var max = Math.max(0, (ov.duration || 5) - 5);
+    var sl = $("stitch-start"); sl.max = max; sl.value = 0; paintStitchLbl(0);
+  };
+}
+function paintStitchLbl(s){ var l = $("stitch-range-lbl"); if(l) l.textContent = Number(s).toFixed(1) + "s – " + (Number(s) + 5).toFixed(1) + "s"; }
+$("stitch-start").addEventListener("input", function(){
+  var s = parseFloat(this.value) || 0; paintStitchLbl(s);
+  var ov = $("duet-orig-video"); ov.currentTime = s;
+});
+$("duet-orig-video").addEventListener("timeupdate", function(){
+  if(duetMode !== "stitch") return;
+  var s = parseFloat($("stitch-start").value) || 0;
+  if(this.currentTime > s + 5 || this.currentTime < s - 0.3) this.currentTime = s;
+});
+document.querySelectorAll("[data-dlayout]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-dlayout]").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    var stage = $("duet-stage");
+    stage.className = "duet-stage" + (b.getAttribute("data-dlayout") === "top" ? " layout-top" : b.getAttribute("data-dlayout") === "react" ? " layout-react" : "");
+    $("duet-pane-mine").classList.toggle("mini", b.getAttribute("data-dlayout") === "react");
+  });
+});
+function duetSetMyFile(file, url){
+  duetFile = file;
+  var mv = $("duet-my-video");
+  mv.src = url; mv.classList.remove("hidden");
+  $("duet-my-empty").classList.add("hidden");
+  mv.muted = false;
+  var p = mv.play(); if(p && p.catch) p.catch(function(){});
+  $("duet-status").textContent = "✅ Tumhari video tayyar hai — neeche 'Post ki taraf jao' dabao.";
+}
+$("duet-cam-open").addEventListener("click", async function(){
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("is browser mein camera API nahi");
+    stopDuetCam();
+    duetStream = await navigator.mediaDevices.getUserMedia({video: true, audio: true});
+    var mv = $("duet-my-video");
+    mv.srcObject = duetStream; mv.muted = true; mv.classList.remove("hidden");
+    $("duet-my-empty").classList.add("hidden");
+    var p = mv.play(); if(p && p.catch) p.catch(function(){});
+    $("duet-status").textContent = "📷 Camera on hai — laal Record button dabao, bolna shuru karo, rukne ke liye dobara dabao.";
+  }catch(e){ toast2("Camera nahi khula: " + (e.message || "permission check karo") + " — Gallery se video chuno"); }
+});
+$("duet-record").addEventListener("click", function(){
+  if(duetRec && duetRec.state === "recording"){ duetRec.stop(); return; }
+  if(!duetStream){ $("duet-cam-open").click(); toast2("Pehle camera kholo — phir Record dabao"); return; }
+  try{
+    duetChunks = [];
+    duetRec = new MediaRecorder(duetStream);
+    duetRec.ondataavailable = function(e){ if(e.data && e.data.size) duetChunks.push(e.data); };
+    duetRec.onstop = function(){
+      $("duet-record").classList.remove("rec");
+      var blob = new Blob(duetChunks, {type: duetChunks[0] ? duetChunks[0].type : "video/webm"});
+      var file = new File([blob], "welgara-" + duetMode + "-take.webm", {type: blob.type || "video/webm"});
+      var mv = $("duet-my-video"); mv.srcObject = null;
+      duetSetMyFile(file, URL.createObjectURL(blob));
+      stopDuetCam();
+    };
+    duetRec.start();
+    $("duet-record").classList.add("rec");
+    $("duet-status").textContent = "🔴 Record ho raha hai… rukne ke liye laal button dobara dabao.";
+  }catch(e){ toast2("Recording nahi ho saki: " + (e.message || "")); }
+});
+$("duet-upload-btn").addEventListener("click", function(){ $("duet-file").click(); });
+$("duet-file").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if(!f) return;
+  stopDuetCam();
+  var mv = $("duet-my-video"); mv.srcObject = null;
+  duetSetMyFile(f, URL.createObjectURL(f));
+});
+function closeDuetStudio(){ stopDuetCam(); var ov = $("duet-orig-video"); if(ov) ov.pause(); var mv = $("duet-my-video"); if(mv) mv.pause(); $("duet-overlay").classList.add("hidden"); }
+$("duet-close").addEventListener("click", closeDuetStudio);
+$("duet-overlay").addEventListener("click", function(e){ if(e.target === this) closeDuetStudio(); });
+$("duet-post").addEventListener("click", function(){
+  var v = duetVideo; if(!v) return;
+  var uname = creator(v).username;
+  var myFile = duetFile;
+  closeDuetStudio();
+  showView("upload");
+  setTimeout(function(){
+    if(myFile){
+      try{ chosenFile = myFile; }catch(e){}
+      var pv = $("upload-preview");
+      if(pv){ pv.src = URL.createObjectURL(myFile); pv.classList.remove("hidden"); }
+      if(typeof wgApplyPreviewRatio === "function") wgApplyPreviewRatio();
+      var dz = $("dropzone-note"); if(dz) dz.innerHTML = "Studio se li gayi video tayyar hai: <b>" + escH(myFile.name) + "</b>";
+    }
+    var cap = $("video-caption");
+    if(cap){
+      var prefix = duetMode === "duet" ? "🎬 Duet with @" + uname + " — " : "✂️ Stitch with @" + uname + " — ";
+      if(cap.value.indexOf(prefix) !== 0) cap.value = prefix + cap.value;
+    }
+    toast2(duetMode === "duet" ? "🎬 Duet tayyar — caption mein credit lag gaya, ab Post dabao" : "✂️ Stitch tayyar — caption mein credit lag gaya, ab Post dabao");
+  }, 90);
+});
+
+/* ---------- ONE-TAP TEMPLATES ---------- */
+var TEMPLATES = [
+  {name:"Beat Drop Intro", desc:"Tez cuts par beat drop — pehli video ke liye best.", music:"Beat Drop · Trending Sound", effect:"Zoom Punch", slots:[{dur:0.8,label:"Clip 1 · hook"},{dur:0.8,label:"Clip 2"},{dur:1.4,label:"Clip 3 · drop"}]},
+  {name:"Photo Dump", desc:"7 photos ek flow mein — dost, khana, safar, sab chalega.", music:"Chill Vibes · Lo-Fi", effect:"Soft Fade", slots:[{dur:0.7,label:"Photo 1"},{dur:0.7,label:"Photo 2"},{dur:0.7,label:"Photo 3"},{dur:0.7,label:"Photo 4"},{dur:0.7,label:"Photo 5"},{dur:0.7,label:"Photo 6"},{dur:0.7,label:"Photo 7"}]},
+  {name:"Before / After", desc:"Pehle purani haalat, phir naya look — transformation videos.", music:"Glow Up Beat", effect:"Wipe Reveal", slots:[{dur:1.5,label:"Before"},{dur:2.5,label:"After"}]},
+  {name:"Dance Trend 15s", desc:"Viral dance format — 4 hisse, timing bilkul trend wali.", music:"Dance Trend · Viral", effect:"Shake Cut", slots:[{dur:3,label:"Step 1"},{dur:4,label:"Step 2"},{dur:4,label:"Step 3"},{dur:4,label:"Final pose"}]},
+  {name:"Travel Reel", desc:"Safar ki 5 jhalkiyan — film jaisa look khud lagta hai.", music:"Wander · Acoustic", effect:"Film Grain", slots:[{dur:1.6,label:"Rasta"},{dur:1.6,label:"Manzar 1"},{dur:1.6,label:"Manzar 2"},{dur:1.6,label:"Khana / log"},{dur:2,label:"Aakhri shot"}]},
+  {name:"Food Close-ups", desc:"Khane ki qareebi shots — warm rang, appetizing look.", music:"Yummy · Lo-Fi", effect:"Warm Pop", slots:[{dur:1.2,label:"Dish intro"},{dur:1.2,label:"Close-up 1"},{dur:1.2,label:"Close-up 2"},{dur:1.6,label:"Pehla bite"}]},
+  {name:"Birthday Wishes", desc:"Salgirah ki video — chamak aur glow effect ke saath.", music:"Happy Birthday Mix", effect:"Confetti Glow", slots:[{dur:2,label:"Cake / tayyari"},{dur:2,label:"Surprise pal"},{dur:2,label:"Doston ke saath"}]},
+  {name:"Product Showcase", desc:"Product dikhao aur becho — post par product tag lagana mat bhoolna.", music:"Shop Beat · Clean", effect:"Clean Zoom", slots:[{dur:1.5,label:"Product intro"},{dur:2,label:"Details close-up"},{dur:2,label:"Use karte hue"}]}
+];
+var tplRendered = false;
+function renderTemplates(){
+  var grid = $("tpl-grid"); if(!grid || tplRendered) return;
+  tplRendered = true;
+  TEMPLATES.forEach(function(t){
+    var total = t.slots.reduce(function(a, s){ return a + s.dur; }, 0);
+    var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card";
+    var bars = t.slots.map(function(s){ return '<span class="slotbar" style="flex-grow:' + s.dur + '">' + s.dur + 's</span>'; }).join("");
+    card.innerHTML = '<span class="tpl-thumb">' + bars + '<span class="tpl-fx">' + escH(t.effect.toUpperCase()) + '</span></span>' +
+      '<span class="tpl-body"><h3>' + escH(t.name) + '</h3><p>' + escH(t.desc) + '</p>' +
+      '<span class="tpl-music">♪ ' + escH(t.music) + ' · ' + t.slots.length + ' slots · kul ' + total.toFixed(1) + 's</span></span>';
+    card.addEventListener("click", function(){ openTplStudio(t); });
+    grid.appendChild(card);
+  });
+}
+var tplCur = null, tplFiles = [], tplTimer = null;
+function stopTplPreview(){ if(tplTimer){ clearTimeout(tplTimer); tplTimer = null; } }
+function openTplStudio(t){
+  tplCur = t; tplFiles = t.slots.map(function(){ return null; });
+  stopTplPreview();
+  $("tpl-title").textContent = "🪄 " + t.name;
+  $("tpl-sub").textContent = "♪ " + t.music + " · Effect: " + t.effect + " · Timing khud lag jayegi";
+  var host = $("tpl-slots"); host.innerHTML = "";
+  t.slots.forEach(function(s, i){
+    var row = document.createElement("div"); row.className = "tpl-slot"; row.id = "tpl-slot-" + i;
+    row.innerHTML = '<span class="ts-prev">' + (i + 1) + '</span><span class="ts-meta"><b>' + escH(s.label) + '</b><small>' + s.dur + ' second · photo ya clip</small></span>';
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*,video/*"; inp.className = "hidden";
+    inp.addEventListener("change", function(){
+      var f = inp.files && inp.files[0]; if(!f) return;
+      tplFiles[i] = {file: f, url: URL.createObjectURL(f), isVideo: /^video\//.test(f.type)};
+      row.classList.add("filled");
+      var prev = row.querySelector(".ts-prev");
+      prev.innerHTML = tplFiles[i].isVideo ? '<video src="' + tplFiles[i].url + '#t=0.1" muted playsinline preload="metadata"></video>' : '<img src="' + tplFiles[i].url + '" alt="">';
+      runTplPreview();
+    });
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-ghost btn-sm"; btn.textContent = "＋ Daalo";
+    btn.addEventListener("click", function(){ inp.click(); });
+    row.appendChild(btn); row.appendChild(inp);
+    host.appendChild(row);
+  });
+  $("tpl-preview").classList.add("hidden");
+  $("tpl-status").textContent = "Har slot ki timing template se set hai — preview bilkul waisi chalegi jaisi final video bane gi.";
+  $("tpl-overlay").classList.remove("hidden");
+}
+var FX_FILTER = {"Soft Fade":"brightness(1.06)","Film Grain":"sepia(.35) contrast(1.06)","Warm Pop":"saturate(1.35)","Confetti Glow":"brightness(1.13) saturate(1.2)","Zoom Punch":"contrast(1.08)","Clean Zoom":"brightness(1.04)","Wipe Reveal":"none","Shake Cut":"none","Original Cut":"none"};
+function runTplPreview(){
+  stopTplPreview();
+  var filled = [];
+  tplFiles.forEach(function(x, i){ if(x) filled.push(i); });
+  if(!filled.length) return;
+  $("tpl-preview").classList.remove("hidden");
+  $("tpl-prev-fx").textContent = (tplCur.effect || "").toUpperCase() + " EFFECT";
+  $("tpl-prev-music").textContent = "♪ " + tplCur.music + " · timing auto";
+  var pos = 0;
+  function step(){
+    var idx = filled[pos % filled.length]; pos++;
+    var item = tplFiles[idx], slot = tplCur.slots[idx];
+    var img = $("tpl-prev-img"), vid = $("tpl-prev-vid");
+    var filt = FX_FILTER[tplCur.effect] || "none";
+    if(item.isVideo){ img.classList.add("hidden"); vid.classList.remove("hidden"); vid.src = item.url; vid.style.filter = filt; var p = vid.play(); if(p && p.catch) p.catch(function(){}); }
+    else { vid.classList.add("hidden"); vid.pause(); img.classList.remove("hidden"); img.src = item.url; img.style.filter = filt; }
+    $("tpl-status").textContent = "▶ Preview: slot " + (idx + 1) + " (" + slot.dur + "s) · ♪ " + tplCur.music + " · " + tplCur.effect + " effect — bilkul yehi timing final video ki hogi.";
+    tplTimer = setTimeout(step, Math.max(400, slot.dur * 1000));
+  }
+  step();
+}
+function closeTplStudio(){ stopTplPreview(); var v = $("tpl-prev-vid"); if(v) v.pause(); $("tpl-overlay").classList.add("hidden"); }
+$("tpl-close").addEventListener("click", closeTplStudio);
+$("tpl-overlay").addEventListener("click", function(e){ if(e.target === this) closeTplStudio(); });
+$("tpl-post").addEventListener("click", function(){
+  var first = null;
+  for(var i = 0; i < tplFiles.length; i++){ if(tplFiles[i]){ first = tplFiles[i]; break; } }
+  if(!first){ toast2("Pehle kam az kam ek slot mein photo ya clip daalo"); return; }
+  var t = tplCur;
+  closeTplStudio();
+  showView("upload");
+  setTimeout(function(){
+    try{ chosenFile = first.file; }catch(e){}
+    var pv = $("upload-preview");
+    if(pv && first.isVideo){ pv.src = first.url; pv.classList.remove("hidden"); }
+    if(typeof wgApplyPreviewRatio === "function") wgApplyPreviewRatio();
+    var dz = $("dropzone-note"); if(dz) dz.innerHTML = "Template <b>" + escH(t.name) + "</b> ki pehli clip tayyar hai: <b>" + escH(first.file.name) + "</b><br>Baaki slots ki clips isi video ke saath series mein post kar sakte ho.";
+    var cap = $("video-caption");
+    if(cap){ var prefix = "🪄 Template: " + t.name + " ♪ " + t.music + " — "; if(cap.value.indexOf(prefix) !== 0) cap.value = prefix + cap.value; }
+    toast2("🪄 Template lag gaya — music aur timing caption mein set hai, ab Post dabao");
+  }, 90);
+});
+
+/* ---------- SHOPPABLE VIDEO — upload par product tag ---------- */
+var WG_listings = [];
+async function loadShopListings(){
+  var sel = $("shop-prod-select"); if(!sel) return;
+  if(WG_listings.length){ paintListingOptions(); return; }
+  if(typeof db === "undefined" || !db){ sel.innerHTML = '<option value="">Listings ke liye connection chahiye — neeche apna product likho</option>'; return; }
+  try{
+    var r = await db.from("rivo_service_listings").select("id,title,price_coins").eq("is_active", true).order("created_at", {ascending: false}).limit(50);
+    if(r.error) throw r.error;
+    WG_listings = r.data || [];
+    paintListingOptions();
+  }catch(e){ sel.innerHTML = '<option value="">Listings load nahi huin — neeche apna product likho</option>'; }
+}
+function paintListingOptions(){
+  var sel = $("shop-prod-select"); if(!sel) return;
+  if(!WG_listings.length){ sel.innerHTML = '<option value="">Shop mein abhi koi listing nahi — neeche apna product likho</option>'; return; }
+  sel.innerHTML = '<option value="">— Product chuno (commission is listing ke seller se tay hoga) —</option>' + WG_listings.map(function(l, i){
+    return '<option value="' + i + '">' + escH(l.title) + ' — ' + (l.price_coins != null ? l.price_coins : "—") + ' coins</option>';
+  }).join("");
+}
+$("shop-prod-select").addEventListener("change", function(){
+  var l = WG_listings[Number(this.value)];
+  if(!l) return;
+  $("shop-prod-name").value = l.title || "";
+  if(l.price_coins != null) $("shop-prod-price").value = l.price_coins;
+  paintCommPreview();
+});
+function paintCommPreview(){
+  var price = Number($("shop-prod-price").value) || 0;
+  var pct = Number($("shop-commission").value) || 10;
+  $("shop-comm-lbl").textContent = pct + "%";
+  $("shop-comm-preview").textContent = price > 0
+    ? "Har sale par tumhein " + Math.round(price * pct / 100) + " coins commission milega (price " + price + " coins × " + pct + "%)."
+    : "Price aur commission lagao — sale par tumhari kamai yahan pehle se dikhe gi.";
+}
+$("shop-commission").addEventListener("input", paintCommPreview);
+$("shop-prod-price").addEventListener("input", paintCommPreview);
+function shopTagLine(){
+  var name = $("shop-prod-name").value.trim();
+  var price = Number($("shop-prod-price").value) || 0;
+  var pct = Number($("shop-commission").value) || 10;
+  if(!name || !price) return "";
+  return "🛍️ " + name + " · " + price + " coins · Commission " + pct + "%";
+}
+$("shop-tag-apply").addEventListener("click", function(){
+  var line = shopTagLine();
+  if(!line){ toast2("Pehle product ka naam aur price likho"); return; }
+  var cap = $("video-caption");
+  var lines = cap.value.split("\n").filter(function(x){ return x.indexOf("🛍️") !== 0; });
+  lines.push(line);
+  cap.value = lines.join("\n").slice(0, 300);
+  $("shop-tag-chip-txt").textContent = line;
+  $("shop-tag-chip").classList.add("show");
+  toast2("🏷️ Product tag lag gaya — video par 🛍️ pill dikhega, sale par commission tumhara");
+});
+$("shop-tag-x").addEventListener("click", function(){
+  var cap = $("video-caption");
+  cap.value = cap.value.split("\n").filter(function(x){ return x.indexOf("🛍️") !== 0; }).join("\n");
+  $("shop-tag-chip").classList.remove("show");
+  toast2("Product tag hata diya");
+});
+$("collab-apply").addEventListener("click", function(){
+  var u = $("collab-user").value.trim().replace(/^@/, "");
+  if(!u){ toast2("Pehle co-author ka @username likho"); return; }
+  var cap = $("video-caption");
+  var line = "🤝 Collab with @" + u;
+  var lines = cap.value.split("\n").filter(function(x){ return x.indexOf("🤝 Collab") !== 0; });
+  lines.push(line);
+  cap.value = lines.join("\n").slice(0, 300);
+  $("collab-chip-txt").textContent = line + " — post dono profiles par dikhegi";
+  $("collab-chip").classList.add("show");
+  toast2("🤝 Collab credit lag gaya — @" + u + " ko post ke baad DM se bata dena");
+});
+$("collab-x").addEventListener("click", function(){
+  var cap = $("video-caption");
+  cap.value = cap.value.split("\n").filter(function(x){ return x.indexOf("🤝 Collab") !== 0; }).join("\n");
+  $("collab-chip").classList.remove("show");
+});
+
+/* ---------- Commission calculator (Shop) ---------- */
+function paintCalc(){
+  var price = Number(($("calc-prod-price") || {}).value) || 0;
+  var pct = Number(($("calc-commission") || {}).value) || 10;
+  var lbl = $("calc-comm-lbl"); if(lbl) lbl.textContent = pct + "%";
+  var out = $("calc-comm-out"); if(out) out.textContent = "Har sale par creator ko " + Math.round(price * pct / 100) + " coins commission";
+}
+var ccp = $("calc-prod-price"); if(ccp) ccp.addEventListener("input", paintCalc);
+var ccm = $("calc-commission"); if(ccm) ccm.addEventListener("input", paintCalc);
+paintCalc();
+
+/* ---------- Shoppable videos list (Shop) ---------- */
+function renderShopVids(){
+  var host = $("shopvid-list"); if(!host) return;
+  var tagged = [];
+  try{ allVideos.forEach(function(v){ if(v.caption && v.caption.indexOf("🛍️") >= 0) tagged.push(v); }); }catch(e){}
+  if(!tagged.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi shoppable video nahi — Upload screen par apni video mein product tag lagao, wo video yahan aa jayegi.</p>'; return; }
+  host.innerHTML = "";
+  tagged.slice(0, 12).forEach(function(v){
+    var line = v.caption.split("\n").filter(function(x){ return x.indexOf("🛍️") === 0; })[0] || "🛍️ Product";
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #1e1e19";
+    row.innerHTML = '<span style="font-size:21px">🛍️</span><span style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + escH(line.replace(/^🛍️ /, "")) + '</b><small style="color:var(--muted)">@' + escH(creator(v).username) + ' ki video · Feed mein 🛍️ pill se khareedo</small></span>';
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-gold btn-sm"; b.textContent = "Video dekho";
+    b.addEventListener("click", function(){ showView("feed"); toast2("Feed mein @" + creator(v).username + " ki video par 🛍️ pill dabao"); });
+    row.appendChild(b); host.appendChild(row);
+  });
+}
+
+/* ---------- Feed cards par badges + shop pill ---------- */
+function decorateCard(card){
+  if(!card || card.getAttribute("data-feat-done")) return;
+  var v = findVideo(card.getAttribute("data-vid"));
+  if(!v || !v.caption) { if(v) card.setAttribute("data-feat-done", "1"); return; }
+  card.setAttribute("data-feat-done", "1");
+  var cap = v.caption;
+  var meta = card.querySelector(".post-meta");
+  function addBadge(txt){ if(!meta) return; var s = document.createElement("span"); s.className = "feat-badge"; s.textContent = txt; meta.appendChild(s); }
+  if(/Duet with @/.test(cap)) addBadge("🎬 DUET");
+  if(/Stitch with @/.test(cap)) addBadge("✂️ STITCH");
+  if(cap.indexOf("🪄 Template:") >= 0) addBadge("🪄 TEMPLATE");
+  if(cap.indexOf("🤝 Collab") >= 0) addBadge("🤝 COLLAB");
+  var shopLine = cap.split("\n").filter(function(x){ return x.indexOf("🛍️") === 0; })[0];
+  if(shopLine){
+    var info = card.querySelector(".vinfo"); if(!info) return;
+    var m = shopLine.match(/^🛍️\s*(.+?)\s*·\s*([\d,]+)\s*coins\s*·\s*Commission\s*(\d+)%/);
+    var pill = document.createElement("button"); pill.type = "button"; pill.className = "shop-pill";
+    if(m){
+      pill.innerHTML = '<span class="sp-ic">🛍️</span><span class="sp-meta"><b>' + escH(m[1]) + '</b><small>' + escH(m[2]) + ' coins · creator ko ' + escH(m[3]) + '% commission</small></span><span class="sp-buy">Buy</span>';
+    } else {
+      pill.innerHTML = '<span class="sp-ic">🛍️</span><span class="sp-meta"><b>' + escH(shopLine.replace(/^🛍️ /, "")) + '</b><small>Shoppable video</small></span><span class="sp-buy">Buy</span>';
+    }
+    pill.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(m){
+        var earn = Math.round(Number(String(m[2]).replace(/,/g, "")) * Number(m[3]) / 100);
+        toast2("🛍️ " + m[1] + " — " + m[2] + " coins · sale par @" + creator(v).username + " ko " + earn + " coins commission milega");
+      }
+      showView("marketplace");
+    });
+    info.appendChild(pill);
+  }
+}
+function decorateAll(){ document.querySelectorAll(".vcard[data-vid]").forEach(decorateCard); }
+try{
+  var feedList = $("feed-list");
+  if(feedList) new MutationObserver(function(){ decorateAll(); }).observe(feedList, {childList: true});
+  var pBody = $("player-body");
+  if(pBody) new MutationObserver(function(){ decorateAll(); }).observe(pBody, {childList: true, subtree: true});
+}catch(e){}
+decorateAll();
+
+/* ---------- showView wrap: naye views ke renders ---------- */
+try{
+  var _svFeat = showView;
+  showView = function(name){
+    _svFeat(name);
+    if(name === "templates") renderTemplates();
+    if(name === "upload") loadShopListings();
+    if(name === "marketplace") renderShopVids();
+  };
+}catch(e){}
+})();
+</script>
+<script>
+/* ===== FEATURES 4–10: Brand Deals · Broadcast Channels · Series · Ad Share · CC/Dub · Clip · Add Yours ===== */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function escH(s){ return (typeof esc === "function") ? esc(s) : String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast2(m){ try{ toast(m); }catch(e){} }
+function creator(v){ try{ return creatorOf(v); }catch(e){ return {username:"creator", name:"Creator"}; } }
+function findVideo(id){ try{ for(var i=0;i<allVideos.length;i++){ if(String(allVideos[i].id) === String(id)) return allVideos[i]; } }catch(e){} return null; }
+function hasDb(){ return (typeof db !== "undefined" && !!db); }
+function isMissingTable(e){ var m = String((e && e.message) || e || ""); return /does not exist|42P01|PGRST205|schema cache/i.test(m); }
+function setupNote(table){ return '<div class="setup-note"><b>Setup baaki hai:</b> is feature ki Supabase table <code>' + table + '</code> abhi nahi bani. Table bante hi ye hissa khud asal data se chal parega — abhi yahan koi nakli data nahi dikhaya gaya.</div>'; }
+function errOrSetup(host, table, e){ if(!host) return; host.innerHTML = isMissingTable(e) ? setupNote(table) : '<p style="color:var(--muted)">Load nahi ho saka — internet check karke dobara kholo.</p>'; }
+function needLogin(){ if(typeof currentUser === "undefined" || !currentUser){ if(typeof openAuth === "function") openAuth("signup"); toast2("Is ke liye pehle log in karo"); return true; } return false; }
+async function nameOf(uid){
+  try{ if(profileMap[uid]) return "@" + (profileMap[uid].username || "creator"); }catch(e){}
+  try{
+    var r = await db.from("profiles").select("username").eq("id", uid).single();
+    if(!r.error && r.data) return "@" + r.data.username;
+  }catch(e){}
+  return "Creator";
+}
+
+/* ---------- Share sheet ke naye options ke liye current video track karo ---------- */
+var cur = {v:null, card:null};
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest('[data-act="share"]') : null;
+  if(!b) return;
+  var card = b.closest(".vcard");
+  if(card){ var v = findVideo(card.getAttribute("data-vid")); if(v) cur = {v:v, card:card}; }
+}, true);
+
+/* ---------- (5) AUTO CAPTIONS — video par CC subtitles ---------- */
+var ccState = {};
+function toggleCC(v, card){
+  if(!v || !card) return;
+  var stage = card.querySelector(".vstage"), vid = card.querySelector("video");
+  if(!stage || !vid){ toast2("CC sirf video posts par chalta hai"); return; }
+  var old = stage.querySelector(".cc-sub");
+  if(old){ old.remove(); if(ccState[v.id]){ vid.removeEventListener("timeupdate", ccState[v.id]); delete ccState[v.id]; } toast2("CC band ho gaya"); return; }
+  var cap = String(v.caption || "").replace(/🛍️.*$/m, "").replace(/🤝.*$/m, "").replace(/🔗.*$/m, "").trim();
+  if(!cap){ toast2("Is video ka caption khaali hai — CC ke liye caption chahiye"); return; }
+  var chunks = cap.split(/(?<=[.!?।…])\s+|\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if(!chunks.length) chunks = [cap];
+  var box = document.createElement("div"); box.className = "cc-sub";
+  box.innerHTML = "<span></span>";
+  stage.appendChild(box);
+  var span = box.querySelector("span");
+  var fn = function(){
+    var d = vid.duration || 0;
+    if(!d){ span.textContent = chunks[0]; return; }
+    var idx = Math.min(chunks.length - 1, Math.floor((vid.currentTime / d) * chunks.length));
+    span.textContent = chunks[idx];
+  };
+  vid.addEventListener("timeupdate", fn);
+  ccState[v.id] = fn; fn();
+  toast2("CC on — captions video ke saath chalenge");
+}
+var vsCc = $("vs-cc"); if(vsCc) vsCc.addEventListener("click", function(){
+  $("vshare-overlay").classList.add("hidden");
+  if(cur.v) toggleCC(cur.v, cur.card);
+});
+
+/* ---------- (5) AUTO-DUBBING — caption translate + device awaaz ---------- */
+var dubVideo = null, dubCard = null;
+var vsDub = $("vs-dub"); if(vsDub) vsDub.addEventListener("click", function(){
+  if(!cur.v){ toast2("Video nahi mili"); return; }
+  if(!String(cur.v.caption || "").trim()){ toast2("Is video ka caption khaali hai — dub ke liye caption chahiye"); return; }
+  dubVideo = cur.v; dubCard = cur.card;
+  $("vshare-overlay").classList.add("hidden");
+  $("dub-overlay").classList.remove("hidden");
+});
+function closeDub(){ $("dub-overlay").classList.add("hidden"); }
+$("dub-close").addEventListener("click", closeDub);
+$("dub-overlay").addEventListener("click", function(e){ if(e.target === this) closeDub(); });
+var DUB_LANG = {ur:"ur-PK", en:"en-US", hi:"hi-IN", pa:"pa-IN", ar:"ar-SA", ps:"ps-AF"};
+document.querySelectorAll("[data-dublang]").forEach(function(b){
+  b.addEventListener("click", async function(){
+    var lang = b.getAttribute("data-dublang");
+    var v = dubVideo, card = dubCard;
+    closeDub();
+    if(!v) return;
+    if(!("speechSynthesis" in window)){ toast2("Is browser mein awaaz (TTS) nahi hai"); return; }
+    toast2("🌐 Dub tayyar ho raha hai — caption translate ho raha hai…");
+    var text = String(v.caption || "");
+    try{
+      if(lang !== "en" || /[\u0600-\u06FF]/.test(text)){
+        var r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + lang + "&dt=t&q=" + encodeURIComponent(text));
+        var d = await r.json();
+        var out = "";
+        if(d && d[0]) d[0].forEach(function(seg){ if(seg && seg[0]) out += seg[0]; });
+        if(out) text = out;
+      }
+    }catch(e){ /* translation na mile to asal caption hi sunao */ }
+    var vid = card ? card.querySelector("video") : null;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text.slice(0, 600));
+      u.lang = DUB_LANG[lang] || "en-US";
+      if(vid){ vid.muted = true; var p = vid.play(); if(p && p.catch) p.catch(function(){}); }
+      window.speechSynthesis.speak(u);
+      toast2("🔊 Dub chal raha hai — translated caption awaaz mein suno");
+    }catch(e){ toast2("Dub nahi chal saka: " + (e.message || "")); }
+  });
+});
+$("dub-stop").addEventListener("click", function(){
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  closeDub(); toast2("Dub band ho gaya");
+});
+
+/* ---------- (5) Upload: bol kar auto caption ---------- */
+var capVoiceBtn = $("cap-voice");
+if(capVoiceBtn) capVoiceBtn.addEventListener("click", function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var st = $("cap-voice-status");
+  if(!SR){ if(st) st.textContent = "Is browser mein speech recognition nahi — caption type karo."; toast2("Is browser mein voice caption nahi chalta"); return; }
+  try{
+    var rec = new SR();
+    rec.lang = "ur-PK"; rec.interimResults = false; rec.maxAlternatives = 1;
+    if(st) st.textContent = "🔴 Sun raha hoon — bolo…";
+    rec.onresult = function(ev){
+      var txt = ev.results[0][0].transcript || "";
+      var cap = $("video-caption");
+      if(cap && txt){ cap.value = (cap.value ? cap.value + " " : "") + txt; }
+      if(st) st.textContent = "✅ Caption jud gaya: “" + txt.slice(0, 60) + "”";
+    };
+    rec.onerror = function(){ if(st) st.textContent = "Awaaz samajh nahi aayi — dobara koshish karo."; };
+    rec.onend = function(){ if(st && st.textContent.indexOf("Sun raha") >= 0) st.textContent = ""; };
+    rec.start();
+  }catch(e){ toast2("Voice caption nahi chala: " + (e.message || "")); }
+});
+
+/* ---------- (7) ADD YOURS — upload box, share sheet, Discover chains ---------- */
+function ayLine(prompt){ return "🔗 Add Yours: " + prompt; }
+function ayApplyToCaption(prompt){
+  var cap = $("video-caption"); if(!cap) return;
+  var lines = cap.value.split("\n").filter(function(x){ return x.indexOf("🔗 Add Yours:") !== 0; });
+  lines.push(ayLine(prompt));
+  cap.value = lines.join("\n").slice(0, 300);
+  var chip = $("ay-chip"); if(chip){ $("ay-chip-txt").textContent = ayLine(prompt); chip.classList.add("show"); }
+}
+var ayApply = $("ay-apply");
+if(ayApply) ayApply.addEventListener("click", function(){
+  var p = $("ay-prompt").value.trim();
+  if(!p){ toast2("Pehle prompt likho"); return; }
+  ayApplyToCaption(p);
+  toast2("🔗 Prompt lag gaya — jo bhi is par video banayega, chain mein judega");
+});
+var ayX = $("ay-x");
+if(ayX) ayX.addEventListener("click", function(){
+  var cap = $("video-caption");
+  cap.value = cap.value.split("\n").filter(function(x){ return x.indexOf("🔗 Add Yours:") !== 0; }).join("\n");
+  $("ay-chip").classList.remove("show");
+});
+var vsAy = $("vs-addyours");
+if(vsAy) vsAy.addEventListener("click", function(){
+  var v = cur.v; $("vshare-overlay").classList.add("hidden");
+  if(!v) return;
+  var topic = String(v.caption || "").replace(/[#🛍️🤝🔗🎬✂️🪄💼]/g, " ").replace(/\s+/g, " ").trim().split(" ").slice(0, 5).join(" ") || "ye video";
+  var prompt = "@" + creator(v).username + " ne kaha: " + topic + " — tum bhi dikhao";
+  showView("upload");
+  setTimeout(function(){
+    var inp = $("ay-prompt"); if(inp) inp.value = prompt;
+    ayApplyToCaption(prompt);
+    var box = $("ay-prompt"); if(box) box.scrollIntoView({behavior:"smooth", block:"center"});
+    toast2("🔗 Add Yours chain shuru — apni video isi prompt ke saath post karo");
+  }, 90);
+});
+function ayPromptOf(v){
+  if(!v || !v.caption) return "";
+  var lines = String(v.caption).split("\n");
+  for(var i = 0; i < lines.length; i++){ if(lines[i].indexOf("🔗 Add Yours:") === 0) return lines[i].slice("🔗 Add Yours:".length).trim(); }
+  return "";
+}
+function renderAyChains(){
+  var host = $("ay-chains"); if(!host) return;
+  var chains = {};
+  try{ allVideos.forEach(function(v){ var p = ayPromptOf(v); if(p){ var k = p.toLowerCase(); if(!chains[k]) chains[k] = {prompt:p, videos:[]}; chains[k].videos.push(v); } }); }catch(e){}
+  var keys = Object.keys(chains);
+  if(!keys.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi chain nahi — Upload screen par pehla Add Yours prompt tum shuru karo, ya kisi video ke Share menu se “Add Yours” dabao.</p>'; return; }
+  host.innerHTML = "";
+  keys.forEach(function(k){
+    var ch = chains[k];
+    var row = document.createElement("div"); row.className = "ay-chain";
+    row.innerHTML = '<span style="font-size:24px">🔗</span><span class="meta"><b>' + escH(ch.prompt) + '</b><small>' + ch.videos.length + ' video(s) is chain mein · har jawab prompt ko naye logon tak le jata hai</small></span>';
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-gold btn-sm"; b.textContent = "＋ Add yours";
+    b.addEventListener("click", function(){
+      showView("upload");
+      setTimeout(function(){ var inp = $("ay-prompt"); if(inp) inp.value = ch.prompt; ayApplyToCaption(ch.prompt); toast2("🔗 Isi chain mein jud rahe ho — apni video post karo"); }, 90);
+    });
+    row.appendChild(b); host.appendChild(row);
+  });
+}
+
+/* ---------- (9) CLIP-TO-SHORTS — long video / kisi bhi video se asal clip ---------- */
+var clipV = null, clipLen = 30, clipBusy = false;
+function openClipStudio(v){
+  if(!v || !v.url){ toast2("Video nahi mili"); return; }
+  clipV = v;
+  $("clip-sub").textContent = "@" + (v.user_id ? creator(v).username : "creator") + " ki video se Short — clip seedha Home feed ke liye bane gi";
+  var cv = $("clip-video");
+  cv.crossOrigin = "anonymous";
+  cv.src = v.url;
+  $("clip-overlay").classList.remove("hidden");
+  cv.onloadedmetadata = function(){
+    var max = Math.max(0, (cv.duration || 0) - clipLen);
+    var sl = $("clip-start"); sl.max = max; sl.value = 0; paintClipLbl(0);
+  };
+}
+function paintClipLbl(s){ var l = $("clip-range-lbl"); if(l) l.textContent = Number(s).toFixed(1) + "s se " + (Number(s) + clipLen) + "s tak"; }
+$("clip-start").addEventListener("input", function(){
+  var s = parseFloat(this.value) || 0; paintClipLbl(s);
+  $("clip-video").currentTime = s;
+});
+document.querySelectorAll("[data-cliplen]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-cliplen]").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    clipLen = Number(b.getAttribute("data-cliplen")) || 30;
+    var cv = $("clip-video");
+    var max = Math.max(0, (cv.duration || 0) - clipLen);
+    var sl = $("clip-start"); sl.max = max; if(parseFloat(sl.value) > max) sl.value = max;
+    paintClipLbl(parseFloat(sl.value) || 0);
+  });
+});
+$("clip-video").addEventListener("timeupdate", function(){
+  if(clipBusy) return;
+  var s = parseFloat($("clip-start").value) || 0;
+  if(this.currentTime > s + clipLen || this.currentTime < s - 0.3) this.currentTime = s;
+});
+function closeClip(){ var cv = $("clip-video"); if(cv) cv.pause(); $("clip-overlay").classList.add("hidden"); }
+$("clip-close").addEventListener("click", closeClip);
+$("clip-overlay").addEventListener("click", function(e){ if(e.target === this) closeClip(); });
+$("clip-record").addEventListener("click", function(){
+  if(clipBusy) return;
+  var v = clipV; if(!v) return;
+  var cv = $("clip-video");
+  var start = parseFloat($("clip-start").value) || 0;
+  var st = $("clip-status");
+  clipBusy = true;
+  this.disabled = true; this.textContent = "🔴 Clip record ho rahi hai…";
+  function fallback(reason){
+    clipBusy = false;
+    var btn = $("clip-record"); btn.disabled = false; btn.textContent = "🎬 Clip record karo";
+    closeClip();
+    showView("upload");
+    setTimeout(function(){
+      var cap = $("video-caption");
+      if(cap) cap.value = ("✂️ Clip ⏱ " + start.toFixed(0) + "s se · @" + (v.user_id ? creator(v).username : "creator") + " ki video — poori video Long Video tab mein — " + cap.value).slice(0, 300);
+      toast2("✂️ " + reason + " — caption mein clip ka time aur asal video ka credit lag gaya hai; video file wahi purani wali chuno");
+    }, 90);
+  }
+  try{
+    var canvas = document.createElement("canvas");
+    canvas.width = 720; canvas.height = 1280;
+    var ctx = canvas.getContext("2d");
+    var stream = canvas.captureStream(30);
+    try{
+      var vs = cv.captureStream ? cv.captureStream() : null;
+      if(vs) vs.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+    }catch(e){}
+    var chunks = [];
+    var rec = new MediaRecorder(stream);
+    rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function(){
+      clipBusy = false;
+      var btn = $("clip-record"); btn.disabled = false; btn.textContent = "🎬 Clip record karo";
+      var blob = new Blob(chunks, {type: chunks[0] ? chunks[0].type : "video/webm"});
+      if(!blob.size){ fallback("Clip file khaali bani"); return; }
+      var file = new File([blob], "welgara-clip.webm", {type: blob.type || "video/webm"});
+      closeClip();
+      showView("upload");
+      setTimeout(function(){
+        try{ chosenFile = file; }catch(e){}
+        var pv = $("upload-preview"); if(pv){ pv.src = URL.createObjectURL(file); pv.classList.remove("hidden"); }
+        if(typeof wgApplyPreviewRatio === "function") wgApplyPreviewRatio();
+        var cap = $("video-caption");
+        if(cap) cap.value = ("✂️ Clip · @" + (v.user_id ? creator(v).username : "creator") + " ki video se — poori video Long Video tab mein — " + cap.value).slice(0, 300);
+        toast2("✂️ Clip tayyar hai — Short ke tor par Post dabao, asal video ka credit caption mein hai");
+      }, 90);
+    };
+    cv.currentTime = start;
+    var draw = function(){
+      if(!clipBusy) return;
+      try{ ctx.drawImage(cv, 0, 0, canvas.width, canvas.height); }catch(e){}
+      requestAnimationFrame(draw);
+    };
+    var pp = cv.play();
+    if(pp && pp.catch) pp.catch(function(){});
+    rec.start();
+    draw();
+    if(st) st.textContent = "🔴 " + clipLen + " second ki clip record ho rahi hai — intezar karo…";
+    setTimeout(function(){ try{ rec.stop(); }catch(e){} try{ cv.pause(); }catch(e){} }, clipLen * 1000 + 250);
+  }catch(e){ fallback("Is browser mein clip recording nahi ho saki"); }
+});
+var vsClip = $("vs-clip"); if(vsClip) vsClip.addEventListener("click", function(){ $("vshare-overlay").classList.add("hidden"); if(cur.v) openClipStudio(cur.v); });
+var lvClip = $("lv-clip-btn"); if(lvClip) lvClip.addEventListener("click", function(){
+  var lv = $("lv-video");
+  if(!lv || !lv.src){ toast2("Pehle ek long video chalao, phir clip banao"); return; }
+  openClipStudio({id:null, url: lv.src, caption: ($("lv-title") || {}).textContent || "Long video", user_id: null});
+});
+
+/* ---------- (4) BRAND DEALS + (10) AD CAMPAIGNS ---------- */
+var dealTab = "browse";
+document.querySelectorAll("[data-dealtab]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-dealtab]").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    dealTab = b.getAttribute("data-dealtab");
+    renderDeals();
+  });
+});
+function dealStatusChip(s){ var cls = s === "accepted" || s === "paid" || s === "active" ? " green" : (s === "rejected" ? " red" : ""); return '<span class="status-chip' + cls + '">' + escH(s) + '</span>'; }
+async function renderDeals(){
+  var host = $("deals-body"); if(!host) return;
+  if(!hasDb()){ host.innerHTML = '<p style="color:var(--muted)">Connection nahi — deals ke liye internet chahiye.</p>'; return; }
+  try{
+    if(dealTab === "browse"){
+      var r = await db.from("rivo_brand_deals").select("*").eq("status", "open").order("created_at", {ascending:false}).limit(50);
+      if(r.error) throw r.error;
+      var deals = r.data || [];
+      var myApps = {};
+      if(currentUser){
+        var ma = await db.from("rivo_brand_applications").select("deal_id,status").eq("creator_id", currentUser.id);
+        if(!ma.error) (ma.data || []).forEach(function(a){ myApps[a.deal_id] = a.status; });
+      }
+      if(!deals.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi open deal nahi — pehla deal brand tab se post karo.</p>'; return; }
+      host.innerHTML = "";
+      deals.forEach(function(d){
+        var card = document.createElement("div"); card.className = "deal-card";
+        card.innerHTML = '<h3>' + escH(d.title) + '</h3><p><b style="color:var(--text)">' + escH(d.brand_name) + '</b> · ' + escH(d.requirements || "") + '</p>' +
+          '<div class="deal-meta"><span class="status-chip">' + escH(d.niche || "General") + '</span><span class="status-chip green">Budget ' + fmt(d.budget_coins || 0) + ' coins</span>' + (d.deadline ? '<span class="status-chip">Deadline ' + escH(String(d.deadline).slice(0, 10)) + '</span>' : '') + (myApps[d.id] ? dealStatusChip(myApps[d.id]) : '') + '</div>';
+        if(!myApps[d.id]){
+          var wrap = document.createElement("div"); wrap.style.marginTop = "12px";
+          wrap.innerHTML = '<label class="f">Tumhari pitch<textarea rows="2" maxlength="500" placeholder="Brand ko batao tum best kyun ho — followers, niche, pehle ka kaam…"></textarea></label>';
+          var ab = document.createElement("button"); ab.type = "button"; ab.className = "btn btn-gold btn-sm"; ab.textContent = "Apply karo";
+          ab.addEventListener("click", async function(){
+            if(needLogin()) return;
+            var pitch = wrap.querySelector("textarea").value.trim();
+            if(!pitch){ toast2("Pehle pitch likho"); return; }
+            ab.disabled = true; ab.textContent = "Bhej raha hai…";
+            var ins = await db.from("rivo_brand_applications").insert({deal_id: d.id, creator_id: currentUser.id, pitch: pitch, status: "applied"});
+            if(ins.error){ ab.disabled = false; ab.textContent = "Apply karo"; toast2("Apply nahi hua: " + ins.error.message); return; }
+            toast2("📨 Application bhej di — brand review karega");
+            renderDeals();
+          });
+          wrap.appendChild(ab); card.appendChild(wrap);
+        }
+        host.appendChild(card);
+      });
+    }
+    else if(dealTab === "applied"){
+      if(needLogin()){ host.innerHTML = '<p style="color:var(--muted)">Apni applications dekhne ke liye log in karo.</p>'; return; }
+      var ra = await db.from("rivo_brand_applications").select("*").eq("creator_id", currentUser.id).order("created_at", {ascending:false}).limit(50);
+      if(ra.error) throw ra.error;
+      var apps = ra.data || [];
+      if(!apps.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi application nahi — “Deals dekho” se apply karo.</p>'; return; }
+      var ids = apps.map(function(a){ return a.deal_id; });
+      var rd = await db.from("rivo_brand_deals").select("id,title,brand_name").in("id", ids);
+      var dmap = {}; if(!rd.error) (rd.data || []).forEach(function(d){ dmap[d.id] = d; });
+      host.innerHTML = "";
+      apps.forEach(function(a){
+        var d = dmap[a.deal_id] || {title:"Deal", brand_name:"Brand"};
+        var card = document.createElement("div"); card.className = "deal-card";
+        card.innerHTML = '<h3>' + escH(d.title) + '</h3><p><b style="color:var(--text)">' + escH(d.brand_name) + '</b> · tumhari pitch: ' + escH(a.pitch || "") + '</p><div class="deal-meta">' + dealStatusChip(a.status) + '</div>';
+        if(a.status === "accepted" || a.status === "paid"){
+          var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-gold btn-sm"; pb.style.marginTop = "11px";
+          pb.textContent = "🎬 Paid partnership video post karo";
+          pb.addEventListener("click", function(){
+            showView("upload");
+            setTimeout(function(){
+              var cap = $("video-caption");
+              if(cap){ var pre = "💼 Paid partnership · " + d.brand_name + " — "; if(cap.value.indexOf(pre) !== 0) cap.value = (pre + cap.value).slice(0, 300); }
+              toast2("💼 Paid partnership label caption mein lag gaya — video post karo");
+            }, 90);
+          });
+          card.appendChild(pb);
+        }
+        host.appendChild(card);
+      });
+    }
+    else if(dealTab === "post"){
+      host.innerHTML = '<div class="card"><h3>🏢 Naya brand deal post karo</h3>' +
+        '<label class="f">Brand ka naam<input id="dl-brand" maxlength="60" placeholder="Masalan: Lahore Foods"></label>' +
+        '<label class="f">Deal title<input id="dl-title" maxlength="100" placeholder="Masalan: Nayi snack launch — 1 review video"></label>' +
+        '<div class="gm-form-grid"><label class="f">Niche<select id="dl-niche"><option>Food</option><option>Beauty</option><option>Fashion</option><option>Tech</option><option>Comedy</option><option>Education</option><option>Sports</option><option>General</option></select></label>' +
+        '<label class="f">Budget (coins)<input id="dl-budget" type="number" min="1" step="1" placeholder="Masalan: 5000"></label></div>' +
+        '<label class="f">Requirements<textarea id="dl-req" rows="3" maxlength="800" placeholder="Video mein kya ho, kitni lambi, kab tak chahiye…"></textarea></label>' +
+        '<label class="f">Deadline<input id="dl-deadline" type="date"></label>' +
+        '<button class="btn btn-gold" type="button" id="dl-post" style="margin-top:10px">Deal live karo</button>' +
+        '<p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:9px 0 0">Payment Shop ki tarah brand aur creator ke darmiyan tay hoti hai — Welgara sirf status track karta hai aur video par Paid partnership label lagta hai.</p></div>';
+      $("dl-post").addEventListener("click", async function(){
+        if(needLogin()) return;
+        var brand = $("dl-brand").value.trim(), title = $("dl-title").value.trim();
+        if(!brand || !title){ toast2("Brand naam aur deal title lazmi hain"); return; }
+        var ins = await db.from("rivo_brand_deals").insert({brand_id: currentUser.id, brand_name: brand, title: title, niche: $("dl-niche").value, budget_coins: Number($("dl-budget").value) || 0, requirements: $("dl-req").value.trim(), deadline: $("dl-deadline").value || null, status: "open"});
+        if(ins.error){ toast2("Deal post nahi hua: " + ins.error.message); return; }
+        toast2("🏢 Deal live ho gaya — creators ab apply kar sakte hain");
+        dealTab = "browse";
+        document.querySelectorAll("[data-dealtab]").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-dealtab") === "browse"); });
+        renderDeals();
+      });
+    }
+    else if(dealTab === "mydeals"){
+      if(needLogin()){ host.innerHTML = '<p style="color:var(--muted)">Apne deals dekhne ke liye log in karo.</p>'; return; }
+      var rm = await db.from("rivo_brand_deals").select("*").eq("brand_id", currentUser.id).order("created_at", {ascending:false}).limit(50);
+      if(rm.error) throw rm.error;
+      var mine = rm.data || [];
+      if(!mine.length){ host.innerHTML = '<p style="color:var(--muted)">Tum ne abhi koi deal post nahi kiya.</p>'; return; }
+      host.innerHTML = "";
+      for(var di = 0; di < mine.length; di++){
+        var d2 = mine[di];
+        var card2 = document.createElement("div"); card2.className = "deal-card";
+        card2.innerHTML = '<h3>' + escH(d2.title) + '</h3><div class="deal-meta"><span class="status-chip">' + escH(d2.niche || "") + '</span><span class="status-chip">Budget ' + fmt(d2.budget_coins || 0) + ' coins</span>' + dealStatusChip(d2.status) + '</div><div class="dl-apps"><p style="margin-top:10px">Applicants load ho rahe hain…</p></div>';
+        host.appendChild(card2);
+        (function(cardEl, deal){
+          db.from("rivo_brand_applications").select("*").eq("deal_id", deal.id).order("created_at", {ascending:false}).limit(30).then(async function(rr){
+            var box = cardEl.querySelector(".dl-apps"); if(!box) return;
+            if(rr.error){ box.innerHTML = '<p style="margin-top:10px">Applicants load nahi hue.</p>'; return; }
+            var apps2 = rr.data || [];
+            if(!apps2.length){ box.innerHTML = '<p style="margin-top:10px">Abhi koi applicant nahi.</p>'; return; }
+            box.innerHTML = "";
+            for(var ai = 0; ai < apps2.length; ai++){
+              var a2 = apps2[ai];
+              var nm = await nameOf(a2.creator_id);
+              var row = document.createElement("div"); row.className = "app-row";
+              row.innerHTML = '<span class="meta"><b>' + escH(nm) + '</b> ' + dealStatusChip(a2.status) + '<p>' + escH(a2.pitch || "") + '</p></span>';
+              function mkBtn(label, status, cls){
+                var bb = document.createElement("button"); bb.type = "button"; bb.className = "btn " + cls + " btn-sm"; bb.textContent = label;
+                bb.addEventListener("click", async function(){
+                  var up = await db.from("rivo_brand_applications").update({status: status}).eq("id", a2.id);
+                  if(up.error){ toast2("Status nahi badla: " + up.error.message); return; }
+                  toast2("Status: " + status);
+                  renderDeals();
+                });
+                return bb;
+              }
+              if(a2.status === "applied"){ row.appendChild(mkBtn("✓ Accept", "accepted", "btn-gold")); row.appendChild(mkBtn("✕ Reject", "rejected", "btn-ghost")); }
+              if(a2.status === "accepted") row.appendChild(mkBtn("💰 Paid mark karo", "paid", "btn-gold"));
+              box.appendChild(row);
+            }
+          });
+        })(card2, d2);
+      }
+    }
+    else if(dealTab === "ads"){
+      var rc = await db.from("rivo_ad_campaigns").select("*").order("created_at", {ascending:false}).limit(50);
+      if(rc.error) throw rc.error;
+      var camps = rc.data || [];
+      var active = camps.filter(function(c){ return c.status === "active"; });
+      var pool = active.reduce(function(a, c){ return a + (Number(c.budget_coins) || 0); }, 0);
+      host.innerHTML = '<div class="card" style="margin-bottom:14px"><h3>📣 Nayi ad campaign chalao</h3>' +
+        '<p style="margin-bottom:8px">Campaign ki sponsored card feed mein videos ke darmiyan dikhegi. Budget ka 45% creators ko un ke views ke hisaab se milta hai. Payment Shop ki tarah tay hoti hai — campaign ka status yahan track hota hai.</p>' +
+        '<label class="f">Brand ka naam<input id="ad-brand" maxlength="60" placeholder="Masalan: Lahore Foods"></label>' +
+        '<label class="f">Ad title<input id="ad-title" maxlength="100" placeholder="Masalan: Naya taste — ab har sheher mein"></label>' +
+        '<label class="f">Budget (coins)<input id="ad-budget" type="number" min="1" step="1" placeholder="Masalan: 10000"></label>' +
+        '<button class="btn btn-gold" type="button" id="ad-post" style="margin-top:10px">Campaign live karo</button></div>' +
+        '<p style="color:var(--muted);margin-bottom:10px">Active pool abhi: <b style="color:var(--gold2)">' + fmt(pool) + ' coins</b> · ' + active.length + ' active campaign(s)</p><div id="ad-list"></div>';
+      var list = $("ad-list");
+      if(!camps.length) list.innerHTML = '<p style="color:var(--muted)">Abhi koi campaign nahi.</p>';
+      camps.forEach(function(c){
+        var card = document.createElement("div"); card.className = "deal-card";
+        card.innerHTML = '<h3>' + escH(c.title) + '</h3><p><b style="color:var(--text)">' + escH(c.brand_name) + '</b></p><div class="deal-meta"><span class="status-chip green">Budget ' + fmt(c.budget_coins || 0) + ' coins</span>' + dealStatusChip(c.status) + '</div>';
+        if(currentUser && c.brand_id === currentUser.id){
+          var tb = document.createElement("button"); tb.type = "button"; tb.className = "btn btn-ghost btn-sm"; tb.style.marginTop = "10px";
+          tb.textContent = c.status === "active" ? "⏸ Campaign roko" : "▶ Dobara chalao";
+          tb.addEventListener("click", async function(){
+            var up = await db.from("rivo_ad_campaigns").update({status: c.status === "active" ? "paused" : "active"}).eq("id", c.id);
+            if(up.error){ toast2(up.error.message); return; }
+            WG2_adsLoaded = false; renderDeals();
+          });
+          card.appendChild(tb);
+        }
+        list.appendChild(card);
+      });
+      $("ad-post").addEventListener("click", async function(){
+        if(needLogin()) return;
+        var brand = $("ad-brand").value.trim(), title = $("ad-title").value.trim();
+        if(!brand || !title){ toast2("Brand naam aur ad title lazmi hain"); return; }
+        var ins = await db.from("rivo_ad_campaigns").insert({brand_id: currentUser.id, brand_name: brand, title: title, budget_coins: Number($("ad-budget").value) || 0, status: "active"});
+        if(ins.error){ toast2("Campaign nahi bani: " + ins.error.message); return; }
+        WG2_adsLoaded = false;
+        toast2("📣 Campaign live — sponsored card feed mein dikhegi");
+        renderDeals();
+      });
+    }
+  }catch(e){ errOrSetup(host, dealTab === "ads" ? "rivo_ad_campaigns" : "rivo_brand_deals", e); }
+}
+
+/* ---------- (10) Feed mein sponsored cards + Rewards ad share ---------- */
+var WG2_ads = [], WG2_adsLoaded = false;
+async function loadAds(){
+  if(WG2_adsLoaded || !hasDb()) return;
+  WG2_adsLoaded = true;
+  try{
+    var r = await db.from("rivo_ad_campaigns").select("*").eq("status", "active").order("created_at", {ascending:false}).limit(10);
+    if(!r.error) WG2_ads = r.data || [];
+  }catch(e){}
+}
+function insertAds(){
+  var feed = $("feed-list");
+  if(!feed || !WG2_ads.length) return;
+  var cards = feed.querySelectorAll(".vcard:not(.ad-card)");
+  var existing = feed.querySelectorAll(".ad-card").length;
+  var should = Math.floor(cards.length / 6);
+  if(existing >= should) return;
+  for(var i = 5; i < cards.length && existing < should; i += 6){
+    var c = WG2_ads[existing % WG2_ads.length];
+    var ad = document.createElement("article");
+    ad.className = "vcard ad-card";
+    ad.innerHTML = '<div class="vstage" style="display:grid;place-items:center;background:linear-gradient(150deg,#241c07,#0c0c0a)">' +
+      '<span class="demo-badge" style="left:12px">SPONSORED</span>' +
+      '<div style="text-align:center;padding:26px 22px"><div style="font-size:40px;margin-bottom:8px">📣</div>' +
+      '<strong style="font-family:Sora,sans-serif;font-size:20px;display:block;line-height:1.3">' + escH(c.title) + '</strong>' +
+      '<span style="color:var(--gold2);font-weight:800;display:block;margin-top:6px">' + escH(c.brand_name) + '</span>' +
+      '<p style="color:var(--muted);font-size:13px;line-height:1.6;margin:9px 0 14px">Ye ad Welgara creators ko support karti hai — is campaign ke budget ka 45% creators ko views ke hisaab se milta hai.</p>' +
+      '<button class="btn btn-gold btn-sm" type="button">Brand ke deals dekho</button></div></div>';
+    ad.querySelector("button").addEventListener("click", function(){ showView("deals"); });
+    var ref = cards[i];
+    if(ref && ref.parentNode) ref.parentNode.insertBefore(ad, ref.nextSibling);
+    existing++;
+  }
+}
+async function renderAdShare(){
+  var poolEl = $("ads-pool"), myEl = $("ads-myviews"), estEl = $("ads-myest"), note = $("ads-note");
+  if(!poolEl) return;
+  await loadAds();
+  var pool = WG2_ads.reduce(function(a, c){ return a + (Number(c.budget_coins) || 0); }, 0);
+  var mine = 0, total = 0;
+  try{
+    allVideos.forEach(function(v){
+      var n = 0; try{ n = videoViews(v) || 0; }catch(e){}
+      total += n;
+      if(currentUser && v.user_id === currentUser.id) mine += n;
+    });
+  }catch(e){}
+  var est = (total > 0 && mine > 0) ? Math.floor(pool * 0.45 * (mine / total)) : 0;
+  poolEl.textContent = fmt(pool);
+  myEl.textContent = fmt(mine);
+  estEl.textContent = fmt(est);
+  if(note) note.textContent = !WG2_ads.length ? "Abhi koi active ad campaign nahi — pool khaali hai. Brands ke campaigns aate hi tumhara hissa yahan bane ga." :
+    (!currentUser ? "Log in karo — tumhari videos ke views ka hissa yahan dikhega." :
+    (mine === 0 ? "Tumhari videos par abhi views nahi aaye — views aate hi hissa bane ga." :
+    "Tumhara hissa: pool " + fmt(pool) + " coins × 45% × tumhare views (" + fmt(mine) + " / kul " + fmt(total) + ") = " + fmt(est) + " coins (estimate — final admin review par)."));
+  var claim = $("ads-claim");
+  if(claim && !claim._wired){
+    claim._wired = true;
+    claim.addEventListener("click", async function(){
+      if(needLogin()) return;
+      if(!est){ toast2("Abhi claim ke liye hissa nahi bana — views ya campaigns baaki hain"); return; }
+      if(!hasDb()){ toast2("Connection nahi"); return; }
+      var ins = await db.from("rivo_ad_claims").insert({creator_id: currentUser.id, est_coins: est, views: mine, status: "pending"});
+      if(ins.error){ toast2(isMissingTable(ins.error) ? "Setup baaki hai: rivo_ad_claims table abhi nahi bani" : "Claim nahi gaya: " + ins.error.message); return; }
+      toast2("📨 Claim bhej diya — admin review ke baad coins wallet mein aayenge");
+    });
+  }
+}
+
+/* ---------- (6) BROADCAST CHANNELS ---------- */
+var chCurrent = null, chMembers = {};
+async function loadChannels(){
+  var host = $("ch-list"); if(!host) return;
+  if(!hasDb()){ host.innerHTML = '<p style="color:var(--muted)">Connection nahi.</p>'; return; }
+  try{
+    var r = await db.from("rivo_broadcast_channels").select("*").order("created_at", {ascending:false}).limit(50);
+    if(r.error) throw r.error;
+    var chans = r.data || [];
+    chMembers = {};
+    if(currentUser){
+      var mm = await db.from("rivo_broadcast_members").select("channel_id").eq("user_id", currentUser.id);
+      if(!mm.error) (mm.data || []).forEach(function(m){ chMembers[m.channel_id] = true; });
+    }
+    if(!chans.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi channel nahi — pehla channel tum banao.</p>'; return; }
+    host.innerHTML = "";
+    chans.forEach(function(ch){
+      var card = document.createElement("div"); card.className = "deal-card";
+      var isMine = currentUser && ch.owner_id === currentUser.id;
+      card.innerHTML = '<h3>📣 ' + escH(ch.name) + '</h3><p>' + escH(ch.about || "") + '</p><div class="deal-meta">' + (isMine ? '<span class="status-chip green">Tumhara channel</span>' : '') + (chMembers[ch.id] ? '<span class="status-chip">Member ho</span>' : '') + '</div>';
+      var row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;margin-top:11px;flex-wrap:wrap";
+      var open = document.createElement("button"); open.type = "button"; open.className = "btn btn-gold btn-sm"; open.textContent = "Channel kholo";
+      open.addEventListener("click", function(){ openChannel(ch); });
+      row.appendChild(open);
+      if(!isMine){
+        var jb = document.createElement("button"); jb.type = "button"; jb.className = "btn btn-ghost btn-sm";
+        jb.textContent = chMembers[ch.id] ? "Leave" : "Join karo";
+        jb.addEventListener("click", async function(){
+          if(needLogin()) return;
+          if(chMembers[ch.id]){ var del = await db.from("rivo_broadcast_members").delete().eq("channel_id", ch.id).eq("user_id", currentUser.id); if(del.error){ toast2(del.error.message); return; } delete chMembers[ch.id]; toast2("Channel chhor diya"); }
+          else { var ins = await db.from("rivo_broadcast_members").insert({channel_id: ch.id, user_id: currentUser.id}); if(ins.error){ toast2(ins.error.message); return; } chMembers[ch.id] = true; toast2("📣 Channel join kar liya"); }
+          loadChannels();
+        });
+        row.appendChild(jb);
+      }
+      card.appendChild(row);
+      host.appendChild(card);
+    });
+  }catch(e){ errOrSetup(host, "rivo_broadcast_channels", e); }
+}
+$("ch-create").addEventListener("click", async function(){
+  if(needLogin()) return;
+  if(!hasDb()){ toast2("Connection nahi"); return; }
+  var name = $("ch-new-name").value.trim();
+  if(!name){ toast2("Channel ka naam likho"); return; }
+  var ins = await db.from("rivo_broadcast_channels").insert({owner_id: currentUser.id, name: name, about: $("ch-new-about").value.trim()});
+  if(ins.error){ toast2(isMissingTable(ins.error) ? "Setup baaki hai: rivo_broadcast_channels table abhi nahi bani" : "Channel nahi bana: " + ins.error.message); return; }
+  $("ch-new-name").value = ""; $("ch-new-about").value = "";
+  toast2("📣 Channel ban gaya");
+  loadChannels();
+});
+$("ch-poll-on").addEventListener("change", function(){ $("ch-poll-fields").classList.toggle("hidden", !this.checked); });
+$("ch-back").addEventListener("click", function(){ $("ch-open").classList.add("hidden"); chCurrent = null; loadChannels(); });
+async function openChannel(ch){
+  chCurrent = ch;
+  $("ch-open").classList.remove("hidden");
+  $("ch-open-name").textContent = "📣 " + ch.name;
+  var isOwner = currentUser && ch.owner_id === currentUser.id;
+  $("ch-open-meta").textContent = ch.about || "";
+  $("ch-composer").classList.toggle("hidden", !isOwner);
+  $("ch-viewer-note").classList.toggle("hidden", !!isOwner);
+  $("ch-open").scrollIntoView({behavior:"smooth", block:"start"});
+  await renderChPosts();
+}
+async function renderChPosts(){
+  var host = $("ch-posts"); if(!host || !chCurrent) return;
+  try{
+    var r = await db.from("rivo_broadcast_posts").select("*").eq("channel_id", chCurrent.id).order("created_at", {ascending:false}).limit(50);
+    if(r.error) throw r.error;
+    var posts = r.data || [];
+    if(!posts.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi post nahi.</p>'; return; }
+    var pids = posts.map(function(p){ return p.id; });
+    var reacts = {}, myReacts = {}, votes = {}, myVote = {};
+    try{
+      var rr = await db.from("rivo_broadcast_reactions").select("post_id,emoji,user_id").in("post_id", pids);
+      if(!rr.error) (rr.data || []).forEach(function(x){ reacts[x.post_id] = reacts[x.post_id] || {}; reacts[x.post_id][x.emoji] = (reacts[x.post_id][x.emoji] || 0) + 1; if(currentUser && x.user_id === currentUser.id) myReacts[x.post_id + "|" + x.emoji] = true; });
+      var rv = await db.from("rivo_broadcast_votes").select("post_id,option_idx,user_id").in("post_id", pids);
+      if(!rv.error) (rv.data || []).forEach(function(x){ votes[x.post_id] = votes[x.post_id] || {}; votes[x.post_id][x.option_idx] = (votes[x.post_id][x.option_idx] || 0) + 1; if(currentUser && x.user_id === currentUser.id) myVote[x.post_id] = x.option_idx; });
+    }catch(e){}
+    host.innerHTML = "";
+    posts.forEach(function(p){
+      var card = document.createElement("div"); card.className = "ch-post";
+      var opts = null;
+      try{ opts = typeof p.poll_options === "string" ? JSON.parse(p.poll_options) : p.poll_options; }catch(e){}
+      var html = '<div class="ch-body">' + escH(p.body || "") + '</div>';
+      if(p.kind === "poll" && opts && opts.length){
+        var total = 0; opts.forEach(function(o, i){ total += (votes[p.id] || {})[i] || 0; });
+        html += '<div>' + opts.map(function(o, i){
+          var n = (votes[p.id] || {})[i] || 0;
+          var pct = total ? Math.round(n * 100 / total) : 0;
+          return '<button type="button" class="poll-opt' + (myVote[p.id] === i ? " mine" : "") + '" data-vote="' + i + '"><span class="poll-fill" style="width:' + pct + '%"></span><span>' + escH(o) + ' · ' + pct + '% (' + n + ')</span></button>';
+        }).join("") + '</div><small style="color:var(--muted);font-size:12px">' + total + ' votes</small>';
+      }
+      html += '<div class="ch-reacts">' + ["❤️","🔥","👏"].map(function(em){
+        var n = ((reacts[p.id] || {})[em]) || 0;
+        return '<button type="button" class="ch-react' + (myReacts[p.id + "|" + em] ? " on" : "") + '" data-react="' + em + '">' + em + (n ? " " + n : "") + '</button>';
+      }).join("") + '</div>';
+      card.innerHTML = html;
+      card.querySelectorAll("[data-react]").forEach(function(b){
+        b.addEventListener("click", async function(){
+          if(needLogin()) return;
+          var em = b.getAttribute("data-react");
+          if(myReacts[p.id + "|" + em]){ await db.from("rivo_broadcast_reactions").delete().eq("post_id", p.id).eq("user_id", currentUser.id).eq("emoji", em); }
+          else { var ins = await db.from("rivo_broadcast_reactions").insert({post_id: p.id, user_id: currentUser.id, emoji: em}); if(ins.error){ toast2(ins.error.message); return; } }
+          renderChPosts();
+        });
+      });
+      card.querySelectorAll("[data-vote]").forEach(function(b){
+        b.addEventListener("click", async function(){
+          if(needLogin()) return;
+          if(myVote[p.id] !== undefined){ toast2("Tum is poll mein vote de chuke ho"); return; }
+          var ins = await db.from("rivo_broadcast_votes").insert({post_id: p.id, user_id: currentUser.id, option_idx: Number(b.getAttribute("data-vote"))});
+          if(ins.error){ toast2(ins.error.message); return; }
+          renderChPosts();
+        });
+      });
+      host.appendChild(card);
+    });
+  }catch(e){ errOrSetup(host, "rivo_broadcast_posts", e); }
+}
+$("ch-post-btn").addEventListener("click", async function(){
+  if(!chCurrent || needLogin()) return;
+  var body = $("ch-post-body").value.trim();
+  if(!body){ toast2("Pehle post likho"); return; }
+  var isPoll = $("ch-poll-on").checked;
+  var opts = null;
+  if(isPoll){
+    opts = [$("ch-poll-1").value.trim(), $("ch-poll-2").value.trim(), $("ch-poll-3").value.trim(), $("ch-poll-4").value.trim()].filter(Boolean);
+    if(opts.length < 2){ toast2("Poll ke liye kam az kam 2 options chahiye"); return; }
+  }
+  var ins = await db.from("rivo_broadcast_posts").insert({channel_id: chCurrent.id, owner_id: currentUser.id, body: body, kind: isPoll ? "poll" : "text", poll_options: opts});
+  if(ins.error){ toast2("Post nahi hui: " + ins.error.message); return; }
+  $("ch-post-body").value = "";
+  toast2("📣 Post ho gayi");
+  renderChPosts();
+});
+
+/* ---------- (8) SERIES ---------- */
+async function loadSeries(){
+  var grid = $("sr-grid"); if(!grid) return;
+  if(!hasDb()){ grid.innerHTML = '<p style="color:var(--muted)">Connection nahi.</p>'; return; }
+  try{
+    var r = await db.from("rivo_series").select("*").order("created_at", {ascending:false}).limit(50);
+    if(r.error) throw r.error;
+    var list = r.data || [];
+    var counts = {}, myBuy = {};
+    if(list.length){
+      var sids = list.map(function(s){ return s.id; });
+      var re = await db.from("rivo_series_episodes").select("series_id").in("series_id", sids);
+      if(!re.error) (re.data || []).forEach(function(e){ counts[e.series_id] = (counts[e.series_id] || 0) + 1; });
+      if(currentUser){
+        var rp = await db.from("rivo_series_purchases").select("series_id,status").eq("buyer_id", currentUser.id);
+        if(!rp.error) (rp.data || []).forEach(function(p){ myBuy[p.series_id] = p.status; });
+      }
+    }
+    if(!list.length){ grid.innerHTML = '<p style="color:var(--muted)">Abhi koi series nahi — pehli series tum banao.</p>'; }
+    else {
+      grid.innerHTML = "";
+      list.forEach(function(s){
+        var card = document.createElement("div"); card.className = "series-card";
+        var isMine = currentUser && s.creator_id === currentUser.id;
+        card.innerHTML = '<h3>🎬 ' + escH(s.title) + '</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0">' + escH(s.description || "") + '</p>' +
+          '<div class="deal-meta"><span class="status-chip green">' + fmt(s.price_coins || 0) + ' coins</span><span class="status-chip">' + (counts[s.id] || 0) + ' episodes</span>' + (isMine ? '<span class="status-chip green">Meri series</span>' : (myBuy[s.id] ? dealStatusChip(myBuy[s.id] === "active" ? "active" : myBuy[s.id]) : '')) + '</div>';
+        var ob = document.createElement("button"); ob.type = "button"; ob.className = "btn btn-gold btn-sm"; ob.style.marginTop = "11px"; ob.textContent = "Series kholo";
+        ob.addEventListener("click", function(){ openSeries(s, counts[s.id] || 0, myBuy[s.id]); });
+        card.appendChild(ob);
+        grid.appendChild(card);
+      });
+    }
+    renderSeriesRequests(list);
+  }catch(e){ errOrSetup(grid, "rivo_series", e); }
+}
+$("sr-create").addEventListener("click", async function(){
+  if(needLogin()) return;
+  if(!hasDb()){ toast2("Connection nahi"); return; }
+  var title = $("sr-new-title").value.trim();
+  var price = Number($("sr-new-price").value) || 0;
+  if(!title || !price){ toast2("Title aur price lazmi hain"); return; }
+  var ins = await db.from("rivo_series").insert({creator_id: currentUser.id, title: title, price_coins: price, description: $("sr-new-desc").value.trim()});
+  if(ins.error){ toast2(isMissingTable(ins.error) ? "Setup baaki hai: rivo_series table abhi nahi bani" : "Series nahi bani: " + ins.error.message); return; }
+  $("sr-new-title").value = ""; $("sr-new-price").value = ""; $("sr-new-desc").value = "";
+  toast2("🎬 Series ban gayi — ab episodes add karo");
+  loadSeries();
+});
+async function renderSeriesRequests(mySeries){
+  var host = $("sr-requests"); if(!host) return;
+  if(!currentUser){ host.innerHTML = '<p style="color:var(--muted)">Log in ke baad tumhari series ki requests yahan aayengi.</p>'; return; }
+  try{
+    var mine = mySeries || [];
+    if(!mine.length){
+      var rm = await db.from("rivo_series").select("id,title").eq("creator_id", currentUser.id);
+      if(rm.error) throw rm.error;
+      mine = rm.data || [];
+    }
+    mine = mine.filter(function(s){ return s.creator_id === currentUser.id || !s.creator_id; });
+    var ids = mine.map(function(s){ return s.id; });
+    if(!ids.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi tumhari koi series nahi.</p>'; return; }
+    var titles = {}; mine.forEach(function(s){ titles[s.id] = s.title; });
+    var rp = await db.from("rivo_series_purchases").select("*").in("series_id", ids).eq("status", "requested").order("created_at", {ascending:false}).limit(30);
+    if(rp.error) throw rp.error;
+    var reqs = rp.data || [];
+    if(!reqs.length){ host.innerHTML = '<p style="color:var(--muted)">Abhi koi pending request nahi.</p>'; return; }
+    host.innerHTML = "";
+    for(var i = 0; i < reqs.length; i++){
+      (function(req){
+        var row = document.createElement("div"); row.className = "app-row";
+        nameOf(req.buyer_id).then(function(nm){
+          row.innerHTML = '<span class="meta"><b>' + escH(nm) + '</b><p>Series: ' + escH(titles[req.series_id] || "") + ' — payment tay karke confirm karo, episodes unlock ho jayengi.</p></span>';
+          function mk(label, status, cls){
+            var b = document.createElement("button"); b.type = "button"; b.className = "btn " + cls + " btn-sm"; b.textContent = label;
+            b.addEventListener("click", async function(){
+              var up = await db.from("rivo_series_purchases").update({status: status}).eq("id", req.id);
+              if(up.error){ toast2(up.error.message); return; }
+              toast2(status === "active" ? "✓ Access de diya — episodes unlock" : "Request reject kar di");
+              loadSeries();
+            });
+            return b;
+          }
+          row.appendChild(mk("💰 Payment mila — access do", "active", "btn-gold"));
+          row.appendChild(mk("✕ Reject", "rejected", "btn-ghost"));
+        });
+        host.appendChild(row);
+      })(reqs[i]);
+    }
+  }catch(e){ host.innerHTML = isMissingTable(e) ? setupNote("rivo_series_purchases") : '<p style="color:var(--muted)">Requests load nahi huin.</p>'; }
+}
+async function openSeries(s, epCount, myStatus){
+  var host = $("sr-open"); if(!host) return;
+  host.classList.remove("hidden");
+  var isOwner = currentUser && s.creator_id === currentUser.id;
+  var hasAccess = isOwner || myStatus === "active";
+  host.innerHTML = '<div class="card"><div class="row-head"><div><h3 style="font-size:20px">🎬 ' + escH(s.title) + '</h3><p class="sub">' + fmt(s.price_coins || 0) + ' coins · ' + (hasAccess ? "Access hai — episodes chal sakti hain" : "🔒 Locked — khareedne par unlock hongi") + '</p></div><button class="btn btn-ghost btn-sm" type="button" id="sr-close-open">✕ Band karo</button></div><div id="sr-eps"><p style="color:var(--muted)">Episodes load ho rahi hain…</p></div>' +
+    (isOwner ? '<div style="margin-top:14px;border-top:1px dashed var(--line2);padding-top:13px"><h4 style="margin:0 0 8px">➕ Episode add karo (meri videos se)</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="sr-add-sel" style="flex:1;min-width:200px;background:#12120e;color:var(--text);border:1px solid var(--line2);border-radius:11px;padding:10px"></select><button class="btn btn-gold btn-sm" type="button" id="sr-add-btn">Add karo</button></div></div>' : '') +
+    (!hasAccess && !isOwner ? '<button class="btn btn-gold" type="button" id="sr-buy" style="margin-top:14px">' + (myStatus === "requested" ? "⏳ Request bheji hui — creator ke confirm ka intezar" : "🛒 Buy — khareed request bhejo (" + fmt(s.price_coins || 0) + " coins)") + '</button>' : '') +
+    '</div>';
+  $("sr-close-open").addEventListener("click", function(){ host.classList.add("hidden"); host.innerHTML = ""; });
+  var buyBtn = $("sr-buy");
+  if(buyBtn && myStatus !== "requested") buyBtn.addEventListener("click", async function(){
+    if(needLogin()) return;
+    var ins = await db.from("rivo_series_purchases").insert({series_id: s.id, buyer_id: currentUser.id, status: "requested"});
+    if(ins.error){ toast2("Request nahi gayi: " + ins.error.message); return; }
+    try{
+      var conv = await ensureDirectConversation(s.creator_id);
+      await db.from("rivo_messages").insert({conversation_id: conv.id, sender_id: currentUser.id, body: "🎬 Series khareed request: “" + s.title + "” (" + (s.price_coins || 0) + " coins) — payment tay karke Series page par confirm kar do."});
+    }catch(e){}
+    toast2("📨 Khareed request bhej di — creator confirm kare to episodes unlock hongi");
+    loadSeries();
+    host.classList.add("hidden"); host.innerHTML = "";
+  });
+  try{
+    var re = await db.from("rivo_series_episodes").select("*").eq("series_id", s.id).order("position", {ascending:true}).limit(80);
+    if(re.error) throw re.error;
+    var eps = re.data || [];
+    var vids = {};
+    try{ allVideos.forEach(function(v){ vids[v.id] = v; }); }catch(e){}
+    var missing = eps.filter(function(e){ return !vids[e.video_id]; }).map(function(e){ return e.video_id; });
+    if(missing.length && hasDb()){
+      var rv = await db.from("videos").select("id,video_url,caption,user_id").in("id", missing);
+      if(!rv.error) (rv.data || []).forEach(function(r2){ vids[r2.id] = {id: r2.id, url: r2.video_url, caption: r2.caption, user_id: r2.user_id}; });
+    }
+    var epHost = $("sr-eps"); if(!epHost) return;
+    if(!eps.length){ epHost.innerHTML = '<p style="color:var(--muted)">Abhi koi episode nahi.</p>'; }
+    else {
+      epHost.innerHTML = "";
+      var epVideos = eps.map(function(e){ return vids[e.video_id]; }).filter(Boolean);
+      eps.forEach(function(e, idx){
+        var v = vids[e.video_id];
+        var row = document.createElement("div"); row.className = "ep-row";
+        row.innerHTML = '<span class="meta"><b>' + (idx + 1) + '. ' + escH(v ? String(v.caption || "Episode").slice(0, 70) : "Video") + '</b><small>' + (hasAccess ? "Unlocked" : "🔒 Locked") + '</small></span>';
+        if(hasAccess && v){
+          var pb = document.createElement("button"); pb.type = "button"; pb.className = "btn btn-gold btn-sm"; pb.textContent = "▶ Chalao";
+          pb.addEventListener("click", function(){ if(typeof openPlayer === "function") openPlayer(v, epVideos, s.title); });
+          row.appendChild(pb);
+        }
+        epHost.appendChild(row);
+      });
+    }
+    if(isOwner){
+      var sel = $("sr-add-sel");
+      if(sel){
+        var mine2 = [];
+        try{ allVideos.forEach(function(v){ if(v.user_id === currentUser.id && !eps.some(function(e){ return String(e.video_id) === String(v.id); })) mine2.push(v); }); }catch(e){}
+        sel.innerHTML = mine2.length ? mine2.map(function(v){ return '<option value="' + escH(v.id) + '">' + escH(String(v.caption || "Video").slice(0, 60)) + '</option>'; }).join("") : '<option value="">Meri koi aur video nahi</option>';
+        $("sr-add-btn").addEventListener("click", async function(){
+          var vid = sel.value; if(!vid){ toast2("Pehle video chuno"); return; }
+          var ins = await db.from("rivo_series_episodes").insert({series_id: s.id, video_id: vid, position: eps.length + 1});
+          if(ins.error){ toast2("Episode add nahi hui: " + ins.error.message); return; }
+          toast2("➕ Episode add ho gayi");
+          openSeries(s, epCount + 1, myStatus);
+        });
+      }
+    }
+  }catch(e){ var eh = $("sr-eps"); if(eh) eh.innerHTML = isMissingTable(e) ? setupNote("rivo_series_episodes") : '<p style="color:var(--muted)">Episodes load nahi huin.</p>'; }
+}
+
+/* ---------- Collab: caption ke saath asal DM invite bhi ---------- */
+var collabBtn = $("collab-apply");
+if(collabBtn) collabBtn.addEventListener("click", async function(){
+  var u = ($("collab-user").value || "").trim().replace(/^@/, "");
+  if(!u || !currentUser || !hasDb()) return;
+  var targetId = null;
+  try{ for(var id in profileMap){ if(profileMap[id] && String(profileMap[id].username || "").toLowerCase() === u.toLowerCase()){ targetId = id; break; } } }catch(e){}
+  if(!targetId){
+    try{
+      var r = await db.from("profiles").select("id").eq("username", u).single();
+      if(!r.error && r.data) targetId = r.data.id;
+    }catch(e){}
+  }
+  if(!targetId || targetId === currentUser.id) return;
+  try{
+    var conv = await ensureDirectConversation(targetId);
+    await db.from("rivo_messages").insert({conversation_id: conv.id, sender_id: currentUser.id, body: "🤝 Collab invite: maine apni nayi video mein tumhein co-author credit diya hai — video post hote hi feed mein 🤝 COLLAB badge ke saath dikhegi. Tum bhi is par apna jawab/duet banao!"});
+    toast2("🤝 @" + u + " ko DM se collab invite bhi bhej diya");
+  }catch(e){}
+});
+
+/* ---------- Trending sounds (Templates page) ---------- */
+function renderTplSounds(){
+  var host = $("tpl-sounds"); if(!host) return;
+  var counts = {};
+  try{ allVideos.forEach(function(v){ var m = v.music || "Original sound · Welgara"; counts[m] = (counts[m] || 0) + 1; }); }catch(e){}
+  var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 6);
+  if(!top.length) top = ["Beat Drop · Trending Sound", "Chill Vibes · Lo-Fi", "Dance Trend · Viral"];
+  host.innerHTML = "";
+  top.forEach(function(m){
+    var b = document.createElement("button"); b.type = "button"; b.className = "tag";
+    b.textContent = "♪ " + m + (counts[m] ? " · " + counts[m] + " videos" : "");
+    b.addEventListener("click", function(){
+      showView("upload");
+      setTimeout(function(){ var sb = $("post-add-sound"); if(sb) sb.click(); }, 120);
+      toast2("♪ Sound library khuli hai — “" + m + "” jaisa sound chuno");
+    });
+    host.appendChild(b);
+  });
+}
+
+/* ---------- (3) Shoppable LIVE pin ---------- */
+async function loadLiveProducts(){
+  var sel = $("live-prod-select"); if(!sel || sel._done) return;
+  sel._done = true;
+  if(!hasDb()){ sel.innerHTML = '<option value="">Connection chahiye</option>'; return; }
+  try{
+    var r = await db.from("rivo_service_listings").select("id,title,price_coins").eq("is_active", true).order("created_at", {ascending:false}).limit(50);
+    if(r.error) throw r.error;
+    var list = r.data || [];
+    sel.innerHTML = list.length ? list.map(function(l, i){ return '<option value="' + i + '">' + escH(l.title) + ' — ' + (l.price_coins != null ? l.price_coins : "—") + ' coins</option>'; }).join("") : '<option value="">Shop mein abhi koi listing nahi</option>';
+    sel._list = list;
+  }catch(e){ sel.innerHTML = '<option value="">Listings load nahi huin</option>'; }
+}
+var livePinBtn = $("live-prod-pin");
+if(livePinBtn) livePinBtn.addEventListener("click", function(){
+  var sel = $("live-prod-select");
+  var l = sel && sel._list ? sel._list[Number(sel.value)] : null;
+  if(!l){ toast2("Pehle product chuno"); return; }
+  var comm = Number($("live-prod-comm").value) || 10;
+  var txt = "🛍️ " + l.title + " · " + (l.price_coins != null ? l.price_coins : "—") + " coins · Commission " + comm + "% — Welgara Shop mein khareedo";
+  var pin = document.querySelector(".tk-pinned");
+  var status = $("live-prod-status");
+  if(pin){
+    pin.textContent = txt;
+    pin.classList.remove("hidden");
+    if(status) status.textContent = "📌 Product LIVE screen par pin ho gaya: " + l.title;
+    toast2("📌 Product LIVE par pin ho gaya — sale par " + comm + "% commission tumhara");
+  } else {
+    if(status) status.textContent = "Abhi koi LIVE room khula nahi — pehle LIVE shuru karo, phir pin dabao. (" + l.title + " tayyar hai)";
+    toast2("Pehle LIVE shuru karo — room khulte hi pin kar sakoge");
+  }
+});
+
+/* ---------- Feed par Add Yours / Paid partnership badges (script 1 ke badges ke saath) ---------- */
+function decorate2(card){
+  if(!card || card.getAttribute("data-feat2-done")) return;
+  var v = findVideo(card.getAttribute("data-vid"));
+  if(!v || !v.caption) return;
+  card.setAttribute("data-feat2-done", "1");
+  var meta = card.querySelector(".post-meta"); if(!meta) return;
+  function hasBadge(t){ var bs = meta.querySelectorAll(".feat-badge"); for(var i = 0; i < bs.length; i++){ if(bs[i].textContent.indexOf(t) >= 0) return true; } return false; }
+  if(v.caption.indexOf("💼 Paid partnership") === 0 && !hasBadge("PAID")){ var s1 = document.createElement("span"); s1.className = "feat-badge"; s1.textContent = "💼 PAID PARTNERSHIP"; meta.appendChild(s1); }
+  if(ayPromptOf(v) && !hasBadge("ADD YOURS")){
+    var s2 = document.createElement("span"); s2.className = "feat-badge"; s2.textContent = "🔗 ADD YOURS"; meta.appendChild(s2);
+    var info = card.querySelector(".vinfo");
+    if(info){
+      var b = document.createElement("button"); b.type = "button"; b.className = "shop-pill";
+      b.innerHTML = '<span class="sp-ic">🔗</span><span class="sp-meta"><b>' + escH(ayPromptOf(v)) + '</b><small>Add Yours chain — tum bhi jawab do</small></span><span class="sp-buy">＋ Add</span>';
+      b.addEventListener("click", function(e){
+        e.stopPropagation();
+        var p = ayPromptOf(v);
+        showView("upload");
+        setTimeout(function(){ var inp = $("ay-prompt"); if(inp) inp.value = p; ayApplyToCaption(p); toast2("🔗 Chain mein jud rahe ho — apni video post karo"); }, 90);
+      });
+      info.appendChild(b);
+    }
+  }
+}
+function decorate2All(){ document.querySelectorAll(".vcard[data-vid]").forEach(decorate2); }
+try{
+  var fl2 = $("feed-list");
+  if(fl2) new MutationObserver(function(){ decorate2All(); insertAds(); }).observe(fl2, {childList:true});
+  var pb2 = $("player-body");
+  if(pb2) new MutationObserver(function(){ decorate2All(); }).observe(pb2, {childList:true, subtree:true});
+}catch(e){}
+decorate2All();
+
+/* ---------- Creator Hub / Profile mein sahi jagah par entry points ---------- */
+function injectEntries(){
+  var hub = $("view-hub");
+  if(hub && !$("hub-feat-card")){
+    var card = document.createElement("div");
+    card.className = "card"; card.id = "hub-feat-card"; card.style.marginBottom = "18px";
+    card.innerHTML = '<h3>🚀 Creator Growth Tools</h3><p style="margin-bottom:12px">Brand deals, broadcast channel, paid Series aur ad campaigns — sab Creator Hub ke tools yahan se khulte hain.</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" type="button" data-go="deals">💼 Brand Deals</button><button class="btn btn-ghost btn-sm" type="button" data-go="channels">📣 Mera Broadcast Channel</button><button class="btn btn-ghost btn-sm" type="button" data-go="series">🎬 Meri Series</button><button class="btn btn-ghost btn-sm" type="button" data-go="deals-ads">📣 Ad Campaigns</button><button class="btn btn-ghost btn-sm" type="button" data-go="longvideo">✂️ Clip banao (Long Video se)</button></div>';
+    hub.insertBefore(card, hub.children[1] || null);
+    card.querySelectorAll("[data-go]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var g = b.getAttribute("data-go");
+        if(g === "deals-ads"){ showView("deals"); setTimeout(function(){ var t = document.querySelector('[data-dealtab="ads"]'); if(t) t.click(); }, 60); }
+        else showView(g);
+      });
+    });
+  }
+  /* Profile bilkul saaf (TikTok style) — wahan koi extra tools row nahi; ye tools sirf Creator Hub mein hain. */
+}
+
+/* ---------- showView wrap (doosra) ---------- */
+try{
+  var _sv2 = showView;
+  showView = function(name){
+    _sv2(name);
+    if(name === "deals") renderDeals();
+    if(name === "channels") loadChannels();
+    if(name === "series") loadSeries();
+    if(name === "discover") renderAyChains();
+    if(name === "rewards"){ renderAdShare(); }
+    if(name === "templates") renderTplSounds();
+    if(name === "live") loadLiveProducts();
+    if(name === "hub" || name === "profile") setTimeout(injectEntries, 60);
+    if(name === "feed"){ loadAds().then(function(){ insertAds(); }); }
+  };
+}catch(e){}
+loadAds();
+})();
+</script>
+<script>
+/* ===== PROFILE — TikTok style saaf profile: Level/Backpack/Gift/Super Fan/Games/Edit Profile → Settings (upar);
+        Short Video aur Long Video ke ALAG tabs (mix nahi) ===== */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function toast2(m){ try{ toast(m); }catch(e){} }
+
+/* ---------- 1) Profile ke neeche wale cards Settings ke SAB SE UPAR ---------- */
+function moveProfileCardsToSettings(){
+  var sm = $("settings-main");
+  if(!sm || $("settings-moved")) return;
+  var firstGroup = sm.querySelector(".set-group");
+  var box = document.createElement("div");
+  box.id = "settings-moved";
+  box.innerHTML = '<div class="set-group"><h3>PROFILE · LEVEL · GIFTS · GAMES — SAB UPAR</h3><p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 4px">Profile ab bilkul TikTok jaisa saaf hai — wahan sirf videos dikhti hain. Edit Profile, Gifter Level, Backpack/Boosters, Fan Club, Gift Gallery, Super Fan subscriptions, Games badges aur wallet — sab yahan Settings ke upar wale hisse mein hain.</p></div>';
+  sm.insertBefore(box, firstGroup || null);
+  function move(node){ if(node) box.appendChild(node); }
+  var form = $("profile-form");
+  move(form ? form.parentElement : null);                 /* Edit Profile — sab se upar */
+  move($("pf-level-card"));                               /* Gifter Level */
+  move($("pf-backpack-card"));                            /* Backpack + Boosters */
+  move($("pf-fanclub-card"));                             /* Fan Clubs */
+  move($("pf-gallery-card"));                             /* Gift Gallery */
+  move($("pf-superfan-card"));                            /* Super Fan Subscriptions */
+  var badges = $("pf-badges-list");
+  move(badges ? badges.closest(".card") : null);          /* Games Badges */
+  var coins = $("pf-coins");
+  move(coins ? coins.closest(".card") : null);            /* Wallet / coin balance */
+}
+moveProfileCardsToSettings();
+
+/* Profile ki "Edit" pill ab Settings kholti hai (Edit Profile wahan upar hai) */
+var epBtn = $("btn-edit-profile");
+if(epBtn) epBtn.addEventListener("click", function(){
+  setTimeout(function(){
+    showView("settings");
+    setTimeout(function(){ var f = $("profile-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"}); }, 180);
+  }, 60);
+});
+
+/* ---------- 2) Short / Long alag tabs — pehchan wahi jo Long Video page ki hai ---------- */
+function isLongVid(v, tile){
+  try{ if(typeof lvIsTagged === "function" && lvIsTagged(v)) return true; }catch(e){}
+  if(v && /#longvideo/i.test(v.caption || "")) return true;
+  var vid = tile ? tile.querySelector("video") : null;
+  if(vid && isFinite(vid.duration) && vid.duration >= 180) return true;
+  try{ if(typeof lvDuration === "function" && lvDuration(v) >= 180) return true; }catch(e){}
+  return false;
+}
+var pfMode = "short"; /* short | long | other */
+function paintPfKindTabs(){
+  var s = $("pf-tab-short"), l = $("pf-tab-long"), m = $("pf-tab-mine");
+  if(s) s.classList.toggle("active", pfMode === "short");
+  if(l) l.classList.toggle("active", pfMode === "long");
+  if(m) m.classList.toggle("active", pfMode === "short");
+  var mv = $("my-videos"), lg = $("long-videos");
+  if(mv) mv.classList.toggle("hidden", pfMode !== "short");
+  if(lg) lg.classList.toggle("hidden", pfMode !== "long");
+  if(pfMode !== "short" && pfMode !== "long"){
+    ["saved-videos","liked-videos","repost-videos","private-videos"].forEach(function(id){ var g = $(id); });
+    if(lg) lg.classList.add("hidden");
+  }
+}
+function splitProfileVideos(){
+  var mv = $("my-videos"), lg = $("long-videos");
+  if(!mv || !lg || typeof currentUser === "undefined" || !currentUser) return;
+  var mine = [];
+  try{ mine = (allVideos || []).filter(function(v){ return v.user_id === currentUser.id; }); }catch(e){}
+  /* Pehle se split shuda tiles ko bhi dobara check karo (duration baad mein pata chalta hai) */
+  var allTiles = [];
+  [mv, lg].forEach(function(g){
+    Array.prototype.slice.call(g.children).forEach(function(el){
+      if(el.classList && el.classList.contains("disc-card") && !el.classList.contains("draft-tile")) allTiles.push(el);
+    });
+  });
+  var mvTiles = Array.prototype.slice.call(mv.children).filter(function(el){ return el.classList && el.classList.contains("disc-card") && !el.classList.contains("draft-tile"); });
+  allTiles.forEach(function(tile){
+    var vid = tile.getAttribute("data-pf-vid");
+    var v = null;
+    if(vid){ for(var i = 0; i < mine.length; i++){ if(String(mine[i].id) === String(vid)){ v = mine[i]; break; } } }
+    if(!v){
+      /* Pehli dafa: tile ki media src se video pehchano */
+      var media = tile.querySelector("video, img");
+      var src = media ? (media.getAttribute("src") || "").split("#")[0] : "";
+      for(var j = 0; j < mine.length; j++){ if(mine[j].url && src && src.indexOf(mine[j].url.split("?")[0].slice(-40)) >= 0){ v = mine[j]; break; } }
+      /* Fallback: renderProfile tiles ko mine ki order mein lagata hai — pehli split par order se pehchan */
+      if(!v && tile.parentNode === mv && mvTiles.length === mine.length){ v = mine[mvTiles.indexOf(tile)] || null; }
+      if(!v) return;
+      tile.setAttribute("data-pf-vid", v.id);
+    }
+    var target = isLongVid(v, tile) ? lg : mv;
+    if(tile.parentNode !== target) target.appendChild(tile);
+    var vidEl = tile.querySelector("video");
+    if(vidEl && !vidEl._pfProbe){
+      vidEl._pfProbe = true;
+      vidEl.addEventListener("loadedmetadata", function(){ setTimeout(splitProfileVideos, 60); });
+    }
+  });
+  /* Empty notes */
+  var longTiles = lg.querySelectorAll(".disc-card").length;
+  var le = $("pf-long-empty");
+  if(!longTiles && !le){
+    le = document.createElement("div"); le.id = "pf-long-empty"; le.className = "note"; le.style.cssText = "grid-column:1/-1;text-align:center;padding:22px 16px";
+    le.innerHTML = "▭ <b>Abhi koi long video nahi</b><br><span style=\"color:var(--muted)\">Upload karte waqt type “Long Video” chuno — wo video sirf yahan, is tab mein dikhegi.</span>";
+    lg.appendChild(le);
+  } else if(longTiles && le) le.remove();
+  var shortTiles = mv.querySelectorAll(".disc-card:not(.draft-tile)").length;
+  var se = $("pf-short-empty");
+  if(!shortTiles && mine.length && !se){
+    se = document.createElement("div"); se.id = "pf-short-empty"; se.className = "note"; se.style.cssText = "grid-column:1/-1;text-align:center;padding:22px 16px";
+    se.innerHTML = "▶ <b>Abhi koi short video nahi</b><br><span style=\"color:var(--muted)\">Tumhari videos Long Video tab mein hain — Short type se upload karo to yahan aayengi.</span>";
+    mv.appendChild(se);
+  } else if(shortTiles && se) se.remove();
+  paintPfKindTabs();
+}
+var ts = $("pf-tab-short"), tl = $("pf-tab-long");
+if(ts) ts.addEventListener("click", function(){
+  pfMode = "short";
+  ["pf-tab-saved","pf-tab-liked","pf-tab-reposts","pf-tab-private"].forEach(function(id){ var b = $(id); if(b) b.classList.remove("active"); });
+  ["saved-videos","liked-videos","repost-videos","private-videos"].forEach(function(id){ var g = $(id); if(g) g.classList.add("hidden"); });
+  splitProfileVideos();
+});
+if(tl) tl.addEventListener("click", function(){
+  pfMode = "long";
+  ["pf-tab-saved","pf-tab-liked","pf-tab-reposts","pf-tab-private"].forEach(function(id){ var b = $(id); if(b) b.classList.remove("active"); });
+  ["saved-videos","liked-videos","repost-videos","private-videos"].forEach(function(id){ var g = $(id); if(g) g.classList.add("hidden"); });
+  splitProfileVideos();
+});
+["pf-tab-saved","pf-tab-liked","pf-tab-reposts","pf-tab-private"].forEach(function(id){
+  var b = $(id);
+  if(b) b.addEventListener("click", function(){
+    pfMode = "other";
+    var s = $("pf-tab-short"), l = $("pf-tab-long"), lg = $("long-videos");
+    if(s) s.classList.remove("active");
+    if(l) l.classList.remove("active");
+    if(lg) lg.classList.add("hidden");
+  });
+});
+var tm = $("pf-tab-mine");
+if(tm) tm.addEventListener("click", function(){ pfMode = "short"; setTimeout(splitProfileVideos, 30); });
+
+/* renderProfile ke baad split — har render par tiles dobara bante hain */
+try{
+  var _rp3 = renderProfile;
+  renderProfile = async function(){
+    await _rp3();
+    pfMode = (typeof profileTab !== "undefined" && profileTab !== "mine") ? "other" : "short";
+    splitProfileVideos();
+  };
+}catch(e){}
+/* Doosre tabs (Saved/Liked waghera) khulne par Long grid lazmi band — mix na ho */
+try{
+  var _spt3 = setProfileTab;
+  setProfileTab = function(tab){
+    _spt3(tab);
+    if(tab === "mine"){ pfMode = "short"; splitProfileVideos(); }
+    else {
+      pfMode = "other";
+      var lg = $("long-videos"); if(lg) lg.classList.add("hidden");
+      var s = $("pf-tab-short"), l = $("pf-tab-long");
+      if(s) s.classList.remove("active");
+      if(l) l.classList.remove("active");
+    }
+  };
+}catch(e){}
+
+/* ---------- 3) Creator profile (doosre user) par bhi Short / Long alag tabs ---------- */
+function splitCreatorGrid(vids){
+  var g = $("cr-grid"), lg = $("cr-long-grid");
+  if(!g || !lg) return;
+  lg.innerHTML = "";
+  var tiles = Array.prototype.slice.call(g.children);
+  tiles.forEach(function(tile, i){
+    var v = vids[i]; if(!v) return;
+    if(isLongVid(v, tile)) lg.appendChild(tile);
+    var vidEl = tile.querySelector("video");
+    if(vidEl && !vidEl._crProbe){
+      vidEl._crProbe = true;
+      vidEl.addEventListener("loadedmetadata", function(){
+        if(isLongVid(v, tile) && tile.parentNode === g) lg.appendChild(tile);
+        paintCrEmpty();
+      });
+    }
+  });
+  paintCrEmpty();
+  setCrKind("short");
+}
+function paintCrEmpty(){
+  var g = $("cr-grid"), lg = $("cr-long-grid");
+  if(!g || !lg) return;
+  var le = $("cr-long-empty");
+  if(!lg.querySelectorAll(".disc-card").length && !le){
+    le = document.createElement("div"); le.id = "cr-long-empty"; le.className = "note"; le.style.cssText = "grid-column:1/-1;text-align:center;padding:20px 14px";
+    le.textContent = "Is creator ki abhi koi long video nahi.";
+    lg.appendChild(le);
+  } else if(lg.querySelectorAll(".disc-card").length && le) le.remove();
+}
+function setCrKind(kind){
+  var g = $("cr-grid"), lg = $("cr-long-grid"), s = $("cr-tab-short"), l = $("cr-tab-long");
+  if(!g || !lg) return;
+  if(s) s.classList.toggle("active", kind === "short");
+  if(l) l.classList.toggle("active", kind === "long");
+  g.classList.toggle("hidden", kind !== "short");
+  lg.classList.toggle("hidden", kind !== "long");
+}
+var cs = $("cr-tab-short"), cl2 = $("cr-tab-long");
+if(cs) cs.addEventListener("click", function(){ setCrKind("short"); });
+if(cl2) cl2.addEventListener("click", function(){ setCrKind("long"); paintCrEmpty(); });
+try{
+  var _rcg3 = renderCreatorGrid;
+  renderCreatorGrid = function(vids){
+    _rcg3(vids);
+    splitCreatorGrid(vids || []);
+  };
+}catch(e){}
+})();
+</script>
 </body>
 </html>
