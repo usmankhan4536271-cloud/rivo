@@ -120,7 +120,7 @@ h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 .pf-tab.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
 .rail-avatar{position:relative;width:50px;height:50px}
 .rail-avatar .avatar{width:50px;height:50px;border:2px solid #fff;font-size:19px}
-.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
+.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
 .rail-plus.on{background:var(--gold);color:#1a1400}
 .vinfo{position:absolute;left:14px;right:78px;bottom:14px;z-index:6}
 .vinfo .who{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
@@ -1587,11 +1587,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .feed-live-pill i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
 .feed-live-pill.active{box-shadow:0 0 0 2px #fff inset}
 .feed-search-btn{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-/* --- bottom nav: Home · Friends · + · Inbox · Profile --- */
+/* --- bottom nav: Home · Long Video · + (Welgara golden) · Inbox · Profile --- */
 .bottomnav{background:#000;border-top:1px solid #1d1d1d}
 .bottomnav button{color:#b9b4a4;position:relative}
 .bottomnav button.active{color:#fff}
-.bottomnav .create-btn{width:36px;height:27px;border-radius:9px;background:#fff;color:#000;display:grid;place-items:center;font-size:21px;font-weight:800;box-shadow:-8px 0 0 0 var(--teal),8px 0 0 0 var(--pink);margin:0 8px}
+/* Create (+) button — Welgara apna style: golden button, black plus. TikTok wala white/teal/pink icon hata diya gaya. */
+.bottomnav .create-btn{width:52px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 55%,var(--gold-deep) 100%);color:#000;display:grid;place-items:center;font-size:26px;font-weight:800;line-height:1;border:2px solid #000;box-shadow:0 0 0 1.5px rgba(245,197,24,.55),0 6px 18px rgba(245,197,24,.30);margin:0 4px}
+.bottomnav .create-btn:active{transform:scale(.94)}
 .bn-badge{position:absolute;top:2px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #000}
 /* --- follow buttons: Welgara pink --- */
 .follow-mini{border-color:var(--pink);color:var(--pink2)}
@@ -1636,7 +1638,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .pf-whats{position:absolute;left:50%;transform:translateX(-50%);top:-38px;background:#fff;color:#111;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;z-index:2}
 .pf-whats::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-5px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 .avatar-xl{width:104px;height:104px;font-size:40px;border:3px solid var(--gold)}
-.pf-ava-plus{position:absolute;right:-2px;bottom:2px;width:30px;height:30px;border-radius:50%;background:#20c4e8;color:#fff;border:3px solid #0d0d0b;font-size:19px;font-weight:800;display:grid;place-items:center;cursor:pointer;line-height:1;padding:0}
+.pf-ava-plus{position:absolute;right:-2px;bottom:2px;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;border:3px solid #0d0d0b;font-size:19px;font-weight:800;display:grid;place-items:center;cursor:pointer;line-height:1;padding:0}
 .pf-name-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .pf-name-row h2{margin:0;font-size:23px}
 .pf-name-chev{color:var(--muted);font-size:14px}
@@ -1680,7 +1682,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .ib-menu button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;color:var(--text);padding:11px 12px;font-size:14px;font-weight:700;cursor:pointer;border-radius:9px;text-align:left}
 .ib-menu button:active{background:#26261f}
 .story-cav{position:relative;display:block}
-.story-plus{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#20c4e8;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;border:2px solid #131311;line-height:1}
+.story-plus{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:14px;font-weight:800;display:grid;place-items:center;border:2px solid #131311;line-height:1}
 .story-empty{color:var(--muted);font-size:12.5px;align-self:center;line-height:1.5;max-width:220px;padding-bottom:10px}
 .ib-tabs{display:flex;gap:8px;align-items:center;padding:2px 0 10px;overflow-x:auto;scrollbar-width:none}
 .ib-tabs::-webkit-scrollbar{display:none}
@@ -1901,6 +1903,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     </div>
     <nav aria-label="Main">
       <button class="nav-item active" data-nav="feed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+      <button class="nav-item" data-nav="longvideo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.2 9.3v5.4c0 .6.7 1 1.2.7l4.4-2.7c.5-.3.5-1 0-1.3l-4.4-2.7c-.5-.3-1.2.1-1.2.6z" fill="currentColor" stroke="none"/></svg>Long Video<span style="margin-left:auto;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px">1h tak</span></button>
       <button class="nav-item" data-nav="discover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg>Discover</button>
       <button class="nav-item" data-nav="live"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>LIVE</button>
       <button class="nav-item" data-nav="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create / Upload</button>
@@ -2024,6 +2027,70 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="grid grid-3" id="disc-grid"></div>
       <h3 style="margin:26px 0 12px">Creators to follow</h3>
       <div class="grid grid-3" id="disc-creators"></div>
+    </section>
+
+    <!-- LONG VIDEO VIEW — YouTube jaisi lambi videos (30 min · 1 ghanta tak), Home ke shorts se alag hissa -->
+    <section id="view-longvideo" class="view hidden">
+      <style>
+      .lv-player{background:#000;border:1px solid var(--line2);border-radius:20px;overflow:hidden;margin-bottom:20px}
+      .lv-player video{width:100%;aspect-ratio:16/9;max-height:62vh;display:block;background:#000}
+      .lv-player-meta{padding:16px 18px;background:var(--panel)}
+      .lv-player-meta h3{margin:0 0 6px;font-size:19px;line-height:1.35}
+      .lv-player-meta .lv-sub{color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+      .lv-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+      .lv-chip{border:1px solid var(--line2);background:#141410;color:var(--muted);border-radius:99px;padding:9px 18px;font-weight:800;font-size:13.5px;min-height:42px;cursor:pointer}
+      .lv-chip.on{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+      .lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 16px}
+      @media(max-width:900px){.lv-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:640px){.lv-grid{grid-template-columns:1fr}}
+      .lv-card{background:none;border:0;padding:0;text-align:left;color:var(--text);cursor:pointer;width:100%}
+      .lv-thumb{position:relative;border-radius:14px;overflow:hidden;background:#181810;border:1px solid var(--line);aspect-ratio:16/9}
+      .lv-thumb video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+      .lv-thumb .lv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.62);border:1.5px solid rgba(245,197,24,.8);display:grid;place-items:center;color:var(--gold2);font-size:19px;pointer-events:none}
+      .lv-dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);color:#fff;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:7px}
+      .lv-long-badge{position:absolute;left:8px;top:8px;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:10px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:7px}
+      .lv-info{display:flex;gap:10px;padding:11px 2px 0}
+      .lv-info .avatar{width:36px;height:36px;font-size:14px}
+      .lv-info h4{margin:0;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .lv-info small{color:var(--muted);font-size:12.5px;display:block;margin-top:3px;line-height:1.5}
+      .lv-upload-band{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid #4a3f16;border-radius:18px;padding:18px;background:linear-gradient(135deg,#171307,#0d0d0b 60%);margin-bottom:20px}
+      .lv-upload-band h3{margin:0 0 5px;font-size:17px}
+      .lv-upload-band p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:560px}
+      .up-type-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      @media(max-width:520px){.up-type-row{grid-template-columns:1fr}}
+      .up-type{border:1.5px solid var(--line2);background:#101010;color:var(--text);border-radius:14px;padding:13px 14px;text-align:left;font-weight:800;font-size:14.5px;cursor:pointer;line-height:1.35}
+      .up-type small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:3px}
+      .up-type.on{border-color:var(--gold);background:#241d08;box-shadow:0 0 0 1px var(--gold)}
+      .up-type.on small{color:var(--gold2)}
+      </style>
+      <div class="view-head"><h2>Long <span>Video</span></h2><p>YouTube jaisi lambi videos — <b style="color:var(--text)">30 minute, 45 minute, 1 ghante tak</b>. Home par TikTok-style short videos chalti hain, aur yahan aram se lambi videos dekho. <b style="color:var(--gold2)">Ek hi account</b> se short video bhi upload hoti hai aur long video bhi — limit sirf <b style="color:var(--text)">1 ghanta (60 minute)</b> hai.</p></div>
+      <div class="lv-player hidden" id="lv-player">
+        <video id="lv-video" controls playsinline></video>
+        <div class="lv-player-meta">
+          <h3 id="lv-title">Long video</h3>
+          <div class="lv-sub"><span class="avatar" id="lv-av" style="width:30px;height:30px;font-size:13px">W</span><b id="lv-creator" style="color:var(--text)">@creator</b><span id="lv-meta">—</span></div>
+        </div>
+      </div>
+      <div class="lv-upload-band">
+        <div style="flex:1;min-width:230px">
+          <h3>🎬 Apni long video upload karo</h3>
+          <p>Vlog, podcast, drama, lecture, full match — jo video 1 ghante tak ki ho, yahan chalegi. Upload screen par <b style="color:var(--text)">“Long Video”</b> type chuno, baaki sab waisa hi hai — wahi account, wahi profile.</p>
+        </div>
+        <button class="btn btn-gold" type="button" id="lv-upload-btn">⬆ Long Video upload karo</button>
+        <button class="btn btn-ghost" type="button" data-nav="feed">Shorts (Home) dekho</button>
+      </div>
+      <div class="lv-filters" role="tablist" aria-label="Long video filters">
+        <button class="lv-chip on" type="button" data-lvfilter="all">Sab long videos</button>
+        <button class="lv-chip" type="button" data-lvfilter="long30">30 minute +</button>
+        <button class="lv-chip" type="button" data-lvfilter="under30">30 minute se kam</button>
+      </div>
+      <p class="conn-note" id="lv-note" style="text-align:left;margin:0 0 12px;padding:0">Long videos load ho rahi hain…</p>
+      <div class="lv-grid" id="lv-grid"></div>
+      <div class="card hidden" id="lv-empty" style="text-align:center;padding:30px 20px">
+        <h3 style="margin-bottom:8px">Abhi koi long video nahi</h3>
+        <p style="max-width:520px;margin:0 auto">Welgara par abhi tak koi lambi video post nahi hui. Pehli long video tum upload karo — 30 minute ya 1 ghante tak ki video, seedha apne isi account se.</p>
+        <button class="btn btn-gold" type="button" id="lv-upload-btn2" style="margin-top:14px">⬆ Pehli Long Video upload karo</button>
+      </div>
     </section>
 
     <!-- LIVE VIEW -->
@@ -3540,9 +3607,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="grid grid-2">
         <form class="card" id="upload-form">
           <h3>Upload a video</h3>
+          <p style="color:#ddd6c2;font-size:13.5px;margin:14px 0 0;font-weight:700">Video type — ek hi account se dono upload hoti hain</p>
+          <div class="up-type-row" id="up-type-row">
+            <button type="button" class="up-type on" data-uptype="short">▶ Short Video<small>Vertical (9:16) · Home / For You feed mein jayegi</small></button>
+            <button type="button" class="up-type" data-uptype="long">▭ Long Video<small>YouTube style (16:9) · Long Video tab mein jayegi · 1 ghante tak</small></button>
+          </div>
+          <p id="up-type-note" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">Short video Home (For You) feed mein jayegi — TikTok style vertical feed.</p>
           <div class="dropzone" id="dropzone" style="margin-top:12px">
             <strong>Tap to choose a video</strong>
-            <p style="margin:6px 0 0">MP4, WebM or MOV · max 50 MB<br>Vertical (9:16) looks best</p>
+            <p style="margin:6px 0 0" id="dropzone-note">MP4, WebM or MOV · max 50 MB<br>Vertical (9:16) looks best</p>
             <input id="video-file" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
           </div>
           <video id="upload-preview" class="hidden" controls playsinline style="width:100%;border-radius:14px;margin-top:14px;max-height:340px;background:#000"></video>
@@ -4696,7 +4769,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 <!-- BOTTOM NAV (mobile) -->
 <nav class="bottomnav" aria-label="Mobile">
   <button data-nav="feed" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button data-nav="discover"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.85M15.5 4.15a3.5 3.5 0 0 1 0 6.7"/></svg>Friends<span class="bn-badge hidden" id="bn-friends-badge">0</span></button>
+  <button data-nav="longvideo" aria-label="Long Video — YouTube jaisi lambi videos, 1 ghante tak"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.2 9.3v5.4c0 .6.7 1 1.2.7l4.4-2.7c.5-.3.5-1 0-1.3l-4.4-2.7c-.5-.3-1.2.1-1.2.6z" fill="currentColor" stroke="none"/></svg>Long Video</button>
   <button data-nav="upload" aria-label="Create"><span class="create-btn">+</span>Create</button>
   <button id="bn-connect" type="button" aria-label="Inbox — messages, dost aur notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox<span class="bn-badge hidden" id="bn-inbox-badge">0</span></button>
   <button data-nav="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
@@ -5558,7 +5631,7 @@ document.addEventListener("touchend", unmuteOnGesture, true);
 document.addEventListener("keydown", unmuteOnGesture, true);
 
 /* ---------- Navigation ---------- */
-var VIEWS = ["feed","discover","live","upload","rewards","recharge","withdrawal","hub","leaderboard","ranking","games","studio","learn","marketplace","universe","profile","settings"];
+var VIEWS = ["feed","longvideo","discover","live","upload","rewards","recharge","withdrawal","hub","leaderboard","ranking","games","studio","learn","marketplace","universe","profile","settings"];
 function showView(name){
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==name); });
   document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
@@ -5571,6 +5644,7 @@ function showView(name){
   if(name==="marketplace" && typeof loadMarketplace==="function") loadMarketplace();
   if(name==="rewards"){ loadReferralCount(); if(typeof renderDailyBonus==="function") renderDailyBonus(); }
   if(name==="discover") renderDiscover();
+  if(name==="longvideo" && typeof renderLongVideos==="function") renderLongVideos();
   if(name==="live"){ loadLiveSessions(); syncSettingControls(); loadModerators(); }
   if(name==="recharge") renderRecharge();
   if(name==="withdrawal") renderWithdrawal();
@@ -6109,7 +6183,9 @@ function observeVideos(){
   document.querySelectorAll(".vcard").forEach(function(card){ feedObserver.observe(card); });
 }
 function currentFeedList(){
-  var base = (allVideos || []).filter(canSeeVideo).filter(function(v){ return !notInterestedSet[v.id]; });
+  /* Home feed = sirf short videos. Long Video type se upload hui videos (#LongVideo tag wali)
+     Home mein nahi aati — wo sirf Long Video tab mein chalti hain. */
+  var base = (allVideos || []).filter(canSeeVideo).filter(function(v){ return !notInterestedSet[v.id]; }).filter(function(v){ return !/#longvideo/i.test(v.caption || ""); });
   if(feedTab==="following"){
     return base.filter(function(v){ return followedSet[v.user_id] || (currentUser && v.user_id===currentUser.id); });
   }
@@ -10743,12 +10819,31 @@ var chosenFile = null;
 $("dropzone").addEventListener("click", function(){ $("video-file").click(); });
 $("video-file").addEventListener("change", function(){
   var f = $("video-file").files[0]; if(!f) return;
-  if(f.size > 50*1024*1024){ $("upload-message").textContent="File is larger than 50 MB. Please choose a smaller video."; $("upload-message").classList.add("err"); return; }
-  chosenFile = f;
+  var kind0 = window.WG_uploadKind || "short";
+  var maxMB0 = kind0 === "long" ? 500 : 50;
+  if(f.size > maxMB0*1024*1024){ $("upload-message").textContent = kind0 === "long" ? "Long video file bohat bari hai (max 500 MB). Quality kam karke dobara chuno." : "File is larger than 50 MB. Please choose a smaller video."; $("upload-message").classList.add("err"); return; }
+  chosenFile = f; window.WG_chosenDuration = 0;
   var url = URL.createObjectURL(f);
   var pv = $("upload-preview"); pv.src = url; pv.classList.remove("hidden");
-  $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB — ready to post.";
+  $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB — duration check ho raha hai…";
   $("upload-message").classList.remove("err");
+  /* Duration asal file se check hoti hai — Long Video ki limit 1 ghanta (3600 sec) hai */
+  try{
+    var probe = document.createElement("video"); probe.preload = "metadata"; probe.src = url;
+    probe.onloadedmetadata = function(){
+      var d = probe.duration || 0; window.WG_chosenDuration = d;
+      var mm = Math.floor(d/60), ss = Math.floor(d%60); var durTxt = (mm>0? mm+" min ":"") + ss + " sec";
+      if(d > 3600){
+        chosenFile = null; window.WG_chosenDuration = 0;
+        $("upload-message").textContent = "Ye video 1 ghante se lambi hai (" + durTxt + ") — Welgara par long video ki limit 1 ghanta (60 minute) hai. Video trim karke dobara chuno.";
+        $("upload-message").classList.add("err");
+        return;
+      }
+      $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB · Duration: "+durTxt+" — ready to post." + (kind0 === "long" ? " Ye Long Video tab mein jayegi." : "");
+      $("upload-message").classList.remove("err");
+    };
+    probe.onerror = function(){ $("upload-message").textContent = f.name+" · "+(f.size/1048576).toFixed(1)+" MB — ready to post."; };
+  }catch(e){}
   if(window.RIVO_SOUND && window.RIVO_SOUND.kind === "voice"){ toast("🎤 Note: apni awaaz (voice-over) sirf camera recording mein judti hai — gallery video ke liye sound library ka sound chuno, ya camera se record karo."); }
 });
 /* Upload fail ki asal wajah (Nov 30): video ek hi bare single request mein jati thi — koi retry nahi,
@@ -10761,7 +10856,7 @@ var pendingUpload = null; /* {path, url, fileKey} — upload ho chuki file ka re
 function uploadErrText(err){
   var raw = (err && err.message) || String(err || "");
   if(/failed to fetch|networkerror|load failed|network request failed/i.test(raw)) return "Connection ruk gaya tha is liye upload ruk gayi (Failed to fetch). Tumhari video file aur caption yahin mehfooz hain — internet check karke neeche wala button dobara dabao, upload phir se shuru ho jayegi.";
-  if(/413|too large|entity too large|maximum.*size|exceeded.*size/i.test(raw)) return "Ye file server ki limit se bari hai (max 50 MB). Chhoti video chuno ya video ko trim karke dobara koshish karo.";
+  if(/413|too large|entity too large|maximum.*size|exceeded.*size/i.test(raw)) return "Ye file server ki size limit se bari hai. Chhoti file chuno, quality kam karo ya video trim karke dobara koshish karo.";
   if(/row-level security|rls|permission|unauthorized|403/i.test(raw)) return "Server ne upload ki ijazat nahi di (login session ka masla ho sakta hai). Ek dafa log out karke dobara log in karo, phir Post dabao.";
   if(/jwt|token.*expired|session/i.test(raw)) return "Login session purana ho gaya tha. Page refresh karke dobara log in karo, phir Post dabao — file dobara chunni padegi.";
   return raw || "Upload failed — dobara koshish karo.";
@@ -10804,7 +10899,10 @@ $("upload-form").addEventListener("submit", async function(e){
   if(!db){ if(typeof retryDbLoad === "function") retryDbLoad(); m.textContent = "Server se connect nahi ho raha — internet check karke chand second baad dobara Post dabao."; m.classList.add("err"); return; }
   var file = chosenFile || $("video-file").files[0];
   if(!file){ m.textContent="Choose a video file first."; m.classList.add("err"); return; }
-  if(file.size > 50*1024*1024){ m.textContent="File is larger than 50 MB."; m.classList.add("err"); return; }
+  var upKind = window.WG_uploadKind || "short";
+  var maxBytes = upKind === "long" ? 500*1024*1024 : 50*1024*1024;
+  if(file.size > maxBytes){ m.textContent = upKind === "long" ? "Long video file bohat bari hai (max 500 MB)." : "File is larger than 50 MB."; m.classList.add("err"); return; }
+  if(window.WG_chosenDuration && window.WG_chosenDuration > 3600){ m.textContent="Ye video 1 ghante se lambi hai — Welgara par long video ki limit 1 ghanta (60 minute) hai. Video trim karke dobara koshish karo."; m.classList.add("err"); return; }
   var schedEl = $("video-schedule");
   var schedT = schedEl && schedEl.value ? new Date(schedEl.value).getTime() : 0;
   /* Schedule ka waqt abhi ke 90 second ke andar ho (masalan ghalti se maujooda waqt bhara ho) to schedule ki bajaye foran post karo —
@@ -10857,7 +10955,7 @@ $("upload-form").addEventListener("submit", async function(e){
     var cat = $("video-cat").value;
     var locTxt = $("video-location") ? $("video-location").value.trim() : "";
     var sndSel = (typeof window !== "undefined" && window.RIVO_SOUND) ? window.RIVO_SOUND : null;
-    var fullCaption = caption + (cat ? " · "+cat : "") + (locTxt ? " 📍 "+locTxt : "") + (sndSel && sndSel.name ? " ♪ "+sndSel.name : "");
+    var fullCaption = caption + (cat ? " · "+cat : "") + (locTxt ? " 📍 "+locTxt : "") + (sndSel && sndSel.name ? " ♪ "+sndSel.name : "") + (upKind === "long" ? " #LongVideo" : "");
     var vRow = {user_id:currentUser.id, video_url:publicUrl, caption:fullCaption, audience:$("video-audience").value||"everyone", allow_comments:$("video-allow-comments").checked};
     var ins = null, insTry = 0;
     while(insTry < 3){
@@ -10881,8 +10979,9 @@ $("upload-form").addEventListener("submit", async function(e){
     if(saveDeviceFlag && file){
       try{ var dlUrl = URL.createObjectURL(file); var dlA = document.createElement("a"); dlA.href = dlUrl; dlA.download = file.name || "welgara-video.mp4"; document.body.appendChild(dlA); dlA.click(); dlA.remove(); setTimeout(function(){ URL.revokeObjectURL(dlUrl); }, 4000); }catch(e){}
     }
-    await loadRealFeed(); showView("feed"); setFeedTab("foryou");
-    toast("Your video is live on Welgara");
+    await loadRealFeed();
+    if(upKind === "long"){ showView("longvideo"); toast("Tumhari Long Video live hai — Long Video tab mein dekho"); }
+    else { showView("feed"); setFeedTab("foryou"); toast("Your video is live on Welgara"); }
   }catch(err){
     fail(err);
     return;
@@ -22031,6 +22130,142 @@ body:not(.host-gift-test) .tk-overlay.is-host #tk-combo-btn{display:none!importa
   ensureGameUI();
   setInterval(ensureGameUI, 1500);
 })();
+</script>
+
+<script>
+/* ===== LONG VIDEO — YouTube-style lambi videos (1 ghante tak) + Upload type (Short / Long) =====
+   Home = TikTok-style short feed (waisa hi hai). Long Video ek alag tab hai — Home ke saath wale
+   purane Friends button ki jagah. Ek hi account se short bhi upload hoti hai, long bhi.
+   Long video ki pehchan: upload par caption mein #LongVideo tag lagta hai, ya asal duration 3+ minute ho.
+   Duration hamesha asal video file se (metadata) check hoti hai — koi jaali duration nahi. */
+window.WG_uploadKind = "short";
+window.WG_chosenDuration = 0;
+function wgFmtDur(sec){
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return h > 0 ? (h + ":" + p(m) + ":" + p(s)) : (m + ":" + p(s));
+}
+function setUploadKind(kind){
+  window.WG_uploadKind = kind === "long" ? "long" : "short";
+  var isLong = window.WG_uploadKind === "long";
+  document.querySelectorAll("#up-type-row .up-type").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-uptype") === window.WG_uploadKind); });
+  var note = document.getElementById("up-type-note");
+  if(note) note.textContent = isLong
+    ? "Long video Long Video tab mein jayegi — YouTube style (16:9) player mein chalegi. Limit: 1 ghanta (60 minute) tak, file max 500 MB."
+    : "Short video Home (For You) feed mein jayegi — TikTok style vertical feed.";
+  var dz = document.getElementById("dropzone-note");
+  if(dz) dz.innerHTML = isLong
+    ? "MP4, WebM or MOV · max 500 MB<br>Horizontal (16:9) best · duration 1 ghante tak"
+    : "MP4, WebM or MOV · max 50 MB<br>Vertical (9:16) looks best";
+}
+document.querySelectorAll("#up-type-row .up-type").forEach(function(b){
+  b.addEventListener("click", function(){ setUploadKind(b.getAttribute("data-uptype")); });
+});
+function goUploadLong(){
+  setUploadKind("long");
+  if(typeof showView === "function") showView("upload");
+}
+var lvUp1 = document.getElementById("lv-upload-btn"); if(lvUp1) lvUp1.addEventListener("click", goUploadLong);
+var lvUp2 = document.getElementById("lv-upload-btn2"); if(lvUp2) lvUp2.addEventListener("click", goUploadLong);
+
+/* ---------- Long Video list ---------- */
+var lvFilter = "all";
+var lvDurCache = {};   /* video id -> seconds */
+var lvProbing = {};    /* video id -> true (probe chal raha hai) */
+var lvRenderTimer = null;
+function lvIsTagged(v){ return /#longvideo/i.test(v.caption || ""); }
+function lvDuration(v){ return lvDurCache[v.id] || 0; }
+function lvIsLong(v){ return lvIsTagged(v) || lvDuration(v) >= 180; }
+function lvScheduleRender(){ if(lvRenderTimer) return; lvRenderTimer = setTimeout(function(){ lvRenderTimer = null; var vw = document.getElementById("view-longvideo"); if(vw && !vw.classList.contains("hidden")) renderLongVideos(); }, 450); }
+function lvProbe(v){
+  if(lvDurCache[v.id] || lvProbing[v.id] || !v.url) return;
+  lvProbing[v.id] = true;
+  try{
+    var pv = document.createElement("video"); pv.preload = "metadata"; pv.muted = true; pv.src = v.url;
+    pv.onloadedmetadata = function(){ lvDurCache[v.id] = pv.duration || 0; try{ pv.removeAttribute("src"); pv.load(); }catch(e){} lvScheduleRender(); };
+    pv.onerror = function(){ lvDurCache[v.id] = -1; };
+  }catch(e){ lvDurCache[v.id] = -1; }
+}
+function lvCleanTitle(v){
+  var t = (v.caption || "").replace(/#longvideo/ig, "").trim();
+  return t || "Long video";
+}
+function openLvPlayer(v){
+  var wrap = document.getElementById("lv-player"); if(!wrap) return;
+  var vid = document.getElementById("lv-video"); vid.src = v.url;
+  document.getElementById("lv-title").textContent = lvCleanTitle(v);
+  var c = (typeof creatorOf === "function") ? creatorOf(v) : {username:"creator", name:"Creator"};
+  document.getElementById("lv-creator").textContent = "@" + (c.username || "creator");
+  var av = document.getElementById("lv-av"); if(av) av.textContent = (c.name || c.username || "W").charAt(0).toUpperCase();
+  var parts = [];
+  if(lvDuration(v) > 0) parts.push("Duration " + wgFmtDur(lvDuration(v)));
+  if(v.views_count !== null && v.views_count !== undefined) parts.push((typeof fmt === "function" ? fmt(v.views || 0) : (v.views || 0)) + " views");
+  if(v.created_at && typeof timeAgo === "function") parts.push(timeAgo(v.created_at));
+  document.getElementById("lv-meta").textContent = parts.length ? "· " + parts.join(" · ") : "";
+  wrap.classList.remove("hidden");
+  wrap.scrollIntoView({behavior:"smooth", block:"start"});
+  try{ vid.play(); }catch(e){}
+}
+function renderLongVideos(){
+  var grid = document.getElementById("lv-grid"); if(!grid) return;
+  var note = document.getElementById("lv-note");
+  var empty = document.getElementById("lv-empty");
+  var vids = (typeof allVideos !== "undefined" && Array.isArray(allVideos)) ? allVideos : [];
+  vids.forEach(lvProbe);
+  var longs = vids.filter(lvIsLong);
+  var list = longs.filter(function(v){
+    if(lvFilter === "long30") return lvDuration(v) >= 1800;
+    if(lvFilter === "under30") return lvDuration(v) > 0 && lvDuration(v) < 1800;
+    return true;
+  });
+  grid.innerHTML = "";
+  if(!longs.length){
+    if(note) note.textContent = "Community ki videos mein abhi koi long video nahi mili — nayi long videos yahan khud aa jayengi.";
+    if(empty) empty.classList.remove("hidden");
+    return;
+  }
+  if(empty) empty.classList.add("hidden");
+  if(!list.length){
+    if(note) note.textContent = lvFilter === "long30" ? "30 minute+ wali koi long video abhi nahi — “Sab long videos” par baaki dekho." : "Is filter mein abhi koi long video nahi.";
+    return;
+  }
+  if(note) note.textContent = longs.length + " long video" + (longs.length === 1 ? "" : "s") + " · sab 1 ghante (60 minute) ki limit ke andar · kisi video par tap karo, upar wale player mein chalegi.";
+  list.forEach(function(v){
+    var c = (typeof creatorOf === "function") ? creatorOf(v) : {username:"creator", name:"Creator"};
+    var d = lvDuration(v);
+    var metaBits = ["@" + (c.username || "creator")];
+    if(v.views_count !== null && v.views_count !== undefined) metaBits.push((typeof fmt === "function" ? fmt(v.views || 0) : (v.views || 0)) + " views");
+    if(v.created_at && typeof timeAgo === "function") metaBits.push(timeAgo(v.created_at));
+    /* Card poora DOM se banta hai — video URL kabhi HTML string mein nahi jata (src property se set hota hai),
+       title/creator textContent se — doosre creators ke data se koi markup injection nahi ho sakta. */
+    var card = document.createElement("button"); card.type = "button"; card.className = "lv-card";
+    card.setAttribute("aria-label", "Long video chalao — " + lvCleanTitle(v));
+    var thumb = document.createElement("span"); thumb.className = "lv-thumb";
+    var tv = document.createElement("video"); tv.muted = true; tv.preload = "metadata"; tv.setAttribute("playsinline", ""); tv.src = v.url + "#t=0.1";
+    var badge = document.createElement("span"); badge.className = "lv-long-badge"; badge.textContent = "LONG VIDEO";
+    var playIc = document.createElement("span"); playIc.className = "lv-play"; playIc.textContent = "▶";
+    var durB = document.createElement("span"); durB.className = "lv-dur"; durB.textContent = d > 0 ? wgFmtDur(d) : "1h tak";
+    thumb.appendChild(tv); thumb.appendChild(badge); thumb.appendChild(playIc); thumb.appendChild(durB);
+    var info = document.createElement("span"); info.className = "lv-info";
+    var av = document.createElement("span"); av.className = "avatar"; av.textContent = (c.name || c.username || "W").charAt(0).toUpperCase();
+    var txtWrap = document.createElement("span"); txtWrap.style.minWidth = "0";
+    var h4 = document.createElement("h4"); h4.textContent = lvCleanTitle(v);
+    var small = document.createElement("small"); small.textContent = metaBits.join(" · ");
+    txtWrap.appendChild(h4); txtWrap.appendChild(small);
+    info.appendChild(av); info.appendChild(txtWrap);
+    card.appendChild(thumb); card.appendChild(info);
+    card.addEventListener("click", function(){ openLvPlayer(v); });
+    grid.appendChild(card);
+  });
+}
+document.querySelectorAll("[data-lvfilter]").forEach(function(b){
+  b.addEventListener("click", function(){
+    lvFilter = b.getAttribute("data-lvfilter") || "all";
+    document.querySelectorAll("[data-lvfilter]").forEach(function(x){ x.classList.toggle("on", x === b); });
+    renderLongVideos();
+  });
+});
 </script>
 
 <script>
