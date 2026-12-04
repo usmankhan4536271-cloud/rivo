@@ -7500,6 +7500,10 @@ async function openCreatorProfile(userId){
     return;
   }
   var c = profileMap[userId] || {username:"creator", name:"Creator"};
+  if(!profileMap[userId] && db){
+    /* v128 — bina video wale user ki profile bhi DB se lao, warna overlay mein "creator" dikhta hai aur Follow khamoshi se fail hota hai */
+    try{ var pr0 = await db.from("profiles").select("id,username,full_name,avatar_url,is_verified,bio").eq("id", userId).maybeSingle(); if(!pr0.error && pr0.data){ profileMap[userId] = {id:pr0.data.id, username:pr0.data.username, name:pr0.data.full_name||pr0.data.username, verified:!!pr0.data.is_verified, avatar_url:pr0.data.avatar_url, bio:pr0.data.bio||""}; c = profileMap[userId]; } }catch(e){}
+  }
   creatorProfileId = userId;
   /* Player chal raha ho to us ki video rok do — profile upar khulta hai */
   var pb = $("player-body"); if(pb){ var pv = pb.querySelector("video"); if(pv){ try{ pv.pause(); }catch(e){} } }
@@ -7664,8 +7668,13 @@ function refreshCard(v, cardEl){
   });
 }
 async function toggleFollow(targetId){
+  if(currentUser && targetId===currentUser.id) return;
   var c = profileMap[targetId];
-  if(!c || (currentUser && targetId===currentUser.id)) return;
+  if(!c && db){
+    /* v128 — jo user profileMap mein nahi (misal: bina video wala naya user) usay DB se lao; warna Follow dabane par khamoshi se kuch nahi hota tha */
+    try{ var prf = await db.from("profiles").select("id,username,full_name,avatar_url,is_verified").eq("id", targetId).maybeSingle(); if(!prf.error && prf.data){ c = {id:prf.data.id, username:prf.data.username, name:prf.data.full_name||prf.data.username, verified:!!prf.data.is_verified, avatar_url:prf.data.avatar_url}; profileMap[targetId] = c; } }catch(e){}
+  }
+  if(!c){ toast("User nahi mila — dobara try karo"); return; }
   var was = !!followedSet[targetId];
   var isDemo = String(targetId).indexOf("demo-")===0;
   if(!isDemo){
@@ -10686,8 +10695,8 @@ function updateCoinDisplays(){
   var amt = $("rc-balance-amt"), sub = $("rc-balance-sub");
   if(amt) amt.innerHTML = coinsLoaded ? coinIc("lg") + fmtFull(coinBalance) + " coins" : coinIc("lg") + "— coins";
   if(sub) sub.textContent = coinsLoaded ? ("= Rs " + fmtFull(coinBalance * COIN_RS) + " · 1 coin = Rs 2 · Coins se gifts bhejo — LIVE mein bhi, feed ki videos par bhi.") : "Balance load nahi ho saka — page refresh karke dobara dekho.";
-  var tc = $("top-coin-bal"); if(tc) tc.textContent = coinsLoaded ? fmtFull(coinBalance) : "—";
-  var pf = $("pf-coins"); if(pf) pf.innerHTML = coinsLoaded ? coinIc() + fmtFull(coinBalance) + " coins" : "—";
+  var tc = $("top-coin-bal"); if(tc) tc.textContent = coinsLoaded ? (fmtFull(coinBalance) + (bonusLoaded && bonusBalance > 0 ? " · 🎁 " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — header pill mein bonus bhi dikhao */
+  var pf = $("pf-coins"); if(pf) pf.innerHTML = coinsLoaded ? (coinIc() + fmtFull(coinBalance) + " coins" + (bonusLoaded && bonusBalance > 0 ? " · 🎁 Bonus " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — profile wallet mein bonus bhi dikhao */
   var pfr = $("pf-coins-rs"); if(pfr) pfr.textContent = "= Rs " + fmtFull(coinBalance * COIN_RS) + " · Coin balance · 1 coin = Rs 2" + (bonusLoaded && bonusBalance > 0 ? " · 🎁 Bonus: " + fmtFull(bonusBalance) + " coins (sirf gifts ke liye — withdraw nahi hote)" : "");
   var pfe = $("pf-earnings"); if(pfe) pfe.innerHTML = earningsLoaded ? ("Kamai (gifts): " + coinIc("sm") + fmtFull(earningsBalance) + " coins = Rs " + fmtRs(earningsBalance * EARN_RS_PER_COIN) + " · Withdrawal page se nikalo") : "Kamai (gifts): load nahi ho saki";
   var wamt = $("wd-earn-amt"), wsub = $("wd-earn-sub");
@@ -12710,6 +12719,8 @@ var feedAds = [];
 async function loadRealFeed(){
   var note = $("conn-note");
   if(!db){ note.innerHTML = "Supabase se connect nahi ho saka · feed khali hai — internet check karke reload karo"; allVideos = []; renderFeed(); renderRails(); return; }
+  if(loadRealFeed._busy) return; /* v128 — dohra load ek saath na chale: gin-ti double ho jati thi */
+  loadRealFeed._busy = true;
   try{
     try{ var adr = await db.from("rivo_ads").select("id,title,image_url,link_url,placement").eq("is_active", true).order("created_at",{ascending:false}).limit(10); feedAds = adr.data || []; }catch(e){ feedAds = []; }
     viewsBroken = false;
@@ -12734,6 +12745,8 @@ async function loadRealFeed(){
       (pr.data||[]).forEach(function(p){ profileMap[p.id] = Object.assign({}, profileMap[p.id]||{}, p, {id:p.id, username:p.username, name:p.full_name||p.username, verified:!!p.is_verified}); });
       var vids = real.map(function(v){ var vc = viewsBroken ? null : (v.views_count===null || v.views_count===undefined ? null : (Number(v.views_count)||0)); return {id:v.id, demo:false, user_id:v.user_id, url:v.video_url, caption:splitMusicCap(v.caption).caption, music:splitMusicCap(v.caption).music||"Original Sound · Welgara", views:(vc===null?0:vc), views_count:vc, cat:"Community", dur:"", created_at:v.created_at, audience:v.audience||null, allow_comments:(v.allow_comments===false?false:true), captions_enabled: urlCaptionsOff[v.video_url] ? false : true}; });
       var ids = vids.map(function(v){ return v.id; });
+      /* v128 — is batch ke counts pehle reset karo, warna dobara load par gin-ti double ho jati thi (likes 2, comments 4 dikhte thay) */
+      ids.forEach(function(id){ likeCounts[id]=0; dislikeCounts[id]=0; });
       try{
         var lk = await db.from("rivo_video_likes").select("video_id,user_id").in("video_id", ids);
         (lk.data||[]).forEach(function(l){ likeCounts[l.video_id]=(likeCounts[l.video_id]||0)+1; if(currentUser && l.user_id===currentUser.id) likedSet[l.video_id]=true; });
@@ -12757,6 +12770,7 @@ async function loadRealFeed(){
         }catch(e6){ /* shares table baaki ho to shares counts 0 rehte hain — nakli number nahi */ }
         var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at,parent_id").in("video_id", ids).order("created_at",{ascending:true});
         if(cm.error) cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").in("video_id", ids).order("created_at",{ascending:true});
+        if(!cm.error){ ids.forEach(function(id){ commentStore[id]=[]; }); } /* v128 — comments dobara push hone se pehle reset, warna count double hota tha */
         var cmProfiles = {};
         if(cm.data && cm.data.length){
           var cids = []; (cm.data || []).forEach(function(c){ if(cids.indexOf(c.user_id)<0) cids.push(c.user_id); });
@@ -12768,7 +12782,7 @@ async function loadRealFeed(){
             var cmIds = (cm.data || []).map(function(c){ return c.id; }).filter(Boolean);
             if(cmIds.length){
               var clk = await db.from("rivo_comment_likes").select("comment_id,user_id").in("comment_id", cmIds);
-              if(!clk.error){ (clk.data||[]).forEach(function(l){ commentLikes[l.comment_id]=(commentLikes[l.comment_id]||0)+1; if(currentUser && l.user_id===currentUser.id) commentLikedSet[l.comment_id]=true; }); }
+              if(!clk.error){ cmIds.forEach(function(cid){ commentLikes[cid]=0; }); (clk.data||[]).forEach(function(l){ commentLikes[l.comment_id]=(commentLikes[l.comment_id]||0)+1; if(currentUser && l.user_id===currentUser.id) commentLikedSet[l.comment_id]=true; }); }
             }
           }catch(e7){ /* rivo_comment_likes table baaki ho to likes session mein chalte hain */ }
         }
@@ -12786,8 +12800,7 @@ async function loadRealFeed(){
     note.innerHTML = "Community feed nahi mila ("+esc(err.message||"setup needed")+") · feed khali hai, demo nahi dikhaya jayega";
     allVideos = [];
   }
-  renderFeed(); renderRails();
-  if(currentUser) renderProfile();
+  try{ renderFeed(); renderRails(); if(currentUser) renderProfile(); }finally{ loadRealFeed._busy = false; } /* v128 — single-flight guard khatam */
 }
 
 /* ---------- Settings wiring ---------- */
@@ -22994,7 +23007,7 @@ function inboxReqCount(){
 function inboxTime(t){ try{ return (typeof chatTime === "function") ? chatTime(t) : ""; }catch(e){ return ""; } }
 function syncCoinChip(){
   var c = rivoG("pf-chip-coins"); if(!c) return;
-  c.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? fmtFull(coinBalance) : "—";
+  c.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (fmtFull(coinBalance) + ((typeof bonusLoaded !== "undefined" && bonusLoaded && typeof bonusBalance !== "undefined" && bonusBalance > 0) ? " · 🎁 " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — profile chip mein bonus bhi */
 }
 
 function renderInboxChrome(){
@@ -23105,7 +23118,7 @@ if(ibs) ibs.addEventListener("click", function(){
 function openDrawer(){
   var w = rivoG("pf-drawer-wrap"); if(!w) return;
   var b = rivoG("dr-balance");
-  if(b) b.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (fmtFull(coinBalance) + " coins") : "—";
+  if(b) b.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (fmtFull(coinBalance) + " coins" + ((typeof bonusLoaded !== "undefined" && bonusLoaded && typeof bonusBalance !== "undefined" && bonusBalance > 0) ? " · 🎁 Bonus " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — drawer mein bonus bhi */
   w.classList.remove("hidden");
 }
 function closeDrawer(){ var w = rivoG("pf-drawer-wrap"); if(w) w.classList.add("hidden"); }
