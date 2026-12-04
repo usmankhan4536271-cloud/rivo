@@ -1577,7 +1577,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 :root{--pink:#fe2c55;--pink2:#ff6482;--teal:#25f4ee;--green-t:#34c759}
 .btn-pink{background:var(--pink);color:#fff;box-shadow:0 8px 22px rgba(254,44,85,.26)}
 .btn-pink:hover{filter:brightness(1.08)}
-/* --- 1 · FOR YOU FEED top bar: LIVE pill left · Following|For You center · search right --- */
+/* --- 1 · FOR YOU FEED top bar: LIVE pill left · For You|Following|Friend center · search right --- */
 .feed-tabs{justify-content:space-between;align-items:center;gap:6px}
 .feed-tabs .ft-group{display:flex;gap:0;align-items:center}
 .feed-tabs .ftab{border:0;background:transparent;color:#a49e8d;border-radius:0;padding:9px 11px;font-size:16px;font-weight:800;position:relative;min-height:44px;box-shadow:none}
@@ -2077,10 +2077,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="feed-tabs" role="tablist" aria-label="Feed filters">
         <button class="feed-live-pill" data-feedtab="live" role="tab" aria-label="LIVE videos"><i></i>LIVE</button>
         <div class="ft-group">
-          <button class="ftab" data-feedtab="local" role="tab">Local</button>
-          <button class="ftab" data-feedtab="following" role="tab">Following</button>
-          <button class="ftab" id="feedtab-shop" role="tab" type="button">Shop</button>
           <button class="ftab active" data-feedtab="foryou" role="tab">For You</button>
+          <button class="ftab" data-feedtab="following" role="tab">Following</button>
+          <button class="ftab" data-feedtab="friend" role="tab">Friend</button>
+          <button class="ftab" id="feedtab-shop" role="tab" type="button">Shop</button>
         </div>
         <button class="feed-search-btn" id="feed-search-btn" type="button" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
       </div>
@@ -4899,7 +4899,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="toggle-row"><p>Allow Stitch<small>Doosre creators tumhari video par Stitch (jawab) bana saken</small></p><label class="switch"><input type="checkbox" id="video-allow-stitch" checked><span class="tr"></span></label></div>
           <div class="toggle-row"><p>Allow Downloads<small>Off ho to is video par download band rahega</small></p><label class="switch"><input type="checkbox" id="video-allow-downloads" checked><span class="tr"></span></label></div>
           <div class="toggle-row"><p>Save to Device<small>Post hone ke baad video file tumhare device par bhi download ho jaye</small></p><label class="switch"><input type="checkbox" id="video-save-device"><span class="tr"></span></label></div>
-          <label class="f">Location (jagah)<input id="video-location" maxlength="60" placeholder="Masalan: Charsadda, Pakistan" autocomplete="off"></label>
+          <label class="f">Location (jagah)<input id="video-location" maxlength="60" placeholder="Masalan: Charsadda" autocomplete="off"></label>
           <label class="f">Schedule Post — waqt set karo (khaali = foran post)<input id="video-schedule" type="datetime-local"></label>
           <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">Schedule par post usi waqt hogi jab ye page khula rahe — waqt aane par upload khud shuru ho jayega. Default values tumhari <b style="color:var(--text)">Settings &amp; privacy</b> se aati hain — har video ke liye yahan badal sakte ho.</p>
           <div class="hidden" id="upload-progress-wrap" style="margin-top:14px"><progress id="upload-progress" max="100" value="0"></progress><small id="upload-progress-txt" style="color:var(--muted)">Uploading…</small></div>
@@ -6400,7 +6400,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="chat-sec-head"><h4>Voice Rooms</h4><span style="flex:1"></span><button class="btn btn-ghost btn-sm" id="btn-new-vroom" type="button">+ Voice Room</button></div>
       <div id="chat-room-list"><p class="chat-empty">Loading…</p></div>
       <div class="chat-sec-head"><h4>Notifications</h4><span style="flex:1"></span><button class="btn btn-ghost btn-sm" id="btn-notif-readall" type="button">✓ Sab parha hua karo</button></div>
-      <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 4px">Na-parhi hui notifications sunehri nishaan ke saath dikhti hain. <b style="color:var(--text)">Push notifications</b> (phone par app band ho to bhi alert) Flutter Android app wale stage (Stage 9) mein aayengi — abhi notifications sirf app ke andar aati hain.</p>
     </div>
     <div id="notif-list"></div>
   </div>
@@ -6823,7 +6822,7 @@ var TAGS = ["#Welgara","#CreateMore","#Pakistan","#Foodie","#TravelPK","#TechTip
 var currentUser = null, currentProfile = null;
 var allVideos = [];           /* sirf asli community videos */
 var profileMap = {};           /* id -> {username,name,verified} */
-var likedSet = {}, followedSet = {}, likeCounts = {}, commentStore = {};
+var likedSet = {}, followedSet = {}, friendsSet = {}, likeCounts = {}, commentStore = {};
 var commentLikes = {}, commentLikedSet = {};   /* comment likes — rivo_comment_likes se; table na ho to session-local */
 var repostedSet = {}, notInterestedSet = {}; /* Repost aur Not Interested — is session ki pasand, feed isi se banti hai */
 var saveCounts = {}, shareCounts = {}; /* asal saves/shares counts — Supabase (rivo_saved_videos / rivo_video_shares) se */
@@ -7182,6 +7181,7 @@ var VIEWS = ["feed","longvideo","discover","live","upload","templates","deals","
 function showView(name){
   if(typeof applyShopHidden==="function") applyShopHidden(); /* v129 — Shop hide re-apply */
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==name); });
+  document.body.classList.toggle("on-feed", name==="feed"); /* v131 — phone Home par bara global header chhupane ke liye */
   document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
   window.scrollTo({top:0});
   if(name==="profile"){ renderProfile(); if(typeof loadProfileBadges==="function") loadProfileBadges(); if(typeof renderMyLevel==="function") renderMyLevel(); if(typeof renderBackpack==="function") renderBackpack(); }
@@ -7439,11 +7439,6 @@ function tileMediaHtml(v){
 function syncAllCards(v){
   if(!v) return;
   document.querySelectorAll('.vcard[data-vid="'+v.id+'"]').forEach(function(el){ refreshCard(v, el); });
-}
-function localFeedList(base){
-  var myCountry = (currentProfile && currentProfile.country) || "";
-  if(!myCountry) return [];
-  return (base||[]).filter(function(v){ var c = profileMap[v.user_id]||{}; return c.country && String(c.country).toLowerCase()===String(myCountry).toLowerCase(); });
 }
 function toggleTranslation(cardEl, v, btn){
   var box = cardEl.querySelector("[data-translation]"); if(!box) return;
@@ -7716,6 +7711,7 @@ async function toggleFollow(targetId){
     }catch(e){ toast("Follow failed: "+(e.message||"")); return; }
   }
   followedSet[targetId] = !was;
+  if(currentUser && db) refreshFriendsSet().then(function(){ if(feedTab==="friend") renderFeed(); }); /* v131 — Friend list taaza rakho */
   if(followedSet[targetId] && typeof notifyUser==="function") notifyUser(targetId, "follow"); /* naye follower ki notification */
   if(followedSet[targetId] && typeof pokeReferralQualify==="function") pokeReferralQualify(); /* follow = app use */
   toast(followedSet[targetId] ? "Following @"+c.username : "Unfollowed @"+c.username);
@@ -7740,6 +7736,15 @@ function observeVideos(){
   }, {threshold:[0.55]});
   document.querySelectorAll(".vcard").forEach(function(card){ feedObserver.observe(card); });
 }
+/* v131 — Friend tab: mutual follows (main follow karta hoon AUR wo mujhe follow back karta hai) */
+async function refreshFriendsSet(){
+  friendsSet = {};
+  if(!currentUser || !db) return;
+  try{
+    var r = await db.from("rivo_follows").select("follower_id").eq("following_id", currentUser.id);
+    (r.data||[]).forEach(function(f){ if(followedSet[f.follower_id]) friendsSet[f.follower_id]=true; });
+  }catch(e){}
+}
 function currentFeedList(){
   /* Home feed = sirf short videos. Long Video type se upload hui videos (#LongVideo tag wali)
      Home mein nahi aati — wo sirf Long Video tab mein chalti hain. */
@@ -7747,12 +7752,11 @@ function currentFeedList(){
   if(feedTab==="following"){
     return base.filter(function(v){ return followedSet[v.user_id] || (currentUser && v.user_id===currentUser.id); });
   }
+  if(feedTab==="friend"){
+    return base.filter(function(v){ return friendsSet[v.user_id] || (currentUser && v.user_id===currentUser.id); });
+  }
   if(feedTab==="trending"){
     return base.slice().sort(function(a,b){ return (likeCounts[b.id]||0)-(likeCounts[a.id]||0); });
-  }
-  if(feedTab==="local"){
-    var loc = localFeedList(base);
-    return loc.length ? loc : base;
   }
   if(feedTab==="live"){
     return base.filter(function(v,i){ return i%2===0; });
@@ -7772,23 +7776,19 @@ function renderFeed(){
     banner.innerHTML = "<b>LIVE tab:</b> LIVE page par jao — wahan se ZEGOCLOUD par asal live shuru karo ya chal raha live join karo (Android + iPhone dono par). Neeche feed ke videos hain jo live creators ne post kiye.";
     host.appendChild(banner);
   }
-  if(feedTab==="local"){
-    var lbanner = document.createElement("div");
-    lbanner.className="note"; lbanner.style.marginBottom="16px";
-    var myC = (currentProfile && currentProfile.country) || "";
-    lbanner.innerHTML = myC
-      ? "<b>Local:</b> " + esc(myC) + " ke creators ki videos pehle dikhayi jati hain — country match na mile to poori community dikhti hai."
-      : "<b>Local:</b> apne country ke creators dekhne ke liye login karke profile mein country set karo — abhi poori community dikhayi ja rahi hai.";
-    host.appendChild(lbanner);
-  }
   if(!list.length){
     var empty = document.createElement("div");
     empty.className="card"; empty.style.textAlign="center"; empty.style.padding="36px 20px";
     empty.innerHTML = feedTab==="following"
       ? "<h3>No one followed yet</h3><p style='color:var(--muted);margin:8px 0 16px'>Tap + on any creator in the For You feed to follow them — their videos will appear here.</p><button class='btn btn-gold btn-sm' id='empty-goto'>Browse For You</button>"
+      : feedTab==="friend"
+      ? (!currentUser
+        ? "<h3>Friends feed</h3><p style='color:var(--muted);margin:8px 0 16px'>Login karo — jin doston ko tum follow karte ho aur jo tumhe follow back karte hain, un ki videos yahan aayengi.</p><button class='btn btn-gold btn-sm' id='empty-login'>Log in</button>"
+        : "<h3>No friends yet</h3><p style='color:var(--muted);margin:8px 0 16px'>Jin creators ko tum follow karte ho aur jo tumhe follow back karte hain, wo tumhare Friends hain — un ki videos yahan aayengi.</p><button class='btn btn-gold btn-sm' id='empty-goto'>Browse For You</button>")
       : "<h3>Feed is empty</h3><p style='color:var(--muted)'>Be the first to post a video on Welgara.</p>";
     host.appendChild(empty);
     var g = $("empty-goto"); if(g) g.addEventListener("click", function(){ setFeedTab("foryou"); });
+    var gl = $("empty-login"); if(gl) gl.addEventListener("click", function(){ if(typeof openAuth==="function") openAuth("login"); });
     return;
   }
   list.forEach(function(v, i){ host.appendChild(videoCard(v)); if((i + 1) % 4 === 0){ var adEl = nextFeedAd(); if(adEl) host.appendChild(adEl); } });
@@ -12898,6 +12898,7 @@ async function loadRealFeed(){
         if(currentUser){
           var fl = await db.from("rivo_follows").select("following_id").eq("follower_id", currentUser.id);
           (fl.data||[]).forEach(function(f){ followedSet[f.following_id]=true; });
+          await refreshFriendsSet(); /* v131 — Friend tab ke liye mutual follows */
           var nt = await db.from("rivo_notifications").select("id",{count:"exact",head:true}).eq("recipient_id", currentUser.id).eq("is_read", false);
           if(nt.count){ $("notif-count").textContent = nt.count; $("notif-count").classList.remove("hidden"); }
         }
@@ -20750,6 +20751,10 @@ input:focus,textarea:focus,select:focus{border-color:#b8860b!important;box-shado
   .view{padding:20px 14px 150px}
   .feed-wrap{padding-bottom:96px}
   .home-sections{padding-bottom:40px}
+  /* v131 — phone Home: bara global header chhupao, video full-screen (sirf Home feed par) */
+  body.on-feed .topbar{display:none}
+  body.on-feed .layout{padding-top:0}
+  body.on-feed #view-feed{height:calc(100vh - 70px - env(safe-area-inset-bottom));height:calc(100dvh - 70px - env(safe-area-inset-bottom))}
 }
 html{scroll-padding-bottom:104px}
 .hs-block{scroll-margin-bottom:104px}
