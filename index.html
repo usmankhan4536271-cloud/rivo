@@ -700,6 +700,14 @@ button.gift-pick.sel{border-color:var(--gold);background:#241d08;box-shadow:0 0 
 /* gift sheet — Welgara style */
 .gift-balance-row{display:flex;align-items:center;gap:10px;background:#171510;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;margin-top:12px;font-size:13.5px}
 .gift-tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+/* v134 — gift panel swipeable (TikTok jaisa): tabs + tiles rows horizontal swipe */
+#gift-overlay .gift-tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;padding-bottom:2px}
+#gift-overlay .gift-tabs::-webkit-scrollbar{display:none}
+#gift-overlay .gift-tab{flex:0 0 auto;scroll-snap-align:start}
+#gift-overlay #gift-picker{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc(25% - 7.5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;padding-bottom:4px}
+#gift-overlay #gift-picker::-webkit-scrollbar{display:none}
+#gift-overlay #gift-picker .gift-tile{scroll-snap-align:start}
+@media(max-width:820px){#gift-overlay #gift-picker{grid-auto-columns:calc(33.333% - 7px)}}
 .gift-tab{border:1px solid var(--line);background:#141410;color:var(--muted);border-radius:99px;padding:8px 16px;font-weight:800;font-size:13px;min-height:38px}
 .gift-tab.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
 .gift-qty{display:flex;align-items:center;gap:4px;background:#171510;border:1px solid var(--line2);border-radius:99px;padding:4px;flex-shrink:0}
@@ -13138,20 +13146,57 @@ loadLoginMethods(); /* Google/Facebook login buttons ke admin toggles (rivo_app_
 loadOfferSettings(); /* Welcome Bonus / Launch Offer ke admin toggles (rivo_app_settings) */
 allVideos = []; renderFeed();
 loadRealFeed(); loadLiveSessions();
-/* Session restore — refresh par saved session wapas laana. Pehle profile load ki ek
-   nakam koshish (network hichki) par error chup chaap nigal jata tha aur user login hote
-   hue bhi Guest dikhta tha ("refresh par logout"). Ab 3 dafa retry hoti hai. */
+/* ---------- v134 — Session restore mazboot (refresh par logout fix) ---------- */
+/* Wajah: refresh par db.auth.getSession() slow/flaky network par session null de deta
+   hai (error throw kiye baghair) aur purana code us par chup chaap wapas aa jata tha —
+   retry sirf thrown error par thi. User login hote hue bhi Guest dikhta tha. Ab null
+   session / error par bhi retry hoti hai (kul 4 koshishein, ~9s). Sirf tab haar mante
+   hain jab koshishein khatam hon. Naye guest (koi stored token nahi) ko foran guest UI
+   milta hai — wait nahi. Asal logout (doLogout → signOut) ka flow waisa hi hai. */
+var restoreRunning = false;
+function hasStoredSession(){
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf("sb-")===0 && k.slice(-11)==="-auth-token") return true;
+    }
+  }catch(e){}
+  return false;
+}
+function setAuthRestoring(on){
+  var ab = $("auth-btns");
+  if(ab){
+    if(on) ab.classList.add("hidden");
+    else if(!currentUser) ab.classList.remove("hidden");
+  }
+  var cn = $("conn-note");
+  if(cn){
+    if(on) cn.textContent = "Session wapas la rahe hain…";
+    else if(!currentUser) cn.textContent = "Guest mode · asli community feed load ho raha hai";
+  }
+}
 async function restoreSession(tries){
-  if(!db || currentUser) return;
+  if(!db) return;
+  if(currentUser){ restoreRunning = false; return; }
   tries = tries || 0;
+  if(tries === 0){
+    if(restoreRunning) return;
+    if(!hasStoredSession()) return; /* naya guest — login buttons foran dikhen, wait nahi */
+    restoreRunning = true;
+    setAuthRestoring(true);
+  }
   try{
     var res = await db.auth.getSession();
     var session = res.data && res.data.session;
-    if(!session || currentUser) return;
+    if(!session) throw new Error("no-session"); /* v134 — null session par bhi retry, pehle yahin chhed tha */
+    if(currentUser){ restoreRunning = false; return; }
     var prof = await loadProfile(session.user);
     if(!currentUser) setSignedIn(session.user, prof);
+    restoreRunning = false; setAuthRestoring(false);
   }catch(e){
-    if(tries < 3) setTimeout(function(){ restoreSession(tries + 1); }, 1500 * (tries + 1));
+    if(currentUser){ restoreRunning = false; return; }
+    if(tries < 3){ setTimeout(function(){ restoreSession(tries + 1); }, 1500 * (tries + 1)); }
+    else { restoreRunning = false; setAuthRestoring(false); }
   }
 }
 var authWired = false;
@@ -23397,12 +23442,7 @@ syncCoinChip();
 .tk-bar2-row .tk-bb{flex-shrink:0}
 #tk-close.host-power{color:#ff5b74;font-size:20px;text-shadow:0 0 10px rgba(254,44,85,.65)}
 .tk-pill.dur{background:rgba(0,0,0,.55);color:#ffd94d;font-variant-numeric:tabular-nums;border:1px solid rgba(245,197,24,.35)}
-/* Gift panel — mera level strip */
-#gp-level{display:flex;align-items:center;gap:10px;margin-top:10px;background:#17150d;border:1px solid #2c2a1e;border-radius:12px;padding:9px 12px}
-#gp-level .gp-lv-main{flex:1;min-width:0}
-#gp-level .gp-lv-name{font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gp-level .gp-lv-next{font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
-#gp-level .lv-prog{margin-top:6px}
+/* v134 — gift panel se level strip hata diya (neeche JS bhi hataya); #gp-level ab kahin nahi banta */
 /* Goal celebration */
 .tk-goalcele{position:absolute;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none}
 .tk-goalcele.hidden{display:none}
@@ -23479,7 +23519,7 @@ syncCoinChip();
     };
   }catch(e){}
 
-  /* ---------- Gifter Level strip (gift panel + account sheet) ---------- */
+  /* ---------- Gifter Level — levelHtml (LIVE account sheet #la-level ke liye) ---------- */
   function levelHtml(){
     if(typeof lvForCoins !== "function" || typeof lvInfo !== "function") return '<p style="color:var(--muted);font-size:13px">Level data load ho raha hai…</p>';
     var total = 0; try{ total = Number(myGiftedTotal || 0); }catch(e){}
@@ -23491,23 +23531,10 @@ syncCoinChip();
     else { pct = 0; nextTxt = "Pehla gift bhejte hi Lv 1 (Newcomer I) milega"; }
     return '<div style="display:flex;align-items:center;gap:10px"><span>' + badge + '</span><div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:800;color:#fff">Lv ' + lv + ' · ' + esc(info.name) + ' <span style="color:var(--muted);font-weight:700">· kul gifted ' + fmtFull(total) + ' coins</span></div><div class="lv-prog"><i style="width:' + pct.toFixed(1) + '%"></i></div><div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:3px">' + nextTxt + '</div></div></div>';
   }
-  function ensureGiftLevelStrip(){
-    var sheet = document.querySelector("#gift-overlay .sheet"); if(!sheet || $("gp-level")) return;
-    var row = sheet.querySelector(".gift-balance-row"); if(!row) return;
-    var d = document.createElement("div"); d.id = "gp-level";
-    d.innerHTML = '<div class="gp-lv-main" id="gp-level-body"></div>';
-    row.parentNode.insertBefore(d, row.nextSibling);
-  }
-  function refreshGiftLevelStrip(){
-    ensureGiftLevelStrip();
-    var b = $("gp-level-body"); if(b) b.innerHTML = levelHtml();
-    try{ if(typeof myGiftedLoaded !== "undefined" && !myGiftedLoaded && typeof loadMyGifted === "function") loadMyGifted().then(function(){ var b2 = $("gp-level-body"); if(b2) b2.innerHTML = levelHtml(); }); }catch(e){}
-  }
-  try{
-    var _ogs = openGiftSheet;
-    openGiftSheet = function(){ var r = _ogs.apply(null, arguments); try{ refreshGiftLevelStrip(); }catch(e){} return r; };
-  }catch(e){}
-  setInterval(function(){ var go = $("gift-overlay"); if(go && !go.classList.contains("hidden")) refreshGiftLevelStrip(); }, 4000);
+  /* v134 — gift panel se level strip HATA DIYA (user ka hukam): ensure/refresh + openGiftSheet
+     wrapper + 4s interval sab hataye. levelHtml() waisa hi hai — LIVE account sheet
+     (#la-level) ab bhi usi se level dikhata hai; profile badge / Gifter Level sheet /
+     level-up celebration untouched. */
 
   /* ---------- Room menu — Drawer items ---------- */
   function fillAcctSheet(){
@@ -23597,8 +23624,7 @@ syncCoinChip();
 .lvp-persona.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .lvp-persona-note{color:var(--muted);font-size:12.5px;line-height:1.55;margin:9px 0 0}
 .lvp-tuned{display:flex;align-items:center;gap:10px;background:#17141f;border:1px solid #262136;border-radius:16px;padding:16px;color:#b9b3d6;font-size:14.5px;font-weight:700;margin-top:10px}
-/* Gift panel: level strip + account level = perks sheet ke entry points */
-#gp-level{cursor:pointer}
+/* v134 — gift panel se level strip hata diya; account level (#la-level) perks sheet ka entry point waisa hi */
 #la-level{cursor:pointer}
 /* Picker mein locked exclusive gift */
 .gift-pick{position:relative}
@@ -23732,7 +23758,7 @@ syncCoinChip();
 
   document.addEventListener("click", function(e){
     var t = e.target; if(!t || !t.closest) return;
-    if(t.closest("#gp-level") || t.closest(".gp-q") || t.closest("#la-level") || t.closest("#la-perks-btn")){ closeGiftSheetSafe(); openPerks(); return; }
+    if(t.closest(".gp-q") || t.closest("#la-level") || t.closest("#la-perks-btn")){ closeGiftSheetSafe(); openPerks(); return; }
     var row = t.closest(".lvp-row");
     if(row){
       var lv = parseInt(row.getAttribute("data-lvp-lv"), 10) || 0;
