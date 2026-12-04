@@ -99,13 +99,12 @@ h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 .demo-badge{position:absolute;top:12px;left:12px;z-index:5;background:rgba(0,0,0,.65);border:1px solid var(--gold-deep);color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:99px}
 .dur-badge{position:absolute;top:12px;right:12px;z-index:5;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px}
 .rail{position:absolute;right:10px;bottom:86px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:16px}
+/* v132 — rail TikTok jaisa: icons bina dark circle ke, sirf safed icon + shadow (TikTok ki tarah) */
 .rail-btn{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7);min-width:52px;min-height:52px;justify-content:center}
-.rail-btn .ic{width:48px;height:48px;border-radius:50%;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.14)}
-.rail-btn.liked .ic{background:rgba(255,77,94,.18);border-color:rgba(255,77,94,.5)}
+.rail-btn .ic{width:48px;height:48px;background:transparent;border:0;display:grid;place-items:center;filter:drop-shadow(0 1px 6px rgba(0,0,0,.7))}
+.rail-btn.liked .ic,.rail-btn.disliked .ic,.rail-btn.saved .ic{background:transparent;border:0}
 .rail-btn.liked svg{fill:var(--red);stroke:var(--red)}
-.rail-btn.disliked .ic{background:rgba(140,150,165,.22);border-color:rgba(170,180,195,.55)}
 .rail-btn.disliked svg{fill:#aeb8c4;stroke:#aeb8c4}
-.rail-btn.saved .ic{background:rgba(245,197,24,.2);border-color:rgba(245,197,24,.6)}
 .rail-btn.saved svg{fill:var(--gold);stroke:var(--gold)}
 .mute-btn{position:absolute;top:12px;left:12px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,20,20,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:0;color:#fff}
 .mute-btn.on{border-color:rgba(245,197,24,.65);background:rgba(36,29,8,.72)}
@@ -120,8 +119,9 @@ h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 .pf-tab.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
 .rail-avatar{position:relative;width:50px;height:50px}
 .rail-avatar .avatar{width:50px;height:50px;border:2px solid #fff;font-size:19px}
-.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
-.rail-plus.on{background:var(--gold);color:#1a1400}
+/* v132 — follow (+) TikTok jaisa gulabi; follow ho jaye to TikTok ki tarah gayab (unfollow par dobara aata hai — toggleFollow feed dobara banata hai) */
+.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
+.rail-plus.on{display:none}
 .vinfo{position:absolute;left:14px;right:78px;bottom:14px;z-index:6}
 .vinfo .who{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .verified{width:17px;height:17px;flex-shrink:0;border-radius:50%;object-fit:cover;vertical-align:-3px;margin-left:5px;box-shadow:0 0 0 1px rgba(245,197,24,.55),0 1px 6px rgba(0,0,0,.5)}
@@ -782,6 +782,14 @@ label.f .pw-wrap input{margin-top:0;padding-right:54px}
 .comment-item small{color:var(--muted)}
 .comment-form{display:flex;gap:9px;margin-top:14px}
 .comment-form input{flex:1;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;min-width:0}
+/* v132 — comment sheet ke andar gift button (TikTok jaisa) + bheje hue gift ka comment item */
+.cmt-gift-btn{width:48px;height:48px;min-width:48px;border-radius:50%;border:1px solid rgba(245,197,24,.5);background:rgba(245,197,24,.12);color:var(--gold2);display:grid;place-items:center;cursor:pointer;flex-shrink:0;padding:0}
+.cmt-gift-btn:active{transform:scale(.93)}
+.comment-item.gift-comment{background:linear-gradient(135deg,rgba(245,197,24,.10),rgba(245,197,24,.03));border:1px solid rgba(245,197,24,.28);border-radius:14px;padding:10px 12px;margin:8px 0}
+.gift-comment-pic{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center}
+.gift-comment-pic img{width:44px;height:44px;object-fit:contain;display:block}
+.gift-comment-pic .ge{font-size:30px;line-height:1}
+#comments-overlay .sheet{max-height:72vh}
 .notif-item{display:flex;gap:12px;padding:13px 4px;border-bottom:1px solid #1e1e19;align-items:flex-start}
 .notif-item p{margin:0;font-size:14px;line-height:1.5}.notif-item small{color:var(--muted)}
 .notif-item.unread{background:rgba(245,197,24,.07);border-left:3px solid var(--gold,#f5c518);padding-left:10px;border-radius:6px}
@@ -989,11 +997,9 @@ footer.site{border-top:1px solid var(--line);padding:26px 22px 110px;color:var(-
 .pod-base-2{height:48px;background:linear-gradient(180deg,#3d3d36,#23231e);color:#e8e8e2;font-size:24px;border:1px solid #45453d;border-bottom:0}
 .pod-base-3{height:38px;background:linear-gradient(180deg,#4a2c10,#2b1a08);color:#f0b46a;font-size:21px;border:1px solid #6e4517;border-bottom:0}
 @media(max-width:480px){.pod-av-1 .avatar{width:64px;height:64px;font-size:24px}.pod-av-2 .avatar,.pod-av-3 .avatar{width:52px;height:52px;font-size:19px}.pod-name{font-size:13.5px}.pod-col-1 .pod-name{font-size:15px}.pod-badge{font-size:8.5px;padding:3px 7px;letter-spacing:.1em}.pod-base-1{height:56px;font-size:25px}.pod-base-2{height:42px;font-size:20px}.pod-base-3{height:33px;font-size:18px}}
-/* Video rail — darmiyan (middle-right) column, GIFT sab se upar sunehra */
+/* Video rail — darmiyan (middle-right) column */
 .rail{top:50%;bottom:auto;transform:translateY(-47%)}
-.rail-btn.gift-main .ic{width:57px;height:57px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold-deep));border:1px solid #ffe98a;box-shadow:0 0 20px rgba(245,197,24,.55),0 6px 18px rgba(0,0,0,.45)}
-.rail-btn.gift-main span:last-child{color:var(--gold2);font-weight:800}
-.rail-btn.gift-main:active .ic{transform:scale(.93)}
+/* v132 — rail gift button hata diya (gift ab comment sheet ke andar hai); gift-main CSS dead thi, hata di */
 /* Double-tap DIL — bada dil + urte chhote dil */
 .dt-heart{position:absolute;z-index:24;pointer-events:none;width:98px;height:98px;margin:-49px 0 0 -49px;animation:dtPop .85s ease forwards;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
 .dt-heart svg{width:100%;height:100%;fill:#ff4d5e;stroke:rgba(255,255,255,.85);stroke-width:.7}
@@ -6337,6 +6343,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="reply-bar hidden" id="reply-bar"><span>↩ Reply to <b id="reply-to-name">@user</b></span><button type="button" id="reply-cancel" aria-label="Reply cancel karo">✕</button></div>
     <form class="comment-form" id="comment-form">
       <input id="comment-input" maxlength="500" placeholder="Write a comment…" aria-label="Write a comment">
+      <button class="cmt-gift-btn" id="comment-gift-btn" type="button" aria-label="Gift bhejo — gift sheet kholo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8s-4.5.3-4.5-2A1.8 1.8 0 0 1 11 4.5C12 5 12 8 12 8zm0 0s4.5.3-4.5-2A1.8 1.8 0 0 0 13 4.5C12 5 12 8 12 8z"/></svg></button>
       <button class="btn btn-gold btn-sm" type="submit" style="min-height:48px;padding:10px 20px">Send</button>
     </form>
     <p class="form-msg" id="comment-message"></p>
@@ -7218,7 +7225,6 @@ function videoCard(v){
   var following = !!followedSet[v.user_id];
   var isMine = currentUser && v.user_id===currentUser.id;
   var comments = (commentStore[v.id]||[]).length;
-  var showGift = giftsAllowedFor(v.user_id) && !(currentProfile && currentProfile.id===v.user_id);
   var dlAttrs = (c.downloads_allowed===false) ? ' controlsList="nodownload" disablepictureinpicture' : '';
   var photo = isPhotoPost(v);
   var capText = (v.captions_enabled===false) ? "" : (v.caption||"");
@@ -7245,7 +7251,6 @@ function videoCard(v){
         '<button class="rail-btn" data-act="comment" aria-label="Open comments"><span class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="rgba(255,255,255,.92)"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.2 3.9 6.7-.2 1.2-.7 2.6-1.5 3.6 2-.1 4-.9 5.4-1.9.7.2 1.4.2 2.2.2 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg></span><span data-comment-count>'+fmt(comments)+'</span></button>' +
         '<button class="rail-btn'+(saved?" saved":"")+'" data-act="save" aria-label="Save video"><span class="ic">'+bookmarkSvg()+'</span><span data-save-count>'+fmt(saveCounts[v.id]||0)+'</span></button>' +
         '<button class="rail-btn" data-act="share" aria-label="Share video"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.92)"><path d="M13 5.5V3l8 7-8 7v-2.5c-6 0-8.5 1.6-11 4.5 1-5.5 4-10 11-13.5z"/></svg></span><span data-share-count>'+fmt(shareCounts[v.id]||0)+'</span></button>' +
-        (showGift ? '<button class="rail-btn gift-main" data-act="gift" aria-label="Send a gift — gift sheet kholo"><span class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#241a00" stroke-width="2"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8s-4.5.3-4.5-2A1.8 1.8 0 0 1 11 4.5C12 5 12 8 12 8zm0 0s4.5.3 4.5-2A1.8 1.8 0 0 0 13 4.5C12 5 12 8 12 8z"/></svg></span><span>Gift</span></button>' : '') +
         '<button class="rail-btn" data-act="more" aria-label="More actions — Duet, Stitch, Download, Dislike, Repost, Report, Not Interested"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.92)"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span>More</span></button>' +
         '<button class="rail-disc" data-act="music" aria-label="Music info"><span class="disc-art">'+avatarInner(c,(c.name||"W").charAt(0).toUpperCase())+'</span></button>' +
       '</div>' +
@@ -7835,12 +7840,18 @@ function openComments(v){
   var allowed = commentsAllowedFor(v);
   $("comments-sub").textContent = "@"+creatorOf(v).username+" · "+fmt((commentStore[v.id]||[]).length)+" comments";
   var form = $("comment-form"), msg = $("comment-message");
+  /* v132 — comments band hon to sirf likhna band hota hai; gift button rehta hai (gift ki apni setting alag hai, openGiftSheet usay check karta hai) */
+  var cmtInp = $("comment-input"), cmtSend = form.querySelector('[type="submit"]'), cmtGiftBtn = $("comment-gift-btn");
   if(!allowed){
-    form.classList.add("hidden");
-    msg.textContent = v.allow_comments===false ? "Is video par comments band hain (creator ne Allow comments off kiya hai)." : "Is creator ki comments setting ki wajah se tum comment nahi kar sakte (Everyone / Friends / Off setting).";
+    if(cmtInp) cmtInp.classList.add("hidden");
+    if(cmtSend) cmtSend.classList.add("hidden");
+    if(cmtGiftBtn) cmtGiftBtn.classList.remove("hidden");
+    msg.textContent = (v.allow_comments===false ? "Is video par comments band hain (creator ne Allow comments off kiya hai)." : "Is creator ki comments setting ki wajah se tum comment nahi kar sakte (Everyone / Friends / Off setting).") + " Gift phir bhi bhej sakte ho.";
     msg.classList.add("err");
   } else {
-    form.classList.remove("hidden");
+    if(cmtInp) cmtInp.classList.remove("hidden");
+    if(cmtSend) cmtSend.classList.remove("hidden");
+    if(cmtGiftBtn) cmtGiftBtn.classList.remove("hidden");
     msg.textContent = ""; msg.classList.remove("err");
   }
   renderComments();
@@ -7905,10 +7916,54 @@ function renderComments(){
     else roots.push(cm);
   });
   roots.forEach(function(cm){
+    if(isGiftComment(cm)){ host.appendChild(buildGiftCommentEl(v, cm)); return; }
     var reps = repliesByRoot[cmtKey(cm)] || [];
     host.appendChild(buildCommentEl(v, cm, cm, false, reps.length));
     reps.forEach(function(r){ host.appendChild(buildCommentEl(v, r, cm, true, 0)); });
   });
+}
+/* ---------- v132 — bheja hua gift comments mein (TikTok jaisa) ----------
+   Gift rivo_comments mein ek marker row ki tarah save hota hai: body =
+   "🎁 GIFT|<giftId>|<qty>|<giftName>". rivo_gifts mein video_id column
+   hai hi nahi (send_gift RPC p_video_id leta hai magar save nahi karta),
+   is liye comment hi woh jagah hai jahan gift video se jur kar sab ko
+   dikhta hai. Marker aam comment ki tarah render NAHI hota — neeche
+   buildGiftCommentEl usay picture + naam + gift + count ke saath dikhata hai.
+   Koi demo/jhoota gift kabhi nahi banta — sirf asal bheja hua gift. */
+function giftCommentMarker(g, qty){ return "🎁 GIFT|" + g.id + "|" + qty + "|" + g.name; }
+function isGiftComment(cm){ return !!(cm && typeof cm.body === "string" && cm.body.indexOf("🎁 GIFT|") === 0); }
+function parseGiftComment(body){ var p = String(body || "").split("|"); return {id:p[1] || "", qty:parseInt(p[2], 10) || 1, name:p[3] || "Gift"}; }
+function giftById(id){ var f = null; (typeof GIFTS !== "undefined" ? GIFTS : []).forEach(function(x){ if(x.id === id) f = x; }); return f; }
+function buildGiftCommentEl(v, cm){
+  var gp = parseGiftComment(cm.body);
+  var g = giftById(gp.id);
+  var thumb = "";
+  try{ thumb = g ? (giftFile(g, "thumb") || giftFile(g, "icon")) : ""; }catch(e){}
+  var coins = g ? giftPrice(g) * gp.qty : 0;
+  var d = document.createElement("div"); d.className = "comment-item gift-comment";
+  d.innerHTML = '<span class="avatar" style="width:38px;height:38px;font-size:14px">' + esc((cm.who || "U").charAt(0).toUpperCase()) + '</span>' +
+    '<div style="flex:1;min-width:0"><strong style="font-size:13.5px">@' + esc(cm.who) + badgeForUsername(cm.who) + '</strong>' +
+    '<p>sent <b>' + esc(gp.name) + '</b> × ' + gp.qty + (coins ? ' · ' + coinIc("sm") + fmtFull(coins) : '') + '</p></div>' +
+    '<span class="gift-comment-pic">' + (thumb ? '<img src="' + esc(thumb) + '" alt="' + esc(gp.name) + '" loading="lazy">' : '<span class="ge">' + (g ? g.emoji : "🎁") + '</span>') + '</span>';
+  return d;
+}
+async function recordGiftComment(v, g, qty){
+  if(!v || !g) return;
+  var who = (currentProfile && currentProfile.username) || "me";
+  var body = giftCommentMarker(g, qty);
+  var item = {uid:(currentUser ? currentUser.id : null), who:who, body:body, created_at:new Date().toISOString()};
+  commentStore[v.id] = commentStore[v.id] || [];
+  commentStore[v.id].push(item);
+  if(activeCommentVideo && activeCommentVideo.id === v.id && !$("comments-overlay").classList.contains("hidden")){
+    renderComments();
+    $("comments-sub").textContent = "@" + creatorOf(v).username + " · " + fmt((commentStore[v.id] || []).length) + " comments";
+  }
+  if(typeof syncAllCards === "function"){ try{ syncAllCards(v); }catch(e){} }
+  if(v.demo || v.isDraft || !db || !currentUser) return;
+  try{
+    var r = await db.from("rivo_comments").insert({video_id:v.id, user_id:currentUser.id, body:body}).select("id").single();
+    if(!r.error && r.data) item.id = r.data.id;
+  }catch(e){ /* gift comment sirf is session mein dikhega — gift khud send_gift RPC se DB mein save ho chuka hai */ }
 }
 async function toggleCommentLike(v, cm){
   var liked = cm.id ? !!commentLikedSet[cm.id] : !!cm.liked;
@@ -7935,6 +7990,12 @@ async function toggleCommentLike(v, cm){
   }catch(e){ /* rivo_comment_likes table na ho to like is session mein rehta hai — crash nahi */ }
 }
 $("comments-close").addEventListener("click", function(){ $("comments-overlay").classList.add("hidden"); clearCommentReply(); });
+/* v132 — comment sheet ke andar gift button: gift sheet isi video ke liye khulti hai; bhejne ke baad gift comments mein dikhta hai */
+$("comment-gift-btn").addEventListener("click", function(){
+  var v = activeCommentVideo; if(!v) return;
+  var cardEl = document.querySelector('.vcard[data-vid="' + v.id + '"]');
+  openGiftSheet({video:v, cardEl:cardEl});
+});
 $("reply-cancel").addEventListener("click", function(){ clearCommentReply(); });
 $("comment-form").addEventListener("submit", async function(e){
   e.preventDefault();
@@ -9073,6 +9134,8 @@ $("gift-send").addEventListener("click", async function(){
   if(giftTarget.video){
     if(animOn) playGiftAnimation(giftTarget.cardEl ? giftTarget.cardEl.querySelector(".vstage") : null, g);
     cardGiftBanner(giftTarget.cardEl, myName, g, comboState.count);
+    /* v132 — bheja hua gift comments mein bhi aaye (picture + naam + gift + count) */
+    if(typeof recordGiftComment === "function") recordGiftComment(giftTarget.video, g, qty);
     /* TikTok-style (user ka hukam, 2026-12-01): gift bhejne par screen par koi text receipt/toast
        NAHI aata — sirf gift ki animation + banner + combo dikhta hai. Balance gift panel mein
        pehle se nazar aata hai, is liye "coins kat gaye · Balance" wala bara bubble hata diya. */
