@@ -1936,6 +1936,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .shop-tag-chip{display:none;align-items:center;gap:8px;background:#241d08;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:700;margin-top:9px}
 .shop-tag-chip.show{display:flex}
 .shop-tag-chip button{margin-left:auto;background:none;border:0;color:var(--gold2);font-size:15px;cursor:pointer}
+/* v129 — Shop TEMPORARILY HIDDEN (user ka faisla 2026-12-04): code/data DELETE nahi — wapas lane ke liye sirf SHOP_HIDDEN=false karo */
+#shop-coming-back{display:none}
+#view-marketplace.shop-hidden-view>*:not(#shop-coming-back){display:none !important}
+#view-marketplace.shop-hidden-view #shop-coming-back{display:block}
 /* ===== FEATURES 4–10: Deals · Channels · Series · Ads · CC/Dub · Clip · Add Yours ===== */
 .deal-tabs,.ch-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .deal-tab{border:1px solid var(--line2);background:#141410;color:var(--muted);border-radius:99px;padding:9px 17px;font-weight:800;font-size:13px;min-height:40px;cursor:pointer}
@@ -5696,6 +5700,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
     <!-- MARKETPLACE VIEW (Section 13) -->
     <section id="view-marketplace" class="view hidden">
+      <div id="shop-coming-back" style="text-align:center;padding:48px 16px"><div style="font-size:44px">&#128717;&#65039;</div><h3 style="margin:12px 0 6px">Welgara Shop jald wapas aa raha hai</h3><p style="color:var(--muted);line-height:1.6;margin:0">Shop thodi der ke liye band hai — listings aur orders jald wapas aayenge.</p></div>
       <div class="view-head"><h2>Welgara <span>Shop</span></h2><p>Yehi Welgara ki <b style="color:var(--gold2)">Shop</b> hai — alag shop nahi: product discovery, affiliate listings, seller listings, orders, shipping status aur reviews sab yahin hain. Creators ki services, sponsored posts, collaborations aur promotions — order karo, status track karo, kaam complete ho to review do. Sab asal users ki asal listings hain.</p></div>
       <div class="shop-banner">
         <div><h3>Big Sale<br>Up to 70% OFF</h3><p>Creators ki listings aur services — seedha seller se order karo.</p></div>
@@ -6296,6 +6301,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="grid grid-3" id="cr-grid" style="margin-top:16px"></div>
     <div class="grid grid-3 hidden" id="cr-long-grid" style="margin-top:16px"></div>
     <p class="cr-empty hidden" id="cr-empty">Is creator ki abhi koi video nahi.</p>
+  </div>
+</div>
+
+<!-- FOLLOW LIST SHEET (v129) -->
+<div class="overlay hidden" id="follow-list-overlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Followers / Following list">
+    <div class="row-head"><div><h3 id="fl-title">Followers</h3></div><button class="x-btn" id="follow-list-close" type="button" aria-label="List band karo">✕</button></div>
+    <div id="follow-list-body"></div>
   </div>
 </div>
 
@@ -7150,6 +7163,7 @@ document.addEventListener("keydown", unmuteOnGesture, true);
 /* ---------- Navigation ---------- */
 var VIEWS = ["feed","longvideo","discover","live","upload","templates","deals","channels","series","rewards","recharge","withdrawal","hub","leaderboard","ranking","games","studio","learn","marketplace","universe","profile","settings"];
 function showView(name){
+  if(typeof applyShopHidden==="function") applyShopHidden(); /* v129 — Shop hide re-apply */
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==name); });
   document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
   window.scrollTo({top:0});
@@ -8906,6 +8920,22 @@ function closeGiftSheet(){
    "🧪 Gift Test Mode ON" wala chip host ko dikhta hai taake pata ho ke gifting test ke liye on hai.
    User kahe ke check ho gaya to flag false karte hi asal Welgara rule wapas lag jayega (gift sirf viewers). */
 var HOST_GIFT_TEST_MODE = true;
+/* v129 — Shop TEMPORARILY HIDDEN (user ka faisla 2026-12-04 ~18:39): code, listings aur orders
+   DELETE nahi hue — sirf nazar nahi aate. Wapas lane ke liye sirf SHOP_HIDDEN = false karo;
+   applyShopHidden() har cheez khud wapas dikha dega (nav, feed tab, Your orders, upload tag box,
+   LIVE product select, marketplace view). Brand Deals/Ads is se alag hai — wo chhupa nahi. */
+var SHOP_HIDDEN = true;
+function applyShopHidden(){
+  var d = SHOP_HIDDEN ? "none" : "";
+  document.querySelectorAll('[data-nav="marketplace"]').forEach(function(b){ b.style.display = d; });
+  var ft = $("feedtab-shop"); if(ft) ft.style.display = d;
+  var po = $("pf-go-orders"); if(po) po.style.display = d;
+  var sep = document.querySelector(".pf-act-sep"); if(sep) sep.style.display = d;
+  var stb = $("shop-tag-box"); if(stb) stb.style.display = d;
+  var lp = $("live-prod-select"); if(lp && lp.closest("label")) lp.closest("label").style.display = d;
+  var vw = $("view-marketplace"); if(vw) vw.classList.toggle("shop-hidden-view", SHOP_HIDDEN);
+}
+applyShopHidden();
 function giftSpendable(){ return coinBalance + (bonusLoaded ? bonusBalance : 0); }
 function updateGiftBalance(){
   var el = $("gift-balance-txt"); if(!el) return;
@@ -10691,13 +10721,16 @@ async function loadCoinBalance(){
   updateCoinDisplays();
 }
 function fmtRs(n){ var v = Math.round((Number(n)||0) * 100) / 100; return (v % 1 === 0) ? fmtFull(v) : v.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+/* v129 — bonus display (user ka faisla 2026-12-04): header/profile/drawer mein EK kul number (asal coins + bonus coins). DB mein dono alag hi rehte hain — sirf dikhane ka tareeqa badla hai, hisaab nahi (claim_bonus/send_gift v127 jaisa hi). */
+function totalCoins(){ return (Number(coinBalance)||0) + (bonusLoaded ? (Number(bonusBalance)||0) : 0); }
+function totalCoinsText(){ return fmtFull(totalCoins()); }
 function updateCoinDisplays(){
   var amt = $("rc-balance-amt"), sub = $("rc-balance-sub");
   if(amt) amt.innerHTML = coinsLoaded ? coinIc("lg") + fmtFull(coinBalance) + " coins" : coinIc("lg") + "— coins";
   if(sub) sub.textContent = coinsLoaded ? ("= Rs " + fmtFull(coinBalance * COIN_RS) + " · 1 coin = Rs 2 · Coins se gifts bhejo — LIVE mein bhi, feed ki videos par bhi.") : "Balance load nahi ho saka — page refresh karke dobara dekho.";
-  var tc = $("top-coin-bal"); if(tc) tc.textContent = coinsLoaded ? (fmtFull(coinBalance) + (bonusLoaded && bonusBalance > 0 ? " · 🎁 " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — header pill mein bonus bhi dikhao */
-  var pf = $("pf-coins"); if(pf) pf.innerHTML = coinsLoaded ? (coinIc() + fmtFull(coinBalance) + " coins" + (bonusLoaded && bonusBalance > 0 ? " · 🎁 Bonus " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — profile wallet mein bonus bhi dikhao */
-  var pfr = $("pf-coins-rs"); if(pfr) pfr.textContent = "= Rs " + fmtFull(coinBalance * COIN_RS) + " · Coin balance · 1 coin = Rs 2" + (bonusLoaded && bonusBalance > 0 ? " · 🎁 Bonus: " + fmtFull(bonusBalance) + " coins (sirf gifts ke liye — withdraw nahi hote)" : "");
+  var tc = $("top-coin-bal"); if(tc) tc.textContent = coinsLoaded ? (totalCoinsText() + (bonusLoaded && bonusBalance > 0 ? " · 🎁 " + fmtFull(bonusBalance) : "")) : "—"; /* v129 — header pill mein EK kul number (asal + bonus) */
+  var pf = $("pf-coins"); if(pf) pf.innerHTML = coinsLoaded ? (coinIc() + totalCoinsText() + " coins" + (bonusLoaded && bonusBalance > 0 ? " · 🎁 Bonus " + fmtFull(bonusBalance) : "")) : "—"; /* v129 — profile wallet mein EK kul number */
+  var pfr = $("pf-coins-rs"); if(pfr) pfr.textContent = "= Rs " + fmtFull(totalCoins() * COIN_RS) + " · Coin balance · 1 coin = Rs 2" + (bonusLoaded && bonusBalance > 0 ? " · 🎁 Bonus: " + fmtFull(bonusBalance) + " coins (sirf gifts ke liye — withdraw nahi hote)" : ""); /* v129 — Rs line kul number se */
   var pfe = $("pf-earnings"); if(pfe) pfe.innerHTML = earningsLoaded ? ("Kamai (gifts): " + coinIc("sm") + fmtFull(earningsBalance) + " coins = Rs " + fmtRs(earningsBalance * EARN_RS_PER_COIN) + " · Withdrawal page se nikalo") : "Kamai (gifts): load nahi ho saki";
   var wamt = $("wd-earn-amt"), wsub = $("wd-earn-sub");
   if(wamt) wamt.innerHTML = earningsLoaded ? coinIc("lg") + fmtFull(earningsBalance) + " coins" : coinIc("lg") + "— coins";
@@ -11707,7 +11740,7 @@ var NOTIF_LABELS = {
   cohost_join: "tumhare LIVE mein Guest (co-host) ban kar video ke saath join ho gaya 🎥"
 };
 var NOTIF_ICONS = { like: "♥", comment: "💬", follow: "＋", live: "🔴", gift: "🎁", referral: "🎁", referral_reward: "💵", monetization: "💰", verification: "✅", marketplace: "🛒", qa: "❓", qa_new: "❓", message: "✉", friend_request: "＋", call: "📞", cohost_invite: "🎥", cohost_join: "🎥" };
-var inboxNotifsCache = [], inboxNotifNames = {};
+var inboxNotifsCache = [], inboxNotifNames = {}, inboxNotifActors = {}; /* v129 — inboxNotifActors: actor ki poori profile (avatar + display name) */
 async function openNotifs(){
   var host = $("notif-list"); host.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
   $("notif-overlay").classList.remove("hidden");
@@ -11718,15 +11751,21 @@ async function openNotifs(){
       if(r.error) throw r.error;
       if(r.data && r.data.length){
         var ids = []; (r.data || []).forEach(function(n){ if(n.actor_id && ids.indexOf(n.actor_id)<0) ids.push(n.actor_id); });
-        var map = {};
-        if(ids.length){ var pr = await db.from("profiles").select("id,username").in("id", ids); (pr.data||[]).forEach(function(p){ map[p.id]=p.username; }); }
-        inboxNotifsCache = r.data || []; inboxNotifNames = map;
+        var map = {}, actors = {};
+        if(ids.length){ var pr = await db.from("profiles").select("id,username,full_name,avatar_url").in("id", ids); (pr.data||[]).forEach(function(p){ map[p.id]=p.username; actors[p.id]=p; }); } /* v129 — actor ka display name + avatar bhi lao */
+        inboxNotifsCache = r.data || []; inboxNotifNames = map; inboxNotifActors = actors;
         if(typeof renderInboxChrome === "function") renderInboxChrome();
         host.innerHTML="";
         (r.data || []).forEach(function(n){
           var action = NOTIF_LABELS[n.kind] || "ne tum se interact kiya";
+          var ap = inboxNotifActors[n.actor_id] || null;
+          var aname = (ap && (ap.full_name || ap.username)) || "creator";
           var d = document.createElement("div"); d.className = "notif-item" + (n.is_read ? "" : " unread");
-          d.innerHTML = '<span class="nic">'+(NOTIF_ICONS[n.kind] || "🔔")+'</span><div><p><strong>@'+esc(map[n.actor_id]||"creator")+'</strong> '+esc(action)+(n.is_read ? "" : '<span class="unread-dot">● NA-PARHI</span>')+'</p><small>'+new Date(n.created_at).toLocaleString()+'</small></div>';
+          d.innerHTML = '<span class="avatar">'+(ap && ap.avatar_url ? '<img src="'+esc(ap.avatar_url)+'" alt="">' : esc((aname||"C").charAt(0).toUpperCase()))+'</span><div><p><strong>'+esc(aname)+'</strong> <small style="color:var(--muted)">@'+esc((ap && ap.username) || "creator")+'</small> '+esc(action)+(n.is_read ? "" : '<span class="unread-dot">● NA-PARHI</span>')+'</p><small>'+new Date(n.created_at).toLocaleString()+'</small></div>';
+          if(n.actor_id){ d.style.cursor = "pointer"; d.addEventListener("click", async function(){ /* v129 — notification dabao to actor ki profile khule */
+            try{ if(!n.is_read){ await db.from("rivo_notifications").update({is_read:true}).eq("id", n.id); n.is_read = true; d.classList.remove("unread"); var dot = d.querySelector(".unread-dot"); if(dot) dot.remove(); if(typeof renderInboxChrome === "function") renderInboxChrome(); } }catch(e){}
+            $("notif-overlay").classList.add("hidden"); openCreatorProfile(n.actor_id);
+          }); }
           host.appendChild(d);
         });
         return;
@@ -11744,6 +11783,50 @@ async function openNotifs(){
     host.appendChild(d);
   });
 }
+/* v129 — Followers/Following list (TikTok jaisa): rivo_follows se asal data; list ke andar Follow button bhi kaam karta hai */
+var followListCtx = {userId:null, kind:null};
+async function openFollowList(userId, kind){
+  if(!userId || !db) return;
+  followListCtx = {userId:userId, kind:kind};
+  var t = $("fl-title"); if(t) t.textContent = kind === "followers" ? "Followers" : "Following";
+  var body = $("follow-list-body"); if(body) body.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
+  $("follow-list-overlay").classList.remove("hidden");
+  try{
+    var r = kind === "followers"
+      ? await db.from("rivo_follows").select("follower_id").eq("following_id", userId)
+      : await db.from("rivo_follows").select("following_id").eq("follower_id", userId);
+    if(r.error) throw r.error;
+    var ids = (r.data||[]).map(function(x){ return kind === "followers" ? x.follower_id : x.following_id; }).filter(Boolean);
+    if(!ids.length){ if(body) body.innerHTML = '<p style="color:var(--muted);padding:12px 0">' + (kind === "followers" ? "Abhi koi follower nahi." : "Abhi kisi ko follow nahi kiya.") + '</p>'; return; }
+    var pr = await db.from("profiles").select("id,username,full_name,avatar_url,is_verified").in("id", ids);
+    var map = {}; (pr.data||[]).forEach(function(p){ map[p.id]=p; profileMap[p.id] = Object.assign({}, profileMap[p.id]||{}, {id:p.id, username:p.username, name:p.full_name||p.username, verified:!!p.is_verified, avatar_url:p.avatar_url}); });
+    if(currentUser){ try{ var fl = await db.from("rivo_follows").select("following_id").eq("follower_id", currentUser.id); (fl.data||[]).forEach(function(f){ followedSet[f.following_id]=true; }); }catch(e){} }
+    if(!body) return; body.innerHTML = "";
+    ids.forEach(function(id){
+      var p = map[id] || {id:id, username:"creator"};
+      var name = p.full_name || p.username || "Creator";
+      var row = document.createElement("div"); row.className = "notif-item"; row.style.cursor = "pointer";
+      row.innerHTML = '<span class="avatar">'+(p.avatar_url ? '<img src="'+esc(p.avatar_url)+'" alt="">' : esc((name||"C").charAt(0).toUpperCase()))+'</span><div style="flex:1"><p><strong>'+esc(name)+'</strong>'+(p.is_verified ? " "+verifiedSvg() : "")+'</p><small>@'+esc(p.username)+'</small></div>';
+      row.addEventListener("click", function(){ $("follow-list-overlay").classList.add("hidden"); openCreatorProfile(id); });
+      if(currentUser && id !== currentUser.id){
+        var b = document.createElement("button"); b.className = "btn btn-gold btn-sm"; b.textContent = followedSet[id] ? "Following" : "Follow";
+        b.addEventListener("click", async function(ev){ ev.stopPropagation(); await toggleFollow(id); b.textContent = followedSet[id] ? "Following" : "Follow"; });
+        row.appendChild(b);
+      }
+      body.appendChild(row);
+    });
+  }catch(e){ if(body) body.innerHTML = '<p style="color:var(--muted)">List nahi khul saki ('+esc(e.message||"")+').</p>'; }
+}
+/* v129 — profile stats tappable: Followers/Following number dabao to list khule (apni profile + creator overlay, TikTok jaisa) */
+(function(){
+  var fe = $("pf-followers"), fo = $("pf-following");
+  if(fe && fe.parentElement){ fe.parentElement.style.cursor = "pointer"; fe.parentElement.addEventListener("click", function(){ if(currentUser) openFollowList(currentUser.id, "followers"); }); }
+  if(fo && fo.parentElement){ fo.parentElement.style.cursor = "pointer"; fo.parentElement.addEventListener("click", function(){ if(currentUser) openFollowList(currentUser.id, "following"); }); }
+  var ce = $("cr-followers"), co = $("cr-following");
+  if(ce && ce.parentElement){ ce.parentElement.style.cursor = "pointer"; ce.parentElement.addEventListener("click", function(){ if(creatorProfileId) openFollowList(creatorProfileId, "followers"); }); }
+  if(co && co.parentElement){ co.parentElement.style.cursor = "pointer"; co.parentElement.addEventListener("click", function(){ if(creatorProfileId) openFollowList(creatorProfileId, "following"); }); }
+  var flc = $("follow-list-close"); if(flc) flc.addEventListener("click", function(){ $("follow-list-overlay").classList.add("hidden"); });
+})();
 try{
   var mra = $("btn-notif-readall");
   if(mra) mra.addEventListener("click", async function(){
@@ -11764,7 +11847,7 @@ var coinChipBtn = $("btn-coin-chip"); if(coinChipBtn) coinChipBtn.addEventListen
 $("nav-notif").addEventListener("click", openNotifs);
 var mi = $("mobile-inbox"); if(mi) mi.addEventListener("click", openNotifs);
 $("notif-close").addEventListener("click", function(){ $("notif-overlay").classList.add("hidden"); });
-["auth-overlay","comments-overlay","notif-overlay","search-overlay","gift-overlay"].forEach(function(id){
+["auth-overlay","comments-overlay","notif-overlay","search-overlay","gift-overlay","follow-list-overlay"].forEach(function(id){ /* v129 — follow-list-overlay bhi backdrop tap se band ho */
   $(id).addEventListener("click", function(e){ if(e.target===$(id)) $(id).classList.add("hidden"); });
 });
 
@@ -11939,6 +12022,10 @@ function applyAuthMethodUI(){
   $("auth-title").textContent = authMode==="signup" ? "Create your account" : "Log in to Welgara";
   if(typeof authCountdownLeft==="undefined" || authCountdownLeft<=0) $("auth-submit").textContent = authDefaultLabel();
 }
+/* v129 — username rule (user ka faisla 2026-12-04 voice call): SAB KUCH allowed — harf, number, space, dot, underscore, hyphen. Sirf 3 rok: (1) lambai 3–24, (2) gaali nahi, (3) duplicate nahi (DB unique). Blocklist chhoti rakhi hai — barhani ho to sirf is array mein add karo. */
+var USERNAME_BLOCKED = ["chutiya","chutia","chutiye","madarchod","madar chod","behenchod","bhenchod","behen chod","randi","harami","haramzada","haramzadi","gandu","gaandu","lund","bhosdi","bhosda","bakchod","bakchodi","kanjar","kanjari","fuck","shit","bitch","bastard","dick","pussy","whore","slut","nigga","nigger","cunt","asshole"];
+function usernameBlocked(u){ var s = String(u||"").toLowerCase(); for(var i=0;i<USERNAME_BLOCKED.length;i++){ if(s.indexOf(USERNAME_BLOCKED[i]) !== -1) return true; } return false; }
+function usernameLengthOk(u){ var n = String(u||"").trim().length; return n >= 3 && n <= 24; }
 async function loadProfile(user){
   var r = await db.from("profiles").select("*").eq("id", user.id).maybeSingle();
   if(r.error) throw r.error;
@@ -12068,7 +12155,9 @@ $("auth-form").addEventListener("submit", async function(e){
         user = li.data.user;
       }
       {
-        var username = ($("auth-username").value.trim() || email.split("@")[0]).replace(/[^a-zA-Z0-9_]/g,"").slice(0,24) || "creator";
+        var typedName = $("auth-username").value.trim(); /* v129 — user ka likha username jaisa hai waisa rakho (space/dot sab chale) */
+        if(typedName && usernameBlocked(typedName)) typedName = ""; /* v129 — gaali wala username signup par nahi */
+        var username = (typedName || ((email.split("@")[0]).replace(/[^a-zA-Z0-9_]/g,"").slice(0,20) || "creator")).slice(0,24);
         var profRow = {id:user.id, username:username+"_"+user.id.slice(0,3), full_name:$("auth-fullname").value.trim()};
         if(phone) profRow.phone = phone;
         var up = await db.from("profiles").upsert(profRow, {onConflict:"id"});
@@ -12241,10 +12330,13 @@ $("profile-form").addEventListener("submit", async function(e){
   e.preventDefault(); if(!currentUser || !db) return;
   var username = $("profile-username").value.trim();
   var m = $("profile-message");
-  if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){ m.textContent="Username must be 3–24 characters (letters, numbers, underscore)."; m.classList.add("err"); return; }
+  if(!usernameLengthOk(username)){ m.textContent="Username must be 3–24 characters."; m.classList.add("err"); return; } /* v129 — characters par koi rok nahi (space/dot sab chale), sirf lambai */
+  if(usernameBlocked(username)){ m.textContent="That username is not allowed."; m.classList.add("err"); return; } /* v129 — gaali wala username nahi */
+  var dup = null; try{ dup = await db.from("profiles").select("id",{count:"exact",head:true}).eq("username", username).neq("id", currentUser.id); }catch(e){} /* v129 — duplicate pehle check karo */
+  if(dup && !dup.error && (dup.count||0) > 0){ m.textContent="This username is already taken."; m.classList.add("err"); return; }
   var updates = {username:username, full_name:$("profile-fullname").value.trim(), bio:$("profile-bio").value.trim()};
   var r = await db.from("profiles").update(updates).eq("id", currentUser.id).select().single();
-  if(r.error){ m.textContent=r.error.message; m.classList.add("err"); return; }
+  if(r.error){ m.textContent = (r.error.code==="23505" || /duplicate key/i.test(r.error.message||"")) ? "This username is already taken." : r.error.message; m.classList.add("err"); return; } /* v129 — DB unique (23505) bhi duplicate error ban jaye */
   currentProfile = r.data;
   if(typeof pokeReferralQualify==="function") pokeReferralQualify(); /* profile mukammal hua ho to qualification check */
   profileMap[currentUser.id] = {id:currentUser.id, username:r.data.username, name:r.data.full_name||r.data.username, verified:!!r.data.is_verified};
@@ -12811,9 +12903,12 @@ var bls = $("btn-login-settings"); if(bls) bls.addEventListener("click", functio
 $("set-save-account").addEventListener("click", async function(){
   if(!currentUser || !db) return;
   var username = $("set-username").value.trim();
-  if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){ msg("set-account-msg","Username 3–24 characters (letters, numbers, underscore) hona chahiye.", true); return; }
+  if(!usernameLengthOk(username)){ msg("set-account-msg","Username 3–24 characters ka hona chahiye.", true); return; } /* v129 — characters par koi rok nahi (space/dot sab chale), sirf lambai */
+  if(usernameBlocked(username)){ msg("set-account-msg","Aisa username nahi rakh sakte.", true); return; } /* v129 — gaali wala username nahi */
   var phone = $("set-phone").value.trim();
   if(phone && !/^\+?[\d\s-]{7,20}$/.test(phone)){ msg("set-account-msg","Phone number sahi likho.", true); return; }
+  var dup2 = null; try{ dup2 = await db.from("profiles").select("id",{count:"exact",head:true}).eq("username", username).neq("id", currentUser.id); }catch(e2){} /* v129 — duplicate pehle check karo */
+  if(dup2 && !dup2.error && (dup2.count||0) > 0){ msg("set-account-msg","Ye username pehle se kisi ne le liya hai.", true); return; }
   var updates = {username:username, full_name:$("set-fullname").value.trim(), bio:$("set-bio").value.trim()};
   if(phone) updates.phone = phone;
   var btn = this; btn.disabled = true;
@@ -12827,7 +12922,7 @@ $("set-save-account").addEventListener("click", async function(){
     $("profile-username").value = r.data.username||""; $("profile-fullname").value = r.data.full_name||""; $("profile-bio").value = r.data.bio||"";
     msg("set-account-msg","Account save ho gaya ✓"); renderSettings(); renderProfile();
     toast("Account save ho gaya");
-  }catch(e){ msg("set-account-msg","Save nahi ho saka: "+(e.message||""), true); }
+  }catch(e){ var em2 = e.message||""; msg("set-account-msg", (e.code==="23505" || /duplicate key/i.test(em2)) ? "Ye username pehle se kisi ne le liya hai." : "Save nahi ho saka: "+em2, true); } /* v129 — DB unique (23505) bhi duplicate error ban jaye */
   btn.disabled = false;
 });
 $("set-photo-file").addEventListener("change", async function(){
@@ -18088,6 +18183,7 @@ async function knTogglePublish(id){
 
 /* ---------- Marketplace ---------- */
 async function loadMarketplace(){
+  if(SHOP_HIDDEN){ applyShopHidden(); return; } /* v129 — Shop temporarily hidden: listings load nahi, "jald wapas" dikhao */
   var host = $("mk-listings"); if(!host) return;
   if(!db){ host.innerHTML = '<p style="color:var(--muted)">Database se connection nahi ho saka — internet check karke dobara kholo.</p>'; return; }
   host.innerHTML = '<p style="color:var(--muted)">Loading…</p>';
@@ -23007,7 +23103,7 @@ function inboxReqCount(){
 function inboxTime(t){ try{ return (typeof chatTime === "function") ? chatTime(t) : ""; }catch(e){ return ""; } }
 function syncCoinChip(){
   var c = rivoG("pf-chip-coins"); if(!c) return;
-  c.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (fmtFull(coinBalance) + ((typeof bonusLoaded !== "undefined" && bonusLoaded && typeof bonusBalance !== "undefined" && bonusBalance > 0) ? " · 🎁 " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — profile chip mein bonus bhi */
+  c.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (totalCoinsText() + ((typeof bonusLoaded !== "undefined" && bonusLoaded && typeof bonusBalance !== "undefined" && bonusBalance > 0) ? " · 🎁 " + fmtFull(bonusBalance) : "")) : "—"; /* v129 — profile chip mein EK kul number (asal + bonus) */
 }
 
 function renderInboxChrome(){
@@ -23118,7 +23214,7 @@ if(ibs) ibs.addEventListener("click", function(){
 function openDrawer(){
   var w = rivoG("pf-drawer-wrap"); if(!w) return;
   var b = rivoG("dr-balance");
-  if(b) b.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (fmtFull(coinBalance) + " coins" + ((typeof bonusLoaded !== "undefined" && bonusLoaded && typeof bonusBalance !== "undefined" && bonusBalance > 0) ? " · 🎁 Bonus " + fmtFull(bonusBalance) : "")) : "—"; /* v128 — drawer mein bonus bhi */
+  if(b) b.textContent = (typeof coinsLoaded !== "undefined" && coinsLoaded && typeof coinBalance !== "undefined") ? (totalCoinsText() + " coins" + ((typeof bonusLoaded !== "undefined" && bonusLoaded && typeof bonusBalance !== "undefined" && bonusBalance > 0) ? " · 🎁 Bonus " + fmtFull(bonusBalance) : "")) : "—"; /* v129 — drawer mein EK kul number (asal + bonus) */
   w.classList.remove("hidden");
 }
 function closeDrawer(){ var w = rivoG("pf-drawer-wrap"); if(w) w.classList.add("hidden"); }
