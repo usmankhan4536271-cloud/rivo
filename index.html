@@ -12004,6 +12004,29 @@ function startAuthCountdown(sec){
   authTick();
   authCountdownTimer = setInterval(authTick, 1000);
 }
+/* ---------- v126 — Login rate limit (email + password login) ----------
+   15 minute mein 5 ghalat koshishein hon to email 15 minute ke liye lock.
+   SQL: ~/workspace/rivo/login-rate-limit.sql (Supabase SQL Editor mein run karo).
+   Fail-open: agar RPCs abhi maujood na hon (SQL na chala ho) to login
+   baghair limit ke chalta rahega — user kabhi block nahi hoga.
+   Sirf email+password login par lagta hai — signup / OAuth / forgot-password
+   ko nahi chherta. */
+async function checkLoginAllowed(email){
+  try{
+    var r = await db.rpc("check_login_allowed", {p_email: email});
+    if(r.error || !r.data) return null;
+    return r.data;
+  }catch(e){ return null; }
+}
+async function recordLoginAttempt(email, ok){
+  try{ await db.rpc("record_login_attempt", {p_email: email, p_success: !!ok}); }catch(e){}
+}
+function loginLockMinutes(lockedUntil){
+  if(!lockedUntil) return 15;
+  var ms = new Date(lockedUntil).getTime() - Date.now();
+  if(isNaN(ms) || ms <= 0) return 1;
+  return Math.max(1, Math.ceil(ms / 60000));
+}
 $("auth-form").addEventListener("submit", async function(e){
   e.preventDefault();
   if(authBusy || authCountdownLeft > 0) return;
@@ -12016,6 +12039,7 @@ $("auth-form").addEventListener("submit", async function(e){
   btn.disabled = true;
   btn.textContent = authMode==="signup" ? "Account ban raha hai…" : "Log in ho raha hai…";
   authMsg("Please wait…");
+  var loginCheck = null, loginLeftAfterFail = null; /* v126 — rate limit state */
   try{
     if(authMode==="signup"){
       var s = await db.auth.signUp({email:email, password:password, options:{data:{phone:phone}}});
@@ -12050,8 +12074,27 @@ $("auth-form").addEventListener("submit", async function(e){
         }
       }
     } else {
+      /* v126 — rate limit: pehle check karo, lock ho to attempt hi mat karo. */
+      loginCheck = await checkLoginAllowed(email);
+      if(loginCheck && loginCheck.allowed === false){
+        var lockMin = loginLockMinutes(loginCheck.locked_until);
+        authBusy = false; btn.disabled = false; btn.textContent = authDefaultLabel();
+        authMsg("Bohat zyada ghalat koshishein — taqreeban " + lockMin + " minute baad dobara try karo.", true);
+        return;
+      }
+      if(loginCheck && loginCheck.attempts_left != null && loginCheck.attempts_left <= 2){
+        authMsg(loginCheck.attempts_left === 1
+          ? "Sirf 1 koshish baaki hai — ghalat password par account 15 minute ke liye lock ho jayega."
+          : "Sirf " + loginCheck.attempts_left + " koshishein baaki hain — ghalat password par account 15 minute ke liye lock ho jayega.");
+      }
       var l = await db.auth.signInWithPassword({email:email, password:password});
-      if(l.error) throw l.error;
+      if(l.error){
+        await recordLoginAttempt(email, false);
+        loginLeftAfterFail = (loginCheck && loginCheck.attempts_left != null)
+          ? Math.max(0, loginCheck.attempts_left - 1) : null;
+        throw l.error;
+      }
+      await recordLoginAttempt(email, true); /* kamyab login — purani ghalat koshishein saaf (lock reset) */
       /* NORMAL LOGIN: password sahi ho to seedha andar — koi email code nahi mangta.
          Email code / reset sirf Forgot Password flow mein hai. */
       var lprof = await loadProfile(l.data.user);
@@ -12069,6 +12112,15 @@ $("auth-form").addEventListener("submit", async function(e){
       authMsg("Pehle Gmail mein confirmation link check karke account confirm karo, phir Log in karo.", true);
     } else if(/failed to fetch|network|load failed/i.test(em)){
       authMsg("Server se connect nahi ho saka. Apna internet check karke dobara try karo.", true);
+    } else if(/invalid login credentials/i.test(em)){
+      /* v126 — ghalat password: Roman Urdu + baaki koshishein dikhao. */
+      var leftTxt = "";
+      if(authMode !== "signup" && loginLeftAfterFail != null){
+        leftTxt = loginLeftAfterFail > 0
+          ? (loginLeftAfterFail === 1 ? " 1 koshish baaki hai." : " " + loginLeftAfterFail + " koshishein baaki hain.")
+          : " Ab account 15 minute ke liye lock ho gaya hai.";
+      }
+      authMsg("Email ya password ghalat hai." + leftTxt, true);
     } else {
       authMsg(em || "Something went wrong.", true);
     }
