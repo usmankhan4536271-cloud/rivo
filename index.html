@@ -2947,7 +2947,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </script>
 
 
-<!-- TKL v123 — TikTok LIVE sheets + setup (Welgara black-gold, TikTok pink nahi) -->
+<!-- TKL v123 + v125 — TikTok LIVE sheets + setup (v125: TikTok-exact white sheets + pink buttons, baaki app black-gold) -->
       <style>
       /* --- LIVE setup (screenshot 3): rewards banner + tools grid + title/goal row --- */
       .tkl-rewards{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#241c05,#171204);border:1px solid rgba(245,197,24,.5);border-radius:14px;padding:11px 13px;margin-top:12px;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:var(--text)}
@@ -2969,85 +2969,86 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-setup-goal{flex-shrink:0;background:rgba(245,197,24,.14);border:1px solid rgba(245,197,24,.5);color:var(--gold2);border-radius:99px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
       /* --- Viewer/Host screen additions (screenshot 4) --- */
       .tkl-goalchip{cursor:pointer}
-      .tkl-goalchip b{color:var(--gold2)}
-      .tkl-invite{display:flex;align-items:center;gap:8px;background:rgba(10,8,2,.82);border:1px solid rgba(245,197,24,.45);border-radius:12px;padding:8px 10px;margin-top:10px;backdrop-filter:blur(5px)}
+      .tkl-goalchip b{color:#fff}
+      .tkl-invite{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 10px;margin-top:10px;backdrop-filter:blur(5px)}
       .tkl-invite span{flex:1;min-width:0;color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
-      .tkl-invite button{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:7px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
-      .tkl-sysmsg{margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--gold2);font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.75)}
-      .tkl-sysmsg small{display:block;color:#e8dfc2;font-weight:600}
+      .tkl-invite button{flex-shrink:0;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+      .tkl-sysmsg{margin-top:8px;font-size:12.5px;line-height:1.5;color:#fff;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.75)}
+      .tkl-sysmsg small{display:block;color:rgba(255,255,255,.85);font-weight:600}
       .tkl-guestprompt{display:flex;align-items:center;gap:8px;background:rgba(10,8,2,.82);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:7px 10px;margin-top:8px;backdrop-filter:blur(5px)}
       .tkl-guestprompt .bm{flex:1;min-width:0;color:#fff;font-size:12.5px;line-height:1.35}
-      .tkl-guestprompt .bm b{color:var(--gold2)}
-      .tkl-guestprompt button{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:7px 13px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
-      .tkl-gallerychip{background:rgba(0,0,0,.55);border:1px solid rgba(245,197,24,.45);color:var(--gold2);font-weight:800;font-size:12px;border-radius:99px;padding:7px 11px;cursor:pointer;font-family:inherit;white-space:nowrap}
-      /* --- Bottom sheets (screenshots 5-11) — dark Welgara sheets, gold buttons --- */
+      .tkl-guestprompt .bm b{color:#fff}
+      .tkl-guestprompt button{flex-shrink:0;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 13px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+      .tkl-gallerychip{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:7px 11px;cursor:pointer;font-family:inherit;white-space:nowrap}
+      /* --- Bottom sheets (screenshots 5-11) — v125 TikTok-exact: white sheets, pink buttons --- */
       .tkl-sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998;backdrop-filter:blur(2px)}
       .tkl-sheet-backdrop[hidden]{display:none}
-      .tkl-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:82dvh;overflow-y:auto;background:#141310;border:1px solid rgba(245,197,24,.35);border-bottom:0;border-radius:22px 22px 0 0;z-index:9999;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.6);animation:tklSheetIn .25s ease}
+      .tkl-sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:82dvh;overflow-y:auto;background:#fff;border:1px solid #e5e5e5;border-bottom:0;border-radius:22px 22px 0 0;z-index:9999;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.25);animation:tklSheetIn .25s ease}
       .tkl-sheet[hidden]{display:none}
       @keyframes tklSheetIn{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
       .tkl-sheet .sh-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
-      .tkl-sheet .sh-head h3{margin:0;font-family:Sora,sans-serif;font-size:18px;color:#fff;flex:1;min-width:0}
-      .tkl-sheet .sh-head p{color:var(--muted);font-size:12.5px;line-height:1.55;margin:4px 0 0}
-      .tkl-sheet .sh-x{background:rgba(255,255,255,.08);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex-shrink:0}
-      .tkl-sheet .sh-x2{background:none;border:0;color:var(--muted);width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;flex-shrink:0}
-      .tkl-sheet .sh-sec{color:#ddd6c2;font-size:13.5px;font-weight:800;margin:16px 0 6px}
-      .tkl-sheet .sh-sec span{color:var(--muted);font-weight:700}
-      .tkl-sheet .sh-empty{color:var(--muted);font-size:13px;padding:6px 0;line-height:1.6}
-      .tkl-quick{display:flex;align-items:center;gap:10px;background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:12px;margin-top:12px}
-      .tkl-quick b{flex:1;font-size:14.5px;color:#fff}
-      .tkl-quick .q{color:var(--muted);font-size:11px}
-      .tkl-bigbtn{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:11px 26px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(245,197,24,.3)}
+      .tkl-sheet .sh-head h3{margin:0;font-family:Sora,sans-serif;font-size:18px;color:#161616;flex:1;min-width:0}
+      .tkl-sheet .sh-head p{color:#6b6b6b;font-size:12.5px;line-height:1.55;margin:4px 0 0}
+      .tkl-sheet .sh-x{background:rgba(0,0,0,.06);border:0;color:#161616;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex-shrink:0}
+      .tkl-sheet .sh-x2{background:none;border:0;color:#6b6b6b;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;flex-shrink:0}
+      .tkl-sheet .sh-sec{color:#161616;font-size:13.5px;font-weight:800;margin:16px 0 6px}
+      .tkl-sheet .sh-sec span{color:#6b6b6b;font-weight:700}
+      .tkl-sheet .sh-empty{color:#6b6b6b;font-size:13px;padding:6px 0;line-height:1.6}
+      .tkl-quick{display:flex;align-items:center;gap:10px;background:#f7f7f7;border:1px solid #eee;border-radius:14px;padding:12px;margin-top:12px;flex-wrap:wrap}
+      .tkl-quick .tkl-bigbtn{width:100%;margin-top:10px}
+      .tkl-quick b{flex:1;font-size:14.5px;color:#161616}
+      .tkl-quick .q{color:#6b6b6b;font-size:11px}
+      .tkl-bigbtn{flex-shrink:0;background:#fe2c55;color:#fff;border:0;border-radius:99px;padding:11px 26px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(254,44,85,.3)}
       .tkl-bigbtn:active{transform:scale(.96)}
-      .tkl-bigbtn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.2)}
-      .tkl-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+      .tkl-bigbtn.ghost{background:#f1f1f1;color:#161616;box-shadow:none;border:1px solid #e5e5e5}
+      .tkl-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #f0f0f0}
       .tkl-row:last-child{border-bottom:0}
       .tkl-row .avatar{width:44px;height:44px;font-size:16px;flex-shrink:0}
       .tkl-row .meta{flex:1;min-width:0}
-      .tkl-row .meta b{display:block;color:#fff;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .tkl-row .meta small{color:var(--muted);font-size:12px;display:block;line-height:1.4}
+      .tkl-row .meta b{display:block;color:#161616;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .tkl-row .meta small{color:#6b6b6b;font-size:12px;display:block;line-height:1.4}
       .tkl-row .meta small .on-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px}
-      .tkl-row .meta small .live-tag{color:var(--gold2);font-weight:800}
-      .tkl-mini-btn{flex-shrink:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
-      .tkl-mini-btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+      .tkl-row .meta small .live-tag{color:#fe2c55;font-weight:800}
+      .tkl-mini-btn{flex-shrink:0;background:#fe2c55;color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+      .tkl-mini-btn.ghost{background:#f1f1f1;color:#161616;border:1px solid #e5e5e5}
       .tkl-mini-btn:disabled{opacity:.55;cursor:default}
-      .tkl-benefit{background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;margin-top:16px}
-      .tkl-benefit b{color:#fff;font-size:13.5px}
-      .tkl-benefit p{color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 0}
-      .tkl-hostbar{display:flex;align-items:center;gap:10px;border-top:1px solid rgba(255,255,255,.08);margin-top:14px;padding-top:12px}
+      .tkl-benefit{background:#f7f7f7;border:1px solid #eee;border-radius:14px;padding:12px 14px;margin-top:16px}
+      .tkl-benefit b{color:#161616;font-size:13.5px}
+      .tkl-benefit p{color:#6b6b6b;font-size:13px;line-height:1.6;margin:6px 0 0}
+      .tkl-hostbar{display:flex;align-items:center;gap:10px;border-top:1px solid #f0f0f0;margin-top:14px;padding-top:12px}
       .tkl-hostbar .avatar{width:42px;height:42px;font-size:15px;flex-shrink:0}
       .tkl-hostbar .meta{flex:1;min-width:0}
-      .tkl-hostbar .meta b{display:block;color:#fff;font-size:14px}
-      .tkl-hostbar .meta small{color:var(--muted);font-size:12px}
-      .tkl-hostbar .hb{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+      .tkl-hostbar .meta b{display:block;color:#161616;font-size:14px}
+      .tkl-hostbar .meta small{color:#6b6b6b;font-size:12px}
+      .tkl-hostbar .hb{width:44px;height:44px;border-radius:50%;background:#f1f1f1;border:1px solid #e5e5e5;color:#161616;font-size:18px;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
       .tkl-hostbar .hb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
       /* Host settings sheet rows (screenshot 7) */
       .tkl-hs2-top{display:flex;justify-content:center;gap:22px;padding:8px 0 4px}
-      .tkl-hs2-top button{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
-      .tkl-hs2-top button.on{border-color:var(--gold);background:rgba(245,197,24,.18)}
+      .tkl-hs2-top button{width:52px;height:52px;border-radius:50%;background:#f1f1f1;border:1px solid #e5e5e5;color:#161616;cursor:pointer;display:grid;place-items:center}
+      .tkl-hs2-top button.on{border-color:#fe2c55;background:rgba(254,44,85,.1)}
       .tkl-hs2-top button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-      .tkl-hs2-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;padding:14px 2px;cursor:pointer;font-family:inherit;text-align:left}
+      .tkl-hs2-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #f0f0f0;color:#161616;padding:14px 2px;cursor:pointer;font-family:inherit;text-align:left}
       .tkl-hs2-row:last-of-type{border-bottom:0}
       .tkl-hs2-row .ric{font-size:20px;width:28px;flex-shrink:0;text-align:center}
       .tkl-hs2-row .tx{flex:1;min-width:0;font-size:15px;font-weight:700}
-      .tkl-hs2-row .tx small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
-      .tkl-hs2-row .val{color:var(--muted);font-size:13px;font-weight:700;flex-shrink:0}
-      .tkl-hs2-row .val.gold{color:var(--gold2)}
-      .tkl-hs2-row .arr{color:var(--muted);font-size:18px;flex-shrink:0}
+      .tkl-hs2-row .tx small{display:block;color:#6b6b6b;font-size:12px;font-weight:600;margin-top:2px}
+      .tkl-hs2-row .val{color:#6b6b6b;font-size:13px;font-weight:700;flex-shrink:0}
+      .tkl-hs2-row .val.gold{color:#fe2c55}
+      .tkl-hs2-row .arr{color:#9a9a9a;font-size:18px;flex-shrink:0}
       .tkl-switch{position:relative;width:48px;height:28px;flex-shrink:0;cursor:pointer}
       .tkl-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-      .tkl-switch .tr{position:absolute;inset:0;background:rgba(255,255,255,.18);border-radius:99px;transition:.2s;pointer-events:none}
+      .tkl-switch .tr{position:absolute;inset:0;background:rgba(0,0,0,.18);border-radius:99px;transition:.2s;pointer-events:none}
       .tkl-switch .tr::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
-      .tkl-switch input:checked + .tr{background:var(--gold)}
+      .tkl-switch input:checked + .tr{background:#fe2c55}
       .tkl-switch input:checked + .tr::after{left:23px}
       .tkl-hs2-edit{display:flex;gap:8px;padding:10px 2px 4px}
-      .tkl-hs2-edit input{flex:1;background:#0d0c09;border:1px solid var(--line2);border-radius:12px;color:#fff;padding:11px 13px;font-size:14px;font-family:inherit;min-width:0;outline:0}
-      .tkl-hs2-edit input:focus{border-color:var(--gold)}
+      .tkl-hs2-edit input{flex:1;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:12px;color:#161616;padding:11px 13px;font-size:14px;font-family:inherit;min-width:0;outline:0}
+      .tkl-hs2-edit input:focus{border-color:#fe2c55}
       /* Effects panel (screenshot 8) */
       .tkl-fx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:14px}
       .tkl-fx-tile{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 2px}
       .tkl-fx-tile .fic{font-size:26px;line-height:1}
-      .tkl-fx-tile.on .fic{filter:drop-shadow(0 0 10px rgba(245,197,24,.9))}
+      .tkl-fx-tile.on .fic{filter:drop-shadow(0 0 10px rgba(254,44,85,.9))}
       .tkl-fx-tile small{font-size:11px;color:var(--muted);font-weight:600}
       .tkl-fx-note{color:var(--muted);font-size:12px;line-height:1.6;margin:14px 0 0;text-align:center}
       /* Share sheet (screenshot 9) */
@@ -3055,37 +3056,37 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-share-friends::-webkit-scrollbar{display:none}
       .tkl-share-friend{flex-shrink:0;width:64px;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
       .tkl-share-friend .avatar{width:56px;height:56px;font-size:19px;margin:0 auto}
-      .tkl-share-friend span{display:block;color:#fff;font-size:11.5px;font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+      .tkl-share-friend span{display:block;color:#161616;font-size:11.5px;font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
       .tkl-share-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 4px;margin-top:10px}
-      .tkl-share-cell{background:none;border:0;cursor:pointer;font-family:inherit;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:700}
+      .tkl-share-cell{background:none;border:0;cursor:pointer;font-family:inherit;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#161616;font-size:12px;font-weight:700}
       .tkl-share-cell .sic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff}
       .tkl-share-cell small{font-size:11.5px}
       /* Interact sheet (screenshot 10) */
-      .tkl-fc-banner{display:flex;align-items:center;gap:10px;background:#0d0c09;border:1px solid rgba(245,197,24,.45);border-radius:14px;padding:11px 13px;margin-top:12px}
+      .tkl-fc-banner{display:flex;align-items:center;gap:10px;background:#f7f7f7;border:1px solid #eee;border-radius:14px;padding:11px 13px;margin-top:12px}
       .tkl-fc-banner .fic{font-size:20px}
-      .tkl-fc-banner p{flex:1;min-width:0;color:#fff;font-size:13px;font-weight:700;line-height:1.45;margin:0}
-      .tkl-fc-banner button{flex-shrink:0;background:none;border:0;border-left:1px solid rgba(255,255,255,.16);color:var(--gold2);font-weight:800;font-size:14px;cursor:pointer;padding:6px 0 6px 12px;font-family:inherit}
+      .tkl-fc-banner p{flex:1;min-width:0;color:#161616;font-size:13px;font-weight:700;line-height:1.45;margin:0}
+      .tkl-fc-banner button{flex-shrink:0;background:none;border:0;border-left:1px solid #e5e5e5;color:#161616;font-weight:800;font-size:14px;cursor:pointer;padding:6px 0 6px 12px;font-family:inherit}
       .tkl-ia-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:14px}
-      .tkl-ia-tile{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 2px;position:relative;text-align:center}
+      .tkl-ia-tile{background:none;border:0;color:#161616;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 2px;position:relative;text-align:center}
       .tkl-ia-tile .fic{font-size:26px;line-height:1;position:relative}
-      .tkl-ia-tile .dot{position:absolute;top:-4px;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #141310}
-      .tkl-ia-tile small{font-size:11px;color:var(--muted);font-weight:600}
-      .tkl-ia-panel{margin-top:14px;background:#0d0c09;border:1px solid var(--line2);border-radius:14px;padding:13px}
-      .tkl-ia-panel h4{margin:0 0 4px;font-family:Sora,sans-serif;font-size:15px;color:#fff}
-      .tkl-ia-panel p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 10px}
-      .tkl-ia-panel input[type=text]{width:100%;background:#141310;border:1px solid var(--line2);border-radius:11px;color:#fff;padding:11px 12px;font-size:14px;font-family:inherit;outline:0;margin-bottom:8px}
-      .tkl-ia-panel input[type=text]:focus{border-color:var(--gold)}
-      .tkl-poll-opt{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:#141310;color:#fff;border-radius:11px;padding:11px 12px;margin-top:8px;font-weight:700;font-size:13.5px;cursor:pointer;position:relative;overflow:hidden;font-family:inherit}
-      .tkl-poll-opt .pf{position:absolute;inset:0;background:rgba(245,197,24,.18);z-index:0}
+      .tkl-ia-tile .dot{position:absolute;top:-4px;right:calc(50% - 22px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff}
+      .tkl-ia-tile small{font-size:11px;color:#6b6b6b;font-weight:600}
+      .tkl-ia-panel{margin-top:14px;background:#f7f7f7;border:1px solid #eee;border-radius:14px;padding:13px}
+      .tkl-ia-panel h4{margin:0 0 4px;font-family:Sora,sans-serif;font-size:15px;color:#161616}
+      .tkl-ia-panel p{color:#6b6b6b;font-size:12.5px;line-height:1.6;margin:0 0 10px}
+      .tkl-ia-panel input[type=text]{width:100%;background:#fff;border:1px solid #e5e5e5;border-radius:11px;color:#161616;padding:11px 12px;font-size:14px;font-family:inherit;outline:0;margin-bottom:8px}
+      .tkl-ia-panel input[type=text]:focus{border-color:#fe2c55}
+      .tkl-poll-opt{display:block;width:100%;text-align:left;border:1px solid #e5e5e5;background:#fff;color:#161616;border-radius:11px;padding:11px 12px;margin-top:8px;font-weight:700;font-size:13.5px;cursor:pointer;position:relative;overflow:hidden;font-family:inherit}
+      .tkl-poll-opt .pf{position:absolute;inset:0;background:rgba(254,44,85,.15);z-index:0}
       .tkl-poll-opt span{position:relative;z-index:1}
-      .tkl-poll-opt.mine{border-color:var(--gold)}
+      .tkl-poll-opt.mine{border-color:#fe2c55}
       .tkl-wall-swatches{display:flex;gap:10px;margin-top:10px}
       .tkl-wall-sw{width:52px;height:52px;border-radius:12px;border:2px solid transparent;cursor:pointer;padding:0}
-      .tkl-wall-sw.on{border-color:var(--gold)}
-      .tkl-wish-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px;color:#fff}
+      .tkl-wall-sw.on{border-color:#fe2c55}
+      .tkl-wish-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13.5px;color:#161616}
       .tkl-wish-row:last-child{border-bottom:0}
       .tkl-wish-row span{flex:1;min-width:0}
-      .tkl-wish-row small{color:var(--muted)}
+      .tkl-wish-row small{color:#6b6b6b}
       /* Gift Gallery (screenshot 11) */
       .tkl-gl-head{display:flex;align-items:center;gap:9px;margin-top:6px}
       .tkl-gl-head .heart{color:var(--red);font-size:22px}
@@ -3105,11 +3106,20 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-gl-tile .top{color:var(--muted);font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .tkl-gl-tile .top b{display:inline;color:var(--gold2);font-size:11px}
       .tkl-gl-foot{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:14px;text-align:center}
+      /* v125 — Effects panel kaala rehta hai (screenshot 8), Gift Gallery dark gold (screenshot 11) */
+      #tkl-sheet-fx{background:#000;border-color:transparent;box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+      #tkl-sheet-fx .sh-head h3{color:#fff}
+      #tkl-sheet-fx .sh-head p{color:#999}
+      #tkl-sheet-fx .sh-x{background:rgba(255,255,255,.12);color:#fff}
+      #tkl-sheet-gallery{background:linear-gradient(180deg,#2b2113,#171208);border-color:rgba(245,197,24,.35);box-shadow:0 -18px 50px rgba(0,0,0,.6)}
+      #tkl-sheet-gallery .sh-head h3{color:#fff}
+      #tkl-sheet-gallery .sh-x{background:rgba(255,255,255,.12);color:#fff}
+      #tkl-sheet-gallery .sh-empty{color:#a8a294}
       @media(max-width:520px){.tkl-setup-grid{grid-template-columns:repeat(5,1fr)}.tkl-setup-tool .tic{width:46px;height:46px}}
       @media (prefers-reduced-motion: reduce){.tkl-sheet{animation:none}}
       </style>
 
-<!-- TKL v123 SHEETS — TikTok LIVE sheets (black-gold, real data only) -->
+<!-- TKL v123 + v125 SHEETS — TikTok LIVE sheets (v125 white + pink, real data only) -->
       <div class="tkl-sheet-backdrop" id="tkl-sheet-backdrop" hidden></div>
 
       <!-- 1) Co-host sheet (screenshot 5) -->
@@ -3141,7 +3151,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button type="button" id="tkl-hs2-mic" aria-label="Microphone on/off"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3"/></svg></button>
           <button type="button" id="tkl-hs2-pause" aria-label="Video pause/play"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
         </div>
-        <button class="tkl-hs2-row" type="button" id="tkl-hs2-gifts"><span class="ric">🎁</span><span class="tx">LIVE Gifts<small>Gift bhejne ki setting aur gift panel</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-gifts"><span class="ric">🎁</span><span class="tx">LIVE Gifts<small>Gift bhejne ki setting aur gift panel</small></span><span style="color:#fe2c55;font-size:10px">●</span><span class="arr">›</span></button>
+        <div class="tkl-hs2-row" role="button" tabindex="0" id="tkl-hs2-gifts-row"><span class="ric">🎁</span><span class="tx">Gifts on/off<small>Band karo to LIVE mein gift button nahi dikhega</small></span><label class="tkl-switch"><input type="checkbox" id="tkl-hs2-gifts-toggle" checked><span class="tr"></span></label></div>
         <div class="tkl-hs2-row" role="button" tabindex="0" id="tkl-hs2-comments-row"><span class="ric">💬</span><span class="tx">Comment<small>Viewers ke comments dikhao ya band karo</small></span><label class="tkl-switch"><input type="checkbox" id="tkl-hs2-comments" checked><span class="tr"></span></label></div>
         <button class="tkl-hs2-row" type="button" id="tkl-hs2-about"><span class="ric">👤</span><span class="tx">About me<small id="tkl-hs2-about-txt">Bio likho — viewers ko apne baare mein batao</small></span><span class="arr">›</span></button>
         <button class="tkl-hs2-row" type="button" id="tkl-hs2-title"><span class="ric">✏️</span><span class="tx">LIVE title<small id="tkl-hs2-title-txt">Title abhi nahi likha</small></span><span class="arr">›</span></button>
@@ -3150,6 +3161,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <button class="tkl-hs2-row" type="button" id="tkl-hs2-campaigns"><span class="ric">📣</span><span class="tx">Campaigns<small>Brand deals aur ads — Brand Deals &amp; Ads page</small></span><span class="arr">›</span></button>
         <div class="tkl-hs2-row" role="button" tabindex="0" id="tkl-hs2-noise-row"><span class="ric">🔇</span><span class="tx">Remove background noise<small>Shor hata kar awaz saaf karo</small></span><label class="tkl-switch"><input type="checkbox" id="tkl-hs2-noise"><span class="tr"></span></label></div>
         <button class="tkl-hs2-row" type="button" id="tkl-hs2-settings"><span class="ric">⚙️</span><span class="tx">Settings<small>LIVE settings — topic, cover, moderators, gifts, comments</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-service"><span class="ric">🛎️</span><span class="tx">Service+<small>Marketplace — apni service becho</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-interact2"><span class="ric">🎲</span><span class="tx">Interact<small>Poll, Treasure Box, Super Fan Box</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-promote"><span class="ric">📣</span><span class="tx">Promote<small>Rewards se apna live promote karo</small></span><span class="arr">›</span></button>
+        <button class="tkl-hs2-row" type="button" id="tkl-hs2-partnership"><span class="ric">🤝</span><span class="tx">Partnership<small>Brand Deals &amp; Ads page</small></span><span class="arr">›</span></button>
       </div>
 
       <!-- 4) Effects panel (screenshot 8) -->
@@ -3173,16 +3188,16 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="sh-head"><div style="flex:1;min-width:0"><h3>Share</h3><p>Apna live doston aur bahar share karo — jitne zyada viewers, utne zyada gifts.</p></div><button class="sh-x" type="button" data-tkl-close aria-label="Band karo">✕</button></div>
         <div class="tkl-share-friends" id="tkl-share-friends"></div>
         <div class="tkl-share-grid">
-          <button class="tkl-share-cell" type="button" data-tkl-share="copy"><span class="sic" style="background:#3a3a32">🔗</span><small>Copy link</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="copy"><span class="sic" style="background:#f1f1f1;color:#161616">🔗</span><small>Copy link</small></button>
           <button class="tkl-share-cell" type="button" data-tkl-share="whatsapp"><span class="sic" style="background:#25D366">💬</span><small>WhatsApp</small></button>
           <button class="tkl-share-cell" type="button" data-tkl-share="messenger"><span class="sic" style="background:#0084FF">💬</span><small>Messenger</small></button>
           <button class="tkl-share-cell" type="button" data-tkl-share="sms"><span class="sic" style="background:#34C759">✉️</span><small>SMS</small></button>
           <button class="tkl-share-cell" type="button" data-tkl-share="facebook"><span class="sic" style="background:#1877F2;font-weight:900">f</span><small>Facebook</small></button>
         </div>
         <div class="tkl-share-grid" style="grid-template-columns:repeat(3,1fr);margin-top:16px">
-          <button class="tkl-share-cell" type="button" data-tkl-share="story"><span class="sic" style="background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a00">➕</span><small>Add to Story</small></button>
-          <button class="tkl-share-cell" type="button" data-tkl-share="feedback"><span class="sic" style="background:#3a3a32">⚑</span><small>Feedback</small></button>
-          <button class="tkl-share-cell" type="button" data-tkl-share="promote"><span class="sic" style="background:#3a3a32">📣</span><small>Promote</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="story"><span class="sic" style="background:#f1f1f1;color:#161616">➕</span><small>Add to Story</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="feedback"><span class="sic" style="background:#f1f1f1;color:#161616">⚑</span><small>Feedback</small></button>
+          <button class="tkl-share-cell" type="button" data-tkl-share="promote"><span class="sic" style="background:#f1f1f1;color:#161616">📣</span><small>Promote</small></button>
         </div>
       </div>
 
@@ -3251,7 +3266,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
       <script>
       /* ===== TKL v123 — TikTok LIVE sheets: co-host / guests / host settings / effects / share / interact / gift gallery =====
-         Black-gold theme. Data 100% asli (Supabase + followed users + live sessions). Koi demo naam/number nahi.
+         v125 TikTok-exact: white sheets + pink buttons (effects panel black, gift gallery dark gold). Data 100% asli (Supabase + followed users + live sessions). Koi demo naam/number nahi.
          ZEGO room wiring, COMBO, Host Gift Test Mode, match/boosters/ranking ko nahi chhedta. */
       (function(){
         "use strict";
@@ -3698,7 +3713,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           var tt=($("cl-title")||{}).value||($("ls-title")||{}).value||"";
           var tx=$("tkl-hs2-title-txt"); if(tx) tx.textContent=tt?tt:"Title abhi nahi likha";
           var ti=$("tkl-hs2-title-input"); if(ti) ti.value=tt;
-          var cm=$("tkl-hs2-comments"); if(cm){ var off=false; try{ off=localStorage.getItem("tkl-comments-off")==="1"; }catch(e){} cm.checked=!off; }
+          var cm=$("tkl-hs2-comments"); if(cm){ var off=false; try{ off=localStorage.getItem("tkl-comments-off")==="1"; }catch(e){} try{ if(typeof settingVal==="function" && settingVal("live_comments_enabled")===false) off=true; }catch(e){} cm.checked=!off; }
           var nz=$("tkl-hs2-noise"); if(nz){ var non=false; try{ non=localStorage.getItem("tkl-noise")==="1"; }catch(e){} nz.checked=non; }
         }
         var hsFlip=$("tkl-hs2-flip");
@@ -3721,10 +3736,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           var ov=$("tk-overlay");
           try{ localStorage.setItem("tkl-comments-off", hsCm.checked?"0":"1"); }catch(e){}
           if(ov) ov.classList.toggle("chat-overlay-off", !hsCm.checked);
+          try{ if(typeof saveSetting==="function") saveSetting("live_comments_enabled", hsCm.checked).then(function(){ if(typeof applyLiveSettingsUI==="function") applyLiveSettingsUI(); }); }catch(e){}
           say(hsCm.checked?"Comments ON":"Comments OFF");
         });
         var hsCmRow=$("tkl-hs2-comments-row");
         if(hsCmRow) hsCmRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-comments"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
+        var hsGiftsT=$("tkl-hs2-gifts-toggle");
+        if(hsGiftsT){ try{ hsGiftsT.checked = !(typeof settingVal==="function" && settingVal("live_gifts_enabled")===false); }catch(e){} hsGiftsT.addEventListener("change", function(){ try{ if(typeof saveSetting==="function") saveSetting("live_gifts_enabled", hsGiftsT.checked).then(function(){ if(typeof applyLiveSettingsUI==="function") applyLiveSettingsUI(); }); }catch(e){} say(hsGiftsT.checked?"LIVE Gifts ON":"LIVE Gifts OFF — gift button band"); }); }
+        var hsGiftsRow=$("tkl-hs2-gifts-row");
+        if(hsGiftsRow) hsGiftsRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-gifts-toggle"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
         var hsAbout=$("tkl-hs2-about");
         if(hsAbout) hsAbout.addEventListener("click", function(){
           closeSheets();
@@ -3752,7 +3772,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var hsHi=$("tkl-hs2-highlights");
         if(hsHi) hsHi.addEventListener("click", function(){
           closeSheets();
-          clickSel('[data-ltab="settings"]');
+          var p=$("ltab-settings"); if(p) p.style.display="block";
           setTimeout(function(){ var rl=$("replay-list"); if(rl) rl.scrollIntoView({behavior:"smooth",block:"start"}); },400);
           say("Replay list khuli — khatam hue LIVE yahan dikhte hain");
         });
@@ -3766,7 +3786,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var hsNoiseRow=$("tkl-hs2-noise-row");
         if(hsNoiseRow) hsNoiseRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-noise"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
         var hsSet=$("tkl-hs2-settings");
-        if(hsSet) hsSet.addEventListener("click", function(){ closeSheets(); clickSel('[data-ltab="settings"]'); say("LIVE settings tab khula"); });
+        if(hsSet) hsSet.addEventListener("click", function(){ closeSheets(); try{ if(typeof syncSettingControls==="function") syncSettingControls(); }catch(e){} var lo=$("liveset-overlay"); if(lo) lo.classList.remove("hidden"); say("LIVE settings khuli — topic, cover, moderators, gifts, comments"); });
+        var hsSvc=$("tkl-hs2-service"); if(hsSvc) hsSvc.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace khula"); });
+        var hsIa2=$("tkl-hs2-interact2"); if(hsIa2) hsIa2.addEventListener("click", function(){ closeSheets(); openSheet("tkl-sheet-interact"); });
+        var hsPro=$("tkl-hs2-promote"); if(hsPro) hsPro.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("rewards"); }catch(e){} say("Rewards se apna live promote karo"); });
+        var hsPart=$("tkl-hs2-partnership"); if(hsPart) hsPart.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page khula"); });
 
         /* ---------- guests sheet host bar ---------- */
         var gCam=$("tkl-guests-cam");
@@ -3837,7 +3861,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           }
           else if(k==="enhance"){ clickEl($("btn-beauty")); tool.classList.toggle("on"); say("Enhance (beauty) badal diya"); }
           else if(k==="effects"){ openSheet("tkl-sheet-fx"); }
-          else if(k==="settings"){ clickSel('[data-ltab="settings"]'); say("LIVE settings tab khula"); }
+          else if(k==="settings"){ openSheet("tkl-sheet-hostset"); }
           else if(k==="multiguest"){ openSheet("tkl-sheet-cohost"); }
           else if(k==="service"){ try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace khula"); }
           else if(k==="fanclub"){
@@ -3922,7 +3946,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="cl-head"><span class="cl-dot"></span><h3>Create LIVE</h3><span class="cl-live-badge hidden" id="cl-live-badge">● LIVE <span id="cl-live-timer">00:00</span></span></div>
         <div class="cl-preview">
           <video id="cl-preview-video" autoplay playsinline muted></video>
-          <div class="cl-preview-empty" id="cl-preview-empty"><div><strong>📷 Camera preview</strong><span>“Camera Check Karo” dabao — tumhari asal preview yahan aayegi.<br>Phir bara wala GO LIVE dabao, live foran shuru.</span></div></div>
+          <div class="cl-preview-empty" id="cl-preview-empty"><div><strong>📷 Camera preview</strong><span>Camera khul raha hai — permission Allow karo, tumhari asal preview yahan aayegi.<br>Phir bara wala GO LIVE dabao, live foran shuru.</span></div></div>
           <span class="cl-preview-status" id="cl-preview-status">Not live</span>
         </div>
         <div class="tkl-rewards" id="tkl-setup-rewards" role="button" tabindex="0"><span class="rw-ic">💰</span><span><b>Scaled LIVE Rewards</b><span>Weekly Missions poori karo aur rewards jeeto!</span></span><span class="rw-x" id="tkl-setup-rewards-x" role="button" aria-label="Band karo">✕</span></div>
@@ -3940,18 +3964,19 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="partnership"><span class="tic">🤝</span><small>Partnership</small></button>
         </div>
         <div class="tkl-setup-title"><span class="tkl-av" id="tkl-setup-av">W</span><input id="cl-title" maxlength="100" placeholder="Add a title — Masalan: Sham ki chai, gapshap aur sawal jawab" autocomplete="off" aria-label="Live ka title"><button class="tkl-setup-goal" id="tkl-setup-goal" type="button">◎ LIVE goal: <span id="tkl-setup-goal-txt">off</span></button></div>
-        <div class="cl-modes" role="group" aria-label="LIVE mode chuno">
-          <button class="cl-mode on" type="button" data-clmode="camera">📷 Device camera</button>
-          <button class="cl-mode" type="button" data-clmode="voice">🎙 Voice chat</button>
-          <button class="cl-mode" type="button" data-clmode="game">🎮 Mobile game</button>
-        </div>
-        <label class="f" style="margin:10px 0 0">Audience
+        <label class="f hidden" style="margin:10px 0 0">Audience
           <select id="cl-audience"><option value="public">Public — sab ko Directory mein dikhega</option><option value="private">Private — sirf bulaye hue viewers</option></select>
         </label>
         <div class="cl-actions">
           <button class="btn btn-ghost" id="cl-cam" type="button">📷 Camera Check Karo</button>
           <button class="cl-golive" id="cl-golive" type="button">● GO LIVE</button>
         </div>
+        <div class="cl-modes" role="group" aria-label="LIVE mode chuno">
+          <button class="cl-mode" type="button" data-clmode="voice">🎙 Voice chat</button>
+          <button class="cl-mode on" type="button" data-clmode="camera">📷 Device camera</button>
+          <button class="cl-mode" type="button" data-clmode="game">🎮 Mobile game</button>
+        </div>
+        <p class="cl-token" id="cl-token-status">Token server: check ho raha hai…</p>
         <p class="cl-msg" id="cl-msg">GO LIVE dabate hi asal ZEGOCLOUD broadcast isi page mein shuru hoga aur tumhara live neeche Directory mein aa jayega. Host banne ke liye login zaroori hai.</p>
       </div>
 
@@ -4603,7 +4628,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="tk-overlay hidden" id="tk-overlay">
             <div class="tk-top">
               <div class="tk-host"><span class="tk-crown" aria-hidden="true">👑</span><span class="avatar" id="tk-host-av">W</span><span class="tk-host-meta"><strong id="tk-host-name">Welgara Live</strong><small id="tk-host-sub">♥ 0</small></span><button class="tk-follow" id="tk-follow-btn" type="button">+ Follow</button><button class="tk-pillshare" id="tk-pill-share" type="button" aria-label="Share LIVE — room ID copy karo">↗</button></div>
-              <div class="tk-top-right-wrap"><div class="tk-top-right"><div class="tk-gifters" id="tk-gifters"></div><span class="tk-viewers" id="tk-viewers-top" title="Abhi dekhne wale — asal session activity se">1</span><button class="tk-drop" id="tk-viewers-drop" type="button" aria-label="Viewers list kholo">⌄</button><button class="tk-x" id="tk-close" type="button" aria-label="Live band karo — bahar niklo">✕</button></div><span class="tk-goalchip" id="tk-goalchip" title="Gift goal progress — mile hue / goal">0/1</span></div>
+              <div class="tk-top-right-wrap"><div class="tk-top-right"><div class="tk-gifters" id="tk-gifters"></div><span class="tk-viewers" id="tk-viewers-top" title="Abhi dekhne wale — asal session activity se">1</span><button class="tk-drop" id="tk-viewers-drop" type="button" aria-label="Viewers list kholo">⌄</button><button class="tk-x" id="tk-close" type="button" aria-label="Live band karo — bahar niklo">⏻</button></div><span class="tk-goalchip" id="tk-goalchip" title="Gift goal progress — mile hue / goal">0/1</span></div>
             </div>
             <div class="tk-pillrow" id="tk-pillrow">
               <button class="tk-pr-pill" id="tk-pr-rank" type="button">🔥 Live Ranking <span class="chev">›</span></button>
@@ -9008,7 +9033,7 @@ $("gift-send").addEventListener("click", async function(){
     tkShowBanner(myName, g, qty);
     if(animOn) tkGiftEffect(g, myName);
     showComboMilestone(g, prevComboCount, comboState.count);
-    tkAddComment(myName, "sent <b>" + g.name + "</b> " + g.emoji + " x " + qty + (giftPts > totalCoins ? " · ⚡ Points x" + Math.round(giftPts / totalCoins) : ""), "gift");
+    tkAddComment(myName, "sent <b>" + g.name + "</b> " + g.emoji + " x " + qty + (giftPts > totalCoins ? " · ⚡ Points x" + Math.round(giftPts / totalCoins) : "") + " · −" + fmtFull(totalCoins) + " coins · Balance " + fmtFull(giftSpendable()) + " coins", "gift");
     showBigGiftBanner(myName, g, totalCoins);
     renderTkGifters();
     renderMostSent();
@@ -9646,6 +9671,7 @@ function showLevelUp(name, lv){
   if(info) el.style.borderColor = info.color;
   el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
   if(typeof showLevelUpAnim === "function") showLevelUpAnim(name, lv);
+  try{ if(info && typeof LVL_MILESTONES !== "undefined" && LVL_MILESTONES.indexOf(lv) >= 0){ var lfx=$("tk-fx"); if(lfx){ var ld=document.createElement("div"); ld.className="lv-celebrate"; ld.innerHTML='<span class="lv-celebrate-badge" style="background:'+info.bg+'">Lv '+lv+'</span><strong>@'+esc(name||"Guest")+' Level Up!</strong><span>'+esc(info.name)+'</span>'; lfx.appendChild(ld); setTimeout(function(){ if(ld.parentNode) ld.remove(); }, 3900); } } }catch(e){}
   tkAddComment(null, "@" + name + " ne Gifter Lv " + lv + " hasil kar liya! 🎉", "system");
 }
 /* ================= NAYE GIFT FEATURES — x2 Points Event · Title Gifter · Big-Gift Banner · Rank Badges · Welgara 2027 =================
@@ -9996,6 +10022,20 @@ function tkSpawnHeart(){
   host.appendChild(h);
   setTimeout(function(){ if(h.parentNode) h.remove(); }, 2700);
 }
+/* v125 — TikTok double-tap: dil tap point se host DP ki taraf urhe */
+function tkSpawnHeartAt(x, y){
+  var ov = $("tk-overlay"); if(!ov) return;
+  var hp = $("tk-host-av"); var r = ov.getBoundingClientRect(), hr = hp ? hp.getBoundingClientRect() : null;
+  var dx = 0, dy = -260;
+  if(hr){ dx = (hr.left + hr.width/2) - (r.left + x); dy = (hr.top + hr.height/2) - (r.top + y); }
+  var h = document.createElement("div"); h.className = "tk-tapheart"; h.textContent = "♥";
+  h.style.left = x + "px"; h.style.top = y + "px";
+  h.style.setProperty("--dx", dx + "px"); h.style.setProperty("--dy", dy + "px");
+  h.style.color = ["#fe2c55","#ff6b9d","#ff8fab"][Math.floor(Math.random()*3)];
+  h.style.fontSize = (24 + Math.random()*10) + "px";
+  ov.appendChild(h);
+  setTimeout(function(){ if(h.parentNode) h.remove(); }, 1250);
+}
 function setupTkOverlay(role, hostInfo){
   zegoState.hostInfo = hostInfo || null;
   var ov = $("tk-overlay"); if(!ov) return;
@@ -10088,7 +10128,9 @@ function teardownTkOverlay(){
   zegoState.hostInfo = null;
 }
 $("tk-gift-btn").addEventListener("click", function(){ openGiftSheet({room:true}); });
-$("tk-like-btn").addEventListener("click", function(){ tkLikes++; $("tk-like-count").textContent = tkLikes; if(typeof tkRenderHostSub === "function") tkRenderHostSub(); });
+$("tk-like-btn").addEventListener("click", function(){ tkLikes++; $("tk-like-count").textContent = tkLikes; if(typeof tkRenderHostSub === "function") tkRenderHostSub(); try{ if(typeof tkSpawnHeart==="function") tkSpawnHeart(); }catch(e){} try{ if(!window._v125LikedLine && typeof tkAddComment==="function"){ window._v125LikedLine=true; var nm="Guest"; try{ nm=(currentProfile&&currentProfile.username)||(currentUser&&currentUser.email)||"Guest"; }catch(e){} tkAddComment(nm, "❤️ liked the LIVE", "like"); } }catch(e){} });
+/* v125 — TikTok double-tap: room par double-tap = like + dil tap point se host DP ki taraf */
+(function(){ var zw=$("zego-room-wrap"); if(!zw) return; zw.addEventListener("dblclick", function(e){ if(e.target && e.target.closest && e.target.closest("button, input, a, form, select, textarea, #gift-overlay, .tk-sheet")) return; var lb=$("tk-like-btn"); if(lb) lb.click(); try{ var ov=$("tk-overlay"); if(ov && typeof tkSpawnHeartAt==="function"){ var r=ov.getBoundingClientRect(); tkSpawnHeartAt(e.clientX - r.left, e.clientY - r.top); } }catch(err){} }); })();
 $("tk-share-btn").addEventListener("click", function(){
   var txt = "Welgara LIVE join karo — Room ID: " + zegoState.roomID + " (Welgara ke LIVE page par ye ID dalo)";
   if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast("Room ID copy ho gaya — doston ko bhejo"); }, function(){ toast(txt); });
@@ -20963,7 +21005,7 @@ function tkSyncGoalChips(){
   var recv = 0, goal = 0;
   try{ recv = Number(typeof roomGiftCoins !== "undefined" ? roomGiftCoins : 0) || 0; }catch(e){}
   try{ goal = Number(typeof liveGiftGoal !== "undefined" ? liveGiftGoal : 0) || 0; }catch(e){}
-  var txt = fmtFull(recv) + "/" + fmtFull(goal > 0 ? goal : 1);
+  var txt = goal > 0 ? (fmtFull(recv) + "/" + fmtFull(goal)) : "◎ Add now";
   var c = document.getElementById("tk-goalchip"); if(c) c.textContent = txt;
   var p = document.getElementById("tk-goalpill-txt"); if(p) p.textContent = txt;
   var f = document.getElementById("gp-progress-fill");
@@ -21065,6 +21107,84 @@ body.live-mini #tk-mini-expand{display:block}
 /* --- Welgara-style dark sheets (host) --- */
 .tk-sheet-x .sheet{background:#17171c;border-color:#2c2c26;border-radius:22px 22px 0 0;max-height:78vh}
 .tk-sheet-x .sheet h3{color:#fff}
+/* v125 — purane LIVE overlays bhi TikTok-exact: safed sheets + gulabi buttons (sirf .tk-sheet-x, baaki app ko nahi chhedta) */
+.tk-sheet-x .sheet{background:#fff;border-color:#e5e5e5;color:#161616;box-shadow:0 -18px 50px rgba(0,0,0,.25)}
+.tk-sheet-x .sheet h3{color:#161616}
+.tk-sheet-x .sheet .sub{color:#6b6b6b}
+.tk-sheet-x .sheet [style*="#ddd6c2"]{color:#161616!important}
+.tk-sheet-x .x-btn{background:#f1f1f1;border-color:#e5e5e5;color:#161616}
+.tk-sheet-x .ch-row{border-bottom-color:#f0f0f0}
+.tk-sheet-x .ch-row .meta b{color:#161616}
+.tk-sheet-x .ch-row .meta small{color:#6b6b6b}
+.tk-sheet-x .ch-btn.ghost{background:#f1f1f1;color:#161616}
+.tk-sheet-x .ch-quick{background:#f7f7f7;border-color:#eee;flex-wrap:wrap}
+.tk-sheet-x .ch-quick b{color:#161616}
+.tk-sheet-x .ch-q{border-color:rgba(0,0,0,.4);color:rgba(0,0,0,.7)}
+.tk-sheet-x .ch-big{flex:1 1 100%;margin-top:10px}
+.tk-sheet-x .benefit-card{background:#f7f7f7;border-color:#eee}
+.tk-sheet-x .benefit-card b{color:#161616}
+.tk-sheet-x .benefit-card p{color:#6b6b6b}
+.tk-sheet-x .hp-head b{color:#161616}
+.tk-sheet-x .hp-emojirow button{background:#f7f7f7;border-color:#e5e5e5}
+.tk-sheet-x .hp-btn{background:#f7f7f7;border-color:#e5e5e5;color:#161616}
+.tk-sheet-x .hp-btn.off{border-color:rgba(254,44,85,.6);color:#fe2c55}
+.tk-sheet-x .fk-tile{background:#f7f7f7;border-color:#e5e5e5;color:#161616}
+.tk-sheet-x .fk-tile.on{border-color:#fe2c55}
+.tk-sheet-x .fk-panel{background:#f7f7f7;border-color:#eee}
+.tk-sheet-x .fk-panel b{color:#161616!important}
+.tk-sheet-x .fk-panel input{background:#fff;border-color:#e5e5e5;color:#161616}
+.tk-sheet-x .rm-btn{background:#f7f7f7;border-color:#e5e5e5;color:#161616}
+.tk-sheet-x .rm-btn small{color:#6b6b6b}
+.tk-sheet-x .sh-cell{color:#161616}
+.tk-sheet-x .sh-topicons button{background:#f7f7f7;border-color:#e5e5e5;color:#161616}
+.tk-sheet-x .sh-topicons button.off{color:#fe2c55;border-color:rgba(254,44,85,.55)}
+.tk-sheet-x .pf-tab{background:#f1f1f1;color:#161616;border-color:#e5e5e5}
+.tk-sheet-x .pf-tab.active{background:#fe2c55;color:#fff;border-color:#fe2c55}
+#liveacct-overlay b{color:#c9930a!important}
+/* v125 CORRECTION (voice call 2026-12-04) — setup bilkul screenshot 1 jaisa: neeche wali extra setting (LIVE SETUP TABS + panels) screen se hatao.
+   DOM barkarar hai (Go Live flow, camera, title, goal, token status sab usi ke andar se chalte hain) — sirf nazar nahi aayegi. */
+#view-live .live-tabs{display:none}
+#view-live .ltab-panel{display:none}
+#create-live .cl-modes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:12px}
+#create-live .cl-modes::-webkit-scrollbar{display:none}
+#create-live .cl-modes .cl-mode{flex-shrink:0}
+.cl-token{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.cl-token b{color:var(--gold2)}
+/* v125 CORRECTION — running screen screenshot 2 jaisa: goal chip "Add now" wapas dikhao (clean layer ne chhupaya tha) */
+.tk-overlay #tk-goalchip{display:inline-flex!important;align-items:center;gap:4px}
+/* v125 CORRECTION — double-tap dil tap point se host DP ki taraf urhe */
+.tk-tapheart{position:absolute;z-index:7;pointer-events:none;font-size:26px;line-height:1;color:#fe2c55;text-shadow:0 2px 10px rgba(0,0,0,.5);animation:tkTapHeart 1.15s ease-out forwards}
+@keyframes tkTapHeart{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-260px)) scale(1.1)}}
+/* v125 CORRECTION — milestone level-up bara celebration (chhota pill waisa hi rehta hai) */
+.lv-celebrate{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:9;text-align:center;pointer-events:none;animation:lvCeleb 3.8s ease forwards}
+.lv-celebrate-badge{display:inline-block;font-family:Sora,sans-serif;font-weight:800;font-size:22px;color:#fff;border-radius:99px;padding:10px 22px;box-shadow:0 12px 34px rgba(0,0,0,.6)}
+.lv-celebrate strong{display:block;color:#fff;font-size:17px;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.lv-celebrate span{display:block;color:#ffe98a;font-size:13.5px;font-weight:700;margin-top:3px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+@keyframes lvCeleb{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1.02)}}
+/* v125 CORRECTION — gift panel TikTok jaisa AADHA screen: backdrop saaf (koi dim nahi), upar LIVE nazar aaye aur chale, panel neeche aadha */
+#gift-overlay{background:transparent!important;pointer-events:none}
+#gift-overlay .sheet{pointer-events:auto;max-height:50dvh!important;background:#fff!important;color:#161616;border-color:#e5e5e5;box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+#gift-overlay .sheet .gp-banner-txt{color:#161616}
+#gift-overlay #gift-sub{color:#6b6b6b}
+#gift-overlay #gift-balance-txt{color:#161616}
+#gift-overlay #gift-balance-txt b{color:#a67c00!important}
+#gift-overlay .gp-pinned-head{color:#161616}
+#gift-overlay .gift-tile{background:#f7f7f7!important;border-color:#e5e5e5!important;color:#161616}
+#gift-overlay .gift-tile strong{color:#161616}
+#gift-overlay .gift-tile .coins{color:#161616}
+#gift-overlay .gift-tile small{color:#6b6b6b}
+#gift-overlay .gift-tab{color:#6b6b6b!important}
+#gift-overlay .gift-tab.active{color:#fe2c55!important;border-bottom-color:#fe2c55!important}
+#gift-overlay .gift-qty{background:#f1f1f1!important;border-color:#e5e5e5!important;color:#161616}
+#gift-overlay .gift-qty button{color:#161616}
+#gift-overlay #gift-qty{color:#161616}
+#gift-overlay #gift-selected-txt{color:#161616}
+#gift-overlay .gp-foot-note{color:#6b6b6b}
+#gift-overlay .x-btn{background:#f1f1f1!important;border-color:#e5e5e5!important;color:#161616!important}
+#gift-overlay #gift-self-note{background:#fff7e0!important;border-color:#f0d48a!important;color:#5c4a00!important}
+#gift-overlay #gift-insufficient{background:#fff0f0!important;border-color:#ffc2cc!important}
+#gift-overlay #gift-insufficient-txt{color:#8a1f2d!important}
+#gift-send.combo-on{background:linear-gradient(135deg,#ff5e7a,#fe2c55)!important;color:#fff!important}
 .ch-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #23231e}
 .ch-row .meta{flex:1;min-width:0}
 .ch-row .meta b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -21462,6 +21582,7 @@ body.live-mini #tk-mini-expand{display:block}
     tkAddNotice("We're notifying viewers that you're LIVE!");
     tkAddNotice("Invite another creator to co-host and make new friends", "Invite", function(){ openCohost(); });
     tkAddNotice("Keep going! We're letting more viewers know you're LIVE.");
+    tkAddNotice("More likes can attract viewers. Keep it up!");
     followsList().slice(0, 2).forEach(function(c){
       tkAddNotice("Invite " + (c.name || ("@" + c.username)) + " to co-host now", "Invite", function(d){
         sendCohostInvite(c, null);
@@ -22486,7 +22607,7 @@ body.live-mini .tk-bar2{display:none!important}
 .cl-mode.on{border-color:var(--gold);color:var(--gold2);background:rgba(245,197,24,.14)}
 .cl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:stretch}
 .cl-actions .btn{min-height:52px}
-.cl-golive{flex:1;min-width:190px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold-deep));color:#241a00;border:0;border-radius:14px;font-family:Sora,sans-serif;font-weight:800;font-size:17px;letter-spacing:.02em;cursor:pointer;min-height:52px;box-shadow:0 10px 26px rgba(245,197,24,.35)}
+.cl-golive{flex:1;min-width:190px;background:#fe2c55;color:#fff;border:0;border-radius:14px;font-family:Sora,sans-serif;font-weight:800;font-size:17px;letter-spacing:.02em;cursor:pointer;min-height:52px;box-shadow:0 10px 26px rgba(254,44,85,.35)}
 .cl-golive:active{transform:scale(.98)}
 .cl-golive:disabled{opacity:.6}
 .cl-golive.onair{background:#1d7a3a;box-shadow:0 10px 26px rgba(29,122,58,.4)}
@@ -22539,8 +22660,18 @@ body.live-mini .tk-sidetools,body.live-mini .tk-fpanel{display:none!important}
         if(clEmpty) clEmpty.classList.remove("hidden");
         if(clStatus && !(typeof isLiveNow !== "undefined" && isLiveNow)) clStatus.textContent = "Not live";
       }
+      if(clCam) clCam.classList.toggle("hidden", !!(typeof localStream !== "undefined" && localStream));
     }catch(e){}
   }, 600);
+  /* v125 — TikTok jaisa: LIVE setup khulte hi camera khud on ho (permission Allow karte hi preview) */
+  var clAutoCam = false;
+  setInterval(function(){
+    if(clAutoCam) return;
+    var lv = $("view-live"); if(!lv || lv.classList.contains("hidden")) return;
+    if(typeof localStream !== "undefined" && localStream){ clAutoCam = true; return; }
+    clAutoCam = true;
+    var b = $("btn-cam-on"); if(b) b.click();
+  }, 900);
   var clCam = $("cl-cam");
   if(clCam) clCam.addEventListener("click", function(){ var b = $("btn-cam-on"); if(b) b.click(); });
   /* Title — dono taraf sync (Create card <-> LIVE Settings sheet ka title) */
@@ -22579,6 +22710,7 @@ body.live-mini .tk-sidetools,body.live-mini .tk-fpanel{display:none!important}
     if(clGo){ clGo.textContent = live ? "● Tum LIVE ho — Room Dekho" : "● GO LIVE"; clGo.classList.toggle("onair", live); }
     if(clStatus && live) clStatus.textContent = "LIVE · ZEGOCLOUD";
     if(clMsg && live) clMsg.textContent = "Tum LIVE ho — live room neeche khula hai, wahi asal broadcast hai. Khatam karne ke liye room mein End LIVE dabao.";
+    try{ var tk1=$("zego-token-status"), tk2=$("cl-token-status"); if(tk1 && tk2 && tk2._last!==tk1.innerHTML){ tk2._last=tk1.innerHTML; tk2.innerHTML=tk1.innerHTML; } }catch(e){}
   }, 800);
 
   /* ---------- Host bottom bar: Mic / Camera / Share / Settings (Flutter wale naye buttons) ---------- */
