@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.0/dist/umd/supabase.js" integrity="sha384-u+WoIPDuDWBj89phSMQ7BgPtSSgBaE3SzejvImZdaCBLVIqftswF/D1qV5j+KYpD" crossorigin="anonymous"></script>
+<script>/* v135 — refresh par logout na dikhe: session save hai to pehli paint se hi login buttons chhupao. restoreSession sirf Supabase CDN load hone ke BAAD chalta hai — us se pehle default HTML "Log in / Join" dikhata tha, is liye har refresh par logout nazar aata tha phir auto-login hota tha. Ye script sirf class lagata hai; faisla (login wapas aaya ya guest) restoreSession hi karta hai. */try{for(var __i=0;__i<localStorage.length;__i++){var __k=localStorage.key(__i);if(__k&&__k.indexOf("sb-")===0&&__k.slice(-11)==="-auth-token"){document.documentElement.classList.add("has-stored-session");break;}}}catch(__e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#090909;--bg2:#0f0f0f;--panel:#141414;--panel2:#1b1b1b;--line:#26251f;--line2:#333126;--gold:#f5c518;--gold2:#ffd94d;--gold-deep:#b8860b;--text:#f7f3e8;--muted:#a8a294;--muted2:#7d786a;--red:#ff4d5e;--green:#2ecc71;--radius:18px}
@@ -21,6 +22,7 @@ a{color:var(--gold2)}
 h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#2c2a20;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
 .hidden{display:none!important}
+html.has-stored-session #auth-btns{display:none!important}/* v135 — saved session ho to login buttons pehli paint se chhupe rahen (restore ka faisla aane tak); asli guest (koi session nahi) par class lagti hi nahi */
 /* ===== TOP BAR ===== */
 .topbar{position:fixed;inset:0 0 auto 0;height:64px;z-index:60;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(9,9,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
@@ -12124,6 +12126,7 @@ async function loadProfile(user){
   return ins.data;
 }
 function setSignedIn(user, profile){
+  try{ document.documentElement.classList.remove("has-stored-session"); }catch(e){} /* v135 — session wapas aa gayi: head wali class hatao */
   currentUser = user; currentProfile = profile;
   profileMap[user.id] = Object.assign({}, profile, {id:user.id, username:profile.username, name:profile.full_name||profile.username, verified:!!profile.is_verified});
   $("auth-btns").classList.add("hidden");
@@ -12154,6 +12157,7 @@ function setSignedIn(user, profile){
   if(typeof maybeCheckDailyBonus === "function") maybeCheckDailyBonus();
 }
 function setSignedOut(){
+  try{ document.documentElement.classList.remove("has-stored-session"); }catch(e){} /* v135 — asal logout: login buttons foran dikhen */
   currentUser = null; currentProfile = null;
   adminCached = false; adminCheckedFor = null; /* admin cache saaf — agla login dobara is_admin() RPC se check hoga */
   try{ myReferrals = []; myRewardLedger = []; referralCount = 0; refQualChecked = false; paintReferral(); }catch(e){}
@@ -13169,6 +13173,7 @@ function setAuthRestoring(on){
     if(on) ab.classList.add("hidden");
     else if(!currentUser) ab.classList.remove("hidden");
   }
+  if(!on){ try{ document.documentElement.classList.remove("has-stored-session"); }catch(e){} } /* v135 — restore ka faisla aa gaya (kamyab ya nakam): head wali class hatao, guest buttons tabhi dikhen jab session waqai na ho */
   var cn = $("conn-note");
   if(cn){
     if(on) cn.textContent = "Session wapas la rahe hain…";
@@ -21477,6 +21482,12 @@ body.live-mini #tk-mini-expand{display:block}
 #gift-overlay .gp-foot-note{color:#6b6b6b}
 #gift-overlay .x-btn{background:#f1f1f1!important;border-color:#e5e5e5!important;color:#161616!important}
 #gift-overlay #gift-self-note{background:#fff7e0!important;border-color:#f0d48a!important;color:#5c4a00!important}
+/* v135 — gift panel fix: Send button kabhi chhup na sake + swipe asal mein chale.
+   Naapa hua masla (headless Chrome, 720x1498): sheet sirf max-height:50dvh par content-height thi — sendbar viewport ke neeche kinare se sirf 11px upar tha; content thoda sa bhi badhe (lambi balance line, wrap hone wale gift naam, event banner) ya visible height kam ho (mobile browser chrome) to sendbar overflow:hidden ke neeche kat jata tha — "Send ka button nahi hai". Aur scroll-snap-type:x mandatory chhoti swipe ko wapas kheench leta tha — "swipe nahi ho raha".
+   Hal: sheet ab vertical scroll karti hai (overflow-y:auto) aur sendbar position:sticky bottom:0 par chipka rehta hai — content chhota ho to koi khali jagah nahi, content badhe to bhi Send hamesha nazar aaye. Picker flex:1 ho kar height-variation sokh le; snap proximity (chhoti swipe wahin ruke); overscroll-behavior se page gesture na chhine. */
+#gift-overlay .sheet{overflow-y:auto!important;overflow-x:hidden!important}
+#gift-overlay #gift-picker{flex:1 1 auto!important;min-height:0!important;align-content:start!important;scroll-snap-type:x proximity!important;overscroll-behavior-x:contain!important;min-width:0!important}
+#gift-overlay #gift-sendbar{flex:0 0 auto!important;position:sticky!important;bottom:0!important;background:#fff!important;z-index:2!important}
 #gift-overlay #gift-insufficient{background:#fff0f0!important;border-color:#ffc2cc!important}
 #gift-overlay #gift-insufficient-txt{color:#8a1f2d!important}
 #gift-send.combo-on{background:linear-gradient(135deg,#ff5e7a,#fe2c55)!important;color:#fff!important}
