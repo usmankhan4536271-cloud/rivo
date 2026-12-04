@@ -1722,8 +1722,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .cam-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px}
 .cam-side{background:none;border:0;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;cursor:pointer;min-width:64px}
 .cam-side .th{width:46px;height:46px;border-radius:11px;background:#26261f;display:grid;place-items:center;font-size:19px;border:1px solid rgba(255,255,255,.28)}
-#cam-record{width:68px;height:68px;border-radius:50%;background:var(--pink);border:4px solid rgba(255,255,255,.9);cursor:pointer;flex-shrink:0}
-#cam-record.rec{background:#fff;border-color:var(--pink);animation:pulse 1.1s infinite}
+#cam-record{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(0,0,0,.35),0 4px 18px rgba(0,0,0,.45);cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+#cam-record.rec{background:#fff;border-color:var(--gold);animation:pulse 1.1s infinite}
+#cam-record.rec::after{content:"";width:24px;height:24px;background:#e5484d;border-radius:6px}
 .cam-tabs{display:flex;gap:24px;justify-content:center;margin-top:12px}
 .cam-tabs button{background:none;border:0;color:#b9b4a4;font-weight:800;font-size:13.5px;cursor:pointer;padding:2px 0}
 .cam-tabs button.on{color:#fff}
@@ -4708,11 +4709,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <video id="cam-preview" playsinline muted></video>
         <div class="cam-flashfx" id="cam-flashfx"></div>
         <canvas id="cam-fx" width="720" height="1280"></canvas>
-        <div class="cam-idle" id="cam-idle"><div><strong>📷 Welgara Camera</strong>Neeche wale laal button se camera kholo aur seedha record karo — ya Upload se gallery ki video chuno.</div></div>
+        <div class="cam-idle" id="cam-idle"><div><strong>📷 Welgara Camera</strong><span id="cam-idle-txt">Camera khul raha hai… permission Allow karo to live preview yahan aayegi. Neeche safed button se record karo, ya Upload se gallery ki video chuno.</span></div></div>
         <div class="cam-top">
           <button class="cam-x" id="cam-close" type="button" aria-label="Close camera — feed par wapas">✕</button>
           <button class="cam-sound" id="cam-sound" type="button">♪ Add sound</button>
-          <span style="width:38px"></span>
+          <button class="cam-ai" id="cam-ai" type="button" aria-label="Welgara AI Video kholo"><span class="new">NEW</span>✦ Welgara AI<small>AI Video · PRO</small></button>
         </div>
         <div class="cam-rail">
           <button class="cam-tool" id="cam-flip" type="button"><span class="ic">🔄</span>Flip</button>
@@ -4729,9 +4730,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="cam-strip hidden" id="cam-filters"></div>
           <div class="cam-strip hidden" id="cam-fxtray"></div>
           <div class="cam-durs" id="cam-durs">
-            <button type="button" data-dur="180">3m</button>
-            <button type="button" data-dur="60">60s</button>
-            <button type="button" data-dur="15" class="on">15s</button>
+            <button type="button" class="cam-dur-btn" data-dur="600">10m</button>
+            <button type="button" class="cam-dur-btn" data-dur="60">60s</button>
+            <button type="button" class="cam-dur-btn" data-dur="15" class="on">15s</button>
+            <button type="button" class="cam-mode-btn" data-cam-mode="photo">PHOTO</button>
+            <button type="button" class="cam-mode-btn" data-cam-mode="text">TEXT</button>
           </div>
           <div class="cam-row">
             <button class="cam-side" id="cam-effects" type="button"><span class="th">🪄</span>Effects</button>
@@ -4740,8 +4743,31 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
           <div class="cam-tabs">
             <button type="button" class="on">Camera</button>
-            <button type="button" id="cam-tab-templates">Templates</button>
+            <button type="button" id="cam-tab-create">Create</button>
             <button type="button" id="cam-tab-live">LIVE</button>
+          </div>
+        </div>
+        <div class="cam-sheet hidden" id="cam-photo-sheet">
+          <img id="cam-photo-img" alt="Captured photo">
+          <p style="margin:0;color:#fff;font-weight:700;font-size:14px;text-align:center">Photo tayyar hai — post karo ya download karo</p>
+          <div class="row">
+            <button class="btn btn-gold" id="cam-photo-post" type="button">📤 Photo post karo</button>
+            <button class="btn btn-ghost" id="cam-photo-dl" type="button">⬇️ Download</button>
+            <button class="btn btn-ghost" id="cam-photo-retake" type="button">↺ Dobara lo</button>
+          </div>
+        </div>
+        <div class="cam-sheet hidden" id="cam-text-sheet">
+          <canvas id="cam-text-canvas" width="720" height="1280"></canvas>
+          <textarea class="cam-text-in" id="cam-text-input" maxlength="280" placeholder="Yahan likho…"></textarea>
+          <div class="cam-bgsw" id="cam-text-bgs">
+            <button type="button" data-tbg="0" class="on" style="background:linear-gradient(160deg,#3a2c05,#0d0d0b)" aria-label="Gold background"></button>
+            <button type="button" data-tbg="1" style="background:linear-gradient(160deg,#12233d,#05070d)" aria-label="Midnight background"></button>
+            <button type="button" data-tbg="2" style="background:linear-gradient(160deg,#3d1a05,#120606)" aria-label="Sunset background"></button>
+          </div>
+          <div class="row">
+            <button class="btn btn-gold" id="cam-text-post" type="button">📤 Text post karo</button>
+            <button class="btn btn-ghost" id="cam-text-dl" type="button">⬇️ Download</button>
+            <button class="btn btn-ghost" id="cam-text-close" type="button">✕ Band karo</button>
           </div>
         </div>
       </div>
@@ -4770,6 +4796,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
           <p id="upload-preview-lbl" class="hidden">👁 Preview — video <span id="upload-preview-ratio">Original</span> frame mein aisi dikhegi<small>Upar kisi ratio par tap karo — preview foran usi frame mein badal jayega, aur Post par video asal mein usi ratio mein crop/render ho kar jayegi. Original rakho to video jaisi hai waisi, bina crop ke post hogi.</small></p>
           <video id="upload-preview" class="hidden" controls playsinline style="width:100%;border-radius:14px;margin-top:8px;max-height:340px;background:#000"></video>
+          <img id="upload-preview-img" class="hidden" alt="Photo preview" style="width:100%;border-radius:14px;margin-top:8px;max-height:340px;object-fit:contain;background:#000">
           <label class="f">Caption<textarea id="video-caption" maxlength="300" placeholder="Write a caption…"></textarea></label>
           <div class="cap-chips">
             <button class="cap-chip" type="button" id="cap-hashtags"># Hashtags</button>
@@ -4849,10 +4876,51 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
     </section>
 
+    <!-- CREATE VIEW (v124) — TikTok CREATE jaisa: tools, New video + Drafts, Templates -->
+    <section id="view-create" class="view hidden">
+      <div class="cr-head">
+        <button class="cr-x" id="cr-close" type="button" aria-label="Band karo">✕</button>
+        <h2>CREATE</h2>
+        <span style="width:38px"></span>
+      </div>
+      <div class="cr-tools" id="cr-tools">
+        <button class="cr-tool" id="cr-tool-aivideo" type="button"><span class="ic">🎬</span>AI Video<span class="cr-pro">PRO</span></button>
+        <button class="cr-tool" id="cr-tool-photoed" type="button"><span class="ic">🖼️</span>Photo editor</button>
+        <button class="cr-tool" id="cr-tool-autocut" type="button"><span class="ic">✂️</span>AutoCut</button>
+        <button class="cr-tool" id="cr-tool-aivideo2" type="button"><span class="ic">▶️</span>AI Video</button>
+        <button class="cr-tool" id="cr-tool-aiimage" type="button"><span class="ic">🖼️</span>AI Image</button>
+      </div>
+      <div class="cr-row">
+        <button class="cr-new" id="cr-newvideo" type="button"><span class="cr-plus">＋</span><b>New video</b><small>Camera ya gallery se</small></button>
+        <button class="cr-drafts" id="cr-drafts" type="button" aria-label="Drafts kholo"></button>
+      </div>
+      <h3 class="cr-sec">Templates</h3>
+      <div class="cr-tpl-tabs" role="tablist" aria-label="Template categories">
+        <button class="on" type="button" data-tplcat="foryou">For You</button>
+        <button type="button" data-tplcat="viral">Viral Song</button>
+        <button type="button" data-tplcat="trendy">Trendy</button>
+        <button type="button" data-tplcat="ai">AI</button>
+        <button type="button" data-tplcat="monthly">Monthly</button>
+      </div>
+      <div class="cr-tpl-grid" id="cr-tpl-grid"></div>
+      <div class="cr-tabs">
+        <button type="button" id="cr-tab-camera">Camera</button>
+        <button type="button" class="on">Create</button>
+        <button type="button" id="cr-tab-live">LIVE</button>
+      </div>
+    </section>
+
     <!-- TEMPLATES VIEW — One-tap templates: music, effects, timing khud lag jati hai -->
     <section id="view-templates" class="view hidden">
       <div class="view-head"><h2>One-Tap <span>Templates</span></h2><p>Ek tap mein tayyar video — template chuno, apni photos/clips slots mein daalo, aur <b style="color:var(--text)">music, effects aur timing khud lag jati hai</b>. Pehli dafa post karne walon ke liye sab se asaan tareeqa, aur har reuse par original template ka naam saath jata hai — yahi trend banta hai.</p></div>
       <div class="note" style="margin-bottom:18px"><b>Kaise kaam karta hai:</b> Template ki har slot ki timing pehle se set hai (masalan 0.8s, 1.2s…). Tum sirf media daalo — preview mein wahi timing, wahi effect aur wahi music ke saath video banti dikhegi. Kisi video par <b>Share → Use template</b> se us video ka template bhi bann sakta hai.</div>
+      <div class="tpl-tabs" role="tablist" aria-label="Template categories">
+        <button class="tpl-tab on" type="button" data-tplcat="foryou">For You</button>
+        <button class="tpl-tab" type="button" data-tplcat="viral">Viral Song</button>
+        <button class="tpl-tab" type="button" data-tplcat="trendy">Trendy</button>
+        <button class="tpl-tab" type="button" data-tplcat="ai">AI</button>
+        <button class="tpl-tab" type="button" data-tplcat="monthly">Monthly</button>
+      </div>
       <h3 style="margin:0 0 10px;font-size:17px">🔥 Trending sounds — is hafte ke mashhoor sounds</h3>
       <div id="tpl-sounds" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px"></div>
       <div class="tpl-grid" id="tpl-grid"></div>
@@ -19567,7 +19635,7 @@ try{ tkRenderGoalRow(); }catch(e){}
   if(cm && cap) cm.addEventListener("click", function(){ cap.value += (cap.value && !/\s$/.test(cap.value) ? " " : "") + "@"; cap.focus(); });
 
   /* --- CREATE CAMERA --- */
-  var cam = { stream:null, rec:null, chunks:[], facing:"user", filter:0, beauty:false, timer:false, flash:false, dur:15, speed:1, recording:false };
+  var cam = { stream:null, rec:null, chunks:[], facing:"user", filter:0, beauty:false, timer:false, flash:false, dur:15, speed:1, recording:false, mode:"video", photoFile:null, photoUrl:null, permDenied:false };
   var FILTERS = [
     {n:"Original", css:"none"},
     {n:"Beauty", css:"brightness(1.08) contrast(.93) saturate(1.13)"},
@@ -19692,6 +19760,8 @@ try{ tkRenderGoalRow(); }catch(e){}
   }
   var recBtn = el("cam-record");
   if(recBtn) recBtn.addEventListener("click", function(){
+    if(cam.mode === "photo"){ camCapturePhoto(); return; }
+    if(cam.mode === "text"){ openTextSheet(); return; }
     if(cam.recording){ camEndRecord(); return; }
     camStartPreview().then(function(ok){
       if(!ok) return;
@@ -20027,14 +20097,366 @@ try{ tkRenderGoalRow(); }catch(e){}
   var upb = el("cam-upload-btn");
   if(upb) upb.addEventListener("click", function(){ var i = el("video-file"); if(i) i.click(); });
   var ctl = el("cam-tab-live"); if(ctl) ctl.addEventListener("click", function(){ go("live"); });
-  var ctt = el("cam-tab-templates"); if(ctt) ctt.addEventListener("click", function(){ go("templates"); toast2("One-tap Templates — music, effects aur timing khud lag jati hai"); });
+  var ctt = el("cam-tab-create"); if(ctt) ctt.addEventListener("click", function(){ go("create"); });
   var durs = el("cam-durs");
   if(durs) durs.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){
-      durs.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+      var m = b.getAttribute("data-cam-mode");
+      if(m){ setCamMode(m); return; }
+      if(cam.mode !== "video") setCamMode("video");
+      durs.querySelectorAll(".cam-dur-btn").forEach(function(x){ x.classList.remove("on"); });
       b.classList.add("on"); cam.dur = parseInt(b.getAttribute("data-dur"), 10) || 15;
+      camMsg("⏱ Duration: " + (cam.dur >= 60 ? (cam.dur / 60) + " minute" : cam.dur + " second") + " — record dabao to video banegi.");
     });
   });
+
+  /* ===== v124 — Camera auto-start + PHOTO/TEXT modes + Welgara AI chip ===== */
+  /* Upload view khulte hi camera seedha live kholo (TikTok jaisa) — view band hote hi stream band.
+     Permission ek dafa deny ho to dobara auto-try nahi (browser dobara prompt nahi deta); Upload fallback dikhao. */
+  function camAutoStart(){
+    if(cam.stream || cam.permDenied) return;
+    camStartPreview().then(function(ok){
+      if(!ok){
+        cam.permDenied = true;
+        var t = el("cam-idle-txt");
+        if(t) t.textContent = "Camera permission nahi mili — browser ke lock icon se Camera Allow karo, ya Upload se gallery ki video chuno.";
+      }
+    });
+  }
+  try{
+    var upView = el("view-upload");
+    if(upView && window.MutationObserver){
+      new MutationObserver(function(){
+        var vis = !upView.classList.contains("hidden");
+        if(vis){ camAutoStart(); }
+        else {
+          if(cam.recording) camEndRecord();
+          camStopStream();
+          ["cam-photo-sheet","cam-text-sheet"].forEach(function(id){ var s = el(id); if(s) s.classList.add("hidden"); });
+        }
+      }).observe(upView, {attributes:true, attributeFilter:["class"]});
+      if(!upView.classList.contains("hidden")) camAutoStart();
+    }
+  }catch(e){}
+  /* --- Mode: video / photo / text --- */
+  function setCamMode(mode){
+    cam.mode = mode;
+    var d = el("cam-durs"); if(!d) return;
+    d.classList.toggle("mode-photo", mode === "photo");
+    d.classList.toggle("mode-text", mode === "text");
+    d.querySelectorAll(".cam-mode-btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-cam-mode") === mode); });
+    d.querySelectorAll(".cam-dur-btn").forEach(function(b){ b.classList.toggle("hidden", mode !== "video"); });
+    var rb = el("cam-record"); if(rb) rb.classList.remove("rec");
+    if(mode === "photo"){ camMsg("📷 PHOTO mode — safed button dabao to photo lo."); }
+    else if(mode === "text"){ camMsg("✍️ TEXT mode — safed button dabao to text card banao."); openTextSheet(); }
+    else { camMsg("🎥 Video mode — " + cam.dur + "s tak record karo."); }
+  }
+  /* --- Photo: asal camera frame se still capture → photo post / download --- */
+  function camCapturePhoto(){
+    function shoot(){
+      var pv = el("cam-preview");
+      if(!pv || !pv.videoWidth){ camMsg("Camera abhi tayyar nahi — thoda ruk kar dobara dabao."); return; }
+      try{
+        var W = 720, H = 1280;
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        var cx = cv.getContext("2d");
+        var vw = pv.videoWidth, vh = pv.videoHeight, ar = vw / vh, tar = W / H;
+        var sw = vw, sh = vh, sx = 0, sy = 0;
+        if(ar > tar){ sw = vh * tar; sx = (vw - sw) / 2; } else { sh = vw / tar; sy = (vh - sh) / 2; }
+        var css = FILTERS[cam.filter].css;
+        if(cam.beauty) css = (css === "none" ? "" : css + " ") + "brightness(1.09) contrast(.94) saturate(1.12)";
+        cx.filter = (css && css !== "none") ? css : "none";
+        cx.drawImage(pv, sx, sy, sw, sh, 0, 0, W, H);
+        cx.filter = "none";
+        var fxCv = el("cam-fx"); if(fxCv) cx.drawImage(fxCv, 0, 0, W, H);
+        cv.toBlob(function(blob){
+          if(!blob){ camMsg("Photo nahi ban saki — dobara try karo."); return; }
+          cam.photoFile = new File([blob], "welgara-photo.png", {type:"image/png"});
+          if(cam.photoUrl) try{ URL.revokeObjectURL(cam.photoUrl); }catch(e){}
+          cam.photoUrl = URL.createObjectURL(blob);
+          var im = el("cam-photo-img"); if(im) im.src = cam.photoUrl;
+          var sh2 = el("cam-photo-sheet"); if(sh2) sh2.classList.remove("hidden");
+        }, "image/png");
+      }catch(e){ camMsg("Photo nahi ban saki — dobara try karo."); }
+    }
+    if(cam.stream){ shoot(); return; }
+    camStartPreview().then(function(ok){ if(ok) shoot(); });
+  }
+  /* --- Photo/Text ko upload form mein photo post ki tarah lagao (asal upload flow) --- */
+  function setPhotoForPost(file, label){
+    if(!file) return;
+    try{ window.chosenFile = file; }catch(e){}
+    var img = document.getElementById("upload-preview-img");
+    var vid = el("upload-preview");
+    if(img){ try{ img.src = URL.createObjectURL(file); }catch(e){} img.classList.remove("hidden"); }
+    if(vid) vid.classList.add("hidden");
+    var lbl = document.getElementById("upload-preview-lbl");
+    if(lbl){ lbl.classList.remove("hidden"); lbl.innerHTML = "👁 Preview — photo post<small>Ye photo feed mein photo post ki tarah aayegi. Caption likho aur Post dabao.</small>"; }
+    var dz = document.getElementById("dropzone-note");
+    if(dz) dz.innerHTML = "<b>" + (label || file.name) + "</b> tayyar hai — caption likho aur Post dabao.";
+    var form = el("upload-form"); if(form) form.scrollIntoView({behavior:"smooth", block:"center"});
+    camMsg("✅ Photo tayyar hai — neeche caption likho aur Post dabao.");
+    toast2("✅ Photo tayyar — caption likho aur Post dabao");
+  }
+  var phPost = el("cam-photo-post");
+  if(phPost) phPost.addEventListener("click", function(){
+    if(!cam.photoFile){ toast2("Pehle photo lo"); return; }
+    var s = el("cam-photo-sheet"); if(s) s.classList.add("hidden");
+    setPhotoForPost(cam.photoFile, "Camera photo");
+  });
+  var phDl = el("cam-photo-dl");
+  if(phDl) phDl.addEventListener("click", function(){
+    if(!cam.photoUrl) return;
+    var a = document.createElement("a"); a.href = cam.photoUrl; a.download = "welgara-photo.png"; document.body.appendChild(a); a.click(); a.remove();
+    toast2("Photo download ho rahi hai");
+  });
+  var phRe = el("cam-photo-retake");
+  if(phRe) phRe.addEventListener("click", function(){ var s = el("cam-photo-sheet"); if(s) s.classList.add("hidden"); });
+  /* --- TEXT mode: text card banao (canvas par render → photo post / download) --- */
+  var TEXT_BGS = [
+    {n:"Gold", g:["#3a2c05","#0d0d0b"]},
+    {n:"Midnight", g:["#12233d","#05070d"]},
+    {n:"Sunset", g:["#3d1a05","#120606"]}
+  ];
+  var textBg = 0;
+  function drawTextCard(){
+    var cv = el("cam-text-canvas"); if(!cv) return;
+    var cx = cv.getContext("2d"); var W = cv.width, H = cv.height;
+    var bg = TEXT_BGS[textBg] || TEXT_BGS[0];
+    var gr = cx.createLinearGradient(0, 0, W, H);
+    gr.addColorStop(0, bg.g[0]); gr.addColorStop(1, bg.g[1]);
+    cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
+    cx.strokeStyle = "rgba(245,197,24,.6)"; cx.lineWidth = 6;
+    cx.strokeRect(26, 26, W - 52, H - 52);
+    var inp = el("cam-text-input");
+    var txt = (inp && inp.value.trim()) || "Yahan likho…";
+    cx.fillStyle = "#ffffff"; cx.textAlign = "center"; cx.textBaseline = "middle";
+    var size = 64, lh = Math.round(size * 1.35);
+    cx.font = "800 " + size + "px Sora, sans-serif";
+    var words = String(txt).split(/\s+/), lines = [], cur = "";
+    words.forEach(function(w){
+      var t = cur ? cur + " " + w : w;
+      if(cx.measureText(t).width > W - 140 && cur){ lines.push(cur); cur = w; } else cur = t;
+    });
+    if(cur) lines.push(cur);
+    if(lines.length > 14) lines = lines.slice(0, 14);
+    var totalH = lines.length * lh, y0 = H / 2 - totalH / 2 + lh / 2;
+    lines.forEach(function(ln, i){ cx.fillText(ln, W / 2, y0 + i * lh); });
+    cx.fillStyle = "#f5c518"; cx.font = "800 30px Sora, sans-serif";
+    cx.fillText("✦ WELGARA", W / 2, H - 90);
+  }
+  function openTextSheet(){
+    var s = el("cam-text-sheet"); if(!s) return;
+    s.classList.remove("hidden"); drawTextCard();
+    var inp = el("cam-text-input"); if(inp) inp.focus();
+  }
+  function textCardBlob(cb){
+    var cv = el("cam-text-canvas"); if(!cv){ cb(null); return; }
+    drawTextCard();
+    try{ cv.toBlob(function(b){ cb(b); }, "image/png"); }catch(e){ cb(null); }
+  }
+  var txIn = el("cam-text-input");
+  if(txIn) txIn.addEventListener("input", drawTextCard);
+  var txBgs = el("cam-text-bgs");
+  if(txBgs) txBgs.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      textBg = parseInt(b.getAttribute("data-tbg"), 10) || 0;
+      txBgs.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      drawTextCard();
+    });
+  });
+  var txPost = el("cam-text-post");
+  if(txPost) txPost.addEventListener("click", function(){
+    textCardBlob(function(blob){
+      if(!blob){ toast2("Text card nahi ban saka"); return; }
+      var f = new File([blob], "welgara-text.png", {type:"image/png"});
+      var s = el("cam-text-sheet"); if(s) s.classList.add("hidden");
+      setCamMode("video");
+      setPhotoForPost(f, "Text card");
+    });
+  });
+  var txDl = el("cam-text-dl");
+  if(txDl) txDl.addEventListener("click", function(){
+    textCardBlob(function(blob){
+      if(!blob) return;
+      var u = URL.createObjectURL(blob);
+      var a = document.createElement("a"); a.href = u; a.download = "welgara-text.png"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+      toast2("Text card download ho raha hai");
+    });
+  });
+  var txCl = el("cam-text-close");
+  if(txCl) txCl.addEventListener("click", function(){ var s = el("cam-text-sheet"); if(s) s.classList.add("hidden"); setCamMode("video"); });
+  /* --- Welgara AI chip (AI Cast ki jagah): AI Studio ka AI Video (PRO) kholo --- */
+  var aiBtn = el("cam-ai");
+  if(aiBtn) aiBtn.addEventListener("click", function(){
+    if(typeof window.openAiTool === "function") window.openAiTool("ai_video");
+    else if(typeof showView === "function") showView("studio");
+  });
+})();
+</script>
+<style>
+/* ===== v124 — TikTok-style Camera + CREATE (black-gold; record button white, pink nahi) ===== */
+.cam-ai{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;background:#fff;color:#111;border:0;border-radius:99px;padding:7px 14px 7px 12px;font-weight:800;font-size:13px;cursor:pointer;position:relative;line-height:1.15;flex-shrink:0}
+.cam-ai small{font-size:10px;color:#666;font-weight:700}
+.cam-ai .new{position:absolute;top:-9px;left:-6px;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:9px;font-weight:800;padding:2px 7px;border-radius:99px;letter-spacing:.05em}
+#cam-durs.mode-photo .cam-dur-btn,#cam-durs.mode-text .cam-dur-btn{display:none}
+.cam-sheet{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.cam-sheet img{max-width:100%;max-height:52%;border-radius:14px;border:1px solid var(--line2)}
+.cam-sheet .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cam-text-in{width:100%;max-width:340px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:14px;padding:14px;font-size:17px;min-height:96px;resize:none;text-align:center;font-family:inherit}
+.cam-text-in::placeholder{color:rgba(255,255,255,.55)}
+.cam-bgsw{display:flex;gap:10px}
+.cam-bgsw button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer}
+.cam-bgsw button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,24,.5)}
+#cam-text-canvas{max-width:100%;max-height:44%;border-radius:14px;border:1px solid var(--line2)}
+.ai-flash{outline:2px solid var(--gold)!important;outline-offset:3px}
+.cr-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
+.cr-head h2{font-family:Sora,sans-serif;font-size:24px;letter-spacing:.14em;margin:0}
+.cr-x{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line2);font-size:15px;cursor:pointer}
+.cr-tools{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.cr-tools::-webkit-scrollbar{display:none}
+.cr-tool{flex:0 0 auto;background:none;border:0;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;padding:0;min-width:64px;position:relative}
+.cr-tool .ic{width:52px;height:52px;border-radius:50%;background:#1b1a12;border:1px solid var(--line2);display:grid;place-items:center;font-size:22px}
+.cr-pro{position:absolute;top:-4px;right:2px;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:99px}
+.cr-row{display:flex;gap:12px;margin:6px 0 18px}
+.cr-new{flex:1.6;border:1px solid rgba(245,197,24,.5);background:linear-gradient(150deg,#241c08,#101010 70%);border-radius:18px;padding:18px 14px;color:var(--text);cursor:pointer;text-align:center}
+.cr-new .cr-plus{display:block;font-size:30px;color:var(--gold2);line-height:1}
+.cr-new b{display:block;font-size:16px;margin-top:6px}
+.cr-new small{color:var(--muted);font-size:12px}
+.cr-drafts{flex:1;border:1px solid var(--line);background:#141310;border-radius:18px;padding:0;color:var(--text);cursor:pointer;overflow:hidden;position:relative;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cr-drafts .n{font-family:Sora,sans-serif;font-size:30px;font-weight:800;color:var(--gold2)}
+.cr-drafts small{color:var(--muted);font-size:12px;font-weight:700}
+.cr-drafts video,.cr-drafts img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.cr-drafts .ov{position:relative;z-index:1;text-align:center}
+.cr-sec{margin:0 0 10px;font-size:19px}
+.cr-tpl-tabs{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:14px}
+.cr-tpl-tabs::-webkit-scrollbar{display:none}
+.cr-tpl-tabs button{background:none;border:0;color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;padding:4px 0;white-space:nowrap}
+.cr-tpl-tabs button.on{color:var(--text);border-bottom:2px solid var(--gold)}
+.tpl-tabs{display:flex;gap:18px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tpl-tabs::-webkit-scrollbar{display:none}
+.tpl-tab{background:none;border:0;color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;padding:4px 0;white-space:nowrap}
+.tpl-tab.on{color:var(--text);border-bottom:2px solid var(--gold)}
+.cr-tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.cr-tabs{display:flex;gap:26px;justify-content:center;padding:10px 0 4px;border-top:1px solid var(--line);margin-top:6px}
+.cr-tabs button{background:none;border:0;color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;letter-spacing:.06em}
+.cr-tabs button.on{color:var(--text)}
+</style>
+<script>
+/* ===== v124 — TikTok-style CREATE screen + templates categories (black-gold, real data) ===== */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function escH(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast2(m){ try{ toast(m); }catch(e){} }
+/* CREATE view ko VIEWS mein daalo (showView isi list se sections chhupata/dikhata hai) */
+try{ if(typeof VIEWS !== "undefined" && VIEWS.indexOf("create") < 0) VIEWS.push("create"); }catch(e){}
+/* AI Studio ka koi tool seedha kholo — card par scroll + gold highlight */
+window.openAiTool = function(key){
+  if(typeof showView === "function") showView("studio");
+  setTimeout(function(){
+    var c = document.querySelector('[data-ai-card="' + key + '"]');
+    if(c){ c.scrollIntoView({behavior:"smooth", block:"center"}); c.classList.add("ai-flash"); setTimeout(function(){ c.classList.remove("ai-flash"); }, 2000); }
+  }, 300);
+};
+/* ---- Templates: category tabs (standalone view + CREATE view, ek hi data) ---- */
+function tplCardEl(t){
+  var total = t.slots.reduce(function(a, s){ return a + s.dur; }, 0);
+  var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card";
+  var bars = t.slots.map(function(s){ return '<span class="slotbar" style="flex-grow:' + s.dur + '">' + s.dur + 's</span>'; }).join("");
+  card.innerHTML = '<span class="tpl-thumb">' + bars + '<span class="tpl-fx">' + escH(t.effect.toUpperCase()) + '</span></span>' +
+    '<span class="tpl-body"><h3>' + escH(t.name) + '</h3><p>' + escH(t.desc) + '</p>' +
+    '<span class="tpl-music">♪ ' + escH(t.music) + ' · ' + t.slots.length + ' slots · kul ' + total.toFixed(1) + 's</span></span>';
+  card.addEventListener("click", function(){ if(typeof openTplStudio === "function") openTplStudio(t); });
+  return card;
+}
+function tplAiCardEl(ic, name, desc, key){
+  var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card";
+  card.innerHTML = '<span class="tpl-thumb"><span class="tpl-fx">AI</span><span style="font-size:36px;line-height:1">' + ic + '</span></span>' +
+    '<span class="tpl-body"><h3>' + escH(name) + '</h3><p>' + escH(desc) + '</p>' +
+    '<span class="tpl-music">AI Studio mein kholein</span></span>';
+  card.addEventListener("click", function(){ window.openAiTool(key); });
+  return card;
+}
+function tplListFor(cat){
+  try{ return (typeof TEMPLATES !== "undefined" ? TEMPLATES : []).filter(function(t){ return t.cat === cat; }); }catch(e){ return []; }
+}
+function paintTplGrid(host, cat){
+  if(!host) return;
+  host.innerHTML = "";
+  if(cat === "ai"){
+    host.appendChild(tplAiCardEl("🎬", "AI Video (PRO)", "Apne alfaaz se asal AI video banao — 8s, 9:16, audio ke saath. Lite 75 coins · Fast 225 coins.", "ai_video"));
+    host.appendChild(tplAiCardEl("🖼️", "Image Prompts", "AI se tasveer banane ke liye tayyar prompts — topic do, prompt lo, phir apne pasandeeda AI tool mein istemal karo.", "image_prompt"));
+    return;
+  }
+  var list = tplListFor(cat);
+  if(!list.length){ host.innerHTML = '<p style="color:var(--muted)">Is category mein abhi koi template nahi.</p>'; return; }
+  list.forEach(function(t){ host.appendChild(tplCardEl(t)); });
+}
+var crTplCat = "foryou";
+function renderCreateTemplates(cat){
+  crTplCat = cat || crTplCat || "foryou";
+  var host = $("cr-tpl-grid"); if(!host) return;
+  paintTplGrid(host, crTplCat);
+  document.querySelectorAll("#view-create [data-tplcat]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tplcat") === crTplCat); });
+}
+/* ---- CREATE screen: drafts tile (asal count) ---- */
+function renderCreateDrafts(){
+  var host = $("cr-drafts"); if(!host) return;
+  var n = 0, d0 = null;
+  try{ n = (typeof rivoDrafts !== "undefined" ? rivoDrafts.length : 0); d0 = n ? rivoDrafts[0] : null; }catch(e){}
+  var inner = "";
+  if(d0 && d0.file){ try{ inner = '<video src="' + URL.createObjectURL(d0.file) + '#t=0.1" muted preload="metadata" playsinline></video>'; }catch(e){} }
+  inner += '<span class="ov"><span class="n">' + n + '</span><br><small>Drafts</small>' + (n ? '<br><small style="color:var(--gold2)">Tap karo — pehla draft dekho</small>' : '<br><small>Abhi khaali hai</small>') + '</span>';
+  host.innerHTML = inner;
+}
+function renderCreateScreen(){
+  renderCreateDrafts();
+  renderCreateTemplates(crTplCat);
+}
+/* ---- CREATE screen wiring ---- */
+var crClose = $("cr-close"); if(crClose) crClose.addEventListener("click", function(){ if(typeof showView === "function") showView("feed"); });
+var crNew = $("cr-newvideo"); if(crNew) crNew.addEventListener("click", function(){ if(typeof showView === "function") showView("upload"); });
+var crDr = $("cr-drafts"); if(crDr) crDr.addEventListener("click", function(){
+  var n = 0; try{ n = (typeof rivoDrafts !== "undefined" ? rivoDrafts.length : 0); }catch(e){}
+  if(n && typeof openDraftPlayer === "function"){ openDraftPlayer(0); return; }
+  if(typeof showView === "function") showView("upload");
+  setTimeout(function(){ var dl = $("draft-list"); if(dl) dl.scrollIntoView({behavior:"smooth", block:"center"}); toast2("Abhi koi draft nahi — pehle video file chuno aur “Draft save karo” dabao"); }, 120);
+});
+function wireCrTool(id, fn){ var b = $(id); if(b) b.addEventListener("click", fn); }
+wireCrTool("cr-tool-aivideo", function(){ window.openAiTool("ai_video"); });
+wireCrTool("cr-tool-aivideo2", function(){ window.openAiTool("ai_video"); });
+wireCrTool("cr-tool-aiimage", function(){ window.openAiTool("image_prompt"); });
+wireCrTool("cr-tool-photoed", function(){ toast2("Photo editor abhi app mein nahi hai — photo pehle apni gallery app mein edit karke Upload se chuno."); });
+wireCrTool("cr-tool-autocut", function(){ if(typeof showView === "function") showView("templates"); toast2("AutoCut = One-tap Templates — timing, music aur effects khud lag jate hain"); });
+document.querySelectorAll("#view-create [data-tplcat]").forEach(function(b){
+  b.addEventListener("click", function(){ renderCreateTemplates(b.getAttribute("data-tplcat")); });
+});
+var crCam = $("cr-tab-camera"); if(crCam) crCam.addEventListener("click", function(){ if(typeof showView === "function") showView("upload"); });
+var crLive = $("cr-tab-live"); if(crLive) crLive.addEventListener("click", function(){ if(typeof showView === "function") showView("live"); });
+/* ---- Standalone templates view: category tabs ---- */
+document.querySelectorAll("#view-templates [data-tplcat]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#view-templates [data-tplcat]").forEach(function(x){ x.classList.toggle("on", x === b); });
+    if(typeof renderTemplates === "function") renderTemplates(b.getAttribute("data-tplcat"));
+  });
+});
+/* ---- Photo preview img: video chunte hi chhupao ---- */
+var vf = $("video-file");
+if(vf) vf.addEventListener("change", function(){ var im = $("upload-preview-img"); if(im) im.classList.add("hidden"); });
+/* ---- showView wrap: CREATE khulte hi drafts + templates taaza karo ---- */
+try{
+  var _sv124 = showView;
+  showView = function(name){
+    _sv124(name);
+    if(name === "create") renderCreateScreen();
+    if(name === "upload"){
+      var im = $("upload-preview-img");
+      try{ if(im && !window.chosenFile) im.classList.add("hidden"); }catch(e){}
+    }
+  };
+}catch(e){}
 })();
 </script>
 <style>
@@ -24229,20 +24651,40 @@ $("duet-post").addEventListener("click", function(){
 
 /* ---------- ONE-TAP TEMPLATES ---------- */
 var TEMPLATES = [
-  {name:"Beat Drop Intro", desc:"Tez cuts par beat drop — pehli video ke liye best.", music:"Beat Drop · Trending Sound", effect:"Zoom Punch", slots:[{dur:0.8,label:"Clip 1 · hook"},{dur:0.8,label:"Clip 2"},{dur:1.4,label:"Clip 3 · drop"}]},
-  {name:"Photo Dump", desc:"7 photos ek flow mein — dost, khana, safar, sab chalega.", music:"Chill Vibes · Lo-Fi", effect:"Soft Fade", slots:[{dur:0.7,label:"Photo 1"},{dur:0.7,label:"Photo 2"},{dur:0.7,label:"Photo 3"},{dur:0.7,label:"Photo 4"},{dur:0.7,label:"Photo 5"},{dur:0.7,label:"Photo 6"},{dur:0.7,label:"Photo 7"}]},
-  {name:"Before / After", desc:"Pehle purani haalat, phir naya look — transformation videos.", music:"Glow Up Beat", effect:"Wipe Reveal", slots:[{dur:1.5,label:"Before"},{dur:2.5,label:"After"}]},
-  {name:"Dance Trend 15s", desc:"Viral dance format — 4 hisse, timing bilkul trend wali.", music:"Dance Trend · Viral", effect:"Shake Cut", slots:[{dur:3,label:"Step 1"},{dur:4,label:"Step 2"},{dur:4,label:"Step 3"},{dur:4,label:"Final pose"}]},
-  {name:"Travel Reel", desc:"Safar ki 5 jhalkiyan — film jaisa look khud lagta hai.", music:"Wander · Acoustic", effect:"Film Grain", slots:[{dur:1.6,label:"Rasta"},{dur:1.6,label:"Manzar 1"},{dur:1.6,label:"Manzar 2"},{dur:1.6,label:"Khana / log"},{dur:2,label:"Aakhri shot"}]},
-  {name:"Food Close-ups", desc:"Khane ki qareebi shots — warm rang, appetizing look.", music:"Yummy · Lo-Fi", effect:"Warm Pop", slots:[{dur:1.2,label:"Dish intro"},{dur:1.2,label:"Close-up 1"},{dur:1.2,label:"Close-up 2"},{dur:1.6,label:"Pehla bite"}]},
-  {name:"Birthday Wishes", desc:"Salgirah ki video — chamak aur glow effect ke saath.", music:"Happy Birthday Mix", effect:"Confetti Glow", slots:[{dur:2,label:"Cake / tayyari"},{dur:2,label:"Surprise pal"},{dur:2,label:"Doston ke saath"}]},
-  {name:"Product Showcase", desc:"Product dikhao aur becho — post par product tag lagana mat bhoolna.", music:"Shop Beat · Clean", effect:"Clean Zoom", slots:[{dur:1.5,label:"Product intro"},{dur:2,label:"Details close-up"},{dur:2,label:"Use karte hue"}]}
+  {name:"Beat Drop Intro", cat:"viral", desc:"Tez cuts par beat drop — pehli video ke liye best.", music:"Beat Drop · Trending Sound", effect:"Zoom Punch", slots:[{dur:0.8,label:"Clip 1 · hook"},{dur:0.8,label:"Clip 2"},{dur:1.4,label:"Clip 3 · drop"}]},
+  {name:"Photo Dump", cat:"foryou", desc:"7 photos ek flow mein — dost, khana, safar, sab chalega.", music:"Chill Vibes · Lo-Fi", effect:"Soft Fade", slots:[{dur:0.7,label:"Photo 1"},{dur:0.7,label:"Photo 2"},{dur:0.7,label:"Photo 3"},{dur:0.7,label:"Photo 4"},{dur:0.7,label:"Photo 5"},{dur:0.7,label:"Photo 6"},{dur:0.7,label:"Photo 7"}]},
+  {name:"Before / After", cat:"trendy", desc:"Pehle purani haalat, phir naya look — transformation videos.", music:"Glow Up Beat", effect:"Wipe Reveal", slots:[{dur:1.5,label:"Before"},{dur:2.5,label:"After"}]},
+  {name:"Dance Trend 15s", cat:"viral", desc:"Viral dance format — 4 hisse, timing bilkul trend wali.", music:"Dance Trend · Viral", effect:"Shake Cut", slots:[{dur:3,label:"Step 1"},{dur:4,label:"Step 2"},{dur:4,label:"Step 3"},{dur:4,label:"Final pose"}]},
+  {name:"Travel Reel", cat:"foryou", desc:"Safar ki 5 jhalkiyan — film jaisa look khud lagta hai.", music:"Wander · Acoustic", effect:"Film Grain", slots:[{dur:1.6,label:"Rasta"},{dur:1.6,label:"Manzar 1"},{dur:1.6,label:"Manzar 2"},{dur:1.6,label:"Khana / log"},{dur:2,label:"Aakhri shot"}]},
+  {name:"Food Close-ups", cat:"trendy", desc:"Khane ki qareebi shots — warm rang, appetizing look.", music:"Yummy · Lo-Fi", effect:"Warm Pop", slots:[{dur:1.2,label:"Dish intro"},{dur:1.2,label:"Close-up 1"},{dur:1.2,label:"Close-up 2"},{dur:1.6,label:"Pehla bite"}]},
+  {name:"Birthday Wishes", cat:"monthly", desc:"Salgirah ki video — chamak aur glow effect ke saath.", music:"Happy Birthday Mix", effect:"Confetti Glow", slots:[{dur:2,label:"Cake / tayyari"},{dur:2,label:"Surprise pal"},{dur:2,label:"Doston ke saath"}]},
+  {name:"Product Showcase", cat:"foryou", desc:"Product dikhao aur becho — post par product tag lagana mat bhoolna.", music:"Shop Beat · Clean", effect:"Clean Zoom", slots:[{dur:1.5,label:"Product intro"},{dur:2,label:"Details close-up"},{dur:2,label:"Use karte hue"}]}
 ];
 var tplRendered = false;
-function renderTemplates(){
-  var grid = $("tpl-grid"); if(!grid || tplRendered) return;
-  tplRendered = true;
-  TEMPLATES.forEach(function(t){
+var tplCatCur = "foryou";
+/* AI tab ka card — asal AI tools ki taraf le jata hai, koi nakli template nahi */
+function tplAiCard(ic, name, desc, key){
+  var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card";
+  card.innerHTML = '<span class="tpl-thumb"><span class="tpl-fx">AI</span><span style="font-size:36px;line-height:1">' + ic + '</span></span>' +
+    '<span class="tpl-body"><h3>' + escH(name) + '</h3><p>' + escH(desc) + '</p>' +
+    '<span class="tpl-music">AI Studio mein kholein</span></span>';
+  card.addEventListener("click", function(){ if(typeof window.openAiTool === "function") window.openAiTool(key); else if(typeof showView === "function") showView("studio"); });
+  return card;
+}
+function renderTemplates(cat){
+  var grid = $("tpl-grid"); if(!grid) return;
+  cat = cat || tplCatCur || "foryou"; tplCatCur = cat;
+  if(grid.dataset.cat === cat && tplRendered) return;
+  grid.dataset.cat = cat; tplRendered = true;
+  grid.innerHTML = "";
+  if(cat === "ai"){
+    grid.appendChild(tplAiCard("🎬", "AI Video (PRO)", "Apne alfaaz se asal AI video banao — 8s, 9:16, audio ke saath. Lite 75 coins · Fast 225 coins.", "ai_video"));
+    grid.appendChild(tplAiCard("🖼️", "Image Prompts", "AI se tasveer banane ke liye tayyar prompts — topic do, prompt lo, phir apne pasandeeda AI tool mein istemal karo.", "image_prompt"));
+    return;
+  }
+  var list = TEMPLATES.filter(function(t){ return t.cat === cat; });
+  if(!list.length){ grid.innerHTML = '<p style="color:var(--muted)">Is category mein abhi koi template nahi.</p>'; return; }
+  list.forEach(function(t){
     var total = t.slots.reduce(function(a, s){ return a + s.dur; }, 0);
     var card = document.createElement("button"); card.type = "button"; card.className = "tpl-card";
     var bars = t.slots.map(function(s){ return '<span class="slotbar" style="flex-grow:' + s.dur + '">' + s.dur + 's</span>'; }).join("");
