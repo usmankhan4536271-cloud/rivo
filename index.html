@@ -6379,13 +6379,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
   </div>
 </div>
 
-<!-- PROFILE QR — TikTok jaisa share QR -->
-<div class="overlay hidden" id="qr-overlay">
-  <div class="sheet" role="dialog" aria-modal="true" style="max-width:360px">
-    <div class="row-head"><div><h3>Profile QR</h3><p class="sub" id="qr-sub">Scan karo — profile khul jayegi</p></div><button class="x-btn" id="qr-close" aria-label="Close QR">✕</button></div>
-    <div class="qr-box"><img id="qr-img" alt="Profile QR code" src=""><p style="color:var(--muted);font-size:13px" id="qr-name">@creator</p><button class="btn btn-gold btn-sm" type="button" id="qr-copy" style="margin-top:8px">🔗 Profile link copy karo</button></div>
-  </div>
-</div>
+<!-- v139 — doosri QR overlay HATA DI (qr-overlay / qr-name / qr-copy ki duplicate id thi; getElementById pehli wali ko pakadta tha, is liye profile QR button se pehli overlay khulti thi aur QR khaali rehta tha) -->
 
 <!-- STORY VIEWER — TikTok jaisa: creator ki story fullscreen -->
 <div class="story-viewer hidden" id="story-viewer" role="dialog" aria-modal="true">
@@ -12911,23 +12905,9 @@ function bindProfileTabs(){
     else toast(txt);
   }); }
 }
-/* v138 — profile QR (TikTok jaisa): scan karne par profile link khule */
+/* v139 — profile QR button ab wahi ek openQrSheet() kholta hai (v138 mein ye handler doosri overlay ki img bhar kar pehli overlay kholta tha — QR khaali rehta tha; duplicate id bug) */
 var pqr = $("btn-profile-qr");
-if(pqr) pqr.addEventListener("click", function(){
-  var u = (currentProfile && currentProfile.username) || "creator";
-  var link = "https://welgara.com/?u=" + encodeURIComponent(u);
-  var img = $("qr-img"); if(img) img.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=000000&bgcolor=ffffff&data=" + encodeURIComponent(link);
-  var nm = $("qr-name"); if(nm) nm.textContent = "@" + u;
-  var sb = $("qr-sub"); if(sb) sb.textContent = "Scan karo — @" + u + " ki profile khul jayegi";
-  $("qr-overlay").classList.remove("hidden");
-});
-$("qr-close").addEventListener("click", function(){ $("qr-overlay").classList.add("hidden"); });
-$("qr-copy").addEventListener("click", function(){
-  var u = (currentProfile && currentProfile.username) || "creator";
-  var link = "https://welgara.com/?u=" + encodeURIComponent(u);
-  if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast("🔗 Profile link copy ho gaya"); }, function(){ toast(link); });
-  else toast(link);
-});
+if(pqr) pqr.addEventListener("click", function(){ if(typeof openQrSheet === "function") openQrSheet(); });
 function setProfileTab(tab){
   profileTab = tab;
   var bm = $("pf-tab-mine"), bs = $("pf-tab-saved"), bl = $("pf-tab-liked"), br = $("pf-tab-reposts"), bp = $("pf-tab-private");
