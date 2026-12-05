@@ -108,11 +108,6 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .rail-btn.liked svg{fill:var(--red);stroke:var(--red)}
 .rail-btn.disliked svg{fill:#aeb8c4;stroke:#aeb8c4}
 .rail-btn.saved svg{fill:var(--gold);stroke:var(--gold)}
-.mute-btn{position:absolute;top:12px;left:12px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(20,20,20,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:0;color:#fff}
-.mute-btn.on{border-color:rgba(245,197,24,.65);background:rgba(36,29,8,.72)}
-.mute-btn:active{transform:scale(.93)}
-.tap-sound{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:9;display:inline-flex;align-items:center;gap:7px;background:rgba(20,16,2,.88);border:1px solid var(--gold);color:var(--gold2);font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:99px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;cursor:pointer;animation:tapSoundPulse 1.6s ease infinite}
-.tap-sound:active{transform:translateX(-50%) scale(.95)}
 @keyframes tapSoundPulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(245,197,24,.45)}50%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 9px rgba(245,197,24,0)}}
 .play-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:52px;color:rgba(255,255,255,.94);text-shadow:0 4px 26px rgba(0,0,0,.65);z-index:8;pointer-events:none;animation:playFlash .65s ease forwards}
 @keyframes playFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
@@ -152,7 +147,6 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 /* --- 11 · FOR YOU FEED (screenshot-style): sticker, photo posts, rail disc, player, creator profile --- */
 .vstage{aspect-ratio:9/14.6;max-height:78vh}
 .vstage img.post-photo{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.post-sticker{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;background:#fff;color:#111;font-weight:700;font-size:15px;line-height:1.35;padding:10px 16px;border-radius:12px;max-width:88%;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.35)}
 .post-meta{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap}
 .post-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px}
 .post-time{color:#d8d2c0;font-size:12.5px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.8)}
@@ -163,9 +157,6 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .vinfo .cap.expanded{-webkit-line-clamp:unset;overflow:visible}
 .see-tr{background:none;border:0;color:#cfc9b8;font-weight:700;font-size:13px;padding:5px 0 0;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.8);display:block}
 .cap-tr{color:#ffe98a}
-.rail-disc{width:47px;height:47px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:#101010;padding:0;cursor:pointer;overflow:hidden;animation:spin 3.4s linear infinite;flex-shrink:0;display:grid;place-items:center;color:var(--gold2);font-weight:800}
-.rail-disc .disc-art{width:100%;height:100%;display:grid;place-items:center;font-size:17px}
-.rail-disc .disc-art img{width:100%;height:100%;object-fit:cover;display:block}
 .disc-card img.thumb-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#181818}
 #player-overlay{z-index:78;background:#000;align-items:stretch}
 .player-wrap{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;height:100%}
@@ -7218,7 +7209,6 @@ function videoCard(v){
   var dlAttrs = (c.downloads_allowed===false) ? ' controlsList="nodownload" disablepictureinpicture' : '';
   var photo = isPhotoPost(v);
   var capText = (v.captions_enabled===false) ? "" : (v.caption||"");
-  var sticker = capText ? stickerTextFor(v) : "";
   var ago = timeAgo(v.created_at);
   var el = document.createElement("article");
   el.className = "vcard"; el.setAttribute("data-vid", v.id);
@@ -7227,11 +7217,9 @@ function videoCard(v){
       (photo
         ? '<img class="post-photo" src="'+esc(v.url)+'" alt="Photo by @'+esc(c.username)+'" loading="lazy">'
         : '<video src="'+esc(v.url)+'#t=0.1" loop playsinline preload="metadata"'+(soundOn?'':' muted')+dlAttrs+'></video>') +
-      (photo ? '' : '<button class="mute-btn'+(soundOn?' on':'')+'" data-act="mute" type="button" aria-label="'+(soundOn?'Sound off — awaaz band karo':'Sound on — awaaz chalao')+'">'+speakerSvg(soundOn)+'</button>') +
-      (photo ? '' : '<button class="tap-sound hidden" data-act="soundtap" type="button" aria-label="Tap for sound — awaaz ke liye tap karo">🔊 Tap for sound</button>') +
+      /* v137 — mute/speaker button, tap-for-sound pill, white ratio sticker (post-sticker) aur rail music disc hata diye — user ka hukam; sound default ON rehta hai (soundOn + gesture unmute) */
       '<div class="vshade"></div>' +
       (v.isDraft ? '<span class="demo-badge"'+(photo?'':' style="left:64px"')+'>DRAFT</span>' : (v.demo ? '<span class="demo-badge"'+(photo?'':' style="left:64px"')+'>DEMO VIDEO</span>' : '')) +
-      (sticker ? '<div class="post-sticker" dir="auto">'+esc(sticker)+'</div>' : '') +
       (v.dur ? '<span class="dur-badge">'+esc(v.dur)+'</span>' : '') +
       '<div class="rail">' +
         '<div class="rail-avatar"><span class="avatar" data-creator-link role="button" aria-label="@'+esc(c.username)+' ki profile kholo">'+avatarInner(c,(c.name||"W").charAt(0).toUpperCase())+'</span>' +
@@ -7241,7 +7229,6 @@ function videoCard(v){
         '<button class="rail-btn'+(saved?" saved":"")+'" data-act="save" aria-label="Save video"><span class="ic">'+bookmarkSvg()+'</span><span data-save-count>'+fmt(saveCounts[v.id]||0)+'</span></button>' +
         '<button class="rail-btn" data-act="share" aria-label="Share video"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.92)"><path d="M13 5.5V3l8 7-8 7v-2.5c-6 0-8.5 1.6-11 4.5 1-5.5 4-10 11-13.5z"/></svg></span><span data-share-count>'+fmt(shareCounts[v.id]||0)+'</span></button>' +
         '<button class="rail-btn" data-act="more" aria-label="More actions — Duet, Stitch, Download, Dislike, Repost, Report, Not Interested"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.92)"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span><span>More</span></button>' +
-        '<button class="rail-disc" data-act="music" aria-label="Music info"><span class="disc-art">'+avatarInner(c,(c.name||"W").charAt(0).toUpperCase())+'</span></button>' +
       '</div>' +
       '<div class="vinfo">' +
         '<div class="who" data-creator-link role="button" aria-label="@'+esc(c.username)+' ki profile kholo">@'+esc(c.username)+(c.verified?verifiedSvg():"")+'</div>' +
@@ -7402,11 +7389,6 @@ function timeAgo(ts){
   return Math.floor(d/365)+"y ago";
 }
 function hasUrduScript(s){ return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(s||"")); }
-function stickerTextFor(v){
-  var cap = String(v.caption||"").split("\n")[0].trim();
-  if(cap.length>72) cap = cap.slice(0,72).trim()+"…";
-  return cap;
-}
 function searchTopicFor(v){
   var cap = String(v.caption||"").replace(/[#@]/g," ").replace(/[^\p{L}\p{N}\s]/gu,"").replace(/\s+/g," ").trim();
   var words = cap.split(" ").filter(function(w){ return w.length>1; }).slice(0,5);
