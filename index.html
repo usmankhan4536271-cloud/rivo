@@ -94,6 +94,9 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .conn-note b{color:var(--gold2)}
 /* ===== VIDEO FEED ===== */
 .feed-wrap{max-width:560px;margin:0 auto;padding:6px 14px 10px}
+/* v140 — cold load skeleton: cache khaali ho to video jaisi khaali grey jagah (koi text nahi) */
+.feed-skeleton{height:calc(100dvh - 170px);min-height:420px;background:linear-gradient(180deg,#171717,#0c0c0c);border:1px solid var(--line);border-radius:22px;animation:skelPulse 1.4s ease-in-out infinite}
+@keyframes skelPulse{0%,100%{opacity:1}50%{opacity:.55}}
 .vcard{background:#000;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:22px;position:relative}
 .vstage{position:relative;aspect-ratio:9/13.2;max-height:72vh;background:#050505}
 .vstage video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
@@ -7908,10 +7911,10 @@ function renderFeed(){
   if(!list.length){
     /* v136 — load ho rahi ho to "loading" dikhao; "Feed is empty" sirf tab jab load poori ho kar khaali nikle */
     if(feedLoading){
-      var loading = document.createElement("div");
-      loading.className="card"; loading.style.textAlign="center"; loading.style.padding="36px 20px";
-      loading.innerHTML = "<h3>Videos load ho rahe hain…</h3><p style='color:var(--muted)'>Thoda sa intezar karo — asli videos aa rahi hain.</p>";
-      host.appendChild(loading);
+      /* v140 — loading text card KHATAM: sirf video jaisi khaali skeleton (koi text nahi) */
+      var skel = document.createElement("div");
+      skel.className = "feed-skeleton";
+      host.appendChild(skel);
       return;
     }
     if(feedError){
@@ -13407,17 +13410,62 @@ if(draftBtn) draftBtn.addEventListener("click", function(){
   toast("📝 Draft save ho gaya (" + rivoDrafts.length + ")");
 });
 
+/* v140 — FEED CACHE (localStorage): cold load par foran video dikhao, network ka intezar nahi.
+   Har kamyab loadRealFeed par save hota hai; boot par cache se render, phir background refresh.
+   Cache sirf instant first paint ke liye hai — asal data hamesha Supabase se aata hai. */
+var FEED_CACHE_KEY = "welgara_feed_cache";
+function readFeedCache(){
+  try{
+    var raw = localStorage.getItem(FEED_CACHE_KEY); if(!raw) return null;
+    var d = JSON.parse(raw);
+    if(!d || !Array.isArray(d.videos) || !d.videos.length) return null;
+    if(!Array.isArray(d.profiles)) d.profiles = [];
+    return d;
+  }catch(e){ return null; }
+}
+function saveFeedCache(videos, userIds){
+  try{
+    var keep = ["id","user_id","url","caption","music","views","views_count","cat","dur","created_at","audience","allow_comments","captions_enabled","demo","isDraft"];
+    var vs = (videos||[]).slice(0,30).map(function(v){ var o={}; keep.forEach(function(k){ if(v[k]!==undefined) o[k]=v[k]; }); return o; });
+    var ps = (userIds||[]).map(function(id){ var p = profileMap[id]; if(!p) return null; return {id:p.id, username:p.username, name:p.name, avatar_url:p.avatar_url, verified:!!p.verified, downloads_allowed:p.downloads_allowed, default_audience:p.default_audience}; }).filter(Boolean);
+    localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({v:1, savedAt:Date.now(), videos:vs, profiles:ps}));
+  }catch(e){ /* storage full/private mode — cache na bane, app phir bhi chalegi */ }
+}
+function clearFeedCache(){ try{ localStorage.removeItem(FEED_CACHE_KEY); }catch(e){} }
+function sameVideoList(a, b){
+  a = a||[]; b = b||[];
+  if(a.length !== b.length) return false;
+  for(var i=0;i<a.length;i++){ if(a[i].id !== b[i].id) return false; }
+  return true;
+}
+/* v140 — counts/rail states baghair poori feed dobara banaye taaza karo (playing video reload nahi hoti) */
+function refreshFeedCounts(){
+  document.querySelectorAll(".vcard[data-vid]").forEach(function(card){
+    var id = card.getAttribute("data-vid"); if(!id) return;
+    var v = null; (allVideos||[]).forEach(function(x){ if(x.id===id) v=x; });
+    var setTxt = function(sel, txt){ var n = card.querySelector(sel); if(n) n.textContent = txt; };
+    setTxt("[data-like-count]", fmt(likeCounts[id]||0));
+    setTxt("[data-comment-count]", fmt((commentStore[id]||[]).length));
+    setTxt("[data-save-count]", fmt(saveCounts[id]||0));
+    setTxt("[data-share-count]", fmt(shareCounts[id]||0));
+    if(v) setTxt("[data-views-stat]", viewsText(v) + " views");
+    var likeBtn = card.querySelector('[data-act="like"]'); if(likeBtn) likeBtn.classList.toggle("liked", !!likedSet[id]);
+    var saveBtn = card.querySelector('[data-act="save"]'); if(saveBtn) saveBtn.classList.toggle("saved", !!savedSet[id]);
+    var plus = card.querySelector(".rail-plus"); if(plus){ var f = !!(v && followedSet[v.user_id]); plus.classList.toggle("on", f); plus.textContent = f ? "✓" : "+"; }
+  });
+}
+
 /* ---------- Real feed from Supabase ---------- */
 var feedAds = [];
 var feedLoading = false; /* v136 — feed load ho rahi ho to renderFeed "loading" dikhaye, "Feed is empty" nahi */
 var feedError = ""; /* v136 — feed load fail ho to is mein wajah, renderFeed retry dikhaye */
 async function loadRealFeed(){
   var note = $("conn-note");
-  if(!db){ feedError = "Supabase se connect nahi ho saka — internet check karke reload karo"; feedLoading = false; allVideos = []; renderFeed(); renderRails(); return; }
+  if(!db){ feedError = "Supabase se connect nahi ho saka — internet check karke reload karo"; feedLoading = false; if(!allVideos.length){ allVideos = []; renderFeed(); } /* v140 — cache dikh raha ho to use na mitayo */ renderRails(); return; }
   if(loadRealFeed._busy) return; /* v128 — dohra load ek saath na chale: gin-ti double ho jati thi */
   loadRealFeed._busy = true;
   feedLoading = true; feedError = "";
-  renderFeed(); /* v136 — loading card foran dikhao, "Feed is empty" ka flash nahi */
+  if(!allVideos.length) renderFeed(); /* v140 — cache se video dikh rahi ho to skeleton se na badlo */
   try{
     /* v136 — Phase 1 (parallel): ads + videos ek saath — pehle ads ka intezar nahi */
     var adsP = (async function(){ try{ var adr = await db.from("rivo_ads").select("id,title,image_url,link_url,placement").eq("is_active", true).order("created_at",{ascending:false}).limit(10); return adr.data || []; }catch(e){ return []; } })();
@@ -13440,6 +13488,7 @@ async function loadRealFeed(){
     if(hvIds.length) real = real.filter(function(v){ return hvIds.indexOf(v.id) < 0; });
     if(!real.length){
       note.innerHTML = "Welgara community abhi nayi hai · <b>abhi koi asli video nahi</b> — pehli video tum post karo";
+      clearFeedCache(); /* v140 — server kehta hai feed asal mein khaali hai, purani cache dobara na dikhe */
       allVideos = [];
       feedLoading = false; renderFeed(); renderRails();
       return;
@@ -13453,10 +13502,12 @@ async function loadRealFeed(){
     var ids = vids.map(function(v){ return v.id; });
     /* v128 — is batch ke counts pehle reset karo, warna dobara load par gin-ti double ho jati thi (likes 2, comments 4 dikhte thay) */
     ids.forEach(function(id){ likeCounts[id]=0; dislikeCounts[id]=0; });
+    var listChanged = !sameVideoList(allVideos, vids); /* v140 — cache wali list waisi hi ho to dobara render nahi (flicker/reload nahi) */
     allVideos = vids;
+    saveFeedCache(vids, userIds); /* v140 — agle cold load ke liye cache taaza karo */
     note.innerHTML = "Live community feed · <b>"+real.length+" asli video"+(real.length===1?"":"s")+"</b> · sab kuchh Supabase se live";
     feedLoading = false; /* v136 — EARLY render: video ab dikhe, counts baad mein aayen */
-    renderFeed(); renderRails();
+    if(listChanged){ renderFeed(); } renderRails();
     /* Phase 3 (parallel): counts + comments + follows — har query apni galti khud sambhalti hai; koi ek fail ho to video nahi gayab hota */
     try{
       await Promise.all([
@@ -13509,12 +13560,14 @@ async function loadRealFeed(){
         }catch(e2){} })()
       ]);
     }catch(e8){}
-    renderFeed(); renderRails(); if(currentUser) renderProfile();
+    if(listChanged){ renderFeed(); } else { refreshFeedCounts(); } /* v140 — list waisi hi ho to sirf counts taaza karo, video dobara load nahi */
+    renderRails(); if(currentUser) renderProfile();
   }catch(err){
     feedError = "Community feed nahi mila ("+(err.message||"setup needed")+")";
     note.innerHTML = feedError + " · feed khali hai, demo nahi dikhaya jayega";
-    allVideos = [];
-    feedLoading = false; renderFeed(); renderRails();
+    feedLoading = false;
+    if(!allVideos.length){ allVideos = []; renderFeed(); } /* v140 — cache dikh raha ho to error par bhi use na mitayo */
+    renderRails();
   }finally{ loadRealFeed._busy = false; } /* v128 — single-flight guard khatam */
 }
 
@@ -13678,7 +13731,10 @@ renderRewards(); renderLive(); renderRails(); renderGiftCatalog();
 loadGiftAdminData(); /* admin ke gift overrides, creator % aur live event — sab users ke liye load hote hain */
 loadLoginMethods(); /* Google/Facebook login buttons ke admin toggles (rivo_app_settings) */
 loadOfferSettings(); /* Welcome Bonus / Launch Offer ke admin toggles (rivo_app_settings) */
-allVideos = []; feedLoading = true; renderFeed(); /* v136 — pehli render par bhi loading dikhe, "Feed is empty" nahi */
+/* v140 — SHARE LINK SAAF: /index.html khula ho to address bar se hata do (reload nahi, sirf URL; query/hash mehfooz) */
+try{ if(window.history && history.replaceState && /\/index\.html$/.test(location.pathname)) history.replaceState(null, "", "/" + location.search + location.hash); }catch(e){}
+/* v140 — COLD LOAD: cache se foran video dikhao, network ka intezar nahi */
+(function(){ var c = readFeedCache(); if(c && c.videos.length){ (c.profiles||[]).forEach(function(p){ profileMap[p.id] = Object.assign({}, profileMap[p.id]||{}, p); }); allVideos = c.videos; feedLoading = false; renderFeed(); renderRails(); } else { allVideos = []; feedLoading = true; renderFeed(); } })(); /* cache khaali ho to skeleton dikhega, text card kabhi nahi */
 try{ if(typeof showView==="function") showView("feed"); }catch(e){} /* v138 — cold load: foran feed view (on-feed class + Shop hide), sections pehle nahi */
 loadRealFeed(); loadLiveSessions();
 /* ---------- v134 — Session restore mazboot (refresh par logout fix) ---------- */

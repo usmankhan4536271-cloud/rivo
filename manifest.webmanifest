@@ -2,7 +2,7 @@
   "name": "Welgara",
   "short_name": "Welgara",
   "description": "Watch. Create. Earn. \u2014 short & long videos, LIVE, gifts, creator rewards.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#090909",
   "theme_color": "#090909",
