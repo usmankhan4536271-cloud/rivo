@@ -84,7 +84,7 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .rank{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;background:#24231a;color:var(--muted);flex-shrink:0}
 .rank.r1{background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400}.rank.r2{background:#3a3a34;color:#eee}.rank.r3{background:#4a3319;color:#f0b46a}
 /* ===== FEED TABS ===== */
-.feed-tabs{position:sticky;top:64px;z-index:40;display:flex;gap:6px;justify-content:center;padding:12px 12px 10px;background:linear-gradient(180deg,rgba(9,9,9,.97),rgba(9,9,9,.85));backdrop-filter:blur(10px)}
+.feed-tabs{position:sticky;top:64px;z-index:40;display:flex;gap:6px;justify-content:center;padding:12px 12px 10px;background:transparent} /* v136 — kaali patti hatao: tabs video ke upar float karen (TikTok jaisa), koi background band nahi */
 .ftab{border:1px solid var(--line);background:#141410;color:var(--muted);border-radius:99px;padding:9px 20px;font-weight:800;font-size:14px;min-height:42px}
 .ftab.active{background:var(--gold);color:#1a1400;border-color:var(--gold)}
 .ftab .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:2px;animation:pulse 1.4s infinite}
@@ -163,9 +163,6 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .vinfo .cap.expanded{-webkit-line-clamp:unset;overflow:visible}
 .see-tr{background:none;border:0;color:#cfc9b8;font-weight:700;font-size:13px;padding:5px 0 0;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.8);display:block}
 .cap-tr{color:#ffe98a}
-.post-search{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;backdrop-filter:blur(6px)}
-.post-search span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.post-search .ps-arrow{flex:0 0 auto;color:#cfc9b8;font-size:17px}
 .rail-disc{width:47px;height:47px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:#101010;padding:0;cursor:pointer;overflow:hidden;animation:spin 3.4s linear infinite;flex-shrink:0;display:grid;place-items:center;color:var(--gold2);font-weight:800}
 .rail-disc .disc-art{width:100%;height:100%;display:grid;place-items:center;font-size:17px}
 .rail-disc .disc-art img{width:100%;height:100%;object-fit:cover;display:block}
@@ -813,11 +810,6 @@ label.f .pw-wrap input{margin-top:0;padding-right:54px}
 .dropzone strong{color:var(--gold2)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1e1c10;border:1px solid var(--gold-deep);color:var(--gold2);font-weight:700;font-size:14px;padding:12px 20px;border-radius:99px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.welcome-strip{max-width:560px;margin:14px auto 0;padding:0 14px}
-.welcome-card{border:1px solid #4a3f16;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#1c1708,#0d0d0d);display:grid;grid-template-columns:110px 1fr}
-.welcome-card img{width:110px;height:100%;object-fit:cover}
-.welcome-card div{padding:14px 16px}
-.welcome-card h3{margin:0 0 4px;font-size:16px}.welcome-card p{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.55}
 .join-band{max-width:1060px;margin:26px auto 0;padding:0 22px}
 .join-inner{border:1px solid #4a3f16;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 300px;background:#0d0d0b}
 .join-inner .txt{padding:28px}
@@ -857,7 +849,6 @@ footer.site{border-top:1px solid var(--line);padding:26px 22px 110px;color:var(-
  .rail{bottom:158px;gap:10px}
  .rail-btn{min-height:48px}.rail-btn .ic{width:44px;height:44px}
  .vstage{aspect-ratio:9/14.5;max-height:74vh}
- .welcome-card{grid-template-columns:88px 1fr}.welcome-card img{width:88px}
  footer.site{padding-bottom:120px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1596,13 +1587,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 /* --- 1 · FOR YOU FEED top bar: LIVE pill left · For You|Following|Friend center · search right --- */
 .feed-tabs{justify-content:space-between;align-items:center;gap:6px}
 .feed-tabs .ft-group{display:flex;gap:0;align-items:center}
-.feed-tabs .ftab{border:0;background:transparent;color:#a49e8d;border-radius:0;padding:9px 11px;font-size:16px;font-weight:800;position:relative;min-height:44px;box-shadow:none}
+.feed-tabs .ftab{border:0;background:transparent;color:#a49e8d;border-radius:0;padding:9px 11px;font-size:16px;font-weight:800;position:relative;min-height:44px;box-shadow:none;text-shadow:0 1px 5px rgba(0,0,0,.65)} /* v136 — transparent tabs video par parhne ke liye halki shadow */
 .feed-tabs .ftab.active{background:transparent;color:#fff;border:0}
 .feed-tabs .ftab.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:3px;width:26px;height:3px;border-radius:99px;background:#fff}
 .feed-live-pill{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;border:0;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.1em;padding:8px 12px;min-height:38px;cursor:pointer}
 .feed-live-pill i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
 .feed-live-pill.active{box-shadow:0 0 0 2px #fff inset}
-.feed-search-btn{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.feed-search-btn{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))} /* v136 — search icon video par nazar aaye */
 /* --- bottom nav: Home · Long Video · + (Welgara golden) · Inbox · Profile --- */
 .bottomnav{background:#000;border-top:1px solid #1d1d1d}
 .bottomnav button{color:#b9b4a4;position:relative}
@@ -2099,17 +2090,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="ftab" id="feedtab-shop" role="tab" type="button">Shop</button>
         </div>
         <button class="feed-search-btn" id="feed-search-btn" type="button" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
-      </div>
-      <div class="welcome-strip" id="welcome-strip">
-        <div class="welcome-card">
-          <img src="img-c90aa30bfb7c.webp" alt="Welgara gold badge">
-          <div>
-            <h3>Welcome to Welgara</h3>
-            <p>Short &amp; long videos, LIVE rooms and real creator community. Scroll to watch — tap the heart to like.</p>
-            <button class="btn btn-gold btn-sm" data-join>Join Welgara Today</button>
-            <button class="btn btn-ghost btn-sm" id="welcome-hide">Just watch</button>
-          </div>
-        </div>
       </div>
       <p class="conn-note" id="conn-note" style="margin-top:12px">Connecting to Welgara…</p>
       <!-- ZIRKA-STYLE HOME SECTIONS — sab asli Supabase data se -->
@@ -7240,7 +7220,6 @@ function videoCard(v){
   var capText = (v.captions_enabled===false) ? "" : (v.caption||"");
   var sticker = capText ? stickerTextFor(v) : "";
   var ago = timeAgo(v.created_at);
-  var topic = searchTopicFor(v);
   var el = document.createElement("article");
   el.className = "vcard"; el.setAttribute("data-vid", v.id);
   el.innerHTML =
@@ -7270,7 +7249,6 @@ function videoCard(v){
         (capText ? '<p class="cap" dir="auto">'+esc(capText)+'</p><button class="cap-more hidden" data-morecap type="button">… more</button>' : '') +
         (capText && hasUrduScript(capText) ? '<button class="see-tr" data-seetr type="button">See translation</button><p class="cap cap-tr hidden" data-translation></p>' : '') +
         '<div class="music-line"><span class="music-disc"></span><span>'+esc(v.music||"original sound - Welgara")+'</span></div>' +
-        '<button class="post-search" data-searchpill type="button" aria-label="Search: '+esc(topic)+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search · '+esc(topic)+'</span><span class="ps-arrow">›</span></button>' +
       '</div>' +
     '</div>';
   /* Post-ratio wala frame: video jis ratio mein asal post hui hai (#Ratio tag = asal file ki ratio),
@@ -7298,9 +7276,6 @@ function videoCard(v){
   /* Urdu caption → See translation */
   var stBtn = el.querySelector("[data-seetr]");
   if(stBtn) stBtn.addEventListener("click", function(){ toggleTranslation(el, v, stBtn); });
-  /* Search pill → caption ke keywords se search */
-  var spBtn = el.querySelector("[data-searchpill]");
-  if(spBtn) spBtn.addEventListener("click", function(){ doSearch(topic); });
   /* Video chalte hi view gin lo — session mein is video par sirf ek baar (countVideoView khud check karta hai) */
   var vidEl = el.querySelector("video");
   if(vidEl){
@@ -7783,8 +7758,6 @@ function renderFeed(){
   var hsEl = $("home-sections"); if(hsEl) hsEl.classList.toggle("hidden", feedTab!=="foryou");
   if(feedTab==="foryou") renderHomeSections();
   var list = currentFeedList() || [];
-  /* Home = sirf full-screen video feed: videos maujood hon to Welcome strip bilkul nahi dikhta (sirf khaali feed par naye guest ke liye rehta hai) */
-  var wsEl = $("welcome-strip"); if(wsEl) wsEl.classList.toggle("hidden", list.length > 0 || !!currentUser);
   if(feedTab==="live"){
     var banner = document.createElement("div");
     banner.className="note"; banner.style.marginBottom="16px";
@@ -7792,6 +7765,22 @@ function renderFeed(){
     host.appendChild(banner);
   }
   if(!list.length){
+    /* v136 — load ho rahi ho to "loading" dikhao; "Feed is empty" sirf tab jab load poori ho kar khaali nikle */
+    if(feedLoading){
+      var loading = document.createElement("div");
+      loading.className="card"; loading.style.textAlign="center"; loading.style.padding="36px 20px";
+      loading.innerHTML = "<h3>Videos load ho rahe hain…</h3><p style='color:var(--muted)'>Thoda sa intezar karo — asli videos aa rahi hain.</p>";
+      host.appendChild(loading);
+      return;
+    }
+    if(feedError){
+      var errCard = document.createElement("div");
+      errCard.className="card"; errCard.style.textAlign="center"; errCard.style.padding="36px 20px";
+      errCard.innerHTML = "<h3>Feed load nahi ho saka</h3><p style='color:var(--muted);margin:8px 0 16px'>"+esc(feedError)+"</p><button class='btn btn-gold btn-sm' id='empty-retry'>Dobara try karo</button>";
+      host.appendChild(errCard);
+      var rt = $("empty-retry"); if(rt) rt.addEventListener("click", function(){ loadRealFeed(); });
+      return;
+    }
     var empty = document.createElement("div");
     empty.className="card"; empty.style.textAlign="center"; empty.style.padding="36px 20px";
     empty.innerHTML = feedTab==="following"
@@ -7809,6 +7798,15 @@ function renderFeed(){
   list.forEach(function(v, i){ host.appendChild(videoCard(v)); if((i + 1) % 4 === 0){ var adEl = nextFeedAd(); if(adEl) host.appendChild(adEl); } });
   observeVideos();
 }
+/* v136 — comments list ko nayi gift entry tak le jao (entry list ke neeche hoti hai, warna nazar nahi aati) */
+function scrollGiftCommentIntoView(){
+  try{
+    var cl = $("comments-list"); if(!cl) return;
+    var gifts = cl.querySelectorAll(".gift-comment");
+    if(gifts.length){ gifts[gifts.length-1].scrollIntoView({block:"nearest"}); }
+    else { cl.scrollTop = cl.scrollHeight; }
+  }catch(e){}
+}
 var feedAdIdx = 0;
 function nextFeedAd(){
   if(!feedAds || !feedAds.length) return null;
@@ -7825,7 +7823,6 @@ function setFeedTab(tab){
   renderFeed();
 }
 document.querySelectorAll("[data-feedtab]").forEach(function(b){ b.addEventListener("click", function(){ setFeedTab(b.getAttribute("data-feedtab")); }); });
-$("welcome-hide").addEventListener("click", function(){ $("welcome-strip").classList.add("hidden"); });
 var blsBtn = $("btn-login-settings"); if(blsBtn) blsBtn.addEventListener("click", function(){ openAuth("login"); });
 
 /* ---------- Comments (replies ke saath) ---------- */
@@ -7881,7 +7878,9 @@ async function refreshCommentsFromDb(v){
     var profs = {}, uids = [];
     cm.data.forEach(function(c){ if(uids.indexOf(c.user_id)<0) uids.push(c.user_id); });
     if(uids.length){ var cp = await db.from("profiles").select("id,username").in("id", uids); (cp.data||[]).forEach(function(p){ profs[p.id]=p.username; }); }
+    var keepLocal = (commentStore[v.id]||[]).filter(function(c){ return !c.id; }); /* v136 — abhi DB mein save na hui local (gift) entry refresh se na mite */
     commentStore[v.id] = cm.data.map(function(c){ return {id:c.id, uid:c.user_id, who:profs[c.user_id]||"user", body:c.body, parent_id:(c.parent_id||null), _pid:(c.parent_id?("db:"+c.parent_id):null)}; });
+    keepLocal.forEach(function(c){ commentStore[v.id].push(c); });
     try{
       var ids2 = cm.data.map(function(c){ return c.id; }).filter(Boolean);
       if(ids2.length){
@@ -7967,13 +7966,20 @@ async function recordGiftComment(v, g, qty){
   if(activeCommentVideo && activeCommentVideo.id === v.id && !$("comments-overlay").classList.contains("hidden")){
     renderComments();
     $("comments-sub").textContent = "@" + creatorOf(v).username + " · " + fmt((commentStore[v.id] || []).length) + " comments";
+    scrollGiftCommentIntoView(); /* v136 — nayi gift entry foran nazar aaye (list ke neeche hoti hai) */
   }
   if(typeof syncAllCards === "function"){ try{ syncAllCards(v); }catch(e){} }
   if(v.demo || v.isDraft || !db || !currentUser) return;
   try{
     var r = await db.from("rivo_comments").insert({video_id:v.id, user_id:currentUser.id, body:body}).select("id").single();
     if(!r.error && r.data) item.id = r.data.id;
-  }catch(e){ /* gift comment sirf is session mein dikhega — gift khud send_gift RPC se DB mein save ho chuka hai */ }
+    if(r.error) throw r.error;
+    /* v136 — DB mein save ho gaya: sheet khuli ho to taza list dikhao (beech mein aaya refresh local entry mita sakta tha) */
+    if(activeCommentVideo && activeCommentVideo.id === v.id && !$("comments-overlay").classList.contains("hidden")){
+      var _rp = refreshCommentsFromDb(v);
+      if(_rp && _rp.then) _rp.then(function(){ scrollGiftCommentIntoView(); });
+    }
+  }catch(e){ toast("Gift gaya, lekin comment mein save nahi ho saka — comments dobara kholo"); }
 }
 async function toggleCommentLike(v, cm){
   var liked = cm.id ? !!commentLikedSet[cm.id] : !!cm.liked;
@@ -9206,6 +9212,8 @@ $("gift-send").addEventListener("click", async function(){
     var sendBtn2 = $("gift-send");
     if(sendBtn2){ sendBtn2.classList.remove("combo-on"); var cbar2 = sendBtn2.querySelector(".combo-bar"); if(cbar2) cbar2.remove(); }
     $("gift-overlay").classList.add("hidden");
+    /* v136 — gift sheet band hote hi comments dobara render karo taake gift entry foran nazar aaye */
+    if(activeCommentVideo && giftTarget.video && activeCommentVideo.id === giftTarget.video.id && !$("comments-overlay").classList.contains("hidden")){ renderComments(); scrollGiftCommentIntoView(); }
     updateGiftSendUI();
   }
 });
@@ -12132,7 +12140,6 @@ function setSignedIn(user, profile){
   $("auth-btns").classList.add("hidden");
   $("user-btns").classList.remove("hidden");
   $("auth-overlay").classList.add("hidden");
-  $("welcome-strip").classList.add("hidden");
   var initial = (profile.full_name||profile.username||"W").charAt(0).toUpperCase();
   $("top-avatar").textContent = initial; $("side-avatar").textContent = initial; $("pf-avatar").textContent = initial;
   applyAvatarTo($("top-avatar"), profile); applyAvatarTo($("side-avatar"), profile); applyAvatarTo($("pf-avatar"), profile);
@@ -12900,92 +12907,113 @@ if(draftBtn) draftBtn.addEventListener("click", function(){
 
 /* ---------- Real feed from Supabase ---------- */
 var feedAds = [];
+var feedLoading = false; /* v136 — feed load ho rahi ho to renderFeed "loading" dikhaye, "Feed is empty" nahi */
+var feedError = ""; /* v136 — feed load fail ho to is mein wajah, renderFeed retry dikhaye */
 async function loadRealFeed(){
   var note = $("conn-note");
-  if(!db){ note.innerHTML = "Supabase se connect nahi ho saka · feed khali hai — internet check karke reload karo"; allVideos = []; renderFeed(); renderRails(); return; }
+  if(!db){ feedError = "Supabase se connect nahi ho saka — internet check karke reload karo"; feedLoading = false; allVideos = []; renderFeed(); renderRails(); return; }
   if(loadRealFeed._busy) return; /* v128 — dohra load ek saath na chale: gin-ti double ho jati thi */
   loadRealFeed._busy = true;
+  feedLoading = true; feedError = "";
+  renderFeed(); /* v136 — loading card foran dikhao, "Feed is empty" ka flash nahi */
   try{
-    try{ var adr = await db.from("rivo_ads").select("id,title,image_url,link_url,placement").eq("is_active", true).order("created_at",{ascending:false}).limit(10); feedAds = adr.data || []; }catch(e){ feedAds = []; }
-    viewsBroken = false;
-    var r = await db.from("videos").select("id,user_id,video_url,caption,created_at,audience,allow_comments,views_count").order("created_at",{ascending:false}).limit(30);
-    if(r.error){
-      /* views_count column abhi na ho to baghair us ke load karo — views ki jagah — dikhe ga, crash nahi */
-      viewsBroken = true;
-      r = await db.from("videos").select("id,user_id,video_url,caption,created_at,audience,allow_comments").order("created_at",{ascending:false}).limit(30);
-      if(r.error){ r = await db.from("videos").select("id,user_id,video_url,caption,created_at").order("created_at",{ascending:false}).limit(30); }
-    }
-    if(r.error) throw r.error;
-    var real = r.data || [];
+    /* v136 — Phase 1 (parallel): ads + videos ek saath — pehle ads ka intezar nahi */
+    var adsP = (async function(){ try{ var adr = await db.from("rivo_ads").select("id,title,image_url,link_url,placement").eq("is_active", true).order("created_at",{ascending:false}).limit(10); return adr.data || []; }catch(e){ return []; } })();
+    var vidsP = (async function(){
+      viewsBroken = false;
+      var r = await db.from("videos").select("id,user_id,video_url,caption,created_at,audience,allow_comments,views_count").order("created_at",{ascending:false}).limit(30);
+      if(r.error){
+        /* views_count column abhi na ho to baghair us ke load karo — views ki jagah — dikhe ga, crash nahi */
+        viewsBroken = true;
+        r = await db.from("videos").select("id,user_id,video_url,caption,created_at,audience,allow_comments").order("created_at",{ascending:false}).limit(30);
+        if(r.error){ r = await db.from("videos").select("id,user_id,video_url,caption,created_at").order("created_at",{ascending:false}).limit(30); }
+      }
+      if(r.error) throw r.error;
+      return r.data || [];
+    })();
+    var settled = await Promise.all([adsP, vidsP]);
+    feedAds = settled[0] || [];
+    var real = settled[1] || [];
     var hvIds = (typeof hiddenVideoIds !== "undefined" && Array.isArray(hiddenVideoIds)) ? hiddenVideoIds : [];
     if(hvIds.length) real = real.filter(function(v){ return hvIds.indexOf(v.id) < 0; });
     if(!real.length){
       note.innerHTML = "Welgara community abhi nayi hai · <b>abhi koi asli video nahi</b> — pehli video tum post karo";
       allVideos = [];
-    } else {
-      var userIds = []; real.forEach(function(v){ if(userIds.indexOf(v.user_id)<0) userIds.push(v.user_id); });
-      var pr = await db.from("profiles").select("id,username,full_name,avatar_url,is_private,default_audience,comments_who,downloads_allowed,allow_gifts,suggest_account,is_verified,country,bio").in("id", userIds);
-      if(pr.error) pr = await db.from("profiles").select("id,username,full_name").in("id", userIds);
-      (pr.data||[]).forEach(function(p){ profileMap[p.id] = Object.assign({}, profileMap[p.id]||{}, p, {id:p.id, username:p.username, name:p.full_name||p.username, verified:!!p.is_verified}); });
-      var vids = real.map(function(v){ var vc = viewsBroken ? null : (v.views_count===null || v.views_count===undefined ? null : (Number(v.views_count)||0)); return {id:v.id, demo:false, user_id:v.user_id, url:v.video_url, caption:splitMusicCap(v.caption).caption, music:splitMusicCap(v.caption).music||"Original Sound · Welgara", views:(vc===null?0:vc), views_count:vc, cat:"Community", dur:"", created_at:v.created_at, audience:v.audience||null, allow_comments:(v.allow_comments===false?false:true), captions_enabled: urlCaptionsOff[v.video_url] ? false : true}; });
-      var ids = vids.map(function(v){ return v.id; });
-      /* v128 — is batch ke counts pehle reset karo, warna dobara load par gin-ti double ho jati thi (likes 2, comments 4 dikhte thay) */
-      ids.forEach(function(id){ likeCounts[id]=0; dislikeCounts[id]=0; });
-      try{
-        var lk = await db.from("rivo_video_likes").select("video_id,user_id").in("video_id", ids);
-        (lk.data||[]).forEach(function(l){ likeCounts[l.video_id]=(likeCounts[l.video_id]||0)+1; if(currentUser && l.user_id===currentUser.id) likedSet[l.video_id]=true; });
-        try{
-          var dk = await db.from("rivo_video_dislikes").select("video_id,user_id").in("video_id", ids);
-          if(!dk.error) (dk.data||[]).forEach(function(l){ dislikeCounts[l.video_id]=(dislikeCounts[l.video_id]||0)+1; if(currentUser && l.user_id===currentUser.id) dislikedSet[l.video_id]=true; });
-        }catch(e3){ /* rivo_video_dislikes table baaki ho to dislike counts khali rehte hain — crash nahi */ }
-        if(currentUser){
+      feedLoading = false; renderFeed(); renderRails();
+      return;
+    }
+    /* Phase 2: profiles (ek query), phir videos foran dikhao — counts baad mein aayen to dobara render */
+    var userIds = []; real.forEach(function(v){ if(userIds.indexOf(v.user_id)<0) userIds.push(v.user_id); });
+    var pr = await db.from("profiles").select("id,username,full_name,avatar_url,is_private,default_audience,comments_who,downloads_allowed,allow_gifts,suggest_account,is_verified,country,bio").in("id", userIds);
+    if(pr.error) pr = await db.from("profiles").select("id,username,full_name").in("id", userIds);
+    (pr.data||[]).forEach(function(p){ profileMap[p.id] = Object.assign({}, profileMap[p.id]||{}, p, {id:p.id, username:p.username, name:p.full_name||p.username, verified:!!p.is_verified}); });
+    var vids = real.map(function(v){ var vc = viewsBroken ? null : (v.views_count===null || v.views_count===undefined ? null : (Number(v.views_count)||0)); return {id:v.id, demo:false, user_id:v.user_id, url:v.video_url, caption:splitMusicCap(v.caption).caption, music:splitMusicCap(v.caption).music||"Original Sound · Welgara", views:(vc===null?0:vc), views_count:vc, cat:"Community", dur:"", created_at:v.created_at, audience:v.audience||null, allow_comments:(v.allow_comments===false?false:true), captions_enabled: urlCaptionsOff[v.video_url] ? false : true}; });
+    var ids = vids.map(function(v){ return v.id; });
+    /* v128 — is batch ke counts pehle reset karo, warna dobara load par gin-ti double ho jati thi (likes 2, comments 4 dikhte thay) */
+    ids.forEach(function(id){ likeCounts[id]=0; dislikeCounts[id]=0; });
+    allVideos = vids;
+    note.innerHTML = "Live community feed · <b>"+real.length+" asli video"+(real.length===1?"":"s")+"</b> · sab kuchh Supabase se live";
+    feedLoading = false; /* v136 — EARLY render: video ab dikhe, counts baad mein aayen */
+    renderFeed(); renderRails();
+    /* Phase 3 (parallel): counts + comments + follows — har query apni galti khud sambhalti hai; koi ek fail ho to video nahi gayab hota */
+    try{
+      await Promise.all([
+        (async function(){ try{
+          var lk = await db.from("rivo_video_likes").select("video_id,user_id").in("video_id", ids);
+          (lk.data||[]).forEach(function(l){ likeCounts[l.video_id]=(likeCounts[l.video_id]||0)+1; if(currentUser && l.user_id===currentUser.id) likedSet[l.video_id]=true; });
           try{
-            var sv = await db.from("rivo_saved_videos").select("video_id").eq("user_id", currentUser.id).limit(500);
-            if(!sv.error){ (sv.data||[]).forEach(function(s){ savedSet[s.video_id]=true; }); savedVideosCache = vids.filter(function(x){ return savedSet[x.id]; }); }
-          }catch(e4){ /* rivo_saved_videos table baaki ho to saved set khali rehta hai */ }
-        }
-        try{
+            var dk = await db.from("rivo_video_dislikes").select("video_id,user_id").in("video_id", ids);
+            if(!dk.error) (dk.data||[]).forEach(function(l){ dislikeCounts[l.video_id]=(dislikeCounts[l.video_id]||0)+1; if(currentUser && l.user_id===currentUser.id) dislikedSet[l.video_id]=true; });
+          }catch(e3){ /* rivo_video_dislikes table baaki ho to dislike counts khali rehte hain — crash nahi */ }
+        }catch(e){} })(),
+        (async function(){ if(!currentUser) return; try{
+          var sv = await db.from("rivo_saved_videos").select("video_id").eq("user_id", currentUser.id).limit(500);
+          if(!sv.error){ (sv.data||[]).forEach(function(s){ savedSet[s.video_id]=true; }); savedVideosCache = vids.filter(function(x){ return savedSet[x.id]; }); }
+        }catch(e4){ /* rivo_saved_videos table baaki ho to saves counts 0 rehte hain — nakli number nahi */ } })(),
+        (async function(){ try{
           var svc = await db.from("rivo_saved_videos").select("video_id").in("video_id", ids);
           if(!svc.error){ saveCounts = {}; (svc.data||[]).forEach(function(s){ saveCounts[s.video_id]=(saveCounts[s.video_id]||0)+1; }); }
-        }catch(e5){ /* saved table/read baaki ho to saves counts 0 rehte hain — nakli number nahi */ }
-        try{
+        }catch(e5){ /* saved table/read baaki ho to saves counts 0 rehte hain — nakli number nahi */ } })(),
+        (async function(){ try{
           var shc = await db.from("rivo_video_shares").select("video_id").in("video_id", ids);
           if(!shc.error){ shareCounts = {}; (shc.data||[]).forEach(function(s){ shareCounts[s.video_id]=(shareCounts[s.video_id]||0)+1; }); }
-        }catch(e6){ /* shares table baaki ho to shares counts 0 rehte hain — nakli number nahi */ }
-        var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at,parent_id").in("video_id", ids).order("created_at",{ascending:true});
-        if(cm.error) cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").in("video_id", ids).order("created_at",{ascending:true});
-        if(!cm.error){ ids.forEach(function(id){ commentStore[id]=[]; }); } /* v128 — comments dobara push hone se pehle reset, warna count double hota tha */
-        var cmProfiles = {};
-        if(cm.data && cm.data.length){
-          var cids = []; (cm.data || []).forEach(function(c){ if(cids.indexOf(c.user_id)<0) cids.push(c.user_id); });
-          var cp = await db.from("profiles").select("id,username").in("id", cids);
-          (cp.data||[]).forEach(function(p){ cmProfiles[p.id]=p.username; });
-          (cm.data || []).forEach(function(c){ (commentStore[c.video_id]=commentStore[c.video_id]||[]).push({id:c.id, uid:c.user_id, who:cmProfiles[c.user_id]||"user", body:c.body, parent_id:(c.parent_id||null), _pid:(c.parent_id?("db:"+c.parent_id):null)}); });
-          /* Comment likes bhi DB se — har viewer ko har comment ke likes dikhte hain */
-          try{
-            var cmIds = (cm.data || []).map(function(c){ return c.id; }).filter(Boolean);
-            if(cmIds.length){
-              var clk = await db.from("rivo_comment_likes").select("comment_id,user_id").in("comment_id", cmIds);
-              if(!clk.error){ cmIds.forEach(function(cid){ commentLikes[cid]=0; }); (clk.data||[]).forEach(function(l){ commentLikes[l.comment_id]=(commentLikes[l.comment_id]||0)+1; if(currentUser && l.user_id===currentUser.id) commentLikedSet[l.comment_id]=true; }); }
-            }
-          }catch(e7){ /* rivo_comment_likes table baaki ho to likes session mein chalte hain */ }
-        }
-        if(currentUser){
+        }catch(e6){ /* shares table baaki ho to shares counts 0 rehte hain — nakli number nahi */ } })(),
+        (async function(){ try{
+          var cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at,parent_id").in("video_id", ids).order("created_at",{ascending:true});
+          if(cm.error) cm = await db.from("rivo_comments").select("id,video_id,user_id,body,created_at").in("video_id", ids).order("created_at",{ascending:true});
+          if(!cm.error){ ids.forEach(function(id){ commentStore[id]=[]; }); } /* v128 — comments dobara push hone se pehle reset, warna count double hota tha */
+          var cmProfiles = {};
+          if(cm.data && cm.data.length){
+            var cids = []; (cm.data || []).forEach(function(c){ if(cids.indexOf(c.user_id)<0) cids.push(c.user_id); });
+            var cp = await db.from("profiles").select("id,username").in("id", cids);
+            (cp.data||[]).forEach(function(p){ cmProfiles[p.id]=p.username; });
+            (cm.data || []).forEach(function(c){ (commentStore[c.video_id]=commentStore[c.video_id]||[]).push({id:c.id, uid:c.user_id, who:cmProfiles[c.user_id]||"user", body:c.body, parent_id:(c.parent_id||null), _pid:(c.parent_id?("db:"+c.parent_id):null)}); });
+            /* Comment likes bhi DB se — har viewer ko har comment ke likes dikhte hain */
+            try{
+              var cmIds = (cm.data || []).map(function(c){ return c.id; }).filter(Boolean);
+              if(cmIds.length){
+                var clk = await db.from("rivo_comment_likes").select("comment_id,user_id").in("comment_id", cmIds);
+                if(!clk.error){ cmIds.forEach(function(cid){ commentLikes[cid]=0; }); (clk.data||[]).forEach(function(l){ commentLikes[l.comment_id]=(commentLikes[l.comment_id]||0)+1; if(currentUser && l.user_id===currentUser.id) commentLikedSet[l.comment_id]=true; }); }
+              }
+            }catch(e7){ /* rivo_comment_likes table baaki ho to likes session mein chalte hain */ }
+          }
+        }catch(e2){} })(),
+        (async function(){ if(!currentUser) return; try{
           var fl = await db.from("rivo_follows").select("following_id").eq("follower_id", currentUser.id);
           (fl.data||[]).forEach(function(f){ followedSet[f.following_id]=true; });
           await refreshFriendsSet(); /* v131 — Friend tab ke liye mutual follows */
           var nt = await db.from("rivo_notifications").select("id",{count:"exact",head:true}).eq("recipient_id", currentUser.id).eq("is_read", false);
           if(nt.count){ $("notif-count").textContent = nt.count; $("notif-count").classList.remove("hidden"); }
-        }
-      }catch(e2){}
-      note.innerHTML = "Live community feed · <b>"+real.length+" asli video"+(real.length===1?"":"s")+"</b> · sab kuchh Supabase se live";
-      allVideos = vids;
-    }
+        }catch(e2){} })()
+      ]);
+    }catch(e8){}
+    renderFeed(); renderRails(); if(currentUser) renderProfile();
   }catch(err){
-    note.innerHTML = "Community feed nahi mila ("+esc(err.message||"setup needed")+") · feed khali hai, demo nahi dikhaya jayega";
+    feedError = "Community feed nahi mila ("+(err.message||"setup needed")+")";
+    note.innerHTML = feedError + " · feed khali hai, demo nahi dikhaya jayega";
     allVideos = [];
-  }
-  try{ renderFeed(); renderRails(); if(currentUser) renderProfile(); }finally{ loadRealFeed._busy = false; } /* v128 — single-flight guard khatam */
+    feedLoading = false; renderFeed(); renderRails();
+  }finally{ loadRealFeed._busy = false; } /* v128 — single-flight guard khatam */
 }
 
 /* ---------- Settings wiring ---------- */
@@ -13148,7 +13176,7 @@ renderRewards(); renderLive(); renderRails(); renderGiftCatalog();
 loadGiftAdminData(); /* admin ke gift overrides, creator % aur live event — sab users ke liye load hote hain */
 loadLoginMethods(); /* Google/Facebook login buttons ke admin toggles (rivo_app_settings) */
 loadOfferSettings(); /* Welcome Bonus / Launch Offer ke admin toggles (rivo_app_settings) */
-allVideos = []; renderFeed();
+allVideos = []; feedLoading = true; renderFeed(); /* v136 — pehli render par bhi loading dikhe, "Feed is empty" nahi */
 loadRealFeed(); loadLiveSessions();
 /* ---------- v134 — Session restore mazboot (refresh par logout fix) ---------- */
 /* Wajah: refresh par db.auth.getSession() slow/flaky network par session null de deta
@@ -20860,6 +20888,7 @@ input:focus,textarea:focus,select:focus{border-color:#b8860b!important;box-shado
 .feed-tabs .ftab{white-space:nowrap;flex-shrink:0}
 @media(max-width:820px){
   .feed-tabs{gap:2px;padding:10px 8px 8px;justify-content:space-between}
+  #view-feed .feed-tabs{margin-bottom:-58px} /* v136 — phone: tabs ~58px, video upar khisak kar tabs ke peeche aaye */
   .feed-tabs .ftab{font-size:15px;padding:8px 9px;min-height:40px}
   .view{padding:20px 14px 150px}
   .feed-wrap{padding-bottom:96px}
@@ -20879,13 +20908,6 @@ html{scroll-padding-bottom:104px}
   .mobile-quick{gap:6px;padding:0 12px 8px}
   .mobile-quick button{min-height:40px;font-size:10.5px;padding:5px 2px;border-radius:11px;background:#12100c;border-color:#26251f;color:#e6ddba;letter-spacing:.01em}
   .mobile-quick button:active{border-color:#b8860b;color:#ffd94d}
-}
-/* Welcome card — badge image poori dikhe, kate nahi */
-.welcome-card img{object-fit:contain;background:#050505;padding:8px}
-@media(max-width:640px){
-  .welcome-card{grid-template-columns:1fr}
-  .welcome-card img{width:100%;height:158px;padding:10px}
-  .welcome-card div{padding:6px 16px 16px;text-align:center}
 }
 /* Khaali sections — adhoori plain line nahi, designed empty-state card */
 .hs-empty{border:1px dashed rgba(245,197,24,.32);background:linear-gradient(180deg,#12100a,#0c0b08);border-radius:14px;padding:16px 18px;font-size:13.5px;color:#b6b09c}
@@ -20907,15 +20929,11 @@ html{scroll-padding-bottom:104px}
   html{scroll-behavior:auto}
 }
 /* Phone ki pehli screen compact (ye rules sab se aakhir mein hain taake pehle wali mobile values par lagu hon):
-   welcome badge strip + quick grid thodi si chhoti taake "Creators on live" wali row (LIVE page button)
+   quick grid thodi si chhoti taake "Creators on live" wali row (LIVE page button)
    fixed bottom-nav ki patti se upar hi rahe — load par hi tappable, scroll ka intezar nahi */
 @media(max-width:820px){
   .mobile-quick button{min-height:36px}
   .hs-empty{padding:12px 16px}
-  .welcome-strip{margin-top:8px}
-}
-@media(max-width:640px){
-  .welcome-card img{height:100px}
 }
 </style>
 <script>
@@ -23939,9 +23957,8 @@ syncCoinChip();
 #view-feed{position:relative;height:calc(100vh - 104px);height:calc(100dvh - 104px);overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;background:#000}
 #view-feed::-webkit-scrollbar{display:none}
 @media(max-width:820px){#view-feed{height:calc(100vh - 134px - env(safe-area-inset-bottom));height:calc(100dvh - 134px - env(safe-area-inset-bottom))}}
-#view-feed .feed-tabs{top:0}
+#view-feed .feed-tabs{top:0;margin-bottom:-66px} /* v136 — video tabs ke peeche se shuru ho (desktop tabs ~66px), taake upar kaala band na dikhe */
 #view-feed .conn-note,#view-feed #home-sections,#view-feed .join-band,#feed-list .note{display:none!important}
-#view-feed .welcome-strip{scroll-snap-align:start;margin-top:0;padding-top:14px}
 /* feed ke cards seedha snap flow mein — har video ek poori screen */
 #feed-list{display:contents}
 #feed-list .vcard{width:100%;height:100%;margin:0 auto;border:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always}
