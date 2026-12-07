@@ -5985,20 +5985,133 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
   </div>
 </div>
 
-<!-- AUTH MODAL -->
+
+<!-- v147 — Lamp login (Coding Stella reel, demo welgara-app-demo se port) -->
+<style>
+.lamp-modal{position:relative;padding:0!important;background:#050403;border-color:rgba(217,180,91,.28)}
+.lamp-modal .row-head{position:absolute;top:10px;right:10px;z-index:6}
+.lamp-modal #auth-title,.lamp-modal .row-head .sub{display:none}
+.lamp-modal #auth-mode-tabs{display:none}
+.lamp-stage{--gold:#d9b45b;--gold-bright:#f2d07c;--gold-deep:#a8822f;--app-ink:#f6f3ec;--app-muted:#a49e92;flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:56px 14px 16px;background:radial-gradient(130% 62% at 16% 26%,rgba(217,180,91,.16) 0%,transparent 52%),radial-gradient(90% 55% at 88% 44%,rgba(217,180,91,.07) 0%,transparent 55%),linear-gradient(180deg,#0c0a07 0%,#060504 58%,#050403 100%);border-radius:22px}
+.login-ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 42% at 68% 46%,rgba(255,199,84,.16) 0%,transparent 70%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+.lamp-stage.lamp-on .login-ambient{opacity:1}
+.login-inner{flex:1;display:flex;gap:10px;align-items:center;position:relative;z-index:2;animation:loginIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes loginIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lamp-col{width:104px;flex:none;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;padding-top:6px}
+.lamp-btn{background:none;border:0;cursor:pointer;padding:4px 0 0;position:relative;width:104px;min-height:198px;-webkit-tap-highlight-color:transparent}
+.lamp-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:14px}
+.lamp-btn svg{width:102px;height:auto;display:block;margin:0 auto;position:relative;z-index:3;overflow:visible}
+.lamp-shade{fill:#211a0d;stroke:#6f5a24;stroke-width:1.6;transition:fill .55s ease,stroke .55s ease}
+.lamp-shade-inner{fill:#120e06;transition:fill .55s ease}
+.lamp-rim{stroke:#7a6528;stroke-width:3;stroke-linecap:round;fill:none;transition:stroke .55s ease}
+.lamp-arm{stroke:#9a7f36;stroke-width:5.5;stroke-linecap:round;fill:none;transition:stroke .55s ease}
+.lamp-joint{fill:#141109;stroke:#c9a44a;stroke-width:1.6;transition:fill .55s ease}
+.lamp-joint-dot{fill:#8a7433;transition:fill .55s ease}
+.lamp-base{fill:#1c160b;stroke:#6f5a24;stroke-width:1.4;transition:fill .55s ease}
+.lamp-base-dome{fill:#241c0e;stroke:#6f5a24;stroke-width:1.2;transition:fill .55s ease}
+.lamp-stem{fill:#9a7f36;transition:fill .55s ease}
+.lamp-chain{stroke:#8a7433;stroke-width:1.4;stroke-dasharray:2.5 2.5;stroke-linecap:round;fill:none;transition:stroke .55s ease}
+.bulb{fill:#453d2a;transition:fill .5s ease,filter .5s ease}
+.bulb-shine{fill:#fff;opacity:0;transition:opacity .5s ease}
+.lamp-stage.lamp-on .lamp-shade{fill:#4a360f;stroke:var(--gold-bright)}
+.lamp-stage.lamp-on .lamp-shade-inner{fill:#ffdf8e}
+.lamp-stage.lamp-on .lamp-rim{stroke:#ffe1a0}
+.lamp-stage.lamp-on .lamp-arm{stroke:#c9a44a}
+.lamp-stage.lamp-on .lamp-joint-dot{fill:var(--gold-bright)}
+.lamp-stage.lamp-on .bulb{fill:#fff0bc;filter:drop-shadow(0 0 9px #ffd76a) drop-shadow(0 0 24px rgba(255,200,80,.9))}
+.lamp-stage.lamp-on .bulb-shine{opacity:.95}
+.light-cone{position:absolute;top:50px;left:56px;width:288px;height:228px;background:linear-gradient(98deg,rgba(255,222,138,.52) 0%,rgba(255,198,72,.20) 44%,rgba(255,198,72,.05) 68%,transparent 82%);clip-path:polygon(1% 20%,100% 0%,100% 100%,3% 66%);filter:blur(3px);opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
+.bulb-halo{position:absolute;top:36px;left:50%;transform:translateX(2px);width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,138,.8) 0%,rgba(255,200,80,.22) 48%,transparent 70%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:2}
+.lamp-stage.lamp-on .light-cone{opacity:1;transform:scaleX(1)}
+.lamp-stage.lamp-on .bulb-halo{opacity:1}
+.desk-shadow{width:96px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 55%,transparent 75%);filter:blur(1px)}
+.desk-line{width:100px;height:1px;margin-top:2px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.35),transparent)}
+.lamp-pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 11px 6px 8px;border-radius:999px;border:1px solid #2e2a20;background:rgba(18,16,11,.9)}
+.lamp-pill-dot{width:8px;height:8px;border-radius:50%;background:#5d594f}
+.lamp-stage.lamp-on .lamp-pill{border-color:rgba(217,180,91,.55)}
+.lamp-stage.lamp-on .lamp-pill-dot{background:var(--gold-bright);box-shadow:0 0 8px rgba(255,205,90,.95)}
+.lamp-state{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--app-muted)}
+.lamp-stage.lamp-on .lamp-state{color:var(--gold-bright)}
+.lamp-hint{margin:9px 0 0;font-size:11px;font-weight:600;color:#7d7769;text-align:center;line-height:1.45}
+.lamp-stage.lamp-on .lamp-hint{color:#b7ae9c}
+.login-form{flex:1;min-width:0;position:relative;z-index:3;background:linear-gradient(180deg,rgba(30,25,15,.98) 0%,rgba(17,15,10,.98) 100%);border:1px solid rgba(217,180,91,.38);border-radius:20px;padding:18px 16px 15px;box-shadow:inset 0 1px 0 rgba(255,235,180,.09),0 22px 44px rgba(0,0,0,.58);transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
+.lamp-stage.lamp-on .login-form{opacity:1;filter:brightness(1) saturate(1);transform:translateY(0);box-shadow:inset 0 1px 0 rgba(255,235,180,.12),0 22px 46px rgba(0,0,0,.62),0 0 52px rgba(255,196,64,.15)}
+.lamp-stage:not(.lamp-on) .login-form{opacity:.16;filter:brightness(.5) saturate(.45);transform:translateY(6px);pointer-events:none}
+.form-logo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:13px}
+.form-logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#f8e08d 0%,var(--gold) 48%,#9a7a28 100%);color:#1a1405;font-size:20px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(217,180,91,.30),inset 0 1px 0 rgba(255,255,255,.55)}
+.form-logo-name{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.32em;text-indent:.32em;color:var(--gold-bright)}
+.form-logo-tag{margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#8f8875}
+.login-form h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:center;color:var(--app-ink)}
+.login-sub{margin:5px 0 16px;color:var(--app-muted);font-size:12px;line-height:1.45;text-align:center}
+.login-field{display:block;margin-bottom:12px}
+.field-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#cbb26a;margin-bottom:6px}
+.field-control{position:relative;display:block}
+.field-control>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#7d7769;pointer-events:none;transition:color .25s ease}
+.field-control:focus-within>svg{color:var(--gold-bright)}
+.login-field input{width:100%;background:#0b0a08;border:1px solid #2e2b24;border-radius:12px;color:var(--app-ink);font:inherit;font-size:13.5px;padding:11px 12px 11px 37px;outline:0;min-height:46px;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.login-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.16);background:#100e09}
+.login-field input::placeholder{color:#5f5a4f}
+.lamp-stage .pw-wrap input{padding-right:44px}
+.login-forgot-row{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+.forgot-link{background:none;border:0;cursor:pointer;font:inherit;color:#9a9484;font-size:12px;font-weight:700;padding:4px 2px;min-height:28px}
+.forgot-link:hover{color:var(--gold-bright);text-decoration:underline}
+.lamp-stage #auth-message{display:none;margin:0 0 11px;font-size:12px;font-weight:700;line-height:1.4;background:rgba(217,180,91,.08);border:1px solid rgba(217,180,91,.25);border-radius:10px;padding:8px 10px;min-height:0;color:var(--gold-bright)}
+.lamp-stage #auth-message:not(:empty){display:block}
+.lamp-stage #auth-message.err{color:#ff9aa8;background:rgba(254,44,85,.09);border-color:rgba(254,44,85,.22)}
+.lamp-stage #auth-submit{width:100%;background:linear-gradient(180deg,#f7dc7f 0%,#e3c15c 46%,#b8912f 100%);border:0;color:#1a1405;font:inherit;font-weight:800;font-size:14.5px;letter-spacing:.01em;border-radius:12px;padding:13px;cursor:pointer;min-height:48px;box-shadow:0 10px 24px rgba(217,180,91,.26),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;margin-top:0}
+.lamp-stage #auth-submit:hover{filter:brightness(1.05)}
+.lamp-stage #auth-submit:active{transform:translateY(1px) scale(.985);box-shadow:0 4px 12px rgba(217,180,91,.22),inset 0 1px 0 rgba(255,255,255,.4);filter:brightness(.98)}
+.lamp-stage #auth-submit:disabled{opacity:.6;cursor:default}
+.lamp-free-note{color:var(--app-muted);font-size:12.5px;margin:8px 0 0;text-align:center}
+.lamp-terms{color:var(--app-muted);font-size:11.5px;line-height:1.6;margin:10px 0 0;text-align:center}
+.lamp-stage #social-login-box{margin-top:14px}
+.login-guest{width:100%;background:none;border:0;color:#9a9484;font:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 6px;cursor:pointer;min-height:36px}
+.login-guest:hover{color:var(--gold-bright)}
+.signup-line{margin:8px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--app-muted);line-height:1.5;text-align:center}
+.signup-line button{background:none;border:0;cursor:pointer;color:var(--gold-bright);font:inherit;font-weight:800;font-size:12px;padding:2px;min-height:28px}
+.signup-line button:hover{text-decoration:underline}
+.lamp-stage .login-submit:focus-visible,.lamp-stage .forgot-link:focus-visible,.lamp-stage .login-guest:focus-visible,.lamp-stage .signup-line button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.login-foot{position:relative;z-index:2;text-align:center;color:#5d594f;font-size:10.5px;line-height:1.5;margin:12px 6px 0}
+.lamp-stage .f{display:block;margin-bottom:12px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#cbb26a}
+.lamp-stage .f input{width:100%;background:#0b0a08;border:1px solid #2e2b24;border-radius:12px;color:var(--app-ink);font:inherit;font-size:13.5px;padding:11px 12px;outline:0;min-height:46px}
+.lamp-stage .f input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.16);background:#100e09}
+.lamp-stage .f input::placeholder{color:#5f5a4f}
+.lamp-stage .f small{display:block;color:var(--app-muted);font-size:12px;margin-top:4px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:600}
+.lamp-stage #auth-forgot-panel .f,.lamp-stage #auth-reset-panel .f{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.lamp-stage .login-form,.lamp-stage .light-cone,.lamp-stage .bulb-halo,.lamp-stage .bulb,.lamp-stage .login-ambient,.lamp-stage .login-inner{transition:none!important;animation:none!important}}
+@media (max-width:380px){.lamp-stage{padding:48px 10px 14px}.lamp-stage .lamp-col{width:86px}.lamp-stage .lamp-btn{width:86px;min-height:170px}.lamp-stage .lamp-btn svg{width:86px}}
+</style>
+<!-- AUTH MODAL — v147 lamp login -->
 <div class="overlay center hidden" id="auth-overlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="modal lamp-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="row-head"><div><h3 id="auth-title">Create your account</h3><p class="sub">Free forever for viewers. Post, follow and earn as a creator.</p></div><button class="x-btn" id="auth-close" aria-label="Close">✕</button></div>
     <div style="display:flex;gap:8px;margin:8px 0 4px" id="auth-mode-tabs">
       <button class="btn btn-gold btn-sm" id="auth-tab-signup" style="flex:1">Sign up</button>
       <button class="btn btn-ghost btn-sm" id="auth-tab-login" style="flex:1">Log in</button>
     </div>
-    <form id="auth-form">
-      <div id="auth-email-fields">
-      <label class="f">Email<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-      <label class="f">Password<span class="pw-wrap"><input id="auth-password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
-      <p id="auth-forgot-row" style="margin:8px 0 0"><button type="button" id="auth-forgot-link" style="background:none;border:0;color:var(--gold2);font-weight:700;font-size:13.5px;padding:4px 0;cursor:pointer;min-height:32px">Forgot password?</button></p>
-      <div id="signup-fields">
+    <div class="lamp-stage lamp-on" id="lampStage">
+      <div class="login-ambient"></div>
+      <div class="login-inner">
+        <div class="lamp-col">
+          <button class="lamp-btn" id="lampToggle" aria-label="Turn lamp on or off" aria-pressed="true">
+            <span class="bulb-halo"></span><span class="light-cone"></span>
+            <svg viewBox="0 0 130 196" fill="none" aria-hidden="true"><defs><linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c96a"/><stop offset=".55" stop-color="#a8822f"/><stop offset="1" stop-color="#6f5a24"/></linearGradient></defs><ellipse cx="34" cy="180" rx="31" ry="6" fill="#000" opacity=".5"/><path class="lamp-arm" d="M34 142 L58 74"/><path class="lamp-arm" d="M58 74 L90 54"/><rect class="lamp-stem" x="30" y="138" width="8" height="19" rx="3.5"/><path class="lamp-base-dome" d="M13 171 C13 160 22 153 34 153 C46 153 55 160 55 171 Z"/><ellipse class="lamp-base" cx="34" cy="171" rx="27" ry="6.5"/><circle class="lamp-joint" cx="34" cy="142" r="6"/><circle class="lamp-joint-dot" cx="34" cy="142" r="2.4"/><circle class="lamp-joint" cx="58" cy="74" r="7"/><circle class="lamp-joint-dot" cx="58" cy="74" r="2.6"/><circle class="lamp-joint" cx="90" cy="54" r="6"/><circle class="lamp-joint-dot" cx="90" cy="54" r="2.4"/><path class="lamp-chain" d="M103 80 L108 95"/><circle cx="108.5" cy="98.5" r="2.6" fill="#c9a44a"/><path class="lamp-shade" d="M70 27 L117 50 L103 83 L61 57 Z"/><path class="lamp-shade-inner" d="M68 55 L100 76 L103 83 L61 57 Z" opacity=".9"/><path class="lamp-rim" d="M61 57 L103 83"/><circle cx="70" cy="27" r="5" fill="url(#lampMetal)"/><circle class="bulb" cx="85" cy="69" r="9"/><circle class="bulb-shine" cx="82" cy="66" r="2.6"/></svg>
+          </button>
+          <span class="desk-shadow" aria-hidden="true"></span>
+          <span class="desk-line" aria-hidden="true"></span>
+          <span class="lamp-pill"><span class="lamp-pill-dot" aria-hidden="true"></span><span class="lamp-state" id="lampState">Lamp · On</span></span>
+          <p class="lamp-hint">Tap the lamp<br>to switch on / off</p>
+        </div>
+        <div class="login-form">
+          <form id="auth-form" novalidate>
+            <div class="form-logo"><span class="form-logo-mark" aria-hidden="true">W</span><span class="form-logo-name">WELGARA</span><span class="form-logo-tag">Watch · Create · Earn</span></div>
+            <h2 id="lamp-heading">Welcome back</h2>
+            <p class="login-sub" id="lamp-sub">Sign in to like, comment, follow<br>and go LIVE.</p>
+            <div id="auth-email-fields">
+              <label class="login-field"><span class="field-label">Email</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></span></label>
+              <label class="login-field"><span class="field-label">Password</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg><span class="pw-wrap"><input id="auth-password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></span></label>
+              <p id="auth-forgot-row" style="margin:8px 0 0"><button type="button" id="auth-forgot-link" class="forgot-link">Forgot password?</button></p>
+<div id="signup-fields">
         <label class="f">Referral code (optional)<input id="auth-refcode" maxlength="40" placeholder="The code of the friend who invited you — for example USMAN1"></label>
         <button type="button" class="btn btn-ghost btn-sm" id="auth-ref-skip" style="width:100%;margin-top:8px">Skip — sign up without a code</button>
         <p style="color:var(--muted);font-size:12px;line-height:1.55;margin:6px 0 0">If someone invited you, enter their code — the referral will link to that creator and you will get<b style="color:var(--gold2)">50 coins FREE</b>a welcome bonus. If you don't have a code, tap<b style="color:var(--text)">Skip</b>Skip — signup will still complete, no block, no pressure.</p>
@@ -6006,27 +6119,30 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <label class="f">Full name<input id="auth-fullname" maxlength="60" placeholder="Your name"></label>
         <label class="f">Phone number (optional)<input id="auth-phone" type="tel" autocomplete="tel" maxlength="20" placeholder="03xx xxxxxxx"><small style="display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5">It is saved only for your profile. Login is always with email + password — no SMS code will ever come to the number.</small></label>
       </div>
-      </div>
-      <button class="btn btn-gold" type="submit" id="auth-submit" style="width:100%;margin-top:18px">Create account</button>
-      <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0;text-align:center">Login/signup with email + password<span class="free-chip">FREE</span></p>
-      <p class="form-msg" id="auth-message" role="status"></p>
-      <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:6px 0 0">By joining you agree to post only content you own and to follow Welgara community rules: no nudity, hate, bullying or harming minors.</p>
-    </form>
-    <div id="social-login-box">
+            </div>
+            <p class="form-msg" id="auth-message" role="status"></p>
+            <button class="btn btn-gold" type="submit" id="auth-submit">Create account</button>
+            <p class="lamp-free-note">Login/signup with email + password<span class="free-chip">FREE</span></p>
+            <p class="lamp-terms">By joining you agree to post only content you own and to follow Welgara community rules: no nudity, hate, bullying or harming minors.</p>
+          </form>
+<div id="social-login-box">
       <div style="display:flex;align-items:center;gap:10px;margin:16px 0 2px"><span style="flex:1;height:1px;background:var(--line)"></span><span style="color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em">OR</span><span style="flex:1;height:1px;background:var(--line)"></span></div>
       <button class="social-btn" type="button" id="btn-login-google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C2.3 21.3 6.9 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 6.9 0 2.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>Login with Google (Gmail)<span class="free-chip">FREE</span></button>
       <button class="social-btn" type="button" id="btn-login-facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 1-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Login with Facebook<span class="free-chip">FREE</span></button>
       <p class="form-msg" id="social-login-msg" role="status"></p>
       <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:4px 0 0;text-align:center">Saare login tareeqe <b style="color:#5fd97a">FREE</b>are FREE. Only<b style="color:var(--gold2)">AI Video</b><span class="aiv-pro">PRO</span>AI Video is paid — its price is already written on the tool.</p>
+          <button type="button" class="login-guest" id="lamp-guest">Continue as guest — watch only</button>
+      <p class="signup-line" id="lamp-signup-row">New to Welgara?<br><button type="button" id="lamp-signup-link">Create account / Sign up</button></p>
+      <p class="signup-line hidden" id="lamp-login-row">Already have an account?<br><button type="button" id="lamp-login-link">Log in</button></p>
     </div>
-    <div id="auth-forgot-panel" class="hidden">
+<div id="auth-forgot-panel" class="hidden">
       <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 0">Enter your registered email — a password reset link will be sent to it. Click the link to set a new password. The email may take a few minutes to arrive —<b style="color:var(--text)">be sure to check your Spam / Promotions folder too, along with your Inbox</b>, Welgara's emails often land there.</p>
       <label class="f">Email<input id="forgot-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
       <button class="btn btn-gold" type="button" id="forgot-send" style="width:100%;margin-top:16px">Send reset link</button>
       <p class="form-msg" id="forgot-msg" role="status"></p>
       <button class="btn btn-ghost btn-sm" type="button" id="forgot-back" style="width:100%">← Back to log in</button>
     </div>
-    <div id="auth-reset-panel" class="hidden">
+<div id="auth-reset-panel" class="hidden">
       <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 0">You came from a reset link. Now set your new password — at least 6 characters.</p>
       <label class="f">New password<span class="pw-wrap"><input id="reset-pass" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
       <label class="f">Confirm new password<span class="pw-wrap"><input id="reset-pass2" type="password" minlength="6" autocomplete="new-password" placeholder="Type the same password again"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
@@ -6034,8 +6150,36 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <p class="form-msg" id="reset-msg" role="status"></p>
       <button class="btn btn-ghost btn-sm hidden" type="button" id="reset-request-new" style="width:100%">Request a new reset link</button>
     </div>
+        </div>
+      </div>
+      <p class="login-foot">Tap the lamp — the form lights up with it, and fades into the dark when it is off.</p>
+    </div>
   </div>
 </div>
+
+<script>
+/* v147 — Lamp login: lamp on/off, guest, signup/login links (real auth stays in #auth-form submit handler) */
+(function(){
+  var stage = document.getElementById("lampStage");
+  var toggle = document.getElementById("lampToggle");
+  var state = document.getElementById("lampState");
+  if(stage && toggle){
+    toggle.addEventListener("click", function(){
+      var on = stage.classList.toggle("lamp-on");
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      if(state) state.textContent = on ? "Lamp · On" : "Lamp · Off";
+    });
+  }
+  var guestBtn = document.getElementById("lamp-guest");
+  if(guestBtn) guestBtn.addEventListener("click", function(){
+    var ov = document.getElementById("auth-overlay"); if(ov) ov.classList.add("hidden");
+  });
+  var su = document.getElementById("lamp-signup-link");
+  if(su) su.addEventListener("click", function(){ if(typeof openAuth==="function") openAuth("signup"); });
+  var li = document.getElementById("lamp-login-link");
+  if(li) li.addEventListener("click", function(){ if(typeof openAuth==="function") openAuth("login"); });
+})();
+</script>
 
 <!-- VIDEO PLAYER — feed, drafts aur profile grid ki har video isi player mein khulti hai -->
 <div class="overlay hidden" id="player-overlay">
@@ -11701,6 +11845,7 @@ function openAuth(mode){
   $("auth-reset-panel").classList.add("hidden");
   $("auth-form").classList.remove("hidden");
   $("auth-mode-tabs").classList.remove("hidden");
+  var slb0 = $("social-login-box"); if(slb0) slb0.classList.remove("hidden"); /* v147 — forgot se wapas aane par social box + guest/signup rows dobara dikhen */
   var mr0 = $("auth-method-row"); if(mr0) mr0.classList.remove("hidden");
   var fr0 = $("auth-forgot-row"); if(fr0) fr0.classList.toggle("hidden", authMode!=="login");
   applyAuthMethodUI();
@@ -11853,6 +11998,11 @@ $("reset-submit").addEventListener("click", async function(){
 function applyAuthMethodUI(){
   $("auth-title").textContent = authMode==="signup" ? "Create your account" : "Log in to Welgara";
   if(typeof authCountdownLeft==="undefined" || authCountdownLeft<=0) $("auth-submit").textContent = authDefaultLabel();
+  /* v147 — lamp form heading/sub + signup/login rows mode ke hisaab se */
+  var lh = $("lamp-heading"); if(lh) lh.textContent = authMode==="signup" ? "Create your account" : "Welcome back";
+  var lsub = $("lamp-sub"); if(lsub) lsub.innerHTML = authMode==="signup" ? "Free forever for viewers.<br>Post, follow and earn as a creator." : "Sign in to like, comment, follow<br>and go LIVE.";
+  var lsr = $("lamp-signup-row"); if(lsr) lsr.classList.toggle("hidden", authMode!=="login");
+  var llr = $("lamp-login-row"); if(llr) llr.classList.toggle("hidden", authMode!=="signup");
 }
 /* v129 — username rule (user ka faisla 2026-12-04 voice call): SAB KUCH allowed — harf, number, space, dot, underscore, hyphen. Sirf 3 rok: (1) lambai 3–24, (2) gaali nahi, (3) duplicate nahi (DB unique). Blocklist chhoti rakhi hai — barhani ho to sirf is array mein add karo. */
 var USERNAME_BLOCKED = ["chutiya","chutia","chutiye","madarchod","madar chod","behenchod","bhenchod","behen chod","randi","harami","haramzada","haramzadi","gandu","gaandu","lund","bhosdi","bhosda","bakchod","bakchodi","kanjar","kanjari","fuck","shit","bitch","bastard","dick","pussy","whore","slut","nigga","nigger","cunt","asshole"];
@@ -11962,9 +12112,11 @@ $("auth-form").addEventListener("submit", async function(e){
   e.preventDefault();
   if(authBusy || authCountdownLeft > 0) return;
   if(!db){ retryDbLoad(); authMsg("Connecting to the server — wait a few seconds and tap Log in again.", true); return; }
+  var __lamp = $("lampStage"); if(__lamp && !__lamp.classList.contains("lamp-on")){ toast("Turn the lamp on first — tap the lamp."); return; }
   var email = $("auth-email").value.trim(), password = $("auth-password").value;
   var phone = "";
   if(authMode==="signup"){ var phEl = $("auth-phone"); if(phEl) phone = phEl.value.trim(); }
+  if(!email || !password){ authMsg("Please enter your email and password.", true); return; }
   authBusy = true;
   var btn = $("auth-submit");
   btn.disabled = true;
