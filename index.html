@@ -124,8 +124,8 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .rail-avatar{position:relative;width:50px;height:50px}
 .rail-avatar .avatar{width:50px;height:50px;border:2px solid #fff;font-size:19px}
 /* v132 — follow (+) TikTok jaisa gulabi; follow ho jaye to TikTok ki tarah gayab (unfollow par dobara aata hai — toggleFollow feed dobara banata hai) */
-/* v138 — follow (+) ab TikTok jaisa LAAL (pehle gulabi tha); rail music disc TikTok jaisi wapas (v137 mein hataya gaya tha) */
-.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
+/* v144 — follow (+) ab SUNEHRA, picture jaisa (v138 mein laal tha); rail music disc TikTok jaisi wapas (v137 mein hataya gaya tha) */
+.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
 .rail-plus.on{display:none}
 .rail-disc{width:47px;height:47px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:#101010;padding:0;cursor:pointer;overflow:hidden;animation:spin 3.4s linear infinite;flex-shrink:0;display:grid;place-items:center;color:var(--gold2);font-weight:800}
 .rail-disc .disc-art{width:100%;height:100%;display:grid;place-items:center;font-size:17px}
@@ -189,7 +189,7 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .cr-empty{color:var(--muted);text-align:center;padding:18px 0 6px}
 @media(max-width:520px){
   .feed-tabs{gap:2px}
-  .feed-tabs .ft-group{flex:1;min-width:0;justify-content:space-between}
+  .feed-tabs .ft-group{flex:1;min-width:0;justify-content:center;gap:2px}
   .feed-tabs .ftab{padding:8px 4px;font-size:13.5px;min-height:40px;white-space:nowrap}
   .feed-live-pill{padding:7px 8px;font-size:10.5px;min-height:34px;gap:4px}
   .feed-search-btn{width:36px;height:36px}
@@ -847,10 +847,10 @@ label.f .pw-wrap input{margin-top:0;padding-right:54px}
 .feat strong{display:block;font-size:14px;margin-bottom:4px}.feat span{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
 footer.site{border-top:1px solid var(--line);padding:26px 22px 110px;color:var(--muted2);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;max-width:1440px;margin:0 auto}
 /* bottom nav */
-.bottomnav{position:fixed;inset:auto 0 0 0;z-index:60;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:26px;display:none;padding:6px 8px}
 .bottomnav button{flex:1;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:7px 2px;min-height:56px;border-radius:12px}
 .bottomnav button.active{color:var(--gold2)}
-.bottomnav .create-btn{width:52px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;display:grid;place-items:center;font-size:24px;font-weight:800}
+.bottomnav .create-btn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;display:grid;place-items:center;font-size:26px;font-weight:800}
 @media(max-width:1180px){.rightrail{display:none}.layout{grid-template-columns:236px minmax(0,1fr)}}
 @media(max-width:820px){
  .sidebar{display:none}.layout{grid-template-columns:1fr}
@@ -1615,15 +1615,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .feed-tabs .ft-group{display:flex;gap:0;align-items:center}
 .feed-tabs .ftab{border:0;background:transparent;color:#a49e8d;border-radius:0;padding:9px 11px;font-size:16px;font-weight:800;position:relative;min-height:44px;box-shadow:none;text-shadow:0 1px 5px rgba(0,0,0,.65)} /* v136 — transparent tabs video par parhne ke liye halki shadow */
 .feed-tabs .ftab.active{background:transparent;color:#fff;border:0}
-.feed-tabs .ftab.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:3px;width:26px;height:3px;border-radius:99px;background:#fff}
+.feed-tabs .ftab.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:3px;width:26px;height:3px;border-radius:99px;background:linear-gradient(135deg,var(--gold2),var(--gold-deep))}
 .feed-live-pill{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;border:0;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.1em;padding:8px 12px;min-height:38px;cursor:pointer}
 .feed-live-pill i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
 .feed-live-pill.active{box-shadow:0 0 0 2px #fff inset}
 .feed-search-btn{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))} /* v136 — search icon video par nazar aaye */
 /* --- bottom nav: Home · Long Video · + (Welgara golden) · Inbox · Profile --- */
-.bottomnav{background:#000;border-top:1px solid #1d1d1d}
+.bottomnav{background:#000;border-color:#1d1d1d}
 .bottomnav button{color:#b9b4a4;position:relative}
-.bottomnav button.active{color:#fff}
+.bottomnav button.active{color:var(--gold2)}
 /* Create (+) button — Welgara apna style: golden button, black plus. TikTok wala white/teal/pink icon hata diya gaya. */
 .bottomnav .create-btn{width:52px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 55%,var(--gold-deep) 100%);color:#000;display:grid;place-items:center;font-size:26px;font-weight:800;line-height:1;border:2px solid #000;box-shadow:0 0 0 1.5px rgba(245,197,24,.55),0 6px 18px rgba(245,197,24,.30);margin:0 4px}
 .bottomnav .create-btn:active{transform:scale(.94)}
@@ -2072,7 +2072,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     </div>
     <nav aria-label="Main">
       <button class="nav-item active" data-nav="feed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-      <button class="nav-item" data-nav="longvideo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.2 9.3v5.4c0 .6.7 1 1.2.7l4.4-2.7c.5-.3.5-1 0-1.3l-4.4-2.7c-.5-.3-1.2.1-1.2.6z" fill="currentColor" stroke="none"/></svg>Long Video<span style="margin-left:auto;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px">1h tak</span></button>
+      <button class="nav-item" data-nav="longvideo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.2 9.3v5.4c0 .6.7 1 1.2.7l4.4-2.7c.5-.3.5-1 0-1.3l-4.4-2.7c-.5-.3-1.2.1-1.2.6z" fill="currentColor" stroke="none"/></svg>Long Video<span style="margin-left:auto;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px">up to 1h</span></button>
       <button class="nav-item" data-nav="discover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg>Discover</button>
       <button class="nav-item" data-nav="live"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>LIVE</button>
       <button class="nav-item" data-nav="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create / Upload</button>
@@ -2108,14 +2108,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <!-- FEED VIEW -->
     <section id="view-feed">
       <div class="feed-tabs" role="tablist" aria-label="Feed filters">
-        <button class="feed-live-pill" data-feedtab="live" role="tab" aria-label="LIVE videos"><i></i>LIVE</button>
+        <button class="feed-search-btn" id="feed-search-btn" type="button" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
         <div class="ft-group">
           <button class="ftab active" data-feedtab="foryou" role="tab">For You</button>
+          <button class="ftab" data-nav="longvideo" role="tab" aria-label="Long Video">Long Video</button>
           <button class="ftab" data-feedtab="following" role="tab">Following</button>
-          <button class="ftab" data-feedtab="friend" role="tab">Friend</button>
           <button class="ftab" id="feedtab-shop" role="tab" type="button" style="display:none">Shop</button> <!-- v138 — Shop hata hua (JS chalne se pehle bhi na dikhe) -->
         </div>
-        <button class="feed-search-btn" id="feed-search-btn" type="button" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+        <button class="feed-live-pill" data-feedtab="live" role="tab" aria-label="LIVE videos"><i></i>LIVE</button>
       </div>
       <p class="conn-note" id="conn-note" style="margin-top:12px">Connecting to Welgara…</p>
       <!-- ZIRKA-STYLE HOME SECTIONS — sab asli Supabase data se -->
@@ -2245,13 +2245,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       #upload-preview-lbl{color:var(--gold2);font-size:13px;font-weight:800;margin:14px 0 0}
       #upload-preview-lbl small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:2px;line-height:1.5}
       </style>
-      <div class="view-head"><h2>Long <span>Video</span></h2><p>YouTube jaisi lambi videos — <b style="color:var(--text)">30 minute, 45 minute, 1 ghante tak</b>. Home is for short videos — watch long videos here at your leisure.<b style="color:var(--gold2)">Ek hi account</b>you can upload short videos and long videos — the only limit is<b style="color:var(--text)">1 ghanta (60 minute)</b> hai.</p></div>
+      <div class="view-head"><h2>Long <span>Video</span></h2><p>YouTube-style long videos — <b style="color:var(--text)">30 minutes, 45 minutes, up to 1 hour</b>. Home is for short videos — watch long videos here at your leisure.<b style="color:var(--gold2)">One account</b>you can upload short videos and long videos — the only limit is<b style="color:var(--text)">1 hour (60 minutes).</b></p></div>
       <div class="lv-player hidden" id="lv-player">
         <video id="lv-video" controls playsinline></video>
         <div class="lv-player-meta">
           <h3 id="lv-title">Long video</h3>
           <div class="lv-sub"><span class="avatar" id="lv-av" style="width:30px;height:30px;font-size:13px">W</span><b id="lv-creator" style="color:var(--text)">@creator</b><span id="lv-meta">—</span></div>
-          <button class="btn btn-gold btn-sm" type="button" id="lv-clip-btn" style="margin-top:12px">✂️ Is video se Clip (Short) banao</button>
+          <button class="btn btn-gold btn-sm" type="button" id="lv-clip-btn" style="margin-top:12px">✂️ Make a Clip (Short) from this video</button>
           <span style="color:var(--muted);font-size:12.5px;margin-left:8px">Cut the best part — it becomes a Short for the Home feed and brings people to the full video.</span>
         </div>
       </div>
@@ -2442,7 +2442,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <div class="tkl-ui">
                 <div class="tkl-top">
                   <div class="tkl-hostpill"><span class="tkl-av" id="tkl-vw-av">?</span><span class="tkl-hmeta"><b id="tkl-vw-hostname">—</b><small id="tkl-vw-likes">—</small></span><button class="tkl-follow" id="tkl-vw-follow" type="button">Follow</button></div>
-                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-vw-stack"></span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><button class="tkl-count" id="tkl-vw-addnow" type="button" title="Add now — LIVE goal lagao" style="display:none">◎ Add now</button><button class="tkl-x" type="button" aria-label="End live" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-vw-stack"></span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><button class="tkl-count" id="tkl-vw-addnow" type="button" title="Add now — set a LIVE goal" style="display:none">◎ Add now</button><button class="tkl-x" type="button" aria-label="End live" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
                 </div>
                 <div class="tkl-chips">
                   <span class="tkl-chip" id="tkl-vw-chip-top3" hidden><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Top 3 gifters</span>
@@ -2450,7 +2450,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                   <button class="tkl-chip tkl-goalchip" id="tkl-vw-goalchip" type="button" title="LIVE goal — tap to set a goal" hidden>◎ LIVE goal: <b id="tkl-vw-goal-txt">off</b></button>
                 </div>
                 <div class="tkl-spacer"></div>
-                <div class="tkl-banner" id="tkl-vw-banner" hidden><span class="tkl-av sm" id="tkl-vw-banner-av">?</span><span class="bm"><b id="tkl-vw-banner-name">—</b><span id="tkl-vw-banner-txt">gift bheja</span></span><span class="bg-ic" id="tkl-vw-banner-x">x1</span></div>
+                <div class="tkl-banner" id="tkl-vw-banner" hidden><span class="tkl-av sm" id="tkl-vw-banner-av">?</span><span class="bm"><b id="tkl-vw-banner-name">—</b><span id="tkl-vw-banner-txt">sent a gift</span></span><span class="bg-ic" id="tkl-vw-banner-x">x1</span></div>
                 <div class="tkl-comments" id="tkl-vw-comments"></div>
                 <div class="tkl-bottom">
                   <form class="tkl-cform" id="tkl-vw-form"><input id="tkl-vw-input" maxlength="120" placeholder="Write something..." autocomplete="off" aria-label="Write a viewer comment"></form>
@@ -2491,7 +2491,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                   <button class="tkl-hbtn" id="tkl-hs-battle" type="button" aria-label="PK Battle"><svg viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/></svg></button>
                   <button class="tkl-hbtn" id="tkl-hs-mod" type="button" aria-label="Moderator tools"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></button>
                   <button class="tkl-hbtn" id="tkl-hs-more" type="button" aria-label="Host settings">⋯</button>
-                  <button class="tkl-end" id="tkl-hs-end" type="button">LIVE band</button>
+                  <button class="tkl-end" id="tkl-hs-end" type="button">End LIVE</button>
                 </div>
               </div>
               <div class="tkl-tools">
@@ -2737,7 +2737,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             var hi = z.hostInfo || {}, name, uname, hostId, prof = null;
             if(isHost){
               var cu = gv("currentUser"), cp = gv("currentProfile");
-              hostId = cu && cu.id; name = cp ? (cp.full_name || cp.username || "Tum") : "Tum"; uname = cp ? cp.username : ""; prof = cp;
+              hostId = cu && cu.id; name = cp ? (cp.full_name || cp.username || "You") : "You"; uname = cp ? cp.username : ""; prof = cp;
             } else {
               hostId = hi.id; name = hi.name || "Welgara Live"; uname = hi.username || "";
               var pm = gv("profileMap") || {}; prof = hostId ? pm[hostId] : null;
@@ -2762,7 +2762,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               var xx = tb.querySelector(".tb-x") ? tb.querySelector(".tb-x").textContent : "×1";
               $("tkl-vw-banner-av").textContent = initials(who);
               $("tkl-vw-banner-name").textContent = who;
-              $("tkl-vw-banner-txt").textContent = (em ? em + " " : "") + "gift bheja";
+              $("tkl-vw-banner-txt").textContent = (em ? em + " " : "") + "sent a gift";
               $("tkl-vw-banner-x").textContent = xx;
               bn.hidden = false;
             } else bn.hidden = true;
@@ -2796,7 +2796,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             if(lt){
               $("tkl-vw-banner-av").textContent = initials(lt.name);
               $("tkl-vw-banner-name").textContent = lt.name;
-              $("tkl-vw-banner-txt").textContent = (lt.emoji ? lt.emoji + " " : "") + lt.gift + " bheja";
+              $("tkl-vw-banner-txt").textContent = (lt.emoji ? lt.emoji + " " : "") + lt.gift + " sent";
               $("tkl-vw-banner-x").textContent = "x" + lt.qty;
               bn2.hidden = false;
             } else bn2.hidden = true;
@@ -2966,8 +2966,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var endBtn = $("tkl-hs-end"), endArmed = false, endTimer = null;
         if(endBtn) endBtn.addEventListener("click", function(){
           if(!(inRoom() && roomRole() === "Host")){ say("You are not LIVE right now"); return; }
-          if(!endArmed){ endArmed = true; endBtn.classList.add("confirm"); endBtn.textContent = "Sure? End it"; endTimer = setTimeout(function(){ endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band"; }, 3000); return; }
-          clearTimeout(endTimer); endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "LIVE band";
+          if(!endArmed){ endArmed = true; endBtn.classList.add("confirm"); endBtn.textContent = "Sure? End it"; endTimer = setTimeout(function(){ endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "End LIVE"; }, 3000); return; }
+          clearTimeout(endTimer); endArmed = false; endBtn.classList.remove("confirm"); endBtn.textContent = "End LIVE";
           var cz = $("btn-zego-close"); if(cz) cz.click();
         });
         /* ---------- PK actions ---------- */
@@ -3216,8 +3216,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="tkl-fx-tile" type="button" data-tkl-fx="enhance"><span class="fic">✨</span>Enhance<small>Beauty filter</small></button>
           <button class="tkl-fx-tile" type="button" data-tkl-fx="effects"><span class="fic">🎭</span>Effects<small>Face effects</small></button>
           <button class="tkl-fx-tile" type="button" data-tkl-fx="stickers"><span class="fic">😀</span>Stickers<small>Fun stickers</small></button>
-          <button class="tkl-fx-tile" type="button" data-tkl-fx="music"><span class="fic">🎵</span>Music<small>Sound lagao</small></button>
-          <button class="tkl-fx-tile" type="button" data-tkl-fx="voice"><span class="fic">🎙️</span>Voice effects<small>Awaz badlo</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="music"><span class="fic">🎵</span>Music<small>Add sound</small></button>
+          <button class="tkl-fx-tile" type="button" data-tkl-fx="voice"><span class="fic">🎙️</span>Voice effects<small>Change voice</small></button>
           <button class="tkl-fx-tile" type="button" data-tkl-fx="sound"><span class="fic">🔊</span>Sound effects<small>Fun sounds</small></button>
           <button class="tkl-fx-tile" type="button" data-tkl-fx="background"><span class="fic">🖼️</span>Background<small>Stage rang</small></button>
           <button class="tkl-fx-tile" type="button" data-tkl-fx="boards"><span class="fic">📌</span>Boards<small>Noticeboard</small></button>
@@ -3248,14 +3248,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="sh-head"><div style="flex:1;min-width:0"><h3>Interact</h3><p>Play with viewers — polls, guesses, wishes and rewards.</p></div><button class="sh-x" type="button" data-tkl-close aria-label="Close">✕</button></div>
         <div class="tkl-fc-banner"><span class="fic">💛</span><p>You can now customize the badge and emotes for your Fan Club!</p><button type="button" id="tkl-ia-fc-go">Go</button></div>
         <div class="tkl-ia-grid">
-          <button class="tkl-ia-tile" type="button" data-tkl-ia="poll"><span class="fic">🗳️</span>Poll &amp; Gift vote<small>Viewers se rai lo</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="poll"><span class="fic">🗳️</span>Poll &amp; Gift vote<small>Ask viewers</small></button>
           <button class="tkl-ia-tile" type="button" data-tkl-ia="draw"><span class="fic">✏️</span>Draw &amp; Guess<small>Guess the word</small></button>
           <button class="tkl-ia-tile" type="button" data-tkl-ia="playbook"><span class="fic">📖</span>Playbook<small>Live playbook</small></button>
           <button class="tkl-ia-tile" type="button" data-tkl-ia="treasure"><span class="fic">🎁<span class="dot" id="tkl-ia-treasure-dot"></span></span>Treasure Box<small>Daily bonus</small></button>
           <button class="tkl-ia-tile" type="button" data-tkl-ia="superfan"><span class="fic">💎</span>Super Fan Box<small>Super Fan</small></button>
           <button class="tkl-ia-tile" type="button" data-tkl-ia="wall"><span class="fic">🖼️</span>AI wallpaper<small>Stage rang</small></button>
           <button class="tkl-ia-tile" type="button" data-tkl-ia="wishes"><span class="fic">💭</span>Viewer Wishes<small>Khwahishein</small></button>
-          <button class="tkl-ia-tile" type="button" data-tkl-ia="songs"><span class="fic">🎵</span>Songs of LIVE<small>Music lagao</small></button>
+          <button class="tkl-ia-tile" type="button" data-tkl-ia="songs"><span class="fic">🎵</span>Songs of LIVE<small>Add music</small></button>
         </div>
         <div class="tkl-ia-panel" id="tkl-ia-poll" hidden>
           <h4>🗳️ Poll &amp; Gift vote</h4>
@@ -3619,7 +3619,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           if(clickEl($("hp-fun"))) return;
           if(clickEl($("btn-funkit"))) return;
           var ov=$("funkit-overlay");
-          if(ov){ ov.classList.remove("hidden"); say("Fun kit khula — Noticeboard, showdown, vibe check"); return; }
+          if(ov){ ov.classList.remove("hidden"); say("Fun kit opened — Noticeboard, showdown, vibe check"); return; }
           say("The fun kit opens from the room menu — tap ⋯");
         }
         document.addEventListener("click", function(e){
@@ -3627,7 +3627,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           if(!fx) return;
           var k=fx.getAttribute("data-tkl-fx");
           if(k==="enhance"){ clickEl($("btn-beauty")); fx.classList.toggle("on"); say("Enhance (beauty) badal diya"); }
-          else if(k==="effects" || k==="stickers"){ clickEl($("btn-stickers")); say("Effects / Stickers panel khula"); }
+          else if(k==="effects" || k==="stickers"){ clickEl($("btn-stickers")); say("Effects / Stickers panel opened"); }
           else if(k==="music" || k==="sound"){ var s=$("post-add-sound")||$("cam-sound"); if(s){ s.click(); } else say("The sound sheet does not open from here yet — choose a sound from the upload screen"); }
           else if(k==="voice"){ say("Voice effects are not in LIVE yet — sound effects are available when uploading"); }
           else if(k==="background"){ cycleWall(); }
@@ -3697,7 +3697,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             else if(k==="wishes"){ showIaPanel("tkl-ia-wishes"); renderWishes(); }
             else if(k==="playbook"){ closeSheets(); openFunkit(); }
             else if(k==="treasure"){ claimDailyBonusNow(); }
-            else if(k==="superfan"){ clickEl($("btn-superfan")); say("Super Fan panel khula"); }
+            else if(k==="superfan"){ clickEl($("btn-superfan")); say("Super Fan panel opened"); }
             else if(k==="songs"){ var s=$("post-add-sound")||$("cam-sound"); if(s){ s.click(); } else say("The sound sheet does not open from here yet — choose a sound from the upload screen"); }
             return;
           }
@@ -3759,7 +3759,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           var nz=$("tkl-hs2-noise"); if(nz){ var non=false; try{ non=localStorage.getItem("tkl-noise")==="1"; }catch(e){} nz.checked=non; }
         }
         var hsFlip=$("tkl-hs2-flip");
-        if(hsFlip) hsFlip.addEventListener("click", function(){ if(isInRoom()){ clickSel('[data-stool="flip"]'); } else { var v=$("cl-preview-video"); if(v) v.style.transform=(v.style.transform==="scaleX(-1)"?"":"scaleX(-1)"); } say("Camera flip kar di"); });
+        if(hsFlip) hsFlip.addEventListener("click", function(){ if(isInRoom()){ clickSel('[data-stool="flip"]'); } else { var v=$("cl-preview-video"); if(v) v.style.transform=(v.style.transform==="scaleX(-1)"?"":"scaleX(-1)"); } say("Camera flipped"); });
         var hsMir=$("tkl-hs2-mirror");
         if(hsMir) hsMir.addEventListener("click", function(){
           hsMir.classList.toggle("on");
@@ -3770,7 +3770,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var hsMic=$("tkl-hs2-mic");
         if(hsMic) hsMic.addEventListener("click", function(){ if(clickEl($("tk-bb-mic"))) say("Mic badal diya"); else say("Mic button not found yet"); });
         var hsPause=$("tkl-hs2-pause");
-        if(hsPause) hsPause.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Video pause/play — camera band/khula"); else say("Camera button not found yet"); });
+        if(hsPause) hsPause.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Video pause/play — camera off/on"); else say("Camera button not found yet"); });
         var hsGifts=$("tkl-hs2-gifts");
         if(hsGifts) hsGifts.addEventListener("click", function(){ closeSheets(); if(!clickEl($("btn-gift-room"))){ try{ if(typeof openGiftSheet==="function") openGiftSheet(); }catch(e){} } });
         var hsCm=$("tkl-hs2-comments");
@@ -3784,7 +3784,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var hsCmRow=$("tkl-hs2-comments-row");
         if(hsCmRow) hsCmRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-comments"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
         var hsGiftsT=$("tkl-hs2-gifts-toggle");
-        if(hsGiftsT){ try{ hsGiftsT.checked = !(typeof settingVal==="function" && settingVal("live_gifts_enabled")===false); }catch(e){} hsGiftsT.addEventListener("change", function(){ try{ if(typeof saveSetting==="function") saveSetting("live_gifts_enabled", hsGiftsT.checked).then(function(){ if(typeof applyLiveSettingsUI==="function") applyLiveSettingsUI(); }); }catch(e){} say(hsGiftsT.checked?"LIVE Gifts ON":"LIVE Gifts OFF — gift button band"); }); }
+        if(hsGiftsT){ try{ hsGiftsT.checked = !(typeof settingVal==="function" && settingVal("live_gifts_enabled")===false); }catch(e){} hsGiftsT.addEventListener("change", function(){ try{ if(typeof saveSetting==="function") saveSetting("live_gifts_enabled", hsGiftsT.checked).then(function(){ if(typeof applyLiveSettingsUI==="function") applyLiveSettingsUI(); }); }catch(e){} say(hsGiftsT.checked?"LIVE Gifts ON":"LIVE Gifts OFF — gift button hidden"); }); }
         var hsGiftsRow=$("tkl-hs2-gifts-row");
         if(hsGiftsRow) hsGiftsRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-gifts-toggle"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
         var hsAbout=$("tkl-hs2-about");
@@ -3819,7 +3819,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           say("Replay list opened — ended LIVEs show here");
         });
         var hsCamp=$("tkl-hs2-campaigns");
-        if(hsCamp) hsCamp.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Brand Deals & Ads page khula"); });
+        if(hsCamp) hsCamp.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Brand Deals & Ads page opened"); });
         var hsNoise=$("tkl-hs2-noise");
         if(hsNoise) hsNoise.addEventListener("change", function(){
           try{ localStorage.setItem("tkl-noise", hsNoise.checked?"1":"0"); }catch(e){}
@@ -3828,17 +3828,17 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var hsNoiseRow=$("tkl-hs2-noise-row");
         if(hsNoiseRow) hsNoiseRow.addEventListener("click", function(e){ if(e.target.tagName!=="INPUT"){ var c=$("tkl-hs2-noise"); if(c){ c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); } } });
         var hsSet=$("tkl-hs2-settings");
-        if(hsSet) hsSet.addEventListener("click", function(){ closeSheets(); try{ if(typeof syncSettingControls==="function") syncSettingControls(); }catch(e){} var lo=$("liveset-overlay"); if(lo) lo.classList.remove("hidden"); say("LIVE settings khuli — topic, cover, moderators, gifts, comments"); });
-        var hsSvc=$("tkl-hs2-service"); if(hsSvc) hsSvc.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace khula"); });
+        if(hsSet) hsSet.addEventListener("click", function(){ closeSheets(); try{ if(typeof syncSettingControls==="function") syncSettingControls(); }catch(e){} var lo=$("liveset-overlay"); if(lo) lo.classList.remove("hidden"); say("LIVE settings opened — topic, cover, moderators, gifts, comments"); });
+        var hsSvc=$("tkl-hs2-service"); if(hsSvc) hsSvc.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace opened"); });
         var hsIa2=$("tkl-hs2-interact2"); if(hsIa2) hsIa2.addEventListener("click", function(){ closeSheets(); openSheet("tkl-sheet-interact"); });
         var hsPro=$("tkl-hs2-promote"); if(hsPro) hsPro.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("rewards"); }catch(e){} say("Promote your live with Rewards"); });
-        var hsPart=$("tkl-hs2-partnership"); if(hsPart) hsPart.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page khula"); });
+        var hsPart=$("tkl-hs2-partnership"); if(hsPart) hsPart.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page opened"); });
 
         /* ---------- guests sheet host bar ---------- */
         var gCam=$("tkl-guests-cam");
-        if(gCam) gCam.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Camera band/khula"); else say("Camera button not found yet"); });
+        if(gCam) gCam.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Camera off/on"); else say("Camera button not found yet"); });
         var gFlip=$("tkl-guests-flip");
-        if(gFlip) gFlip.addEventListener("click", function(){ clickSel('[data-stool="flip"]'); say("Camera flip kar di"); });
+        if(gFlip) gFlip.addEventListener("click", function(){ clickSel('[data-stool="flip"]'); say("Camera flipped"); });
         var gFull=$("tkl-guests-full");
         if(gFull) gFull.addEventListener("click", function(){
           var el=$("zego-room-wrap")||$("tk-overlay");
@@ -3855,7 +3855,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           targets.forEach(function(t){ inviteCohost({id:t.id, username:t.username, name:t.name}, null); });
         });
         var chGrid=$("tkl-ch-zegogrid");
-        if(chGrid) chGrid.addEventListener("click", function(){ closeSheets(); clickEl($("tk-people-btn")); say("ZEGO guests grid khula"); });
+        if(chGrid) chGrid.addEventListener("click", function(){ closeSheets(); clickEl($("tk-people-btn")); say("ZEGO guests grid opened"); });
 
         /* ---------- host screen: gallery chip + more button + invite banner ---------- */
         var hsGal=$("tkl-hs-gallery");
@@ -3875,7 +3875,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var rw=$("tkl-setup-rewards");
         if(rw){
           try{ if(localStorage.getItem("tkl-rewards-hide")==="1") rw.style.display="none"; }catch(e){}
-          rw.addEventListener("click", function(){ try{ if(typeof showView==="function") showView("games"); }catch(e){} say("Weekly Missions — Games tab khula"); });
+          rw.addEventListener("click", function(){ try{ if(typeof showView==="function") showView("games"); }catch(e){} say("Weekly Missions — Games tab opened"); });
         }
         var sg=$("tkl-setup-goal");
         if(sg) sg.addEventListener("click", function(){
@@ -3899,13 +3899,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           if(k==="flip"){
             if(isInRoom()) clickSel('[data-stool="flip"]');
             else { var v=$("cl-preview-video"); if(v) v.style.transform=(v.style.transform==="scaleX(-1)"?"":"scaleX(-1)"); }
-            tool.classList.toggle("on"); say("Camera flip kar di");
+            tool.classList.toggle("on"); say("Camera flipped");
           }
           else if(k==="enhance"){ clickEl($("btn-beauty")); tool.classList.toggle("on"); say("Enhance (beauty) badal diya"); }
           else if(k==="effects"){ openSheet("tkl-sheet-fx"); }
           else if(k==="settings"){ openSheet("tkl-sheet-hostset"); }
           else if(k==="multiguest"){ openSheet("tkl-sheet-cohost"); }
-          else if(k==="service"){ try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace khula"); }
+          else if(k==="service"){ try{ if(typeof showView==="function") showView("marketplace"); }catch(e){} say("Service+ — Marketplace opened"); }
           else if(k==="fanclub"){
             try{ if(typeof showView==="function") showView("settings"); }catch(e){}
             setTimeout(function(){ var c=$("pf-fanclub-card"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); },400);
@@ -3914,7 +3914,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           else if(k==="interact"){ openSheet("tkl-sheet-interact"); }
           else if(k==="share"){ openSheet("tkl-sheet-share"); }
           else if(k==="promote"){ try{ if(typeof showView==="function") showView("rewards"); }catch(e){} say("Promote your live with Rewards"); }
-          else if(k==="partnership"){ try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page khula"); }
+          else if(k==="partnership"){ try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page opened"); }
         });
 
         /* ---------- live refresh tick (goal chip, invite banner, sysmsg, guest prompt) ---------- */
@@ -4080,11 +4080,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <label class="f">Cover photo URL (image link)<input id="live-cover" maxlength="500" placeholder="https://… cover image link" autocomplete="off"></label>
             <label class="f">Or upload a cover photo<input id="live-cover-file" type="file" accept="image/*" style="padding:10px 14px"></label>
             <img id="live-cover-prev" class="live-cover-prev hidden" alt="LIVE cover preview">
-            <label class="f">LIVE Audience — Public ya Private
+            <label class="f">LIVE Audience — Public or Private
               <select id="live-audience"><option value="public">Public — everyone can see it in the Directory</option><option value="private">Private — invited viewers only (hidden from the Directory, join with Room ID)</option></select>
             </label>
             <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">A private LIVE will not show to others in the Directory — use the<b style="color:var(--text)">Guest &amp; Match</b>panel below to invite friends with the Room ID.</p>
-            <label class="f">About me — LIVE par dikhega<textarea id="live-about" maxlength="200" placeholder="Two lines about yourself — viewers will see it on LIVE"></textarea></label>
+            <label class="f">About me — shown on LIVE<textarea id="live-about" maxlength="200" placeholder="Two lines about yourself — viewers will see it on LIVE"></textarea></label>
             <div class="set-row"><p>LIVE Gifts<small>When off, the gift button will not show on LIVE</small></p><label class="switch"><input type="checkbox" id="live-set-gifts" data-setting="live_gifts_enabled"><span class="tr"></span></label></div>
             <div class="set-row"><p>LIVE Comments<small>When off, the comment box on LIVE will be closed</small></p><label class="switch"><input type="checkbox" id="live-set-comments" data-setting="live_comments_enabled"><span class="tr"></span></label></div>
             <div class="set-row"><p>Audience 18+<small>Mark this LIVE for 18+ audience only</small></p><label class="switch"><input type="checkbox" id="live-set-18" data-setting="live_audience_18plus"><span class="tr"></span></label></div>
@@ -4102,23 +4102,23 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <label class="f">Comment keyword filter<textarea id="live-keywords" maxlength="300" placeholder="LIVE comments with these words will be hidden — separate with commas"></textarea></label>
             
             <p style="color:var(--gold2);font-size:13.5px;font-weight:800;margin:16px 0 0">🎨 LIVE Filters, Beauty &amp; Background</p>
-            <label class="f">LIVE Filter (applies to preview and room)<select id="lp-filter"><option value="none">No filter</option><option value="gold">Gold Glow — sunehra</option><option value="warm">Warm — garam rang</option><option value="cool">Cool — thanda rang</option><option value="vivid">Vivid — tez rang</option><option value="noir">Noir — black &amp; white</option></select>
+            <label class="f">LIVE Filter (applies to preview and room)<select id="lp-filter"><option value="none">No filter</option><option value="gold">Gold Glow — golden</option><option value="warm">Warm — warm tones</option><option value="cool">Cool — cool tones</option><option value="vivid">Vivid — vivid colours</option><option value="noir">Noir — black &amp; white</option></select>
             </label>
             <label class="f">Beauty Effects
-              <select id="lp-beauty"><option value="off">Off</option><option value="soft">Soft — halka smooth</option><option value="glow">Glow — with shine</option></select>
+              <select id="lp-beauty"><option value="off">Off</option><option value="soft">Soft — lightly smooth</option><option value="glow">Glow — with shine</option></select>
             </label>
-            <label class="f">Background Effects (preview frame par)
+            <label class="f">Background Effects (on the preview frame)
               <select id="lp-bgfx"><option value="none">None</option><option value="gold">Gold Stage</option><option value="neon">Neon Stage</option><option value="galaxy">Galaxy</option><option value="royal">Royal Dark</option></select>
             </label>
             <p style="color:var(--gold2);font-size:13.5px;font-weight:800;margin:16px 0 0">🔒 LIVE Privacy</p>
-            <label class="f">Who can join<select id="lp-join"><option value="everyone">Allow Everyone — anyone can join</option><option value="followers">Followers Only — sirf followers</option><option value="friends">Friends Only — sirf friends (mutual followers)</option><option value="invite">Invite Only — only people you invite</option></select>
+            <label class="f">Who can join<select id="lp-join"><option value="everyone">Allow Everyone — anyone can join</option><option value="followers">Followers Only</option><option value="friends">Friends Only (mutual followers)</option><option value="invite">Invite Only — only people you invite</option></select>
             </label>
             <label class="f">Regional Restrictions
-              <select id="lp-region"><option value="all">All regions</option><option value="pakistan">Sirf Pakistan</option><option value="international">International only (outside Pakistan)</option></select>
+              <select id="lp-region"><option value="all">All regions</option><option value="pakistan">Pakistan only</option><option value="international">International only (outside Pakistan)</option></select>
             </label>
             <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">Block / Mute / Restrict is done from the section below; to report users, use the ⚑ button in the LIVE room. Age restriction is in the<b style="color:var(--text)">Audience 18+</b>switch above.</p>
             <label class="f">Mute / Restrict a viewer — @username<input id="lp-mute-user" maxlength="30" placeholder="@username" autocomplete="off"></label>
-            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="btn-lp-mute" type="button">🔇 Mute (comments chhupao)</button><button class="btn btn-ghost btn-sm" id="btn-lp-restrict" type="button">⛔ Restrict (comments + gifts roko)</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="btn-lp-mute" type="button">🔇 Mute (hide comments)</button><button class="btn btn-ghost btn-sm" id="btn-lp-restrict" type="button">⛔ Restrict (stop comments + gifts)</button></div>
             <div id="lp-mute-list" style="margin-top:8px"></div>
             <p style="color:var(--gold2);font-size:13.5px;font-weight:800;margin:16px 0 0">💬 LIVE Comments</p>
             <label class="f">Slow Mode — how soon a viewer can comment again<select id="lp-slow"><option value="0">Off</option><option value="5">5 second</option><option value="10">10 second</option><option value="30">30 second</option><option value="60">60 second</option></select>
@@ -4126,12 +4126,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div class="set-row"><p>Followers-Only Comments<small>When on, only followers of the host can comment</small></p><label class="switch"><input type="checkbox" id="lp-foc"><span class="tr"></span></label></div>
             <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">Pin / Delete Comments: in the LIVE room, the host can tap 📌 (pin) or 🗑 (delete) on any comment. Comment Moderators are added from the section below.</p>
             <p style="color:var(--gold2);font-size:13.5px;font-weight:800;margin:16px 0 0">🎁 LIVE Gift Settings</p>
-            <div class="set-row"><p>Gift Sounds<small>Gift aane par halki si awaz (chime)</small></p><label class="switch"><input type="checkbox" id="lp-gsound" checked><span class="tr"></span></label></div>
+            <div class="set-row"><p>Gift Sounds<small>Soft sound (chime) when a gift arrives</small></p><label class="switch"><input type="checkbox" id="lp-gsound" checked><span class="tr"></span></label></div>
             <div class="set-row"><p>Gift Notifications<small>Whether the gift banner shows on LIVE</small></p><label class="switch"><input type="checkbox" id="lp-gnotif" checked><span class="tr"></span></label></div>
             <div class="set-row"><p>Gift Combo Effects<small>Combo milestone badge (×10, ×50, ×100) dikhe</small></p><label class="switch"><input type="checkbox" id="lp-gcombo" checked><span class="tr"></span></label></div>
             <label class="f">Gift Thank You Message — plays automatically in LIVE chat when a gift arrives<input id="lp-gthanks" maxlength="120" placeholder="Example: Thank you! Your gift touched my heart 💛" autocomplete="off"></label>
-            <label class="f">Daily Gift Goal (coins)<input id="lp-gdaily" type="number" min="0" step="50" placeholder="Masalan: 2000" autocomplete="off"></label>
-            <label class="f">Weekly Gift Goal (coins)<input id="lp-gweekly" type="number" min="0" step="100" placeholder="Masalan: 10000" autocomplete="off"></label>
+            <label class="f">Daily Gift Goal (coins)<input id="lp-gdaily" type="number" min="0" step="50" placeholder="Example: 2000" autocomplete="off"></label>
+            <label class="f">Weekly Gift Goal (coins)<input id="lp-gweekly" type="number" min="0" step="100" placeholder="Example: 10000" autocomplete="off"></label>
             <p id="lp-goal-progress" style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:6px 0 0">Goal progress is counted from gift coins received in this LIVE session.</p>
 <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:14px 0 0">Moderators</p>
             <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:4px 0 0">A moderator can manage comments on your LIVE. Type a username to add one.</p>
@@ -4194,7 +4194,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </div>
         <div class="card">
           <h3>⚔️ LIVE Match — Battle</h3>
-          <p style="margin-bottom:6px"><b style="color:var(--text)">Solo Match</b> (do creators) ya <b style="color:var(--text)">Team Match</b>(two teams). During the battle, viewers pick their side in the gift sheet — gifts and likes grow both sides'<b style="color:var(--text)">Battle Score</b>live, and when the timer ends,<b style="color:var(--text)">Winner Animation</b>the winner is announced with fanfare.</p>
+          <p style="margin-bottom:6px"><b style="color:var(--text)">Solo Match</b> (two creators) or <b style="color:var(--text)">Team Match</b>(two teams). During the battle, viewers pick their side in the gift sheet — gifts and likes grow both sides'<b style="color:var(--text)">Battle Score</b>live, and when the timer ends,<b style="color:var(--text)">Winner Animation</b>the winner is announced with fanfare.</p>
           <label class="f">Opposing creator / team<input id="battle-opp" maxlength="40" placeholder="Example: @other_creator or Team B" autocomplete="off"></label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
             <div class="seg" role="group" aria-label="Match type"><button type="button" id="battle-mode-solo" class="on">Solo Match</button><button type="button" id="battle-mode-team">Team Match</button><button type="button" id="battle-mode-2v2">2 vs 2</button></div>
@@ -4230,10 +4230,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <!-- GAMING LIVE SETTINGS -->
       <div class="card" id="live-gaming-card" style="margin-bottom:18px">
         <h3>🎮 Gaming LIVE — Settings</h3>
-        <p style="margin-bottom:6px">Complete gaming mode settings — before Go Live<b style="color:var(--text)">pehle</b>set them up; they also work during LIVE. Screen sharing really runs from the screen-share button inside the ZEGOCLOUD room; this panel sets your gaming preferences (capture source, audio, overlay, quality).</p>
+        <p style="margin-bottom:6px">Complete gaming mode settings — set them up <b style="color:var(--text)">before</b> Go Live; they also work during LIVE. Screen sharing really runs from the screen-share button inside the ZEGOCLOUD room; this panel sets your gaming preferences (capture source, audio, overlay, quality).</p>
         <div class="set-row"><p>Gaming Mode<small>When on, LIVE switches to the gaming layout — face camera small in a corner, gaming gifts and battle available right away</small></p><label class="switch"><input type="checkbox" id="gm-mode"><span class="tr"></span></label></div>
         <label class="f">Game capture source
-          <select id="gm-capture"><option value="screen">Screen — poori mobile screen share</option><option value="game">Game capture — only the game's screen (pick the game in browser screen-share)</option><option value="window">Window capture — ek window/app (desktop browser par)</option></select>
+          <select id="gm-capture"><option value="screen">Screen — share your full mobile screen</option><option value="game">Game capture — only the game's screen (pick the game in browser screen-share)</option><option value="window">Window capture — one window/app (on desktop browser)</option></select>
         </label>
         <div class="set-row"><p>Screen Sharing<small>Keep on and you'll be reminded about screen share at Go Live — the actual share happens from the screen button in the ZEGO room</small></p><label class="switch"><input type="checkbox" id="gm-screen" checked><span class="tr"></span></label></div>
         <div class="set-row"><p>Microphone<small>Whether your voice goes on LIVE or not</small></p><label class="switch"><input type="checkbox" id="gm-mic" checked><span class="tr"></span></label></div>
@@ -4279,7 +4279,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </div>
         <div class="card">
           <h3>▶️ Ended LIVEs — Replay list</h3>
-          <p style="margin-bottom:6px">The list of lives that have ended appears here.<b style="color:var(--text)">Replay video sirf tab</b>will play only when a recording of that live exists — otherwise only the live details (title, host, time, gifts) will show.</p>
+          <p style="margin-bottom:6px">The list of lives that have ended appears here.<b style="color:var(--text)">Replay video only</b>will play only when a recording of that live exists — otherwise only the live details (title, host, time, gifts) will show.</p>
           <div id="replay-list"><p style="color:var(--muted);font-size:13px">Loading…</p></div>
           <button class="btn btn-ghost btn-sm" id="btn-replay-refresh" type="button" style="margin-top:10px">Refresh list</button>
         </div>
@@ -4293,7 +4293,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <table>
             <tbody>
               <tr><td style="color:var(--muted)">App ID (public)</td><td style="font-weight:800">1051721748</td></tr>
-              <tr><td style="color:var(--muted)">Plan</td><td>Free Minutes Trial · 10,000 min · 17 Dec 2026 tak</td></tr>
+              <tr><td style="color:var(--muted)">Plan</td><td>Free Minutes Trial · 10,000 min · until 17 Dec 2026</td></tr>
               <tr><td style="color:var(--muted)">Token server</td><td id="zego-token-status">Checking…</td></tr>
             </tbody>
           </table>
@@ -4303,7 +4303,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="card">
           <h3>Join as a viewer</h3>
           <p style="margin-bottom:10px">Tap a live running in the Directory below to join it directly. Or enter the Room ID you got from the host here:</p>
-          <label class="f">Room ID<input id="join-room-id" placeholder="Masalan: welgara-usman-m3x9k2" autocomplete="off"></label>
+          <label class="f">Room ID<input id="join-room-id" placeholder="Example: welgara-usman-m3x9k2" autocomplete="off"></label>
           <button class="btn btn-gold btn-sm" id="btn-join-room" type="button" style="margin-top:14px">Join Live Room</button>
           <p class="form-msg" id="zego-join-msg" role="status"></p>
           <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px">You don't need to log in to join — you can watch as a guest viewer too. To host (Go Live) you need to log in, so your live appears in the Directory under your name.</p>
@@ -4341,7 +4341,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <span>🌌<small>Welgara Universe · 9,999</small></span>
             <span>🎉<small>Welgara 2027</small></span>
           </div>
-          <div class="gh-count">11 GIFTS · ROSE 1 COIN SE Welgara UNIVERSE 9,999 TAK</div>
+          <div class="gh-count">11 GIFTS · ROSE 1 COIN TO Welgara UNIVERSE 9,999</div>
         </div>
         <!-- GIFT DISPLAY — Welgara 2027: gold/orange gradient, side mein LIVE phone -->
         <section class="gift-display" id="gift-display-showcase" aria-label="Gift Display — Welgara 2027">
@@ -4365,7 +4365,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                 <div class="gd-live">
                   <div class="gd-live-head"><span class="avatar">W</span><span><strong>@welgara.host</strong><small>LIVE · Welgara</small></span><span class="gd-livepill">LIVE</span></div>
                   <div class="gd-live-mid"><div class="gd-live-host">👩</div><div class="gd-streak"></div><img class="gd-streak-car" id="gd-phone-car" src="img-b8471146886d.webp" alt=""></div>
-                  <div class="gd-live-comments"><span><b>Viewer</b> ne Welgara 2027 bheja! 🎉</span><span><b>Fan</b> Happy New Year! ✨</span></div>
+                  <div class="gd-live-comments"><span><b>Viewer</b> sent Welgara 2027! 🎉</span><span><b>Fan</b> Happy New Year! ✨</span></div>
                   <div class="gd-live-foot"><span class="fake-input">Write something…</span><span class="fake-gift">🎁</span><span class="fake-gift">♥</span></div>
                 </div>
               </div>
@@ -4375,7 +4375,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="gd-foot"><span>Welgara · 2026</span><span>SVGA / MP4 · GLB · LOTTIE</span></div>
         </section>
         <h3>Universal Gifts — Gifts and Their Prices 🎁</h3>
-        <p style="margin-bottom:12px">Ye <b style="color:var(--text)">Universal Gifts</b>— they can be sent on LIVE and on every video in the feed, from wherever you see a Gift button. The catalog has<b style="color:var(--text)">11 gifts</b>: only Welgara's own gifts (from Rose 1 to Welgara Universe 9,999, including 🎉 Welgara 2027) — every gift shows with a different<b style="color:var(--text)">Welgara</b>label. Prices are in<b style="color:var(--gold2)">Welgara Coins</b>—<b style="color:var(--text)">1 coin = Rs 2</b>. On LIVE, the gift effect plays on half the screen — the lower half, with the live video still visible above. If several gifts arrive at the same time,<b style="color:var(--text)">Animation Queue</b>runs — effects play one after another in a queue, so the LIVE doesn't stop or slow down. The rest of the system is as before: categories and quantity in the gift panel, and tapping Send repeatedly<b style="color:var(--text)">Combo</b> (×10, ×50, ×100 par bada combo badge), <b style="color:var(--text)">Most sent</b> top gifter, <b style="color:var(--text)">Gifter level</b> aur <b style="color:var(--text)">Gift goal</b>progress bar. To send a gift, join a live room and tap<b style="color:var(--text)">🎁 Gift</b>there, or send from a video's Gift button in the feed.</p></p>
+        <p style="margin-bottom:12px">These <b style="color:var(--text)">Universal Gifts</b>— they can be sent on LIVE and on every video in the feed, from wherever you see a Gift button. The catalog has<b style="color:var(--text)">11 gifts</b>: only Welgara's own gifts (from Rose 1 to Welgara Universe 9,999, including 🎉 Welgara 2027) — every gift shows with a different<b style="color:var(--text)">Welgara</b>label. Prices are in<b style="color:var(--gold2)">Welgara Coins</b>—<b style="color:var(--text)">1 coin = Rs 2</b>. On LIVE, the gift effect plays on half the screen — the lower half, with the live video still visible above. If several gifts arrive at the same time,<b style="color:var(--text)">Animation Queue</b>runs — effects play one after another in a queue, so the LIVE doesn't stop or slow down. The rest of the system is as before: categories and quantity in the gift panel, and tapping Send repeatedly<b style="color:var(--text)">Combo</b> (×10, ×50, ×100 par bada combo badge), <b style="color:var(--text)">Most sent</b> top gifter, <b style="color:var(--text)">Gifter level</b> aur <b style="color:var(--text)">Gift goal</b>progress bar. To send a gift, join a live room and tap<b style="color:var(--text)">🎁 Gift</b>there, or send from a video's Gift button in the feed.</p></p>
         <div id="gift-event-banner"></div>
         <div id="gift-catalog"></div>
         <div style="margin-top:18px">
@@ -4467,7 +4467,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div class="tk-hearts" id="tk-hearts"></div>
             <div class="tk-quickbar" id="tk-quickbar"></div>
             <div class="tk-bottom">
-              <form class="tk-comment-form" id="tk-comment-form"><input id="tk-comment-input" maxlength="200" placeholder="Type..." autocomplete="off" aria-label="Live comment"><button class="tk-emoji-btn" id="tk-emoji-btn" type="button" aria-label="Emoji lagao">☺</button></form>
+              <form class="tk-comment-form" id="tk-comment-form"><input id="tk-comment-input" maxlength="200" placeholder="Type..." autocomplete="off" aria-label="Live comment"><button class="tk-emoji-btn" id="tk-emoji-btn" type="button" aria-label="Add emoji">☺</button></form>
               <button class="tk-round people" id="tk-people-btn" type="button" aria-label="Guests — co-host and guest panel">👥</button>
               <button class="tk-round rose" id="tk-rose-btn" type="button" aria-label="Rose quick gift — open gift sheet with Rose">🌹</button>
               <button class="tk-round giftbtn" id="tk-gift-btn" type="button" aria-label="Send gift">🎁</button>
@@ -4512,7 +4512,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="grid grid-3" id="live-grid"></div>
       <p id="live-empty-note" class="note" style="margin-top:14px">No real live is on right now. Start the first live from above — write a Title → Go Live.</p>
       <div class="card" style="margin-top:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <div style="flex:1;min-width:220px"><h3>Token server — ek hi server step</h3><p>Every host/viewer gets a secure token from Supabase's<b>zego-token</b>function. The status shows live in the card above. The secret never appears in the app's code.</p></div>
+        <div style="flex:1;min-width:220px"><h3>Token server — one server step</h3><p>Every host/viewer gets a secure token from Supabase's<b>zego-token</b>function. The status shows live in the card above. The secret never appears in the app's code.</p></div>
         <button class="btn btn-gold" id="btn-schedule-live">Go to Live Studio</button>
       </div>
     </section>
@@ -4540,7 +4540,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="cam-tool" id="cam-ptt" type="button"><span class="ic">🎤</span>Push Talk</button>
         </div>
         <div class="cam-count hidden" id="cam-count">3</div>
-        <button class="cam-ptt-hold hidden" id="cam-ptt-hold" type="button">🎤 Dabaye rakho — bolo</button>
+        <button class="cam-ptt-hold hidden" id="cam-ptt-hold" type="button">🎤 Hold to speak</button>
         <div class="cam-bottom">
           <div class="cam-strip hidden" id="cam-filters"></div>
           <div class="cam-strip hidden" id="cam-fxtray"></div>
@@ -4568,7 +4568,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="row">
             <button class="btn btn-gold" id="cam-photo-post" type="button">📤 Post photo</button>
             <button class="btn btn-ghost" id="cam-photo-dl" type="button">⬇️ Download</button>
-            <button class="btn btn-ghost" id="cam-photo-retake" type="button">↺ Dobara lo</button>
+            <button class="btn btn-ghost" id="cam-photo-retake" type="button">↺ Retake</button>
           </div>
         </div>
         <div class="cam-sheet hidden" id="cam-text-sheet">
@@ -4603,7 +4603,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <button type="button" class="up-ratio" data-ratio="16:9"><span class="ratio-box"><i class="rb169"></i></span>16:9<small>Landscape — widescreen</small><span class="sugg">✓ Suggested — the video's own ratio</span></button>
             <button type="button" class="up-ratio" data-ratio="3:4"><span class="ratio-box"><i class="rb34"></i></span>3:4<small>Portrait — a slightly wider frame</small><span class="sugg">✓ Suggested — the video's own ratio</span></button>
           </div>
-          <p id="up-ratio-note" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">Abhi <b style="color:var(--text)">Original</b>is selected — the video will post in its original ratio, without cropping. If you choose a ratio (9:16, 16:9 or 3:4), tapping Post will<b style="color:var(--text)">actually crop/render the video to that ratio</b>before posting — the same frame will show in the feed and on your profile, not just a tag.</p>
+          <p id="up-ratio-note" style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">Right now, <b style="color:var(--text)">Original</b> is selected — the video will post in its original ratio, without cropping. If you choose a ratio (9:16, 16:9 or 3:4), tapping Post will<b style="color:var(--text)">actually crop/render the video to that ratio</b>before posting — the same frame will show in the feed and on your profile, not just a tag.</p>
           <div class="dropzone" id="dropzone" style="margin-top:12px">
             <strong>Tap to choose a video</strong>
             <p style="margin:6px 0 0" id="dropzone-note">MP4, WebM or MOV · max 50 MB<br>Vertical (9:16) looks best</p>
@@ -4619,7 +4619,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
           <div class="post-sound-row">
             <button class="cap-chip" type="button" id="post-add-sound">♪ Add voice / sound</button>
-            <span class="post-sound-chip hidden" id="post-sound-chip"><span id="post-sound-name">♪ Sound</span><button type="button" id="post-sound-x" aria-label="Sound hatao">✕</button></span>
+            <span class="post-sound-chip hidden" id="post-sound-chip"><span id="post-sound-name">♪ Sound</span><button type="button" id="post-sound-x" aria-label="Remove sound">✕</button></span>
           </div>
           <label class="f">Category
             <select id="video-cat"><option>Entertainment</option><option>Comedy</option><option>Music</option><option>Education</option><option>Food</option><option>Travel</option><option>Sports</option><option>Tech</option><option>Islamic</option><option>Kids &amp; Family</option></select>
@@ -4627,31 +4627,31 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="shop-tag-box" id="shop-tag-box">
             <h4>🛍️ Shoppable Video — tag a product</h4>
             <p>Tag a product in this video: viewers can go straight from the video to the Shop to buy it, and<b style="color:var(--text)">you earn commission on every sale</b>(set by the seller, usually 5–20%). Choose a product from the Shop's real listings or type your own.</p>
-            <label class="f" style="margin-top:4px">Shop listing se product
+            <label class="f" style="margin-top:4px">Product from a Shop listing
               <select id="shop-prod-select"><option value="">— Listings will load first —</option></select>
             </label>
-            <label class="f">Or your product name<input id="shop-prod-name" maxlength="80" placeholder="Masalan: Handmade khussa — Lahore"></label>
+            <label class="f">Or your product name<input id="shop-prod-name" maxlength="80" placeholder="Example: Handmade shoes — Lahore"></label>
             <div class="gm-form-grid">
-              <label class="f">Price (Welgara coins)<input id="shop-prod-price" type="number" min="1" step="1" placeholder="Masalan: 1500"></label>
+              <label class="f">Price (Welgara coins)<input id="shop-prod-price" type="number" min="1" step="1" placeholder="Example: 1500"></label>
               <label class="f">Your commission:<span id="shop-comm-lbl" style="color:var(--gold2)">10%</span><input id="shop-commission" type="range" min="5" max="20" step="1" value="10" style="width:100%;accent-color:var(--gold)"></label>
             </div>
             <p id="shop-comm-preview" style="margin:2px 0 0">Set the price and commission — your earnings on a sale will show here in advance.</p>
-            <button class="btn btn-gold btn-sm" type="button" id="shop-tag-apply" style="margin-top:9px">🏷️ Product tag lagao</button>
-            <span class="shop-tag-chip" id="shop-tag-chip"><span id="shop-tag-chip-txt"></span><button type="button" id="shop-tag-x" aria-label="Product tag hatao">✕</button></span>
+            <button class="btn btn-gold btn-sm" type="button" id="shop-tag-apply" style="margin-top:9px">🏷️ Add product tag</button>
+            <span class="shop-tag-chip" id="shop-tag-chip"><span id="shop-tag-chip-txt"></span><button type="button" id="shop-tag-x" aria-label="Remove product tag">✕</button></span>
           </div>
           <div class="shop-tag-box" style="border-color:var(--line2);background:var(--panel)">
             <h4 style="color:var(--text)">🤝 Collab — credit + invite your co-author</h4>
             <p>Enter your co-author's @username: the caption will show<b style="color:var(--text)">collab credit with both names</b>(with a 🤝 COLLAB badge in the feed), and if that creator is found on Welgara, they will also receive a real DM invite<b style="color:var(--text)">DM se asal invite</b>so they can reply or duet from their side.</p>
             <label class="f" style="margin-top:4px">Co-author's @username<input id="collab-user" maxlength="30" placeholder="Example: friend_creator"></label>
-            <button class="btn btn-ghost btn-sm" type="button" id="collab-apply">🤝 Collab credit lagao</button>
-            <span class="shop-tag-chip" id="collab-chip"><span id="collab-chip-txt"></span><button type="button" id="collab-x" aria-label="Collab credit hatao">✕</button></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="collab-apply">🤝 Add collab credit</button>
+            <span class="shop-tag-chip" id="collab-chip"><span id="collab-chip-txt"></span><button type="button" id="collab-x" aria-label="Remove collab credit">✕</button></span>
           </div>
           <div class="shop-tag-box" style="border-color:var(--line2);background:var(--panel)">
             <h4 style="color:var(--text)">🔗 Add Yours — start a prompt chain</h4>
             <p>Write a prompt (e.g. “Show your street food”) — anyone who makes a video on this prompt joins the same chain, and the prompt reaches their followers. The chain appears on the Discover page.</p>
             <label class="f" style="margin-top:4px">Prompt<input id="ay-prompt" maxlength="80" placeholder="Example: Show your city"></label>
             <button class="btn btn-ghost btn-sm" type="button" id="ay-apply">🔗 Add the prompt to the caption</button>
-            <span class="shop-tag-chip" id="ay-chip"><span id="ay-chip-txt"></span><button type="button" id="ay-x" aria-label="Prompt hatao">✕</button></span>
+            <span class="shop-tag-chip" id="ay-chip"><span id="ay-chip-txt"></span><button type="button" id="ay-x" aria-label="Remove prompt">✕</button></span>
           </div>
           <div class="shop-tag-box" style="border-color:var(--line2);background:var(--panel)">
             <h4 style="color:var(--text)">🎙️ Auto Captions — speak to write the caption</h4>
@@ -4661,15 +4661,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
           <p style="color:#ddd6c2;font-size:13.5px;margin:16px 0 0;font-weight:700">Video settings</p>
           <label class="f">Who can watch this video
-            <select id="video-audience"><option value="everyone">Everyone — anyone can watch</option><option value="friends">Friends — sirf followers</option><option value="only_me">Only me — sirf main</option></select>
+            <select id="video-audience"><option value="everyone">Everyone — anyone can watch</option><option value="friends">Friends — followers only</option><option value="only_me">Only me</option></select>
           </label>
-          <div class="toggle-row"><p>Allow comments<small>Is video par comments hon ya na hon</small></p><label class="switch"><input type="checkbox" id="video-allow-comments" checked><span class="tr"></span></label></div>
-          <div class="toggle-row"><p>Show captions<small>Video par caption text nazar aaye</small></p><label class="switch"><input type="checkbox" id="video-captions" checked><span class="tr"></span></label></div>
+          <div class="toggle-row"><p>Allow comments<small>Whether comments are allowed on this video</small></p><label class="switch"><input type="checkbox" id="video-allow-comments" checked><span class="tr"></span></label></div>
+          <div class="toggle-row"><p>Show captions<small>Caption text shows on the video</small></p><label class="switch"><input type="checkbox" id="video-captions" checked><span class="tr"></span></label></div>
           <div class="toggle-row"><p>Allow Duet<small>Other creators can make a Duet with your video</small></p><label class="switch"><input type="checkbox" id="video-allow-duet" checked><span class="tr"></span></label></div>
           <div class="toggle-row"><p>Allow Stitch<small>Other creators can make a Stitch (reply) on your video</small></p><label class="switch"><input type="checkbox" id="video-allow-stitch" checked><span class="tr"></span></label></div>
           <div class="toggle-row"><p>Allow Downloads<small>If off, downloads for this video stay disabled</small></p><label class="switch"><input type="checkbox" id="video-allow-downloads" checked><span class="tr"></span></label></div>
           <div class="toggle-row"><p>Save to Device<small>After posting, the video file will also download to your device</small></p><label class="switch"><input type="checkbox" id="video-save-device"><span class="tr"></span></label></div>
-          <label class="f">Location (jagah)<input id="video-location" maxlength="60" placeholder="Masalan: Charsadda" autocomplete="off"></label>
+          <label class="f">Location<input id="video-location" maxlength="60" placeholder="Example: Charsadda" autocomplete="off"></label>
           <label class="f">Schedule Post — set a time (empty = post now)<input id="video-schedule" type="datetime-local"></label>
           <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0">A scheduled post goes live at that time only while this page stays open — the upload starts by itself when the time comes. The default values come from your<b style="color:var(--text)">Settings &amp; privacy</b>settings — you can change them here for each video.</p>
           <div class="hidden" id="upload-progress-wrap" style="margin-top:14px"><progress id="upload-progress" max="100" value="0"></progress><small id="upload-progress-txt" style="color:var(--muted)">Uploading…</small></div>
@@ -4706,7 +4706,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <button class="cr-tool" id="cr-tool-aiimage" type="button"><span class="ic">🖼️</span>AI Image</button>
       </div>
       <div class="cr-row">
-        <button class="cr-new" id="cr-newvideo" type="button"><span class="cr-plus">＋</span><b>New video</b><small>Camera ya gallery se</small></button>
+        <button class="cr-new" id="cr-newvideo" type="button"><span class="cr-plus">＋</span><b>New video</b><small>From camera or gallery</small></button>
         <button class="cr-drafts" id="cr-drafts" type="button" aria-label="Open drafts"></button>
       </div>
       <h3 class="cr-sec">Templates</h3>
@@ -4766,7 +4766,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <h3>📣 Create your channel</h3>
           <label class="f">Channel name<input id="ch-new-name" maxlength="60" placeholder="Example: Usman&#x27;s Updates"></label>
           <label class="f">About the channel<textarea id="ch-new-about" rows="2" maxlength="240" placeholder="What&#x27;s here — new videos, LIVE news, polls…"></textarea></label>
-          <button class="btn btn-gold" type="button" id="ch-create" style="margin-top:10px;width:100%">Channel banao</button>
+          <button class="btn btn-gold" type="button" id="ch-create" style="margin-top:10px;width:100%">Create channel</button>
           <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:9px 0 0">The channel stays linked to your profile — followers can also reach it from your Profile and Creator Hub.</p>
         </div>
       </div>
@@ -4776,7 +4776,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="card hidden" id="ch-composer">
           <h3>New post</h3>
           <label class="f">Post<textarea id="ch-post-body" rows="3" maxlength="1000" placeholder="Tell your followers…"></textarea></label>
-          <div class="toggle-row"><p>Poll lagao<small>Sawal + options — followers vote karenge</small></p><label class="switch"><input type="checkbox" id="ch-poll-on"><span class="tr"></span></label></div>
+          <div class="toggle-row"><p>Add poll<small>Sawal + options — followers vote karenge</small></p><label class="switch"><input type="checkbox" id="ch-poll-on"><span class="tr"></span></label></div>
           <div id="ch-poll-fields" class="hidden">
             <label class="f">Option 1<input id="ch-poll-1" maxlength="60"></label>
             <label class="f">Option 2<input id="ch-poll-2" maxlength="60"></label>
@@ -4795,10 +4795,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <div class="grid grid-2" style="align-items:start;margin-bottom:20px">
         <div class="card">
           <h3>🎬 Create a new Series</h3>
-          <label class="f">Series title<input id="sr-new-title" maxlength="80" placeholder="Masalan: English Seekho — 10 Lessons"></label>
-          <label class="f">Price (Welgara coins)<input id="sr-new-price" type="number" min="1" step="1" placeholder="Masalan: 500"></label>
+          <label class="f">Series title<input id="sr-new-title" maxlength="80" placeholder="Example: Learn English — 10 Lessons"></label>
+          <label class="f">Price (Welgara coins)<input id="sr-new-price" type="number" min="1" step="1" placeholder="Example: 500"></label>
           <label class="f">Description<textarea id="sr-new-desc" rows="2" maxlength="400" placeholder="What&#x27;s in this series…"></textarea></label>
-          <button class="btn btn-gold" type="button" id="sr-create" style="margin-top:10px;width:100%">Series banao</button>
+          <button class="btn btn-gold" type="button" id="sr-create" style="margin-top:10px;width:100%">Create series</button>
         </div>
         <div class="card">
           <h3>📥 Purchase requests for my Series</h3>
@@ -4870,7 +4870,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="card ref-card"><span class="chip">REFERRAL REWARD</span>
           <h3 style="font-size:21px;margin-top:10px">Invite 5 friends = 100 coins reward</h3>
           <p style="margin-bottom:6px">Har <b style="color:var(--text)">5 qualified friends</b> par <b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins EXTRA</b>reward. And a new user gets<b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">50 coins FREE</b>as a welcome bonus on signup — a total chance of up to<b style="color:var(--text)">150 coins</b>. One friend earns nothing — only when all 5 are complete do you get 100 coins. 10 friends =<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">200 coins, 15 friends = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">300 coins — +100 coins for every next 5.</p>
-          <p style="background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.45);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6"><b style="color:var(--gold2)">Reward condition:</b>You get the reward only when your friend joins the app,<b style="color:var(--text)">logs in and uses the app</b> — sirf install ya signup kaafi <b style="color:var(--text)">nahi</b>.</p>
+          <p style="background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.45);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6"><b style="color:var(--gold2)">Reward condition:</b>You get the reward only when your friend joins the app,<b style="color:var(--text)">logs in and uses the app</b> — just installing or signing up is not enough.</p>
           <div class="ref-progress">
             <div class="ref-progress-top"><strong id="ref-progress-txt">0/5 friends — 5 more needed</strong><span id="ref-earned">Reward: <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">0 coins</span></div>
             <div class="ref-bar"><div class="ref-fill" id="ref-progress-fill" style="width:0%"></div></div>
@@ -4899,7 +4899,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div class="rmd-stats">
               <div><b id="rmd-friends">0</b><span>FRIENDS WHO JOINED WITH MY CODE (QUALIFIED)</span></div>
               <div><b id="rmd-total">0</b><span>TOTAL SIGNUPS WITH MY CODE</span></div>
-              <div><b id="rmd-coins">0</b><span>REFERRAL SE MILE COINS</span></div>
+              <div><b id="rmd-coins">0</b><span>COINS EARNED FROM REFERRALS</span></div>
             </div>
             <div class="ref-progress-top" style="margin-top:12px"><strong id="rmd-prog-txt">0/5 friends</strong><span style="color:var(--gold2);font-weight:800">5 friends =<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins EXTRA</span></div>
             <div class="ref-bar"><div class="ref-fill" id="rmd-prog-fill" style="width:0%"></div></div>
@@ -4912,11 +4912,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="ref-rules">
             <strong>Fraud protection — these rules apply to everyone:</strong>
             <ul>
-              <li>Ek account / ek device se sirf <b>ek hi</b>referral will count — it is never counted twice.</li>
-              <li>Inviting yourself by creating your own second account will<b>nahi</b> hoga.</li>
+              <li>Only <b>one</b> referral counts per account / device — it is never counted twice.</li>
+              <li>Inviting yourself by creating your own second account will not count.</li>
               <li>The new joiner must be a real person — rewards cannot be earned with fake or multiple accounts.</li>
               <li>Every reward goes through a fraud check first; once the check passes, the coins arrive in your wallet.</li>
-              <li>Reward sirf <b>verification + admin approval</b>only after verification + admin approval — there is no guaranteed payout before approval; rewards also depend on available funding.</li>
+              <li>Reward only <b>after verification + admin approval</b> — there is no guaranteed payout before approval; rewards also depend on available funding.</li>
               <li>Only one referral counts per device / account, and your own account (self-referral) never counts.</li>
             </ul>
           </div>
@@ -4952,7 +4952,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div class="stat-box"><div class="num" id="hub-videos">—</div><div class="lbl">MY VIDEOS</div></div>
             <div class="stat-box"><div class="num" id="hub-likes">—</div><div class="lbl">TOTAL LIKES (MY VIDEOS)</div></div>
             <div class="stat-box"><div class="num" id="hub-comments">—</div><div class="lbl">TOTAL COMMENTS (MY VIDEOS)</div></div>
-            <div class="stat-box"><div class="num" id="hub-giftcoins">—</div><div class="lbl">GIFTS MILE (COINS, KUL)</div></div>
+            <div class="stat-box"><div class="num" id="hub-giftcoins">—</div><div class="lbl">GIFTS RECEIVED (COINS, TOTAL)</div></div>
             <div class="stat-box"><div class="num" id="hub-giftrs">—</div><div class="lbl">GIFT EARNINGS — MY 70% SHARE</div></div>
             <div class="stat-box"><div class="num" id="hub-refusd">—</div><div class="lbl">REFERRAL REWARDS (APPROVED)</div></div>
             <div class="stat-box"><div class="num" id="hub-balance">—</div><div class="lbl">WITHDRAWABLE KAMAI (COINS)</div></div>
@@ -4976,11 +4976,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
         <div class="card" style="margin-bottom:16px;border-color:#4a3f16">
           <h3>💰 Creator Monetization</h3>
-          <p style="margin-bottom:6px">Both conditions must be met for monetization:<b style="color:var(--gold2)">1,000 followers</b> AUR <b style="color:var(--gold2)">50,000 qualifying views</b>. Once both are met, apply — the admin personally reviews every application.<b style="color:var(--text)">Without approval there are no monetization earnings, and there is never any automatic approval.</b></p>
+          <p style="margin-bottom:6px">Both conditions must be met for monetization:<b style="color:var(--gold2)">1,000 followers</b> AND <b style="color:var(--gold2)">50,000 qualifying views</b>. Once both are met, apply — the admin personally reviews every application.<b style="color:var(--text)">Without approval there are no monetization earnings, and there is never any automatic approval.</b></p>
           <div style="margin-top:14px">
             <div class="ref-progress-top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px"><strong>Followers</strong><span id="hub-elig-fol-txt" style="color:var(--gold2);font-weight:800">— / 1,000</span></div>
             <progress id="hub-elig-fol" max="1000" value="0" style="margin-top:6px"></progress>
-            <div class="ref-progress-top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:12px"><strong>Qualifying views (daily stats record se)</strong><span id="hub-elig-views-txt" style="color:var(--gold2);font-weight:800">— / 50,000</span></div>
+            <div class="ref-progress-top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:12px"><strong>Qualifying views (from daily stats records)</strong><span id="hub-elig-views-txt" style="color:var(--gold2);font-weight:800">— / 50,000</span></div>
             <progress id="hub-elig-views" max="50000" value="0" style="margin-top:6px"></progress>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px">
@@ -4998,8 +4998,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
         <div class="grid grid-2" style="margin-bottom:16px">
           <div class="card">
-            <h3>🧾 Earnings report (asal record se)</h3>
-            <div class="acc-row"><span class="meta"><p><b>Gift earnings</b></p><small>Welgara gifts se mile kul coins · creator hissa 70% (1 coin = Rs 1.40 withdrawal par)</small></span><b id="hub-earn-gifts" style="color:var(--gold2)">—</b></div>
+            <h3>🧾 Earnings report (from the actual records)</h3>
+            <div class="acc-row"><span class="meta"><p><b>Gift earnings</b></p><small>Total coins received from Welgara gifts · creator share 70% (1 coin = Rs 1.40 on withdrawal)</small></span><b id="hub-earn-gifts" style="color:var(--gold2)">—</b></div>
             <div class="acc-row"><span class="meta"><p><b>Referral rewards</b></p><small>Only<b style="color:var(--text)">approved</b>approved rewards are counted in the Welgara reward ledger — not pending or rejected ones</small></span><b id="hub-earn-refs" style="color:var(--gold2)">—</b></div>
             <div class="acc-row"><span class="meta"><p><b>Withdrawable balance</b></p><small>Your profile's real earnings (earnings coins) — withdrawn from the Withdrawal page</small></span><b id="hub-earn-balance" style="color:var(--gold2)">—</b></div>
             <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0">This report is built only from real database records — no demo or estimated earnings. Monetization program earnings start only after admin approval.</p>
@@ -5050,14 +5050,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div class="toggle-row"><p><b>1.</b> Choose a package<small>Or enter a custom amount of your choice — 1 coin = Rs 2.</small></p></div>
             <div class="toggle-row"><p><b>2.</b>Send the money<small>JazzCash: <b style="color:var(--gold2)">03355879658</b> · Easypaisa: <b style="color:var(--gold2)">03189959957</b>— pay to your method's number.</small></p></div>
             <div class="toggle-row"><p><b>3.</b>Enter the Transaction ID<small>After payment, write the TID / reference number you received in the form below and send the request.</small></p></div>
-            <div class="toggle-row"><p><b>4.</b> Coins mil jayenge<small>Once the admin confirms the payment and approves, the coins will be added to this balance.</small></p></div>
+            <div class="toggle-row"><p><b>4.</b> You will get the coins<small>Once the admin confirms the payment and approves, the coins will be added to this balance.</small></p></div>
           </div>
         </div>
         <div class="grid grid-2">
           <form class="card" id="recharge-form"><h3>Send a recharge request</h3>
             <p style="color:#ddd6c2;font-size:13.5px;margin:12px 0 0;font-weight:700">Choose a package</p>
             <div class="pkg-grid" id="rc-pkgs"></div>
-            <label class="f">Ya custom amount (Rs)<input id="rc-custom" type="number" inputmode="numeric" min="0" step="1" placeholder="Masalan: 300"></label>
+            <label class="f">Or a custom amount (Rs)<input id="rc-custom" type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 300"></label>
             <p id="rc-selected-txt" style="font-size:14px;margin:12px 0 0">First choose a package or amount</p>
             <p style="color:#ddd6c2;font-size:13.5px;margin:16px 0 0;font-weight:700">Choose a payment method</p>
             <div class="pay-grid" id="rc-pays">
@@ -5074,9 +5074,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
         </div>
         <div class="card" style="margin-top:16px">
-          <h3>🎟 Refill code se recharge</h3>
+          <h3>🎟 Recharge with a refill code</h3>
           <p style="color:var(--muted);font-size:13.5px;margin:6px 0 0;line-height:1.6">If a creator or admin gave you a refill code, enter it here — the code's coins will go straight into your balance. Each code works only once. To create your own refill code, go to<b style="color:var(--text)">Settings → Coin Recharge &amp; My Code</b>.</p>
-          <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><input id="rf-code" maxlength="24" placeholder="Refill code — masalan WELGARA-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="rf-redeem-btn" type="button" style="min-height:48px">Redeem</button></div>
+          <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><input id="rf-code" maxlength="24" placeholder="Refill code — e.g. WELGARA-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="rf-redeem-btn" type="button" style="min-height:48px">Redeem</button></div>
           <p class="form-msg" id="rf-msg" role="status"></p>
         </div>
       </div>
@@ -5084,7 +5084,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
     <!-- WITHDRAWAL VIEW -->
     <section id="view-withdrawal" class="view hidden">
-      <div class="view-head"><h2>Creator <span>Withdrawal</span></h2><p>Withdraw your gift earnings here to JazzCash, Easypaisa or SadaPay — it's a manual system. Rate: for gifts,<b style="color:var(--gold2)">1 coin = Rs 1.40</b>you get (70%); Welgara's share is 30% (1 coin = Rs 0.60). The recharge price is 1 coin = Rs 2.<b style="color:var(--text)">Minimum withdrawal Rs 500</b> hai.</p></div>
+      <div class="view-head"><h2>Creator <span>Withdrawal</span></h2><p>Withdraw your gift earnings here to JazzCash, Easypaisa or SadaPay — it's a manual system. Rate: for gifts,<b style="color:var(--gold2)">1 coin = Rs 1.40</b>you get (70%); Welgara's share is 30% (1 coin = Rs 0.60). The recharge price is 1 coin = Rs 2.<b style="color:var(--text)">Minimum withdrawal Rs 500.</b></p></div>
       <div id="withdrawal-guest" class="card hidden" style="text-align:center;padding:36px 22px">
         <div style="font-size:44px;line-height:1">💸</div>
         <h3 style="font-size:22px;margin-top:10px">Log in to withdraw</h3>
@@ -5109,7 +5109,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </div>
         <div class="grid grid-2">
           <form class="card" id="withdrawal-form"><h3>Send a withdrawal request</h3>
-            <label class="f">How many coins do you want to withdraw?<input id="wd-coins" type="number" inputmode="numeric" min="0" step="1" placeholder="Masalan: 500"></label>
+            <label class="f">How many coins do you want to withdraw?<input id="wd-coins" type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 500"></label>
             <p id="wd-calc-txt" style="font-size:14px;margin:12px 0 0">Enter coins — the Rs value will show here (1 coin = Rs 1.40)</p>
             <p style="color:#ddd6c2;font-size:13.5px;margin:16px 0 0;font-weight:700">Choose a payment method</p>
             <div class="pay-grid" id="wd-pays">
@@ -5225,7 +5225,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <label class="f">Tone<select id="ai-tone"><option value="funny">Funny 😄</option><option value="serious">Serious</option><option value="motivational">Motivational 💪</option></select></label>
               <label class="f">Language<select id="ai-lang"><option value="ur">Urdu (Roman)</option><option value="en">English</option><option value="ps">Pashto</option><option value="ar">Arabic</option></select></label>
             </div>
-            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="video_script" style="margin-top:14px">Script banao</button>
+            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="video_script" style="margin-top:14px">Create script</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
             <div class="ai-outbox hidden" id="ai-outbox-video_script">
               <div class="ai-out" id="ai-out-video_script"></div>
@@ -5245,7 +5245,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <label class="f">Mood<select id="ai-cap-mood"><option value="funny">Funny 😄</option><option value="motivational">Motivational 💪</option><option value="proud">Proud 🏆</option><option value="chill">Chill 🌿</option></select></label>
               <label class="f">Language<select id="ai-cap-lang"><option value="ur">Urdu (Roman)</option><option value="en">English</option><option value="ps">Pashto</option><option value="ar">Arabic</option></select></label>
             </div>
-            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="caption" style="margin-top:14px">Captions banao</button>
+            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="caption" style="margin-top:14px">Create captions</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
             <div class="ai-outbox hidden" id="ai-outbox-caption">
               <div class="ai-out" id="ai-out-caption"></div>
@@ -5262,7 +5262,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <p style="color:var(--muted);font-size:13px;margin:6px 0 2px;line-height:1.6">Give a topic — 5 title options and a full description (hook, things to learn, keywords, tags).</p>
             <label class="f">Topic<input id="ai-yt-topic" maxlength="120" placeholder="Example: How to earn money online from home"></label>
             <label class="f">Language<select id="ai-yt-lang"><option value="ur">Urdu (Roman)</option><option value="en">English</option><option value="ps">Pashto</option><option value="ar">Arabic</option></select></label>
-            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="youtube_title" style="margin-top:14px">Titles banao</button>
+            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="youtube_title" style="margin-top:14px">Create titles</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
             <div class="ai-outbox hidden" id="ai-outbox-youtube_title">
               <div class="ai-out" id="ai-out-youtube_title"></div>
@@ -5277,14 +5277,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="card" data-ai-card="video_prompt">
             <h3>🎥 Video Prompts</h3>
             <p style="color:var(--muted);font-size:13px;margin:6px 0 2px;line-height:1.6">Create a structured prompt for Google Flow, Pixverse or Runway — copy it, paste it into your tool and make the video.</p>
-            <label class="f">Subject<input id="ai-vp-subject" maxlength="160" placeholder="Masalan: A baby prince with a small deer and a rabbit in a flower meadow"></label>
-            <label class="f">Action<input id="ai-vp-action" maxlength="160" placeholder="Masalan: walking together, laughing and waving at the camera"></label>
+            <label class="f">Subject<input id="ai-vp-subject" maxlength="160" placeholder="Example: A baby prince with a small deer and a rabbit in a flower meadow"></label>
+            <label class="f">Action<input id="ai-vp-action" maxlength="160" placeholder="Example: walking together, laughing and waving at the camera"></label>
             <div class="gm-form-grid">
               <label class="f">Camera<select id="ai-vp-camera"><option value="slow tracking shot following the subject">Tracking shot (peeche chalta camera)</option><option value="close-up shot">Close-up</option><option value="wide establishing shot">Wide shot</option><option value="slow-motion shot">Slow motion</option><option value="smooth drone aerial shot">Drone / aerial</option><option value="handheld vlog-style shot">Handheld vlog style</option></select></label>
               <label class="f">Style<select id="ai-vp-style"><option value="3D Pixar-style character animation">3D animation (Pixar style)</option><option value="cinematic realistic footage">Cinematic realistic</option><option value="2D cartoon animation">2D cartoon</option><option value="anime style animation">Anime</option><option value="retro VHS look">Retro VHS</option></select></label>
               <label class="f">Duration<select id="ai-vp-dur"><option value="5 seconds">5 seconds</option><option value="8 seconds" selected>8 seconds</option><option value="10 seconds">10 seconds</option></select></label>
             </div>
-            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="video_prompt" style="margin-top:14px">Prompt banao</button>
+            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="video_prompt" style="margin-top:14px">Create prompt</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
             <div class="ai-outbox hidden" id="ai-outbox-video_prompt">
               <div class="ai-out" id="ai-out-video_prompt"></div>
@@ -5299,13 +5299,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="card" data-ai-card="image_prompt">
             <h3>🖼️ Image Prompts</h3>
             <p style="color:var(--muted);font-size:13px;margin:6px 0 2px;line-height:1.6">A detailed image prompt for a thumbnail or poster — paste it into any image tool and use it.</p>
-            <label class="f">Subject<input id="ai-ip-subject" maxlength="160" placeholder="Masalan: A golden lion wearing a crown, roaring"></label>
+            <label class="f">Subject<input id="ai-ip-subject" maxlength="160" placeholder="Example: A golden lion wearing a crown, roaring"></label>
             <div class="gm-form-grid">
               <label class="f">Style<select id="ai-ip-style"><option value="3D render, Pixar-quality, ultra detailed">3D render</option><option value="colorful cartoon illustration, bold outlines">Cartoon</option><option value="photorealistic, 85mm lens, natural skin texture">Realistic / photo</option><option value="anime illustration, vibrant">Anime</option><option value="digital painting, dramatic brush strokes">Digital painting</option></select></label>
               <label class="f">Mood<select id="ai-ip-mood"><option value="happy and bright">Happy 😊</option><option value="dramatic and powerful">Dramatic 🔥</option><option value="calm and peaceful">Calm 🌿</option><option value="energetic and exciting">Energetic ⚡</option></select></label>
             </div>
             <label class="f">Colors<input id="ai-ip-colors" maxlength="80" placeholder="Example: gold and black, deep blue"></label>
-            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="image_prompt" style="margin-top:14px">Prompt banao</button>
+            <button class="btn btn-gold btn-sm" type="button" data-ai-gen="image_prompt" style="margin-top:14px">Create prompt</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
             <div class="ai-outbox hidden" id="ai-outbox-image_prompt">
               <div class="ai-out" id="ai-out-image_prompt"></div>
@@ -5322,7 +5322,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <p style="color:var(--muted);font-size:13px;margin:6px 0 2px;line-height:1.6">Write or paste your script — get a pacing guide with pause marks and emphasis. Then record your real voice right here and download the file. (No robotic computer voice is used — only your real recording.)</p>
             <label class="f">Script<textarea id="ai-vo-text" maxlength="3000" placeholder="Write your voiceover script here… To stress a word, write it in *stars*, for example: This is a *very* important point."></textarea></label>
             <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-              <button class="btn btn-gold btn-sm" type="button" id="ai-vo-guide">Pacing guide banao</button>
+              <button class="btn btn-gold btn-sm" type="button" id="ai-vo-guide">Create pacing guide</button>
               <button class="btn btn-ghost btn-sm" type="button" id="ai-vo-save" disabled>💾 Save the guide to history</button>
             </div>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
@@ -5338,7 +5338,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <p style="color:var(--muted);font-size:12.5px;line-height:1.6;margin:0 0 10px">Allow the mic, read the script, stop the recording — then listen and download it. The recording stays only in your browser/device, it is never uploaded anywhere.</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
                 <button class="btn btn-gold btn-sm" type="button" id="ai-rec-start">⏺ Start recording</button>
-                <button class="btn btn-ghost btn-sm" type="button" id="ai-rec-stop" disabled>⏹ Roko</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="ai-rec-stop" disabled>⏹ Stop</button>
                 <span id="ai-rec-status" style="color:var(--muted);font-size:13px"></span>
               </div>
               <audio id="ai-rec-audio" controls class="hidden" style="width:100%;margin-top:12px"></audio>
@@ -5363,14 +5363,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <button type="button" class="pay-opt" data-tier="fast"><strong>🚀 Fast — 8s</strong><span id="aiv-tier-fast-price">225 coins</span><small>1080p · best quality, fastest</small></button>
             </div>
             <div id="aiv-paychoice">
-              <p style="color:#ddd6c2;font-size:13.5px;margin:14px 0 0;font-weight:700">Payment — Lite video kis se bane?</p>
+              <p style="color:#ddd6c2;font-size:13.5px;margin:14px 0 0;font-weight:700">Payment — which payment makes the Lite video?</p>
               <div class="pay-grid" id="aiv-pays">
-                <button type="button" class="pay-opt sel" data-aivpay="pro"><strong>👑 Pro credit</strong><span>1 credit = 1 Lite video</span><small id="aiv-pay-pro-sub">Monthly Pro se mile credits</small></button>
+                <button type="button" class="pay-opt sel" data-aivpay="pro"><strong>👑 Pro credit</strong><span>1 credit = 1 Lite video</span><small id="aiv-pay-pro-sub">Credits from Monthly Pro</small></button>
                 <button type="button" class="pay-opt" data-aivpay="coins"><strong><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Coins</strong><span id="aiv-pay-coins-lbl">75 coins</span><small>Deducted from your coin balance</small></button>
               </div>
             </div>
             <p class="aiv-cost" id="aiv-cost">Keemat: <b style="color:var(--gold2)">75 coins</b>· If generation fails, the payment is auto-refunded from the server.</p>
-            <button class="btn btn-gold btn-sm" type="button" id="aiv-generate" style="margin-top:6px">🎬 Video banao (PRO)</button>
+            <button class="btn btn-gold btn-sm" type="button" id="aiv-generate" style="margin-top:6px">🎬 Create video (PRO)</button>
             <button class="btn btn-ghost btn-sm hidden" type="button" id="aiv-cancel" style="margin-top:6px">✕ Cancel generation</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
             <div class="aiv-warn coins hidden" id="aiv-lowcoins"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"><b>Not enough coins</b>— this video needs<b id="aiv-low-need">75 coins</b>. Recharge first, then make the video.<div style="margin-top:10px"><button class="btn btn-gold btn-sm" type="button" data-nav="recharge"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Buy coins — Recharge</button></div></div>
@@ -5452,11 +5452,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div id="kn-create-form">
           <label class="f">Course title<input id="kn-c-title" maxlength="120" placeholder="Example: Mobile video editing — from scratch"></label>
           <div class="gm-form-grid">
-            <label class="f">Category<input id="kn-c-cat" maxlength="40" placeholder="Masalan: Editing, Business, English"></label>
+            <label class="f">Category<input id="kn-c-cat" maxlength="40" placeholder="Example: Editing, Business, English"></label>
             <label class="f">Level<select id="kn-c-level"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
           </div>
           <label class="f">Description<textarea id="kn-c-desc" rows="3" maxlength="1000" placeholder="What will you learn in this course?"></textarea></label>
-          <button class="btn btn-gold btn-sm" type="button" id="kn-c-create" style="margin-top:12px">Course banao (Draft)</button>
+          <button class="btn btn-gold btn-sm" type="button" id="kn-c-create" style="margin-top:12px">Create course (Draft)</button>
         </div>
         <div id="kn-my-courses" style="margin-top:14px"><p style="color:var(--muted)">Loading…</p></div>
         <div id="kn-lesson-form"></div>
@@ -5483,13 +5483,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <span class="tag">🛍️ Product Discovery — Listings below</span>
         <span class="tag">🔗 Affiliate Products — Sponsored / Promotion listings</span>
         <span class="tag">📦 Orders &amp; Tracking — My Orders</span>
-        <span class="tag">⭐ Reviews — Completed order par</span>
+        <span class="tag">⭐ Reviews — on a completed order</span>
         <span class="tag">↩️ Returns — contact the seller in My Orders</span>
       </div>
       <div class="note" style="margin-bottom:18px"><b>Saaf baat — payment:</b> Saari qeematein <b>Welgara coins</b>are in Welgara coins. Welgara holds no real-money escrow — payment is agreed between the buyer and seller themselves; Welgara only tracks the order and its status. There are no fake listings, fake orders or fake reviews here.</div>
 
       <div class="card" style="margin-bottom:18px">
-        <h3>🎬 Shoppable Videos — video se seedha khareedo</h3>
+        <h3>🎬 Shoppable Videos — buy straight from the video</h3>
         <p style="color:var(--muted);font-size:13px;margin:6px 0 4px;line-height:1.6">Products creators tagged in their videos appear here. When a sale happens, the creator who tagged it gets the commission written in the caption — the creator does not need to keep inventory.</p>
         <div id="shopvid-list"><p style="color:var(--muted)">Loading…</p></div>
         <div style="border-top:1px dashed var(--line2);margin-top:14px;padding-top:14px">
@@ -5524,8 +5524,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <label class="f">Listing title<input id="mk-l-title" maxlength="120" placeholder="Example: Sponsored shoutout on your channel"></label>
           <div class="gm-form-grid">
             <label class="f">Category<select id="mk-l-cat"><option value="service">Service</option><option value="sponsored">Sponsored</option><option value="collaboration">Collaboration</option><option value="promotion">Promotion</option></select></label>
-            <label class="f">Price (Welgara coins)<input id="mk-l-price" type="number" min="0" step="1" placeholder="Masalan: 500"></label>
-            <label class="f">Delivery (days)<input id="mk-l-days" type="number" min="1" step="1" placeholder="Masalan: 3"></label>
+            <label class="f">Price (Welgara coins)<input id="mk-l-price" type="number" min="0" step="1" placeholder="Example: 500"></label>
+            <label class="f">Delivery (days)<input id="mk-l-days" type="number" min="1" step="1" placeholder="Example: 3"></label>
           </div>
           <label class="f">Description<textarea id="mk-l-desc" rows="3" maxlength="1000" placeholder="What you get, in how many days, what are the terms…"></textarea></label>
           <button class="btn btn-gold btn-sm" type="button" id="mk-l-create" style="margin-top:12px">Publish listing</button>
@@ -5613,9 +5613,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="pf-tabs" role="tablist" aria-label="Profile videos">
           <button type="button" class="pf-tab active" id="pf-tab-mine" role="tab" aria-label="My videos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg></button>
           <!-- v130: Short/Long tabs icon-only (TikTok jaisi compact tab row) -->
-          <button type="button" class="pf-tab" id="pf-tab-short" role="tab" aria-label="Short Video tab — sirf short videos">▶</button>
-          <button type="button" class="pf-tab" id="pf-tab-long" role="tab" aria-label="Long Video tab — sirf long videos">▭</button>
-          <button type="button" class="pf-tab" id="pf-tab-private" role="tab" aria-label="Private videos — sirf main"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></button>
+          <button type="button" class="pf-tab" id="pf-tab-short" role="tab" aria-label="Short Video tab — only short videos">▶</button>
+          <button type="button" class="pf-tab" id="pf-tab-long" role="tab" aria-label="Long Video tab — only long videos">▭</button>
+          <button type="button" class="pf-tab" id="pf-tab-private" role="tab" aria-label="Private videos — only me"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-reposts" role="tab" aria-label="Reposts"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a3 3 0 0 1 3-3h15M7 21.5 3 17.5l4-4"/><path d="M21 11.5v1a3 3 0 0 1-3 3H3"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-saved" role="tab" aria-label="Saved — Favorites"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1z"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-liked" role="tab" aria-label="Liked videos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6 16.6 3 13.2 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.6-3 7-9 11.1z"/></svg></button>
@@ -5638,7 +5638,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:12px">
             <div><b id="pf-level-cur" style="font-family:Sora,sans-serif;font-size:20px;color:var(--gold2)">—</b><small style="color:var(--muted);display:block;font-size:12px;font-weight:700">CURRENT LEVEL</small></div>
             <div><b id="pf-level-total" style="font-family:Sora,sans-serif;font-size:20px">—</b><small style="color:var(--muted);display:block;font-size:12px;font-weight:700">KUL GIFTED COINS</small></div>
-            <div><b id="pf-level-next" style="font-family:Sora,sans-serif;font-size:20px">—</b><small style="color:var(--muted);display:block;font-size:12px;font-weight:700">AGLE LEVEL TAK BAAKI</small></div>
+            <div><b id="pf-level-next" style="font-family:Sora,sans-serif;font-size:20px">—</b><small style="color:var(--muted);display:block;font-size:12px;font-weight:700">LEFT TO THE NEXT LEVEL</small></div>
           </div>
           <div class="lv-prog"><i id="pf-level-bar" style="width:0%"></i></div>
           <p id="pf-level-note" style="color:var(--muted);font-size:12.5px;margin:8px 0 0">Loading level…</p>
@@ -5722,7 +5722,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <div style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #1e1e19;flex-wrap:wrap">
               <span class="avatar" id="set-avatar" style="width:58px;height:58px;font-size:22px">W</span>
               <div style="flex:1;min-width:180px"><strong id="set-who">Creator</strong><small style="color:var(--muted);display:block" id="set-who-sub">@creator</small></div>
-              <label class="btn btn-outline btn-sm" for="set-photo-file" style="margin:0">Photo badlo</label>
+              <label class="btn btn-outline btn-sm" for="set-photo-file" style="margin:0">Change photo</label>
               <input id="set-photo-file" type="file" accept="image/*" class="hidden">
             </div>
             <label class="f">Naam (full name)<input id="set-fullname" maxlength="60"></label>
@@ -5749,7 +5749,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <form id="src-form">
               <p style="color:#ddd6c2;font-size:13.5px;margin:14px 0 0;font-weight:700">Choose a package</p>
               <div class="pkg-grid" id="src-pkgs"></div>
-              <label class="f">Ya custom amount (Rs)<input id="src-custom" type="number" inputmode="numeric" min="0" step="1" placeholder="Masalan: 300"></label>
+              <label class="f">Or a custom amount (Rs)<input id="src-custom" type="number" inputmode="numeric" min="0" step="1" placeholder="Example: 300"></label>
               <p id="src-selected-txt" style="font-size:14px;margin:12px 0 0">First choose a package or amount</p>
               <p style="color:#ddd6c2;font-size:13.5px;margin:16px 0 0;font-weight:700">Choose a payment method</p>
               <div class="pay-grid" id="src-pays">
@@ -5764,13 +5764,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:16px 0 0">My recharge requests</p>
             <div id="src-req-list" style="margin-top:2px"><p style="color:var(--muted)">Loading…</p></div>
             <div style="border-top:1px solid #1e1e19;margin-top:16px;padding-top:4px">
-              <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:12px 0 0">🎟 Refill code se recharge</p>
-              <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">If a creator or admin gave you a refill code, enter it here — the code's coins will go straight into your balance. Each code works only<b style="color:var(--text)">ek dafa</b>once.</p>
-              <div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap"><input id="srf-redeem-input" maxlength="24" placeholder="Refill code — masalan WELGARA-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="srf-redeem-btn" type="button" style="min-height:48px">Redeem</button></div>
+              <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:12px 0 0">🎟 Recharge with a refill code</p>
+              <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">If a creator or admin gave you a refill code, enter it here — the code's coins will go straight into your balance. Each code works only<b style="color:var(--text)">once</b>.</p>
+              <div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap"><input id="srf-redeem-input" maxlength="24" placeholder="Refill code — e.g. WELGARA-AB12CD34" autocomplete="off" style="flex:1;min-width:180px;background:#0b0b0b;border:1px solid #343126;border-radius:99px;padding:12px 16px;color:var(--text);outline:0;min-height:48px;text-transform:uppercase"><button class="btn btn-gold btn-sm" id="srf-redeem-btn" type="button" style="min-height:48px">Redeem</button></div>
               <p class="form-msg" id="srf-msg" role="status"></p>
               <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:16px 0 0">🎟 Create your refill code</p>
-              <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">Code banane par utne coins <b style="color:var(--text)">deducted from your balance and locked into the code</b>— whoever redeems this code gets the coins. If you cancel the code before sending it to anyone, the coins return to your balance.</p>
-              <div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap;align-items:flex-end"><label class="f" style="flex:1;min-width:150px;margin:0">Coin value<input id="srf-amount" type="number" inputmode="numeric" min="10" step="1" placeholder="Masalan: 500"></label><button class="btn btn-gold btn-sm" id="srf-create-btn" type="button" style="min-height:48px">Code banao</button></div>
+              <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin:6px 0 0">When you create a code, that many coins <b style="color:var(--text)">are deducted from your balance and locked into the code</b>— whoever redeems this code gets the coins. If you cancel the code before sending it to anyone, the coins return to your balance.</p>
+              <div style="display:flex;gap:9px;margin-top:10px;flex-wrap:wrap;align-items:flex-end"><label class="f" style="flex:1;min-width:150px;margin:0">Coin value<input id="srf-amount" type="number" inputmode="numeric" min="10" step="1" placeholder="Example: 500"></label><button class="btn btn-gold btn-sm" id="srf-create-btn" type="button" style="min-height:48px">Create code</button></div>
               <p class="form-msg" id="srf-create-msg" role="status"></p>
               <div class="src-code-box hidden" id="srf-created" style="margin-top:10px">
                 <small>YOUR NEW REFILL CODE — SEND IT TO WHOEVER YOU WANT TO GIVE IT TO</small>
@@ -5811,8 +5811,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="set-group"><h3>PRIVACY</h3>
           <div class="set-card">
             <div class="set-row"><p>Private account<small>When on, only approved followers (people who follow you) can watch your videos</small></p><label class="switch"><input type="checkbox" id="set-is-private" data-setting="is_private"><span class="tr"></span></label></div>
-            <div class="set-row"><p>Following list sirf main<small>Don't show your following list to others</small></p><label class="switch"><input type="checkbox" id="set-following-private" data-setting="following_list_private"><span class="tr"></span></label></div>
-            <div class="set-row"><p>Liked videos sirf main<small>Don't show your liked videos list to others</small></p><label class="switch"><input type="checkbox" id="set-liked-private" data-setting="liked_videos_private"><span class="tr"></span></label></div>
+            <div class="set-row"><p>Following list — only me<small>Don't show your following list to others</small></p><label class="switch"><input type="checkbox" id="set-following-private" data-setting="following_list_private"><span class="tr"></span></label></div>
+            <div class="set-row"><p>Liked videos — only me<small>Don't show your liked videos list to others</small></p><label class="switch"><input type="checkbox" id="set-liked-private" data-setting="liked_videos_private"><span class="tr"></span></label></div>
             <div class="set-row"><p>Suggest your account to others<small>When off, your account will not appear in Suggested creators</small></p><label class="switch"><input type="checkbox" id="set-suggest" data-setting="suggest_account"><span class="tr"></span></label></div>
             <div class="set-row"><p>Allow downloads<small>When off, downloads on your videos will be disabled</small></p><label class="switch"><input type="checkbox" id="set-downloads" data-setting="downloads_allowed"><span class="tr"></span></label></div>
             <div class="set-row"><p>Audience controls — 18+<small>When on, your content will be marked for 18+ audiences only</small></p><label class="switch"><input type="checkbox" id="set-audience18" data-setting="audience_18plus"><span class="tr"></span></label></div>
@@ -5852,7 +5852,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             
             <div class="set-row"><p><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"> Diamond Balance<small>These are your gift earnings (earnings coins) — not a separate currency, the same earnings</small></p><b id="set-diamond" style="color:var(--gold2);font-size:13.5px;text-align:right">—</b></div>
 <div class="set-row"><p>Allow gifts<small>When off, the gift button will not show on your videos and LIVE</small></p><label class="switch"><input type="checkbox" id="set-allow-gifts" data-setting="allow_gifts"><span class="tr"></span></label></div>
-            <div class="set-row"><p>Gift animations<small>Gift milne/bhejne par screen animations dikhen</small></p><label class="switch"><input type="checkbox" id="set-gift-anim" data-setting="gift_animations"><span class="tr"></span></label></div>
+            <div class="set-row"><p>Gift animations<small>Show screen animations when a gift is received or sent</small></p><label class="switch"><input type="checkbox" id="set-gift-anim" data-setting="gift_animations"><span class="tr"></span></label></div>
             <button class="set-link" id="btn-gift-history" type="button">🎁 Gift history — sent and received<span class="grow"></span><span class="arr">›</span></button>
             <div id="gift-history-wrap" class="hidden">
               <p style="color:#ddd6c2;font-size:13.5px;font-weight:700;margin:12px 0 0">Gifts received (you are the creator)</p>
@@ -5868,7 +5868,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="set-group"><h3>LIVE NOTIFICATIONS</h3>
           <div class="set-card">
             <div class="set-row"><p>New Follower<small>Get notified when someone follows you</small></p><label class="switch"><input type="checkbox" id="ln-follower" checked><span class="tr"></span></label></div>
-            <div class="set-row"><p>Guest Invitation<small>Guest invite par ittila</small></p><label class="switch"><input type="checkbox" id="ln-guest-invite" checked><span class="tr"></span></label></div>
+            <div class="set-row"><p>Guest Invitation<small>Notify on guest invite</small></p><label class="switch"><input type="checkbox" id="ln-guest-invite" checked><span class="tr"></span></label></div>
             <div class="set-row"><p>Guest Request<small>Notify on a new guest request</small></p><label class="switch"><input type="checkbox" id="ln-guest-request" checked><span class="tr"></span></label></div>
             <div class="set-row"><p>New Gift<small>Show a banner when a gift arrives in LIVE</small></p><label class="switch"><input type="checkbox" id="ln-gift" checked><span class="tr"></span></label></div>
             <div class="set-row"><p>Gift Milestone<small>Notify on combo milestones (×10/×50/×100) and level-ups</small></p><label class="switch"><input type="checkbox" id="ln-milestone" checked><span class="tr"></span></label></div>
@@ -5924,15 +5924,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="rail-card"><h3>Suggested creators</h3><div id="rail-creators"></div></div>
     <div class="rail-card"><h3>Trending hashtags</h3><div class="tag-cloud" id="rail-tags"></div></div>
     <div class="rail-card"><h3>Leaderboard · Top 3</h3><div class="mini-lb" id="rail-lb"></div><button class="btn btn-ghost btn-sm" data-nav="leaderboard" style="margin-top:12px;width:100%">Full leaderboard</button></div>
-    <div class="rail-card" style="border-color:#4a3f16"><h3 style="color:var(--gold2)">Creator Rewards</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">Signup par 50 coins FREE · 5 friends invite = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins · +100 for every next 5 — details on the Rewards page.</p><button class="btn btn-gold btn-sm" data-nav="rewards" style="width:100%">Open Rewards</button></div>
+    <div class="rail-card" style="border-color:#4a3f16"><h3 style="color:var(--gold2)">Creator Rewards</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">50 coins FREE on signup · 5 friends invite = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins · +100 for every next 5 — details on the Rewards page.</p><button class="btn btn-gold btn-sm" data-nav="rewards" style="width:100%">Open Rewards</button></div>
   </aside>
 </div>
 
 <!-- BOTTOM NAV (mobile) -->
 <nav class="bottomnav" aria-label="Mobile">
   <button data-nav="feed" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button data-nav="longvideo" aria-label="Long Video — YouTube jaisi lambi videos, 1 ghante tak"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.2 9.3v5.4c0 .6.7 1 1.2.7l4.4-2.7c.5-.3.5-1 0-1.3l-4.4-2.7c-.5-.3-1.2.1-1.2.6z" fill="currentColor" stroke="none"/></svg>Long Video</button>
-  <button data-nav="upload" aria-label="Create"><span class="create-btn">+</span>Create</button>
+  <button id="bn-friend" data-feedtab="friend" type="button" aria-label="Friend — videos from friends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 15.3c2.6.3 4.7 1.7 5.5 4.7"/></svg>Friend</button>
+  <button data-nav="upload" aria-label="Create"><span class="create-btn">+</span></button>
   <button id="bn-connect" type="button" aria-label="Inbox — messages, friends and notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox<span class="bn-badge hidden" id="bn-inbox-badge">0</span></button>
   <button data-nav="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
 </nav>
@@ -6003,14 +6003,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
       </div>
       <button class="btn btn-gold" type="submit" id="auth-submit" style="width:100%;margin-top:18px">Create account</button>
-      <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0;text-align:center">Email + password se login/signup<span class="free-chip">FREE</span></p>
+      <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0;text-align:center">Login/signup with email + password<span class="free-chip">FREE</span></p>
       <p class="form-msg" id="auth-message" role="status"></p>
       <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:6px 0 0">By joining you agree to post only content you own and to follow Welgara community rules: no nudity, hate, bullying or harming minors.</p>
     </form>
     <div id="social-login-box">
       <div style="display:flex;align-items:center;gap:10px;margin:16px 0 2px"><span style="flex:1;height:1px;background:var(--line)"></span><span style="color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em">OR</span><span style="flex:1;height:1px;background:var(--line)"></span></div>
-      <button class="social-btn" type="button" id="btn-login-google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C2.3 21.3 6.9 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 6.9 0 2.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>Google (Gmail) se login<span class="free-chip">FREE</span></button>
-      <button class="social-btn" type="button" id="btn-login-facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 1-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook se login<span class="free-chip">FREE</span></button>
+      <button class="social-btn" type="button" id="btn-login-google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C2.3 21.3 6.9 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 6.9 0 2.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>Login with Google (Gmail)<span class="free-chip">FREE</span></button>
+      <button class="social-btn" type="button" id="btn-login-facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 1-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Login with Facebook<span class="free-chip">FREE</span></button>
       <p class="form-msg" id="social-login-msg" role="status"></p>
       <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:4px 0 0;text-align:center">Saare login tareeqe <b style="color:#5fd97a">FREE</b>are FREE. Only<b style="color:var(--gold2)">AI Video</b><span class="aiv-pro">PRO</span>AI Video is paid — its price is already written on the tool.</p>
     </div>
@@ -6131,7 +6131,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div id="collection-picker-list"></div>
     <div style="display:flex;gap:8px;margin-top:12px">
       <input id="collection-new-name" maxlength="40" placeholder="New collection name…" aria-label="New collection name" style="flex:1;background:#0f0f0d;border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:11px 13px;font-size:14px;outline:none">
-      <button class="btn btn-gold btn-sm" type="button" id="collection-create-btn" style="min-height:44px">＋ Banao</button>
+      <button class="btn btn-gold btn-sm" type="button" id="collection-create-btn" style="min-height:44px">＋ Create</button>
     </div>
   </div>
 </div>
@@ -6142,7 +6142,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="row-head"><div><h3>Add sound / voice</h3><p class="sub">Welgara's own free sound library — play to listen, then tap Use and the sound attaches to the video. Or record your own voice below.</p></div><button class="x-btn" id="sound-close" aria-label="Close sounds">✕</button></div>
     <input class="snd-search" id="snd-search" placeholder="🔍 Search sounds — songs, motivational, funny, islamic…" aria-label="Search sounds" maxlength="60">
     <div class="snd-tabs" id="snd-tabs"></div>
-    <div class="snd-sel hidden" id="snd-sel"><span id="snd-sel-name"></span><button type="button" id="snd-sel-x" aria-label="Selected sound hatao">✕</button></div>
+    <div class="snd-sel hidden" id="snd-sel"><span id="snd-sel-name"></span><button type="button" id="snd-sel-x" aria-label="Remove selected sound">✕</button></div>
     <div id="snd-list"></div>
     <div class="voice-box">
       <b style="font-size:15px">🎤 Record your voice</b>
@@ -6229,7 +6229,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <input class="chat-field" id="group-search" placeholder="Search members (username)…" aria-label="Search members" autocomplete="off">
     <div id="group-pick-list"><p class="chat-empty">Loading…</p></div>
     <p class="form-msg" id="group-msg" role="status"></p>
-    <button class="btn btn-gold" id="group-create-btn" type="button" style="width:100%;margin-top:10px">Group Banao</button>
+    <button class="btn btn-gold" id="group-create-btn" type="button" style="width:100%;margin-top:10px">Create group</button>
   </div>
 </div>
 
@@ -6259,7 +6259,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 <!-- FIND PEOPLE SHEET -->
 <div class="overlay hidden" id="people-overlay">
   <div class="sheet" role="dialog" aria-modal="true">
-    <div class="row-head"><div><h3>Find People</h3><p class="sub">Asli Welgara users — friend request ya seedha message</p></div><button class="x-btn" id="people-close" aria-label="Close people search">✕</button></div>
+    <div class="row-head"><div><h3>Find People</h3><p class="sub">Real Welgara users — friend request or direct message</p></div><button class="x-btn" id="people-close" aria-label="Close people search">✕</button></div>
     <input class="chat-field" id="people-q" placeholder="Search username or name…" aria-label="Search people" autocomplete="off">
     <div id="people-list"><p class="chat-empty">Loading…</p></div>
   </div>
@@ -6294,7 +6294,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <img src="img-99a28fc03119.webp" alt="Welgara gold coin" style="width:64px;height:64px;object-fit:contain">
     <h3 style="font-family:Sora,sans-serif;margin:10px 0 0;font-size:21px">🎉 Welcome to Welgara!</h3>
     <div class="bonus-amt" id="bonus-amt">50 free coins</div>
-    <p id="bonus-txt">Tumhe <b style="color:var(--text)">50 free bonus coins</b>— these are only for<b style="color:var(--text)">gifts bhejne</b>gifts, they cannot be withdrawn as cash. Try sending a gift on any video or LIVE!</p>
+    <p id="bonus-txt">You get <b style="color:var(--text)">50 free bonus coins</b> — these are only for<b style="color:var(--text)">sending gifts</b>, they cannot be withdrawn as cash. Try sending a gift on any video or LIVE!</p>
     <p id="bonus-founding" class="hidden" style="color:var(--gold2);font-weight:700">🏆 You are one of Welgara's<b>Founding Members</b>Founding Members — a Founding Member badge is now on your profile!</p>
     <button class="btn btn-gold" type="button" id="bonus-ok" style="margin-top:18px;width:100%">Thank you! Try gifts</button>
   </div>
@@ -6308,7 +6308,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <button type="button" id="vm-stitch" style="display:none"><span class="vm-ic">✂️</span><span>Stitch</span></button>
       <button type="button" id="vm-download"><span class="vm-ic">⬇️</span><span>Download video<small>If the creator has disabled downloads, it will not download</small></span></button>
       <button type="button" id="vm-tts"><span class="vm-ic">🔊</span><span>Text-to-Speech — listen to the caption<small>The caption will be read aloud</small></span></button>
-      <button type="button" id="vm-speed2x"><span class="vm-ic">⏩</span><span>2x speed<small id="vm-speed2x-sub">Video double speed par chalao</small></span></button>
+      <button type="button" id="vm-speed2x"><span class="vm-ic">⏩</span><span>2x speed<small id="vm-speed2x-sub">Play the video at double speed</small></span></button>
       <button type="button" id="vm-notint"><span class="vm-ic">🚫</span><span>Not Interested<small>This video will be removed from your feed</small></span></button>
       <button type="button" id="vm-dislike"><span class="vm-ic">👎</span><span>Dislike<small id="vm-dislike-sub">Didn't like the video</small></span></button>
       <button type="button" id="vm-repost"><span class="vm-ic">🔁</span><span>Repost<small id="vm-repost-sub">Show it in the Reposts tab on your profile</small></span></button>
@@ -6337,7 +6337,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 <!-- CLIP STUDIO — long video / LIVE ki video se Short kaato -->
 <div class="overlay hidden" id="clip-overlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Clip studio" style="max-width:560px">
-    <div class="row-head"><div><h3>✂️ Clip banao — Short</h3><p class="sub" id="clip-sub">Choose the best part of the video</p></div><button class="x-btn" id="clip-close" aria-label="Close clip studio">✕</button></div>
+    <div class="row-head"><div><h3>✂️ Make a clip — Short</h3><p class="sub" id="clip-sub">Choose the best part of the video</p></div><button class="x-btn" id="clip-close" aria-label="Close clip studio">✕</button></div>
     <video id="clip-video" playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000;max-height:46vh"></video>
     <div class="stitch-bar">
       <label>Where should the clip start?</label>
@@ -6361,14 +6361,14 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="row-head"><div><h3>Share</h3><p class="sub" id="vshare-sub">Share video</p></div><button class="x-btn" id="vshare-close" aria-label="Close share sheet">✕</button></div>
     <p class="vs-sec">SEND TO FRIENDS</p>
     <div class="vs-friends" id="vshare-friends"></div>
-    <p class="vs-sec">CREATE — IS VIDEO SE BANAAO</p>
+    <p class="vs-sec">CREATE — MAKE FROM THIS VIDEO</p>
     <div class="vs-grid">
       <button type="button" class="vs-opt gold" id="vs-duet"><span class="vs-ic">🎬</span>Duet<small>side-by-side</small></button>
       <button type="button" class="vs-opt gold" id="vs-stitch"><span class="vs-ic">✂️</span>Stitch<small>5s clip + jawab</small></button>
       <button type="button" class="vs-opt" id="vs-template"><span class="vs-ic">🪄</span>Use template<small>music · timing</small></button>
       <button type="button" class="vs-opt" id="vs-collab"><span class="vs-ic">🤝</span>Collab<small>credit + invite</small></button>
       <button type="button" class="vs-opt" id="vs-addyours"><span class="vs-ic">🔗</span>Add Yours<small>prompt chain</small></button>
-      <button type="button" class="vs-opt" id="vs-clip"><span class="vs-ic">✂️</span>Clip banao<small>Short kaato</small></button>
+      <button type="button" class="vs-opt" id="vs-clip"><span class="vs-ic">✂️</span>Make a clip<small>Short kaato</small></button>
       <button type="button" class="vs-opt" id="vs-cc"><span class="vs-ic">CC</span>Captions<small>auto CC on/off</small></button>
       <button type="button" class="vs-opt" id="vs-dub"><span class="vs-ic">🌐</span>Listen to the dub<small>doosri zuban</small></button>
     </div>
@@ -6416,7 +6416,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <button class="duet-rec" id="duet-record" type="button" aria-label="Record with camera">●</button>
       <div style="flex:1;min-width:180px">
         <button class="btn btn-ghost btn-sm" type="button" id="duet-cam-open">📷 Open camera</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="duet-upload-btn">⬆ Gallery se video</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="duet-upload-btn">⬆ Video from gallery</button>
         <input type="file" id="duet-file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
         <p id="duet-status" style="color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.5">Tap Record to record the camera video; when you stop, the take previews right here.</p>
       </div>
@@ -6493,7 +6493,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div id="sf-pay" class="hidden" style="margin-top:14px;border:1px dashed #4a3f16;background:#141106;border-radius:14px;padding:14px 16px">
       <p style="margin:0 0 8px;font-size:13.5px;line-height:1.65;color:#d9cf9f" id="sf-pay-txt"></p>
       <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65">Easypaisa: <b style="color:var(--gold2)">03189959957</b> · JazzCash: <b style="color:var(--gold2)">03355879658</b><br>After paying, tap the button below — the admin will verify and approve.</p>
-      <label class="f">Payment note (number / transaction id)<input id="sf-pay-note" maxlength="120" placeholder="Masalan: Easypaisa 03xx se bheja, TID 123456" autocomplete="off"></label>
+      <label class="f">Payment note (number / transaction id)<input id="sf-pay-note" maxlength="120" placeholder="Example: sent via Easypaisa 03xx, TID 123456" autocomplete="off"></label>
       <button class="btn btn-gold" id="sf-pay-confirm" type="button" style="width:100%;margin-top:10px">✅ I have paid — send the request</button>
       <p class="form-msg" id="sf-msg" role="status"></p>
     </div>
@@ -6506,12 +6506,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="row-head"><div><h3>LIVE Settings</h3><p class="sub">You can also change these during a live — the change applies instantly and is saved to your account too.</p></div><button class="x-btn" id="liveset-close" aria-label="Close">✕</button></div>
     <label class="f">Live title<input id="ls-title" maxlength="100" autocomplete="off"></label>
     <label class="f">About me<textarea id="ls-about" maxlength="200"></textarea></label>
-    <div class="set-row"><p>LIVE Gifts<small>Off ho to gift button chhup jayega</small></p><label class="switch"><input type="checkbox" id="ls-gifts" data-setting="live_gifts_enabled"><span class="tr"></span></label></div>
-    <div class="set-row"><p>LIVE Comments<small>Off ho to comment box band ho jayega</small></p><label class="switch"><input type="checkbox" id="ls-comments" data-setting="live_comments_enabled"><span class="tr"></span></label></div>
+    <div class="set-row"><p>LIVE Gifts<small>When off, the gift button will hide</small></p><label class="switch"><input type="checkbox" id="ls-gifts" data-setting="live_gifts_enabled"><span class="tr"></span></label></div>
+    <div class="set-row"><p>LIVE Comments<small>When off, the comment box will close</small></p><label class="switch"><input type="checkbox" id="ls-comments" data-setting="live_comments_enabled"><span class="tr"></span></label></div>
     <div class="set-row"><p>Audience 18+</p><label class="switch"><input type="checkbox" id="ls-18" data-setting="live_audience_18plus"><span class="tr"></span></label></div>
-    <label class="f">Gift goal (coins)<input id="ls-gift-goal" type="number" min="0" step="50" placeholder="Masalan: 500 — 0 ya khaali = goal off" autocomplete="off"></label>
-    <label class="f">New followers goal (for this live)<input id="ls-fol-goal" type="number" min="0" step="1" placeholder="Masalan: 25 — 0 ya khaali = goal off" autocomplete="off"></label>
-    <label class="f">Reward when the goal is reached (shown to viewers)<input id="ls-goal-reward" type="text" maxlength="80" placeholder="Masalan: Goal poora = shoutout + special song!" autocomplete="off"></label>
+    <label class="f">Gift goal (coins)<input id="ls-gift-goal" type="number" min="0" step="50" placeholder="Example: 500 — 0 or empty = goal off" autocomplete="off"></label>
+    <label class="f">New followers goal (for this live)<input id="ls-fol-goal" type="number" min="0" step="1" placeholder="Example: 25 — 0 or empty = goal off" autocomplete="off"></label>
+    <label class="f">Reward when the goal is reached (shown to viewers)<input id="ls-goal-reward" type="text" maxlength="80" placeholder="Example: Goal reached = shoutout + special song!" autocomplete="off"></label>
     <div class="set-row"><p>Sub-only Chat (Super Fan)<small>When on, only this creator's Super Fans can comment</small></p><label class="switch"><input type="checkbox" id="ls-subonly"><span class="tr"></span></label></div>
     <div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px">
       <p style="margin:0;font-weight:700;font-size:13.5px">⚡ x2 Gifting Points Event <small style="color:var(--muted);font-weight:600">— points double, coin value stays the same</small></p>
@@ -6542,9 +6542,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <div class="row-head"><div><h3>Report ⚑</h3><p class="sub" id="report-sub">What are you reporting?</p></div><button class="x-btn" id="report-close" aria-label="Close">✕</button></div>
     <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:6px 0 0">Choose a reason — the report goes to the Welgara team and this content will be reviewed in moderation.</p>
     <div class="reason-grid" id="report-reasons">
-      <button type="button" class="reason-btn" data-reason="spam">Spam ya dhoka (scam)</button>
+      <button type="button" class="reason-btn" data-reason="spam">Spam or fraud (scam)</button>
       <button type="button" class="reason-btn" data-reason="harassment">Harassment / badtameezi</button>
-      <button type="button" class="reason-btn" data-reason="nudity">Nudity / na-munasib content</button>
+      <button type="button" class="reason-btn" data-reason="nudity">Nudity / inappropriate content</button>
       <button type="button" class="reason-btn" data-reason="violence">Violence / khatarnak content</button>
       <button type="button" class="reason-btn" data-reason="copyright">Copyright — someone else's content</button>
       <button type="button" class="reason-btn" data-reason="other">Another reason</button>
@@ -6844,9 +6844,9 @@ function giftHistRow(h, mine, otherName){
   if(mine){ /* mujhe mila: creator 70% / Welgara 30% alag dikhao */
     detail = "<b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(coins)+"coins</b> · Your share ("+CREATOR_PCT+"%): <b>Rs "+fmtRs(coins*EARN_RS_PER_COIN)+"</b> · Welgara's share ("+(100-CREATOR_PCT)+"%): Rs "+fmtRs(coins*RIVO_RS_PER_COIN);
   } else {
-    detail = "<b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(coins)+" coins</b> bheje · Rs "+fmtFull(coins*COIN_RS);
+    detail = "<b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(coins)+" coins</b> sent · Rs "+fmtFull(coins*COIN_RS);
   }
-  d.innerHTML = '<span style="font-size:26px">'+(h.gift_emoji||"🎁")+'</span><span class="meta"><p><b>'+esc(typeof brandGiftName==="function"?brandGiftName(h.gift_name||"Gift"):(h.gift_name||"Gift"))+'</b> ×'+(h.quantity||1)+' — '+(mine?("@"+esc(otherName)+" ne bheja"):("@"+esc(otherName)+"sent to"))+'</p><small>'+detail+'<br>'+esc(when)+'</small></span>';
+  d.innerHTML = '<span style="font-size:26px">'+(h.gift_emoji||"🎁")+'</span><span class="meta"><p><b>'+esc(typeof brandGiftName==="function"?brandGiftName(h.gift_name||"Gift"):(h.gift_name||"Gift"))+'</b> ×'+(h.quantity||1)+' — '+(mine?("@"+esc(otherName)+" sent"):("@"+esc(otherName)+"sent to"))+'</p><small>'+detail+'<br>'+esc(when)+'</small></span>';
   return d;
 }
 async function loadGiftHistory(){
@@ -6862,7 +6862,7 @@ async function loadGiftHistory(){
     var totCoins = 0;
     if(!rec.data || !rec.data.length) rw.innerHTML = '"<p style=""color:var(--muted)"">No gift received yet.</p>"';
     (rec.data||[]).forEach(function(h){ totCoins += Number(h.coins)||0; rw.appendChild(giftHistRow(h, true, (profileMap[h.sender_id]||{}).username||"user")); });
-    if(sum) sum.innerHTML = rec.data && rec.data.length ? ("Kul mile: <b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(totCoins)+"coins</b> · Your share ("+CREATOR_PCT+"%) = <b>Rs "+fmtRs(totCoins*EARN_RS_PER_COIN)+"</b> · Welgara's share ("+(100-CREATOR_PCT)+"%) = Rs "+fmtRs(totCoins*RIVO_RS_PER_COIN)+" · Kamai Withdrawal page se nikalo.") : "";
+    if(sum) sum.innerHTML = rec.data && rec.data.length ? ("Total received: <b style='color:var(--gold2)'>"+coinIc("sm")+fmtFull(totCoins)+"coins</b> · Your share ("+CREATOR_PCT+"%) = <b>Rs "+fmtRs(totCoins*EARN_RS_PER_COIN)+"</b> · Welgara's share ("+(100-CREATOR_PCT)+"%) = Rs "+fmtRs(totCoins*RIVO_RS_PER_COIN)+" · Withdraw your earnings from the Withdrawal page.") : "";
     if(!sent.data || !sent.data.length) sw.innerHTML = '"<p style=""color:var(--muted)"">No gift sent yet.</p>"';
     (sent.data||[]).forEach(function(h){ sw.appendChild(giftHistRow(h, false, (profileMap[h.receiver_id]||{}).username||"user")); });
   }catch(e){
@@ -7228,7 +7228,7 @@ $("vm-speed2x").addEventListener("click", function(){
   if(!vid){ toast("Video not found"); return; }
   v138Speed2x = !v138Speed2x;
   try{ vid.playbackRate = v138Speed2x ? 2 : 1; }catch(e){}
-  var s = $("vm-speed2x-sub"); if(s) s.textContent = v138Speed2x ? "Playing at 2x — tap to turn off" : "Video double speed par chalao";
+  var s = $("vm-speed2x-sub"); if(s) s.textContent = v138Speed2x ? "Playing at 2x — tap to turn off" : "Play the video at double speed";
   closeVideoMenu();
   toast(v138Speed2x ? "⏩ 2x speed ON" : "⏩ 2x speed OFF — normal speed");
 });
@@ -7698,6 +7698,7 @@ function setFeedTab(tab){
   renderFeed();
 }
 document.querySelectorAll("[data-feedtab]").forEach(function(b){ b.addEventListener("click", function(){ setFeedTab(b.getAttribute("data-feedtab")); }); });
+var bnFriend = $("bn-friend"); if(bnFriend) bnFriend.addEventListener("click", function(){ showView("feed"); }); /* v144 — bottom Friend: feed dikhao + friend filter */
 var blsBtn = $("btn-login-settings"); if(blsBtn) blsBtn.addEventListener("click", function(){ openAuth("login"); });
 
 /* ---------- Comments (replies ke saath) ---------- */
@@ -7893,7 +7894,7 @@ var cmtMenuVideo = null, cmtMenuCm = null;
 function openCommentMenu(v, cm){
   cmtMenuVideo = v; cmtMenuCm = cm;
   var sub = $("cmt-menu-sub"); if(sub) sub.textContent = "@" + (cm.who||"user") + "'s comment";
-  var pinSub = $("cmt-menu-pin-sub"); if(pinSub) pinSub.textContent = isPinnedComment(v, cm) ? "Pin hatao" : "Pin to the top — it will show first";
+  var pinSub = $("cmt-menu-pin-sub"); if(pinSub) pinSub.textContent = isPinnedComment(v, cm) ? "Remove pin" : "Pin to the top — it will show first";
   var del = $("cmt-menu-delete"); if(del) del.style.display = (currentUser && cm.uid === currentUser.id) ? "" : "none";
   $("cmt-menu-overlay").classList.remove("hidden");
 }
@@ -8821,7 +8822,7 @@ function giftTileInner(g, simple){
   }
   var fmt = g.animFormat || GIFT_ANIM_FORMATS[g.cat] || "";
   return '<span class="gift-num">' + (giftNum(g) ? '#' + giftNum(g) : '★') + '</span><span class="gift-tier gt-' + g.cat + '">' + g.cat + '</span>'
-    + iconHtml + '<strong>' + esc(g.name) + ' · ' + esc(g.urdu) + '</strong>'
+    + iconHtml + '<strong>' + esc(g.name) + '</strong>'
     + (g.src === "rivo" ? '<span class="gift-src-badge">Welgara</span>' : '')
     + '<span class="coins">' + (ev ? '<span class="was-price">' + fmtFull(g.coins) + '</span>' : '') + coinIc("sm") + fmtFull(p) + ' coins</span>'
     + '<small>Rs ' + fmtFull(p * COIN_RS) + '</small>'
@@ -8839,7 +8840,7 @@ function renderGiftEventBanner(){
   if(giftEventActive()){
     var g = null; GIFTS.forEach(function(x){ if(x.id === giftEventState.giftId) g = x; });
     if(g){
-      b.innerHTML = '<div class="note" style="margin-bottom:14px;border-color:#fe2c55;background:#1c0a10;color:#ffd7df">🎉 <b>' + esc(giftEventState.name) + '</b> — <b style="color:#fff">' + g.emoji + ' ' + esc(g.name) + '</b> par <b style="color:#fff">' + giftEventState.discountPct + '% discount</b>! Ab sirf <b style="color:var(--gold2)">' + coinIc("sm") + fmtFull(giftPrice(g)) + 'coins</b> (was' + fmtFull(g.coins) + '"). Event ends in: <b style=""color:#fff"">"' + Math.max(1, Math.ceil((giftEventState.endsAt - Date.now()) / 3600000)) + ' ghante</b>.</div>';
+      b.innerHTML = '<div class="note" style="margin-bottom:14px;border-color:#fe2c55;background:#1c0a10;color:#ffd7df">🎉 <b>' + esc(giftEventState.name) + '</b> — <b style="color:#fff">' + g.emoji + ' ' + esc(g.name) + '</b> at <b style="color:#fff">' + giftEventState.discountPct + '% discount</b>! Now only <b style="color:var(--gold2)">' + coinIc("sm") + fmtFull(giftPrice(g)) + 'coins</b> (was' + fmtFull(g.coins) + '"). Event ends in: <b style=""color:#fff"">"' + Math.max(1, Math.ceil((giftEventState.endsAt - Date.now()) / 3600000)) + ' hours</b>.</div>';
       return;
     }
   }
@@ -8959,7 +8960,7 @@ function updateGiftSendUI(){
   if(!selectedGift){ btn.disabled = true; btn.textContent = "Send gift"; $("gift-selected-txt").textContent = "Choose a gift first"; return; }
   btn.disabled = false;
   btn.innerHTML = "Send · " + coinIc("sm") + fmtFull(giftTotalCoins()) + " coins";
-  $("gift-selected-txt").innerHTML = "Selected: <b style='color:var(--gold2)'>" + selectedGift.emoji + " " + selectedGift.name + " (" + selectedGift.urdu + ")</b> × " + giftQty + " — " + coinIc("sm") + fmtFull(giftTotalCoins()) + " coins = Rs " + fmtFull(giftTotalCoins() * COIN_RS) + " · (1 coin = Rs 2)";
+  $("gift-selected-txt").innerHTML = "Selected: <b style='color:var(--gold2)'>" + selectedGift.emoji + " " + selectedGift.name + "</b> × " + giftQty + " — " + coinIc("sm") + fmtFull(giftTotalCoins()) + " coins = Rs " + fmtFull(giftTotalCoins() * COIN_RS) + " · (1 coin = Rs 2)";
 }
 function resetCombo(){
   if(comboState.timer){ clearTimeout(comboState.timer); comboState.timer = null; }
@@ -9165,7 +9166,7 @@ $("gift-send").addEventListener("click", async function(){
     if(list){
       var empty = $("room-gift-empty"); if(empty) empty.remove();
       var d = document.createElement("div");
-      d.innerHTML = "<span class='avatar rg-av' style='width:26px;height:26px;font-size:12px;vertical-align:-7px;margin-right:6px;cursor:pointer' title='@" + esc(myName) + "— view profile'>" + esc((myName||"U").charAt(0).toUpperCase()) + "</span><b style='color:var(--text)'>@" + esc(myName) + "</b> ne " + g.emoji + " <b style='color:var(--gold2)'>" + g.name + " (" + g.urdu + ")</b> bheja ×" + qty + " · " + coinIc("sm") + fmtFull(totalCoins) + " coins" + titleBadgeHtml(myName);
+      d.innerHTML = "<span class='avatar rg-av' style='width:26px;height:26px;font-size:12px;vertical-align:-7px;margin-right:6px;cursor:pointer' title='@" + esc(myName) + "— view profile'>" + esc((myName||"U").charAt(0).toUpperCase()) + "</span><b style='color:var(--text)'>@" + esc(myName) + "</b> ne " + g.emoji + " <b style='color:var(--gold2)'>" + g.name + "</b> sent ×" + qty + " · " + coinIc("sm") + fmtFull(totalCoins) + " coins" + titleBadgeHtml(myName);
       var rav = d.querySelector(".rg-av");
       var rprof = tkProfFor(myName, currentUser ? currentUser.id : null);
       if(rav && rprof) applyAvatarTo(rav, rprof);
@@ -9205,7 +9206,7 @@ function cardGiftBanner(cardEl, who, g, count){
   var stage = cardEl.querySelector(".vstage"); if(!stage) return;
   var old = stage.querySelector(".card-gift-banner"); if(old) old.remove();
   var b = document.createElement("div"); b.className = "card-gift-banner";
-  b.innerHTML = '<span class="avatar" style="width:30px;height:30px;font-size:13px">' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b><small>ne gift bheja</small></span><span style="font-size:24px">' + g.emoji + '</span><b style="color:var(--gold2)">×' + count + '</b>';
+  b.innerHTML = '<span class="avatar" style="width:30px;height:30px;font-size:13px">' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b><small>sent a gift</small></span><span style="font-size:24px">' + g.emoji + '</span><b style="color:var(--gold2)">×' + count + '</b>';
   stage.appendChild(b);
   setTimeout(function(){ b.classList.add("out"); setTimeout(function(){ if(b.parentNode) b.remove(); }, 450); }, 3600);
 }
@@ -9220,7 +9221,7 @@ function tkProfFor(uname, idHint){
 function tkShowBanner(who, g, qty){
   var b = $("tk-banner"); if(!b) return;
   if(bannerGiftId === g.id) bannerCount += qty; else { bannerGiftId = g.id; bannerCount = qty; }
-  b.innerHTML = '<span class="avatar tb-av" style="width:36px;height:36px;font-size:15px">' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span class="tb-meta"><b>' + esc(who) + '</b><small>ne gift bheja</small></span><span class="tb-emoji">' + g.emoji + '</span><span class="tb-x">×' + bannerCount + '</span>';
+  b.innerHTML = '<span class="avatar tb-av" style="width:36px;height:36px;font-size:15px">' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span class="tb-meta"><b>' + esc(who) + '</b><small>sent a gift</small></span><span class="tb-emoji">' + g.emoji + '</span><span class="tb-x">×' + bannerCount + '</span>';
   /* Gifter ki asal DP banner par — DP par tap = us ka profile (followers ke saath), live ke andar hi khulta hai */
   var bav = b.querySelector(".tb-av");
   var bprof = tkProfFor(who, null);
@@ -9388,7 +9389,7 @@ function fxComboFor(g){
 }
 function fxCaptionHtml(g, who){
   var combo = fxComboFor(g);
-  return '<div class="lion-caption"><b>@' + esc(who || "Guest") + '</b><span>ne ' + esc(g.name) + ' bheja!</span><small>' + g.emoji + ' ' + coinIc("sm") + fmtFull(giftPrice(g)) + ' coins' + (combo > 1 ? '<em class="cap-x">×' + combo + '</em>' : '') + '</small></div>';
+  return '<div class="lion-caption"><b>@' + esc(who || "Guest") + '</b><span>sent ' + esc(g.name) + '!</span><small>' + g.emoji + ' ' + coinIc("sm") + fmtFull(giftPrice(g)) + ' coins' + (combo > 1 ? '<em class="cap-x">×' + combo + '</em>' : '') + '</small></div>';
 }
 /* Starter (mini) — chhoti entrance: effect apni jagah par hi pop/fade hota hai (na neeche se slide, na upar se drop — bas wahin color ke saath appear), sender line + combo ke saath */
 function playMiniFx(fx, g, who, done){
@@ -9733,7 +9734,7 @@ function setGiftDisplay(g){
   if(pr) pr.innerHTML = (giftNum(g) ? "#" + giftNum(g) : "★") + " · " + coinIc("sm") + fmtFull(giftPrice(g)) + " coins · Rs " + fmtFull(giftPrice(g) * COIN_RS) + " · " + (g.animFormat || "");
   if(ds) ds.textContent = g.id === "NY2027"
     ? "Golden 2027 balloon numbers and gold, silver, pink balloons float in the lower half below the LIVE — a special Happy New Year seasonal gift, with its own voice line."
-    : (g.name + " — " + g.urdu + ". Premium gold display: gold/orange gradient, gift beside the LIVE phone, animation on half the screen. Format:" + (g.animFormat || "SVGA / MP4 + GLB") + "— if it is an SVGA file, it plays with the SVGA player.");
+    : (g.name + ". Premium gold display: gold/orange gradient, gift beside the LIVE phone, animation on half the screen. Format:" + (g.animFormat || "SVGA / MP4 + GLB") + "— if it is an SVGA file, it plays with the SVGA player.");
   if(sub) sub.textContent = (g.cat === "special" ? "Special Events" : g.cat) + (giftNum(g) ? " · #" + giftNum(g) : "") + " — Premium Gold";
   document.querySelectorAll("#gd-picks .gd-pick").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-gd") === g.id); });
 }
@@ -9851,7 +9852,7 @@ function stopX2Event(manual){
   if(was){
     playEventCue(false);
     if(typeof saveAppSetting === "function") saveAppSetting("x2_event", "");
-    toast(manual ? "x2 event band kar diya" : "⚡ x2 event ended — points back to normal");
+    toast(manual ? "x2 event ended" : "⚡ x2 event ended — points back to normal");
   }
 }
 function resumeX2Ticker(){
@@ -9970,7 +9971,7 @@ function playNewYearFx(fx, g, who, done){
   wrap.className = "fx-halfx"; wrap.style.animationDuration = (dur / 1000) + "s";
   wrap.innerHTML = '"<img class=""fx-media fx-img-ny"" src=""img-b8471146886d.webp"" alt=""Welgara 2027 — golden 2027 balloon numbers and gold, silver, pink balloons"">"'
     + '<div class="fx-topfade"></div><div class="lion-vignette"></div>' + balloons + fxParticles(22, 16, 72)
-    + '<div class="lion-caption" style="animation-duration:' + (dur / 1000) + 's"><b>🎉 Happy New Year!</b><span>' + esc(g.name) + '</span><small>@' + esc(who || "Guest") + ' ne bheja · ' + coinIc("sm") + fmtFull(giftPrice(g)) + ' coins' + (fxComboFor(g) > 1 ? '<em class="cap-x">×' + fxComboFor(g) + '</em>' : '') + '</small></div>';
+    + '<div class="lion-caption" style="animation-duration:' + (dur / 1000) + 's"><b>🎉 Happy New Year!</b><span>' + esc(g.name) + '</span><small>@' + esc(who || "Guest") + ' sent · ' + coinIc("sm") + fmtFull(giftPrice(g)) + ' coins' + (fxComboFor(g) > 1 ? '<em class="cap-x">×' + fxComboFor(g) + '</em>' : '') + '</small></div>';
   fx.appendChild(wrap);
   setTimeout(function(){ if(wrap.parentNode) wrap.remove(); if(done) done(); }, dur);
 }
@@ -10604,7 +10605,7 @@ function showBonusOverlay(gained, founding){
   var ov = $("bonus-overlay"); if(!ov) { toast("🎉 Welcome! " + gained + "free bonus coins — only for gifts"); return; }
   var bh = ov.querySelector(".bonus-card h3"); if(bh) bh.textContent = "🎉 Welcome to Welgara!";
   $("bonus-amt").textContent = gained + "free coins received";
-  $("bonus-txt").innerHTML = "Tumhe <b style='color:var(--text)'>" + gained + "free bonus coins</b> — these are only for <b style='color:var(--text)'>sending gifts</b>, they cannot be withdrawn as cash. Try sending a gift on any video or LIVE!";
+  $("bonus-txt").innerHTML = "You get <b style='color:var(--text)'>" + gained + "free bonus coins</b> — these are only for <b style='color:var(--text)'>sending gifts</b>, they cannot be withdrawn as cash. Try sending a gift on any video or LIVE!";
   var bf = $("bonus-founding"); if(bf) bf.classList.toggle("hidden", !founding);
   ov.classList.remove("hidden");
 }
@@ -11192,7 +11193,7 @@ function paintRefDetails(){
   var pt = $("rmd-prog-txt"); if(pt) pt.textContent = currentUser ? (s.disp + "/5 friends" + (s.milestones ? " · " + s.milestones + "reward received" : "")) : "0/5 friends";
   var pf = $("rmd-prog-fill"); if(pf) pf.style.width = (currentUser ? s.pct : 0) + "%";
   var line = !currentUser ? "Log in — your referral details will show here."
-    : ("Ab tak " + fmt(s.qualified) + "friends joined with your code (join + login + app use) · From referrals," + fmtFull(s.coins) + " coins mile · Agla reward: " + s.disp + "/5 friends (5 friends = 100 coins EXTRA · 50 FREE on signup)");
+    : ("So far " + fmt(s.qualified) + "friends joined with your code (join + login + app use) · From referrals," + fmtFull(s.coins) + " coins received · Next reward: " + s.disp + "/5 friends (5 friends = 100 coins EXTRA · 50 FREE on signup)");
   var sd = $("shc-details"); if(sd) sd.textContent = line;
   var srd = $("src-ref-details"); if(srd) srd.textContent = line;
 }
@@ -11252,7 +11253,7 @@ try{
     var m = $("srf-create-msg"); if(m){ m.textContent = ""; m.classList.remove("err"); }
     srfCreate.disabled = true; srfCreate.textContent = "Creating…";
     var r = await createRefillCode(($("srf-amount") || {}).value);
-    srfCreate.disabled = false; srfCreate.textContent = "Code banao";
+    srfCreate.disabled = false; srfCreate.textContent = "Create code";
     if(r.ok){
       var box = $("srf-created"); if(box) box.classList.remove("hidden");
       var cc = $("srf-created-code"); if(cc) cc.textContent = r.code;
@@ -11350,7 +11351,7 @@ $("withdrawal-form").addEventListener("submit", async function(e){
   var coins = parseInt($("wd-coins").value, 10);
   if(isNaN(coins) || coins <= 0){ fail("Enter the number of coins you want to withdraw."); return; }
   var rs = wdAmountRs(coins);
-  if(rs < MIN_WITHDRAW_RS){ fail("Minimum withdrawal Rs " + fmtFull(MIN_WITHDRAW_RS) + "is —" + fmtFull(coins) + " coins sirf Rs " + fmtRs(rs) + "only. At least" + fmtFull(MIN_WITHDRAW_COINS) + "coins."); return; }
+  if(rs < MIN_WITHDRAW_RS){ fail("Minimum withdrawal Rs " + fmtFull(MIN_WITHDRAW_RS) + "is —" + fmtFull(coins) + " coins = Rs " + fmtRs(rs) + ". At least" + fmtFull(MIN_WITHDRAW_COINS) + "coins."); return; }
   if(coins > earningsBalance){ fail("Your earnings are only" + fmtFull(earningsBalance) + " coins (Rs " + fmtRs(earningsBalance * EARN_RS_PER_COIN) + ") — you cannot withdraw more than this."); return; }
   if(!wdPayMethod){ fail("Choose a payment method — JazzCash, Easypaisa or SadaPay."); return; }
   var num = $("wd-number").value.trim();
@@ -11547,11 +11548,11 @@ var DEMO_NOTIFS = [
 ];
 var NOTIF_LABELS = {
   like: "liked your video", comment: "commented on your video", follow: "started following you",
-  live: "is LIVE right now — come watch!", gift: "ne tumhe gift bheja 🎁", referral: "qualified with your code — counted!",
+  live: "is LIVE right now — come watch!", gift: "sent you a gift 🎁", referral: "qualified with your code — counted!",
   referral_reward: "— your referral reward is approved: 100 coins in your wallet!", monetization: "— a decision has been made on your monetization application (see Creator Hub)",
   verification: "— a decision has been made on your verification request (see Profile/Settings)", marketplace: "changed your marketplace order status",
-  qa: "answered your question", qa_new: "asked a new question in your course", message: "ne tumhe message bheja",
-  friend_request: "ne tumhe friend request bheji", call: "called you",
+  qa: "answered your question", qa_new: "asked a new question in your course", message: "sent you a message",
+  friend_request: "sent you a friend request", call: "called you",
   cohost_invite: "invited you to join their LIVE as a Guest (co-host) 🎥 — open their LIVE, tap the 👥 button and join with your video via “Become a guest”",
   cohost_join: "joined your LIVE with video as a Guest (co-host) 🎥"
 };
@@ -11673,7 +11674,7 @@ function openAuth(mode){
   authMode = mode || "signup";
   $("auth-title").textContent = authMode==="signup" ? "Create your account" : "Log in to Welgara";
   $("auth-submit").textContent = authMode==="signup" ? "Create account" : "Log in";
-  if(typeof authCountdownLeft!=="undefined" && authCountdownLeft>0){ $("auth-submit").disabled = true; $("auth-submit").textContent = "Ruko… " + authCountdownLeft + "s"; }
+  if(typeof authCountdownLeft!=="undefined" && authCountdownLeft>0){ $("auth-submit").disabled = true; $("auth-submit").textContent = "Wait… " + authCountdownLeft + "s"; }
   $("signup-fields").classList.toggle("hidden", authMode!=="signup");
   $("auth-tab-signup").className = "btn btn-sm " + (authMode==="signup" ? "btn-gold" : "btn-ghost");
   $("auth-tab-login").className = "btn btn-sm " + (authMode==="login" ? "btn-gold" : "btn-ghost");
@@ -11709,7 +11710,7 @@ document.querySelectorAll(".pw-eye").forEach(function(btn){
     var show = inp.type === "password";
     inp.type = show ? "text" : "password";
     btn.innerHTML = show ? PW_EYE_OFF : PW_EYE_ON;
-    btn.setAttribute("aria-label", show ? "Password chhupao" : "Show password");
+    btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     inp.focus();
   });
 });
@@ -11902,7 +11903,7 @@ function authTick(){
   var btn = $("auth-submit");
   if(authCountdownLeft > 0){
     btn.disabled = true;
-    btn.textContent = "Ruko… " + authCountdownLeft + "s";
+    btn.textContent = "Wait… " + authCountdownLeft + "s";
     authMsg("The server asked you to wait a little —" + authCountdownLeft + "seconds before trying again.", true);
     authCountdownLeft--;
     return;
@@ -12002,7 +12003,7 @@ $("auth-form").addEventListener("submit", async function(e){
       if(loginCheck && loginCheck.attempts_left != null && loginCheck.attempts_left <= 2){
         authMsg(loginCheck.attempts_left === 1
           ? "Only 1 attempt left — a wrong password will lock the account for 15 minutes."
-          : "Sirf " + loginCheck.attempts_left + "attempts left — a wrong password will lock the account for 15 minutes.");
+          : "Only " + loginCheck.attempts_left + " attempts left — a wrong password will lock the account for 15 minutes.");
       }
       var l = await db.auth.signInWithPassword({email:email, password:password});
       if(l.error){
@@ -13759,7 +13760,7 @@ function renderGuests(){
   liveGuests.forEach(function(g, idx){
     var chip = document.createElement("span"); chip.className = "guest-chip";
     chip.innerHTML = "<span class='avatar' style='width:28px;height:28px;font-size:12px'>" + esc((g.username || "G").charAt(0).toUpperCase()) + "</span><span>@" + esc(g.username) + (idx === 0 ? " · ⭐ Co-host" : " · Guest") + "</span>";
-    var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Guest hatao");
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Remove guest");
     x.addEventListener("click", function(){ liveGuests.splice(idx, 1); renderGuests(); });
     chip.appendChild(x); host.appendChild(chip);
   });
@@ -14221,7 +14222,7 @@ function renderLpMuteList(){
   names.forEach(function(k){
     var chip = document.createElement("span"); chip.className = "guest-chip";
     chip.innerHTML = "<span>" + (liveRestricted[k] ? "⛔" : "🔇") + " @" + esc(k) + (liveRestricted[k] ? " (restricted)" : " (muted)") + "</span>";
-    var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Mute/restrict hatao");
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Remove mute/restrict");
     x.addEventListener("click", function(){ delete liveMuted[k]; delete liveRestricted[k]; renderLpMuteList(); });
     chip.appendChild(x); host.appendChild(chip);
   });
@@ -14302,7 +14303,7 @@ try{
       giftAudio.muted = !giftAudio.muted;
       if(giftAudio.muted) giftAudioQueue = [];
       syncAudioCtl();
-      toast(giftAudio.muted ? "Gift sounds band 🔇" : "Gift sounds on 🔊");
+      toast(giftAudio.muted ? "Gift sounds off 🔇" : "Gift sounds on 🔊");
     });
   });
   ["ga-vol", "ga-vol2"].forEach(function(id){
@@ -14328,7 +14329,7 @@ function renderGuestPending(){
   host.innerHTML = "";
   guestRequests.forEach(function(r, idx){
     var row = document.createElement("div"); row.className = "mod-row";
-    row.innerHTML = "<span class='avatar' style='width:36px;height:36px;font-size:13px'>" + esc((r.username || "G").charAt(0).toUpperCase()) + "</span><span style='flex:1'><strong>@" + esc(r.username) + "</strong><small style='color:var(--muted);display:block'>Guest request — camera " + (livePrefs.guestCam ? "allow" : "band") + " · mic " + (livePrefs.guestMic ? "allow" : "band") + "</small></span>";
+    row.innerHTML = "<span class='avatar' style='width:36px;height:36px;font-size:13px'>" + esc((r.username || "G").charAt(0).toUpperCase()) + "</span><span style='flex:1'><strong>@" + esc(r.username) + "</strong><small style='color:var(--muted);display:block'>Guest request — camera " + (livePrefs.guestCam ? "allow" : "off") + " · mic " + (livePrefs.guestMic ? "allow" : "off") + "</small></span>";
     var acc = document.createElement("button"); acc.className = "btn btn-gold btn-sm"; acc.type = "button"; acc.textContent = "✓ Accept";
     acc.addEventListener("click", function(){ guestRequests.splice(idx, 1); renderGuestPending(); addGuest(r.id, r.username); });
     var rej = document.createElement("button"); rej.className = "btn btn-ghost btn-sm"; rej.type = "button"; rej.textContent = "✕ Reject";
@@ -14339,8 +14340,8 @@ function renderGuestPending(){
 try{
   var gl = $x("guest-limit"); if(gl) gl.addEventListener("change", function(){ guestLimitVal = parseInt(this.value, 10) || 6; renderGuests(); toast("Guest Limit: " + guestLimitVal); });
   var gp = $x("guest-perm"); if(gp) gp.addEventListener("change", function(){ livePrefs.guestPerm = this.value; toast("Guest Permission: " + this.options[this.selectedIndex].text); });
-  var gc1 = $x("guest-cam"); if(gc1) gc1.addEventListener("change", function(){ livePrefs.guestCam = this.checked; toast("Guest Camera " + (this.checked ? "allow" : "band") + "— guests will get this same permission"); });
-  var gm1 = $x("guest-mic"); if(gm1) gm1.addEventListener("change", function(){ livePrefs.guestMic = this.checked; toast("Guest Microphone " + (this.checked ? "allow" : "band")); });
+  var gc1 = $x("guest-cam"); if(gc1) gc1.addEventListener("change", function(){ livePrefs.guestCam = this.checked; toast("Guest Camera " + (this.checked ? "allow" : "off") + "— guests will get this same permission"); });
+  var gm1 = $x("guest-mic"); if(gm1) gm1.addEventListener("change", function(){ livePrefs.guestMic = this.checked; toast("Guest Microphone " + (this.checked ? "allow" : "off")); });
   var glay = $x("guest-layout"); if(glay) glay.addEventListener("change", function(){
     var chips = $x("guest-chips"); if(chips){ chips.classList.remove("grid", "split"); if(this.value !== "chips") chips.classList.add(this.value); }
     toast("Guest Layout: " + this.options[this.selectedIndex].text);
@@ -14475,7 +14476,7 @@ async function loadGiftLeaderboard(){
     host.innerHTML = "";
     arr.forEach(function(t, i){
       var d = document.createElement("div"); d.className = "acc-row";
-      d.innerHTML = "<span style='font-size:18px'>" + (i === 0 ? "👑" : "#" + (i + 1)) + "</span><span class='meta'><p><b>@" + esc((profileMap[t.id] || {}).username || "user") + "</b>" + badgeForId(t.id) + "</p><small>" + fmtFull(t.count) + " gifts bheje · Gifter Lv " + gifterLevel(t.coins) + "</small></span><b style='color:var(--gold2)'>" + coinIc("sm") + fmtFull(t.coins) + " coins</b>";
+      d.innerHTML = "<span style='font-size:18px'>" + (i === 0 ? "👑" : "#" + (i + 1)) + "</span><span class='meta'><p><b>@" + esc((profileMap[t.id] || {}).username || "user") + "</b>" + badgeForId(t.id) + "</p><small>" + fmtFull(t.count) + " gifts sent · Gifter Lv " + gifterLevel(t.coins) + "</small></span><b style='color:var(--gold2)'>" + coinIc("sm") + fmtFull(t.coins) + " coins</b>";
       host.appendChild(d);
     });
   }catch(e){ host.innerHTML = '"<p style=""color:var(--muted);font-size:13px"">Leaderboard could not load.</p>"'; }
@@ -15734,7 +15735,7 @@ async function gmNames(ids){
 }
 function gmNameOf(map, id){
   if(map && map[id]) return map[id];
-  if(currentUser && id === currentUser.id && currentProfile) return { name: currentProfile.full_name || currentProfile.username || "Tum", username: currentProfile.username || "tum" };
+  if(currentUser && id === currentUser.id && currentProfile) return { name: currentProfile.full_name || currentProfile.username || "You", username: currentProfile.username || "you" };
   return { name: "Welgara user", username: "user" };
 }
 
@@ -15932,7 +15933,7 @@ async function gmNextQuestion(){
   var player = $("gm-quiz-player");
   var saved = false;
   try{ var ins = await db.from("rivo_quiz_attempts").insert({ user_id: currentUser.id, quiz_id: st.quizId, score: st.points, total: st.totalPoints }); if(!ins.error) saved = true; }catch(e){}
-  player.innerHTML = '"<div style=""text-align:center;padding:10px 4px""><div style=""font-size:38px"">🏁</div><h4 style=""margin:8px 0 4px"">Quiz finished!</h4><p style=""color:var(--muted);line-height:1.65"">Correct answers: <b style=""color:var(--text)"">"' + st.correct + ' / ' + st.questions.length + '</b><br>Points mile: <b style="color:var(--gold2)">' + fmtFull(st.points) + '</b> / ' + fmtFull(st.totalPoints) + (saved ? '<br>Attempt saved ✓ — points added to your total points.' : '<br>Attempt could not be saved — check your internet and play again.') + '"</p><button type=""button"" class=""btn btn-gold btn-sm"" id=""gm-q-close"">Close</button></div>"';
+  player.innerHTML = '"<div style=""text-align:center;padding:10px 4px""><div style=""font-size:38px"">🏁</div><h4 style=""margin:8px 0 4px"">Quiz finished!</h4><p style=""color:var(--muted);line-height:1.65"">Correct answers: <b style=""color:var(--text)"">"' + st.correct + ' / ' + st.questions.length + '</b><br>Points earned: <b style="color:var(--gold2)">' + fmtFull(st.points) + '</b> / ' + fmtFull(st.totalPoints) + (saved ? '<br>Attempt saved ✓ — points added to your total points.' : '<br>Attempt could not be saved — check your internet and play again.') + '"</p><button type=""button"" class=""btn btn-gold btn-sm"" id=""gm-q-close"">Close</button></div>"';
   var cl = $("gm-q-close"); if(cl) cl.addEventListener("click", function(){ player.classList.add("hidden"); player.innerHTML = ""; });
   gmState.quiz = null;
   gmLoadBadgesAndPoints();
@@ -16060,7 +16061,7 @@ function gmRenderBadges(host){
     var s = document.createElement("span");
     s.className = "badge-chip" + (earned ? " earned" : "");
     s.title = bd.description || "";
-    s.innerHTML = '<span class="bic">' + esc(bd.icon || "🏅") + '</span>' + esc(bd.name || "Badge") + (earned ? ' <small>✓ mila' + (gmState.myBadges[bd.id] ? " · " + new Date(gmState.myBadges[bd.id]).toLocaleDateString() : "") + '</small>' : ' <small>' + fmtFull(bd.points_required || 0) + 'points needed</small>');
+    s.innerHTML = '<span class="bic">' + esc(bd.icon || "🏅") + '</span>' + esc(bd.name || "Badge") + (earned ? ' <small>✓ received' + (gmState.myBadges[bd.id] ? " · " + new Date(gmState.myBadges[bd.id]).toLocaleDateString() : "") + '</small>' : ' <small>' + fmtFull(bd.points_required || 0) + 'points needed</small>');
     host.appendChild(s);
   });
 }
@@ -16351,7 +16352,7 @@ function aiGenVoiceGuide(){
     s = s.trim(); if(!s) return "";
     s = s.replace(/\*([^*]+)\*/g, function(m, w){ return w.toUpperCase(); });
     s = s.replace(/,\s*/g, ", ⏸(mukhtasar pause) ");
-    return (i + 1) + ". " + s + "  ⏸ (1 second rukna)";
+    return (i + 1) + ". " + s + "  ⏸ (pause for 1 second)";
   }).filter(Boolean);
   var out = "🎙 PACING GUIDE\nAlfaaz: " + words + "· Estimated time: ~" + secs + " second (aaram deh raftar, ~130 alfaaz/minute)\n"
     + "Legend: ⏸ = pause · UPPERCASE (CAPS) = say with emphasis · Words in *stars* in the script are for emphasis"
@@ -16984,7 +16985,7 @@ async function knEnsureNames(ids){
 function knNm(id){
   if(knState.names[id]) return knState.names[id];
   if(profileMap[id]) return { name: profileMap[id].name || profileMap[id].username || "User", username: profileMap[id].username || "user" };
-  if(currentUser && id === currentUser.id && currentProfile) return { name: currentProfile.full_name || currentProfile.username || "Tum", username: currentProfile.username || "tum" };
+  if(currentUser && id === currentUser.id && currentProfile) return { name: currentProfile.full_name || currentProfile.username || "You", username: currentProfile.username || "you" };
   return { name: "Welgara user", username: "user" };
 }
 async function knNotify(to, kind){
@@ -17061,7 +17062,7 @@ function knRenderMyLearning(){
     var pct = total ? Math.round(done * 100 / total) : 0;
     var d = document.createElement("div"); d.className = "gm-row";
     d.innerHTML = '<span style="font-size:24px">🎓</span><span class="meta"><b>' + esc(c.title || "Course") + '</b><small>' + done + ' / ' + total + ' lessons complete</small><span class="kn-bar"><span style="width:' + pct + '%"></span></span></span>'
-      + '<span class="gm-reward">' + pct + '%</span><button class="btn btn-gold btn-sm" type="button" data-kn-open-course="' + esc(c.id) + '">Jaari rakho</button>';
+      + '<span class="gm-reward">' + pct + '%</span><button class="btn btn-gold btn-sm" type="button" data-kn-open-course="' + esc(c.id) + '">Continue</button>';
     host.appendChild(d);
   });
 }
@@ -17509,7 +17510,7 @@ async function mkRenderOrders(){
     var h = '<h4 style="margin:2px 0 4px">🛒 Orders I placed (Buyer)</h4>';
     if(!buys.length) h += '<p style="color:var(--muted)">You have not placed any orders yet.</p>';
     buys.forEach(function(o){ h += mkOrderRow(o, "buyer"); });
-    h += '<h4 style="margin:16px 0 4px">🧑‍💼 Mujhe mile orders (Seller)</h4>';
+    h += '<h4 style="margin:16px 0 4px">🧑‍💼 Orders I received (Seller)</h4>';
     if(!sells.length) h += '<p style="color:var(--muted)">No orders received yet.</p>';
     sells.forEach(function(o){ h += mkOrderRow(o, "seller"); });
     host.innerHTML = h;
@@ -17553,7 +17554,7 @@ async function mkRenderCreateListing(){
     host.innerHTML = '<h4 style="margin:6px 0 2px">My listings</h4>';
     mkState.myListings.forEach(function(l){
       var d = document.createElement("div"); d.className = "gm-row";
-      d.innerHTML = '<span style="font-size:22px">🛍️</span><span class="meta"><b>' + esc(l.title || "Listing") + '</b><small>' + esc(MK_CATS[l.category] || l.category || "") + ' · ' + coinIc("sm") + fmtFull(l.price_coins || 0) + ' coins · ' + (l.is_active ? 'Active ✓' : 'Band (inactive)') + '</small></span>'
+      d.innerHTML = '<span style="font-size:22px">🛍️</span><span class="meta"><b>' + esc(l.title || "Listing") + '</b><small>' + esc(MK_CATS[l.category] || l.category || "") + ' · ' + coinIc("sm") + fmtFull(l.price_coins || 0) + ' coins · ' + (l.is_active ? 'Active ✓' : 'Off (inactive)') + '</small></span>'
         + '<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" data-mk-open="' + esc(l.id) + '>Open</button><button class="btn btn-ghost btn-sm" type="button" data-mk-toggle="' + esc(l.id) + '">' + (l.is_active ? 'Close' : 'Activate') + '</button></span>';
       host.appendChild(d);
     });
@@ -17915,7 +17916,7 @@ function renderBackpack(){
     var t = BOOSTER_TYPES[b.type] || BOOSTER_TYPES.glove;
     var d = document.createElement("div"); d.className = "bp-row";
     var days = Math.max(0, Math.ceil((new Date(b.expiresAt) - Date.now()) / 86400000));
-    d.innerHTML = '<span style="font-size:28px">' + t.icon + '</span><span class="meta"><p><b>' + esc(t.name) + '</b></p><small>' + esc(t.desc) + '<br>Sirf <b style="color:var(--text)">@' + esc(b.hostUsername||"creator") + '</b> in a live match · Expires: ' + days + ' days left</small></span><span class="chip">+500 pts</span>';
+    d.innerHTML = '<span style="font-size:28px">' + t.icon + '</span><span class="meta"><p><b>' + esc(t.name) + '</b></p><small>' + esc(t.desc) + '<br>Only <b style="color:var(--text)">@' + esc(b.hostUsername||"creator") + '</b> in a live match · Expires: ' + days + ' days left</small></span><span class="chip">+500 pts</span>';
     host.appendChild(d);
   });
 }
@@ -17929,7 +17930,7 @@ function renderPkBoosters(){
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "pk-boost-btn";
     var usable = battle.active && hostId && b.hostId === hostId && !(b.type === "timer" && typeof pk !== "undefined" && pk.timersUsed >= 3);
     btn.disabled = !usable;
-    btn.textContent = t.icon + " " + t.name + (!battle.active ? "(will be used in the match)" : (hostId && b.hostId !== hostId ? " (sirf @" + (b.hostUsername||"creator") + " in a live)" : ""));
+    btn.textContent = t.icon + " " + t.name + (!battle.active ? "(will be used in the match)" : (hostId && b.hostId !== hostId ? " (only @" + (b.hostUsername||"creator") + " in a live)" : ""));
     btn.title = t.desc;
     btn.addEventListener("click", function(){ useBooster(b.id); });
     bar.appendChild(btn);
@@ -18101,7 +18102,7 @@ function pkOnBattleEnd(aWin, winnerName){
       var type = BOOSTER_POOL[Math.floor(Math.random() * BOOSTER_POOL.length)];
       var hostId = curRoomHostId() || currentUser.id, hostName = curRoomHostName() || currentProfile.username;
       awardBoosterToMe(type, hostId, hostName).then(function(){
-        toast("🎒 Mubarak! Top 3 gifter banne par tumhe random booster mila: " + (BOOSTER_TYPES[type] ? BOOSTER_TYPES[type].icon + " " + BOOSTER_TYPES[type].name : type) + " — Saved in the backpack (5 days)");
+        toast("🎒 Congratulations! You got a random booster for becoming a Top 3 gifter: " + (BOOSTER_TYPES[type] ? BOOSTER_TYPES[type].icon + " " + BOOSTER_TYPES[type].name : type) + " — Saved in the backpack (5 days)");
       });
     }
   }
@@ -18224,7 +18225,7 @@ async function renderFanClubs(){
       (fm.data||[]).forEach(function(x){
         var un = (profileMap[x.user_id]||{}).username || "user";
         var d = document.createElement("div"); d.className = "bp-row";
-        d.innerHTML = '<span style="font-size:24px">💛</span><span class="meta"><p><b>@' + esc(un) + '</b></p><small>Tumhe support: ' + fmtFull(sup2[x.user_id]||0) + ' coins · FC Lv ' + fcLevelFor(sup2[x.user_id]||0) + '</small></span>' + lvBadgeHtml(sup2[x.user_id]||0);
+        d.innerHTML = '<span style="font-size:24px">💛</span><span class="meta"><p><b>@' + esc(un) + '</b></p><small>Your support: ' + fmtFull(sup2[x.user_id]||0) + ' coins · FC Lv ' + fcLevelFor(sup2[x.user_id]||0) + '</small></span>' + lvBadgeHtml(sup2[x.user_id]||0);
         fans.appendChild(d);
       });
     }
@@ -18487,7 +18488,7 @@ function tkRenderGoalRow(){
     try{ thumb = giftFile(g, "thumb") || giftFile(g, "icon") || ""; }catch(e){}
     if(!thumb && g.id === "NY2027") thumb = "img-b8471146886d.webp";
     d.innerHTML = (thumb ? '<img src="' + esc(thumb) + '" alt="">' : esc(g.emoji)) + '<span class="tk-ggrow-badge">' + n + '</span>';
-    d.title = g.name + " — in this LIVE" + n + " mile";
+    d.title = g.name + " — in this LIVE" + n + " received";
     host.appendChild(d);
   });
 }
@@ -19216,7 +19217,7 @@ try{ tkRenderGoalRow(); }catch(e){}
     FX_LIST.forEach(function(f){
       var b = document.createElement("button"); b.type = "button"; b.className = "cam-chip" + (f.id === camFx.current ? " on" : ""); b.setAttribute("data-fx", f.id);
       b.innerHTML = '<span class="sw" style="background:rgba(20,20,20,.65)">' + f.ic + '</span>' + f.n;
-      b.addEventListener("click", function(){ setFx(f.id); toast2(f.id === "none" ? "Effect band kar diya" : "Effect: " + f.n + " — running on the preview"); });
+      b.addEventListener("click", function(){ setFx(f.id); toast2(f.id === "none" ? "Effect turned off" : "Effect: " + f.n + " — running on the preview"); });
       host.appendChild(b);
     });
   }
@@ -19425,7 +19426,7 @@ try{ tkRenderGoalRow(); }catch(e){}
   });
   if(pttHold){
     var holdOn = function(e){ e.preventDefault(); var tr = camMicTrack(); if(tr) tr.enabled = true; pttHold.classList.add("live"); pttHold.textContent = "🔴 You are speaking… release to stop"; };
-    var holdOff = function(){ if(camPtt.on){ var tr = camMicTrack(); if(tr) tr.enabled = false; } pttHold.classList.remove("live"); pttHold.textContent = "🎤 Dabaye rakho — bolo"; };
+    var holdOff = function(){ if(camPtt.on){ var tr = camMicTrack(); if(tr) tr.enabled = false; } pttHold.classList.remove("live"); pttHold.textContent = "🎤 Hold to speak"; };
     pttHold.addEventListener("pointerdown", holdOn);
     pttHold.addEventListener("pointerup", holdOff);
     pttHold.addEventListener("pointercancel", holdOff);
@@ -20732,7 +20733,7 @@ body.live-mini #tk-mini-expand{display:block}
 <!-- SHARE TO FRIENDS SHEET -->
 <div class="overlay tk-sheet-x hidden" id="sharefriends-overlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Share to friends">
-    <div class="row-head"><div><h3>Send to friends</h3><p class="sub">Live link Welgara DM se jayega — asal message.</p></div><button class="x-btn" id="sharefriends-close" aria-label="Close">✕</button></div>
+    <div class="row-head"><div><h3>Send to friends</h3><p class="sub">The live link will go via Welgara DM — a real message.</p></div><button class="x-btn" id="sharefriends-close" aria-label="Close">✕</button></div>
     <div class="sh-topicons">
       <button type="button" id="sf2-refresh" aria-label="Refresh list">↻</button>
       <button type="button" id="sf2-mute" aria-label="Mute / unmute your voice">🎙</button>
@@ -22172,7 +22173,7 @@ body.live-mini #tk-clean-btn{display:none}
     b.id = "tk-clean-btn"; b.type = "button";
     b.setAttribute("aria-label", "Clean Screen — show only the video");
     b.setAttribute("aria-pressed", "false");
-    b.title = "Saaf Screen — sirf video";
+    b.title = "Clean Screen — video only";
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><line class="eye-slash" x1="4" y1="4" x2="20" y2="20"/></svg>';
     b.addEventListener("click", function(e){
       e.stopPropagation();
@@ -23289,7 +23290,7 @@ body:not(.host-gift-test) .tk-overlay.is-host #tk-combo-btn{display:none!importa
       }
     }catch(e){}
     b.querySelector(".sb-meta b").textContent = "@" + (who || "Guest");
-    b.querySelector(".sb-meta small").textContent = "ne " + (typeof brandGiftName === "function" ? brandGiftName(g.name) : g.name) + " bheja";
+    b.querySelector(".sb-meta small").textContent = (typeof brandGiftName === "function" ? brandGiftName(g.name) : g.name) + " sent";
     b.querySelector(".sb-emoji").textContent = g.emoji || "🎁";
     var cnt = 1;
     try{ if(typeof comboState !== "undefined" && comboState.giftId === g.id) cnt = Math.max(1, comboState.count || 1); }catch(e){}
@@ -23694,7 +23695,7 @@ function setUploadKind(kind){
     : "A short video will go to the Home (For You) feed — vertical feed.";
   var dz = document.getElementById("dropzone-note");
   if(dz) dz.innerHTML = isLong
-    ? "MP4, WebM or MOV · max 500 MB<br>Sirf 16:9 (widescreen) · duration 1 ghante tak"
+    ? "MP4, WebM or MOV · max 500 MB<br>Only 16:9 (widescreen) · duration up to 1 hour"
     : "MP4, WebM or MOV · max 50 MB<br>9:16, 16:9 or 3:4 — all three ratios work";
   /* Ratio: Long par sirf 16:9 lock; Short par — user ne ratio chuna ho to wahi wapas, warna Original (koi crop nahi) */
   if(typeof setUploadRatio === "function"){
@@ -23789,7 +23790,7 @@ function renderLongVideos(){
     var tv = document.createElement("video"); tv.muted = true; tv.preload = "metadata"; tv.setAttribute("playsinline", ""); tv.src = v.url + "#t=0.1";
     var badge = document.createElement("span"); badge.className = "lv-long-badge"; badge.textContent = "LONG VIDEO";
     var playIc = document.createElement("span"); playIc.className = "lv-play"; playIc.textContent = "▶";
-    var durB = document.createElement("span"); durB.className = "lv-dur"; durB.textContent = d > 0 ? wgFmtDur(d) : "1h tak";
+    var durB = document.createElement("span"); durB.className = "lv-dur"; durB.textContent = d > 0 ? wgFmtDur(d) : "up to 1h";
     thumb.appendChild(tv); thumb.appendChild(badge); thumb.appendChild(playIc); thumb.appendChild(durB);
     var info = document.createElement("span"); info.className = "lv-info";
     var av = document.createElement("span"); av.className = "avatar"; av.textContent = (c.name || c.username || "W").charAt(0).toUpperCase();
@@ -24099,7 +24100,7 @@ var TEMPLATES = [
   {name:"Photo Dump", cat:"foryou", desc:"7 photos in one flow — friends, food, travel, everything works.", music:"Chill Vibes · Lo-Fi", effect:"Soft Fade", slots:[{dur:0.7,label:"Photo 1"},{dur:0.7,label:"Photo 2"},{dur:0.7,label:"Photo 3"},{dur:0.7,label:"Photo 4"},{dur:0.7,label:"Photo 5"},{dur:0.7,label:"Photo 6"},{dur:0.7,label:"Photo 7"}]},
   {name:"Before / After", cat:"trendy", desc:"Old state first, then the new look — transformation videos.", music:"Glow Up Beat", effect:"Wipe Reveal", slots:[{dur:1.5,label:"Before"},{dur:2.5,label:"After"}]},
   {name:"Dance Trend 15s", cat:"viral", desc:"Viral dance format — 4 parts, with exactly the trending timing.", music:"Dance Trend · Viral", effect:"Shake Cut", slots:[{dur:3,label:"Step 1"},{dur:4,label:"Step 2"},{dur:4,label:"Step 3"},{dur:4,label:"Final pose"}]},
-  {name:"Travel Reel", cat:"foryou", desc:"5 glimpses of a trip — the film-like look applies itself.", music:"Wander · Acoustic", effect:"Film Grain", slots:[{dur:1.6,label:"Rasta"},{dur:1.6,label:"Manzar 1"},{dur:1.6,label:"Manzar 2"},{dur:1.6,label:"Khana / log"},{dur:2,label:"Last shot"}]},
+  {name:"Travel Reel", cat:"foryou", desc:"5 glimpses of a trip — the film-like look applies itself.", music:"Wander · Acoustic", effect:"Film Grain", slots:[{dur:1.6,label:"Road"},{dur:1.6,label:"Scene 1"},{dur:1.6,label:"Scene 2"},{dur:1.6,label:"Food / people"},{dur:2,label:"Last shot"}]},
   {name:"Food Close-ups", cat:"trendy", desc:"Close-up food shots — warm colours, appetizing look.", music:"Yummy · Lo-Fi", effect:"Warm Pop", slots:[{dur:1.2,label:"Dish intro"},{dur:1.2,label:"Close-up 1"},{dur:1.2,label:"Close-up 2"},{dur:1.6,label:"First bite"}]},
   {name:"Birthday Wishes", cat:"monthly", desc:"Birthday video — with sparkle and glow effects.", music:"Happy Birthday Mix", effect:"Confetti Glow", slots:[{dur:2,label:"Cake / tayyari"},{dur:2,label:"Surprise pal"},{dur:2,label:"With friends"}]},
   {name:"Product Showcase", cat:"foryou", desc:"Show and sell the product — don't forget to add a product tag to the post.", music:"Shop Beat · Clean", effect:"Clean Zoom", slots:[{dur:1.5,label:"Product intro"},{dur:2,label:"Details close-up"},{dur:2,label:"While using it"}]}
@@ -24145,7 +24146,7 @@ function openTplStudio(t){
   tplCur = t; tplFiles = t.slots.map(function(){ return null; });
   stopTplPreview();
   $("tpl-title").textContent = "🪄 " + t.name;
-  $("tpl-sub").textContent = "♪ " + t.music + " · Effect: " + t.effect + " · Timing khud lag jayegi";
+  $("tpl-sub").textContent = "♪ " + t.music + " · Effect: " + t.effect + " · Timing will be set automatically";
   var host = $("tpl-slots"); host.innerHTML = "";
   t.slots.forEach(function(s, i){
     var row = document.createElement("div"); row.className = "tpl-slot"; row.id = "tpl-slot-" + i;
@@ -24761,7 +24762,7 @@ async function renderDeals(){
         '<label class="f">Brand name<input id="dl-brand" maxlength="60" placeholder="E.g. Lahore Foods"></label>' +
         '<label class="f">Deal title<input id="dl-title" maxlength="100" placeholder="E.g. New snack launch — 1 review video"></label>' +
         '<div class="gm-form-grid"><label class="f">Niche<select id="dl-niche"><option>Food</option><option>Beauty</option><option>Fashion</option><option>Tech</option><option>Comedy</option><option>Education</option><option>Sports</option><option>General</option></select></label>' +
-        '<label class="f">Budget (coins)<input id="dl-budget" type="number" min="1" step="1" placeholder="Masalan: 5000"></label></div>' +
+        '<label class="f">Budget (coins)<input id="dl-budget" type="number" min="1" step="1" placeholder="Example: 5000"></label></div>' +
         '<label class="f">Requirements<textarea id="dl-req" rows="3" maxlength="800" placeholder="What should be in the video, how long, by when…"></textarea></label>' +
         '<label class="f">Deadline<input id="dl-deadline" type="date"></label>' +
         '<button class="btn btn-gold" type="button" id="dl-post" style="margin-top:10px">Make deal live</button>' +
@@ -24830,7 +24831,7 @@ async function renderDeals(){
         '<p style="margin-bottom:8px">The campaign\'s sponsored card will appear between videos in the feed. 45% of the budget goes to creators based on their views. Payment is agreed like in the Shop — the campaign status is tracked here.</p>' +
         '<label class="f">Brand name<input id="ad-brand" maxlength="60" placeholder="E.g. Lahore Foods"></label>' +
         '<label class="f">Ad title<input id="ad-title" maxlength="100" placeholder="E.g. New taste — now in every city"></label>' +
-        '<label class="f">Budget (coins)<input id="ad-budget" type="number" min="1" step="1" placeholder="Masalan: 10000"></label>' +
+        '<label class="f">Budget (coins)<input id="ad-budget" type="number" min="1" step="1" placeholder="Example: 10000"></label>' +
         '<button class="btn btn-gold" type="button" id="ad-post" style="margin-top:10px">Make campaign live</button></div>' +
         '<p style="color:var(--muted);margin-bottom:10px">Active pool now: <b style="color:var(--gold2)">' + fmt(pool) + ' coins</b> · ' + active.length + ' active campaign(s)</p><div id="ad-list"></div>';
       var list = $("ad-list");
@@ -24840,7 +24841,7 @@ async function renderDeals(){
         card.innerHTML = '<h3>' + escH(c.title) + '</h3><p><b style="color:var(--text)">' + escH(c.brand_name) + '</b></p><div class="deal-meta"><span class="status-chip green">Budget ' + fmt(c.budget_coins || 0) + ' coins</span>' + dealStatusChip(c.status) + '</div>';
         if(currentUser && c.brand_id === currentUser.id){
           var tb = document.createElement("button"); tb.type = "button"; tb.className = "btn btn-ghost btn-sm"; tb.style.marginTop = "10px";
-          tb.textContent = c.status === "active" ? "⏸ Campaign roko" : "▶ Dobara chalao";
+          tb.textContent = c.status === "active" ? "⏸ Pause campaign" : "▶ Play again";
           tb.addEventListener("click", async function(){
             var up = await db.from("rivo_ad_campaigns").update({status: c.status === "active" ? "paused" : "active"}).eq("id", c.id);
             if(up.error){ toast2(up.error.message); return; }
@@ -25151,7 +25152,7 @@ async function renderSeriesRequests(mySeries){
             });
             return b;
           }
-          row.appendChild(mk("💰 Payment mila — access do", "active", "btn-gold"));
+          row.appendChild(mk("💰 Payment received — grant access", "active", "btn-gold"));
           row.appendChild(mk("✕ Reject", "rejected", "btn-ghost"));
         });
         host.appendChild(row);
