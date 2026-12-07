@@ -5938,7 +5938,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 <nav class="bottomnav" aria-label="Mobile">
   <button data-nav="feed" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button id="bn-friend" data-feedtab="friend" type="button" aria-label="Friend — videos from friends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 15.3c2.6.3 4.7 1.7 5.5 4.7"/></svg>Friend</button>
-  <button data-nav="upload" aria-label="Create"><span class="create-btn">+</span></button>
+  <button data-nav="upload" aria-label="Create"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button id="bn-connect" type="button" aria-label="Inbox — messages, friends and notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox<span class="bn-badge hidden" id="bn-inbox-badge">0</span></button>
   <button data-nav="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
 </nav>
@@ -6300,7 +6300,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 
 <script>
 /* v151 — OTP: 6-digit Supabase email code, signup AND login (reel-style flow).
-   Signup: signUp -> code (type 'signup' if confirm-email ON, else login code type 'email')
+   v154 (2026-12-07, Usman ka faisla): signup par KOI code nahi — signUp -> seedha andar (confirm-email OFF).
+   Signup: signUp -> session milte hi profile + setSignedIn (code sirf fallback: confirm-email ON ho to type 'signup').
    Login:  signInWithPassword (password check + v126 rate limit) -> signOut -> signInWithOtp -> code (type 'email')
    Verify: db.auth.verifyOtp({email, token, type}) — REAL Supabase check only. No fake accept, no hardcoded code.
    NOTE: the code only arrives if the Supabase email template contains {{ .Token }} —
@@ -12438,12 +12439,14 @@ $("auth-form").addEventListener("submit", async function(e){
       var username = (typedName || ((email.split("@")[0]).replace(/[^a-zA-Z0-9_]/g,"").slice(0,20) || "creator")).slice(0,24);
       var __fnEl = $("auth-fullname"); var fullname = __fnEl ? __fnEl.value.trim() : "";
       if(s.data.session){
-        /* Confirm-email OFF hai: signUp ne session de diya aur koi code nahi bheja.
-           Pehle sign out karo, phir login code bhejo — verifyOtp type 'email' se verify hoga. */
-        try{ await db.auth.signOut(); }catch(e){}
-        var so = await db.auth.signInWithOtp({email:email});
-        if(so.error) throw so.error;
+        /* v154 — Usman ka faisla (2026-12-07): signup par KOI code nahi — email+password se account bane aur seedha andar.
+           Confirm-email OFF hai: signUp ne session de diya. Profile banao aur seedha sign in karo, OTP screen bilkul nahi. */
         pendingOtp = {email:email, type:"email", isSignup:true, user:user, phone:phone, username:username, fullname:fullname};
+        authBusy = false; btn.disabled = false; btn.textContent = authDefaultLabel(); authMsg("");
+        try{ await completeAuthAfterOtp({data:{user:user}}); }
+        catch(e){ authMsg("Account ban gaya — ab Log In dabakar andar aao.", true); }
+        pendingOtp = null;
+        return;
       } else {
         /* Confirm-email ON hai: signUp ne 6-digit code wala email bheja — verifyOtp type 'signup'. */
         pendingOtp = {email:email, type:"signup", isSignup:true, user:user, phone:phone, username:username, fullname:fullname};
@@ -26219,6 +26222,37 @@ body.on-profile #view-profile{padding-top:4px}
 /* Rail TikTok jaisi neeche: disc nav ke bilkul upar (v146 108px -> 88px) */
 @media(max-width:820px){
   body.on-feed .rail{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+</style>
+<style>
+/* ===== v155 — STAGING ONLY — bottom nav exactly like the approved demo (white pill + golden disc) ===== */
+/* Demo (welgara-app-demo, golden-disc fix; user: "bilkul aisa bana do"): floating white pill, 14px insets,
+   64px high, 999px radius; active tab: 44px golden disc centred behind the icon; icons 24px,
+   inactive #83838c, active #171204, icon-only (labels hidden via font-size:0, text stays in DOM for a11y).
+   Five tabs + data-nav/data-feedtab wiring untouched; auth/OTP/signup code untouched. */
+@media(max-width:820px){
+  .bottomnav{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;background:#ffffff;border:1px solid transparent;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 8px;backdrop-filter:none}
+  .bottomnav button{flex:none;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0;background:none;border:0;color:#83838c;font-size:0;position:relative;border-radius:50%}
+  .bottomnav button svg{width:24px;height:24px;position:relative;z-index:1}
+  .bottomnav button::before{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f2d07c 0%,#d9b45b 55%,#a8822f 100%);box-shadow:0 7px 16px rgba(168,130,47,.45);opacity:0;transform:translate(-50%,-50%) scale(.4);transition:transform .3s cubic-bezier(.34,1.45,.64,1),opacity .18s ease}
+  .bottomnav button:hover{color:#3c3c44}
+  .bottomnav button:focus-visible{outline:2px solid #a8822f;outline-offset:-2px}
+  .bottomnav button.active{color:#171204}
+  .bottomnav button.active::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .bottomnav button.active svg{color:#171204}
+  /* old gold + chip is gone (demo: plain plus icon, heavier stroke) — neutralise leftover chip styling */
+  .bottomnav .create-btn{width:auto;height:auto;background:none;border:0;box-shadow:none;margin:0;border-radius:0}
+  /* inbox badge on the white pill */
+  .bn-badge{top:4px;border-color:#fff}
+  /* clearances above the pill (pill top = 78px + safe-area), like the demo */
+  body.on-feed .rail{bottom:calc(108px + env(safe-area-inset-bottom))}
+  body.on-feed .vprog{bottom:calc(82px + env(safe-area-inset-bottom))}
+  .card-gift-banner{bottom:84px}
+  #gift-overlay{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .tk-bottom{bottom:88px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bottomnav button::before{transition:none}
 }
 </style>
 <script>
