@@ -125,7 +125,7 @@ html.has-stored-session #auth-btns{display:none!important}/* v135 — saved sess
 .rail-avatar .avatar{width:50px;height:50px;border:2px solid #fff;font-size:19px}
 /* v132 — follow (+) TikTok jaisa gulabi; follow ho jaye to TikTok ki tarah gayab (unfollow par dobara aata hai — toggleFollow feed dobara banata hai) */
 /* v144 — follow (+) ab SUNEHRA, picture jaisa (v138 mein laal tha); rail music disc TikTok jaisi wapas (v137 mein hataya gaya tha) */
-.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
+.rail-plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#fe2c55;color:#fff;border:1.5px solid #000;font-size:15px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0}
 .rail-plus.on{display:none}
 .rail-disc{width:47px;height:47px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:#101010;padding:0;cursor:pointer;overflow:hidden;animation:spin 3.4s linear infinite;flex-shrink:0;display:grid;place-items:center;color:var(--gold2);font-weight:800}
 .rail-disc .disc-art{width:100%;height:100%;display:grid;place-items:center;font-size:17px}
@@ -5581,12 +5581,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </div>
         <div class="pf-hero">
           <div class="pf-ava-wrap">
-            <span class="pf-whats" id="pf-whats">What's up?</span>
+            <span class="pf-whats" id="pf-whats">On your mind...</span>
             <span class="avatar avatar-xl" id="pf-avatar">W</span>
             <button class="pf-ava-plus" id="pf-ava-plus" type="button" aria-label="Post a new video">+</button>
           </div>
           <div class="pf-name-row">
-            <h2 id="pf-name">Creator</h2><span class="pf-name-chev" aria-hidden="true">▾</span>
+            <h2 id="pf-name">Creator</h2><button class="pf-addname-pill hidden" id="pf-addname" type="button">+ Add name</button><span class="pf-name-chev" aria-hidden="true">▾</span>
             <button class="pf-edit-pill" id="btn-edit-profile" type="button">Edit</button>
           </div>
           <span class="handle" id="pf-handle">@creator</span>
@@ -5602,6 +5602,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <button class="pf-btn-dark" id="pf-share-btn2" type="button">Share Profile</button>
           </div>
           <p id="pf-bio" style="color:var(--muted);margin:2px 0 0;line-height:1.55;max-width:520px"></p>
+          <div class="pf-pill-row" id="pf-pill-row"><button class="pf-add-pill hidden" id="pf-add-bio" type="button">+ Add bio</button><button class="pf-add-pill" id="pf-add-college" type="button">+ Add college</button></div>
           <a class="pf-link hidden" id="pf-link" href="#" target="_blank" rel="noopener"></a>
           <button class="pf-add-pill hidden" id="pf-add-link" type="button">+ Add link</button>
           <div class="pf-actions-row">
@@ -7748,14 +7749,16 @@ function observeVideos(){
         if(en.intersectionRatio > 0.55 && vo) countVideoView(vo);
         return;
       }
-      if(en.intersectionRatio > 0.55){ /* v138 — TikTok jaisa: view mein aate hi video SHURU se (0:00) chale, beech se resume na ho */
+      if(en.intersectionRatio > 0.55){ /* v150 — single playback: nayi active video se PEHLE baaki sab feed videos turant pause (slow-load video ke network aate hi resume hone se double audio na ho) */
+        try{ if(typeof pauseOtherFeedVideos==="function") pauseOtherFeedVideos(vid); }catch(e){}
+        try{ activeFeedVid = vid; }catch(e){}
         try{ vid.currentTime = 0; }catch(e){}
         try{ vid.playbackRate = (typeof v138Speed2x !== "undefined" && v138Speed2x) ? 2 : 1; }catch(e){} /* v138 — 2x mode ho to nayi video bhi 2x chale */
         vid.muted = !soundOn; var vp2 = vid.play(); if(vp2 && vp2.catch) vp2.catch(function(){ if(!vid.muted){ vid.muted = true; vid.play().catch(function(){}); } }); if(vo) countVideoView(vo);
         /* v138 — tez swipe: agle card ki video pehle se buffer karo taake switch foran ho */
         try{ var nx = en.target.nextElementSibling; if(nx){ var nv = nx.querySelector("video"); if(nv && nv.preload !== "auto") nv.preload = "auto"; } }catch(e2){}
       }
-      else { vid.pause(); }
+      else { vid.pause(); try{ if(typeof activeFeedVid!=="undefined" && activeFeedVid===vid) activeFeedVid = null; }catch(e){} }
     });
   }, {threshold:[0.55]});
   document.querySelectorAll(".vcard").forEach(function(card){ feedObserver.observe(card); });
@@ -7788,7 +7791,10 @@ function currentFeedList(){
   return base;
 }
 function renderFeed(){
-  var host = $("feed-list"); if(!host) return; host.innerHTML = "";
+  var host = $("feed-list"); if(!host) return;
+  /* v150 — rebuild se pehle saari feed videos pause (DOM se hata video bhi audio chalati rehti hai — double audio ka ek raasta) */
+  try{ host.querySelectorAll("video").forEach(function(v){ try{ v.pause(); }catch(e){} }); }catch(e){}
+  host.innerHTML = "";
   var hsEl = $("home-sections"); if(hsEl) hsEl.classList.toggle("hidden", feedTab!=="foryou");
   if(feedTab==="foryou") renderHomeSections();
   var list = currentFeedList() || [];
@@ -8999,7 +9005,7 @@ function renderGiftEventBanner(){
   if(giftEventActive()){
     var g = null; GIFTS.forEach(function(x){ if(x.id === giftEventState.giftId) g = x; });
     if(g){
-      b.innerHTML = '<div class="note" style="margin-bottom:14px;border-color:#fe2c55;background:#1c0a10;color:#ffd7df">🎉 <b>' + esc(giftEventState.name) + '</b> — <b style="color:#fff">' + g.emoji + ' ' + esc(g.name) + '</b> at <b style="color:#fff">' + giftEventState.discountPct + '% discount</b>! Now only <b style="color:var(--gold2)">' + coinIc("sm") + fmtFull(giftPrice(g)) + 'coins</b> (was' + fmtFull(g.coins) + '"). Event ends in: <b style=""color:#fff"">"' + Math.max(1, Math.ceil((giftEventState.endsAt - Date.now()) / 3600000)) + ' hours</b>.</div>';
+      b.innerHTML = '<div class="note" style="margin-bottom:14px;border-color:#fe2c55;background:#1c0a10;color:#ffd7df">🎉 <b>' + esc(giftEventState.name) + '</b> — <b style="color:#fff">' + g.emoji + ' ' + esc(g.name) + '</b> at <b style="color:#fff">' + giftEventState.discountPct + '% discount</b>! Now only <b style="color:var(--gold2)">' + coinIc("sm") + fmtFull(giftPrice(g)) + 'coins</b> (was' + fmtFull(g.coins) + '). Event ends in: <b style="color:#fff">' + Math.max(1, Math.ceil((giftEventState.endsAt - Date.now()) / 3600000)) + ' hours</b>.</div>';
       return;
     }
   }
@@ -10128,7 +10134,7 @@ function playNewYearFx(fx, g, who, done){
   }
   var wrap = document.createElement("div");
   wrap.className = "fx-halfx"; wrap.style.animationDuration = (dur / 1000) + "s";
-  wrap.innerHTML = '"<img class=""fx-media fx-img-ny"" src=""img-b8471146886d.webp"" alt=""Welgara 2027 — golden 2027 balloon numbers and gold, silver, pink balloons"">"'
+  wrap.innerHTML = '<img class="fx-media fx-img-ny" src="img-b8471146886d.webp" alt="Welgara 2027 — golden 2027 balloon numbers and gold, silver, pink balloons">'
     + '<div class="fx-topfade"></div><div class="lion-vignette"></div>' + balloons + fxParticles(22, 16, 72)
     + '<div class="lion-caption" style="animation-duration:' + (dur / 1000) + 's"><b>🎉 Happy New Year!</b><span>' + esc(g.name) + '</span><small>@' + esc(who || "Guest") + ' sent · ' + coinIc("sm") + fmtFull(giftPrice(g)) + ' coins' + (fxComboFor(g) > 1 ? '<em class="cap-x">×' + fxComboFor(g) + '</em>' : '') + '</small></div>';
   fx.appendChild(wrap);
@@ -12299,10 +12305,16 @@ async function renderProfile(){
   $("profile-main").classList.toggle("hidden", guest);
   if(guest) return;
   $("pf-name").innerHTML = esc(currentProfile.full_name || currentProfile.username) + ((currentProfile.is_verified || currentProfile.verified) ? " " + verifiedSvg() : "");
+  /* v150 — TikTok jaisa: display name set nahi to "+ Add name" pill dikhao, naam chhupao (naam set hai to naam dikhe) */
+  var _hasNm = !!(currentProfile.full_name && currentProfile.full_name.trim());
+  var _anP = $("pf-addname"); if(_anP) _anP.classList.toggle("hidden", _hasNm);
+  $("pf-name").classList.toggle("hidden", !_hasNm);
   $("pf-handle").textContent = "@"+currentProfile.username;
   var _rl = $("pf-role"); if(_rl) _rl.textContent = "Creator · Charsadda, Pakistan"; /* v145 — demo-approved role line on the owner's own profile */
   var fchip = $("pf-founding-chip"); if(fchip) fchip.classList.toggle("hidden", !currentProfile.founding_member);
   $("pf-bio").textContent = currentProfile.bio || "";
+  /* v150 — bio khaali ho to "+ Add bio" pill dikhao */
+  var _abP = $("pf-add-bio"); if(_abP) _abP.classList.toggle("hidden", !!(currentProfile.bio && currentProfile.bio.trim()));
   var _nm = (currentProfile.full_name||currentProfile.username||"W").trim().split(" ");
   var myInitial = (_nm[0].charAt(0)+(_nm[1] ? _nm[1].charAt(0) : "")).toUpperCase();
   var avEl = $("pf-avatar");
@@ -16103,7 +16115,7 @@ async function gmNextQuestion(){
   var player = $("gm-quiz-player");
   var saved = false;
   try{ var ins = await db.from("rivo_quiz_attempts").insert({ user_id: currentUser.id, quiz_id: st.quizId, score: st.points, total: st.totalPoints }); if(!ins.error) saved = true; }catch(e){}
-  player.innerHTML = '"<div style=""text-align:center;padding:10px 4px""><div style=""font-size:38px"">🏁</div><h4 style=""margin:8px 0 4px"">Quiz finished!</h4><p style=""color:var(--muted);line-height:1.65"">Correct answers: <b style=""color:var(--text)"">"' + st.correct + ' / ' + st.questions.length + '</b><br>Points earned: <b style="color:var(--gold2)">' + fmtFull(st.points) + '</b> / ' + fmtFull(st.totalPoints) + (saved ? '<br>Attempt saved ✓ — points added to your total points.' : '<br>Attempt could not be saved — check your internet and play again.') + '"</p><button type=""button"" class=""btn btn-gold btn-sm"" id=""gm-q-close"">Close</button></div>"';
+  player.innerHTML = '<div style="text-align:center;padding:10px 4px"><div style="font-size:38px">🏁</div><h4 style="margin:8px 0 4px">Quiz finished!</h4><p style="color:var(--muted);line-height:1.65">Correct answers: <b style="color:var(--text)">' + st.correct + ' / ' + st.questions.length + '</b><br>Points earned: <b style="color:var(--gold2)">' + fmtFull(st.points) + '</b> / ' + fmtFull(st.totalPoints) + (saved ? '<br>Attempt saved ✓ — points added to your total points.' : '<br>Attempt could not be saved — check your internet and play again.') + '</p><button type="button" class="btn btn-gold btn-sm" id="gm-q-close">Close</button></div>';
   var cl = $("gm-q-close"); if(cl) cl.addEventListener("click", function(){ player.classList.add("hidden"); player.innerHTML = ""; });
   gmState.quiz = null;
   gmLoadBadgesAndPoints();
@@ -25885,5 +25897,75 @@ body.on-profile footer.site{display:none!important}
   body.on-feed .rail-disc{width:42px;height:42px}
 }
 </style>
+<style>
+/* ===== v150 — STAGING ONLY — TikTok-style Profile header + single-playback (double audio) fix — Usman's v148 phone screenshots + TikTok reference (@user0544681971) ===== */
+/* Profile top row: LEFT add-friend (red badge), RIGHT share + hamburger. Coin pill GONE from Profile (coins stay in Settings -> Wallet). v145 hid addfriend/share on profile — unhide them here (later rule wins). */
+#view-profile #pf-coin-chip{display:none!important}
+#view-profile #pf-addfriend,#view-profile #btn-share-profile{display:grid!important}
+/* Avatar: unhide + badge (opens upload) and "On your mind..." bubble (scrolls to Edit form) — v145 hid both */
+#view-profile #pf-whats,#view-profile #pf-ava-plus{display:block!important}
+/* Small Edit pill next to the name (TikTok) — v145 hid it; restore it */
+#view-profile #btn-edit-profile{display:inline-block!important}
+/* Role line GONE from Profile header (v145 demo line "Creator · Charsadda, Pakistan") */
+#view-profile .pf-hero .pf-role{display:none!important}
+/* Profile starts at the very top (v148 set 8px) */
+body.on-profile #view-profile{padding-top:4px}
+/* Hero order, TikTok reference: avatar, name+Edit, @handle, counts, bio, pills, Edit/Share buttons, link, Studio/orders */
+#view-profile .pf-hero .pf-ava-wrap{order:1}
+#view-profile .pf-hero .pf-name-row{order:2}
+#view-profile .pf-hero #pf-handle{order:3}
+#view-profile .pf-hero #pf-founding-chip{order:4}
+#view-profile .pf-hero .profile-stats{order:5}
+#view-profile .pf-hero #pf-bio{order:6}
+#view-profile .pf-hero #pf-pill-row{order:7}
+#view-profile .pf-hero .pf-btn-row{order:8}
+#view-profile .pf-hero #pf-link{order:9}
+#view-profile .pf-hero #pf-add-link{order:10}
+#view-profile .pf-hero .pf-actions-row{order:11}
+/* + Add name pill (name row) + pills row (+ Add bio / + Add college) */
+#view-profile .pf-addname-pill{background:#1d1d18;border:1px solid var(--line2);color:var(--text);border-radius:99px;padding:8px 18px;font-weight:700;font-size:13.5px;cursor:pointer}
+#view-profile .pf-pill-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#view-profile .pf-pill-row .pf-add-pill{margin-top:0}
+/* Rail TikTok jaisi neeche: disc nav ke bilkul upar (v146 108px -> 88px) */
+@media(max-width:820px){
+  body.on-feed .rail{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+</style>
+<script>
+/* ===== v150 — STAGING ONLY — single-playback guard + TikTok profile pills ===== */
+var activeFeedVid = null;
+function pauseOtherFeedVideos(exceptVid){
+  try{
+    document.querySelectorAll("#feed-list .vcard video").forEach(function(v){
+      if(v !== exceptVid){ try{ v.pause(); }catch(e){} }
+    });
+  }catch(e){}
+}
+/* Global guard: koi bhi feed video jo active card ki nahi, play hote hi turant pause (stalled video ke network aate hi resume hone ka case) */
+document.addEventListener("play", function(ev){
+  try{
+    var v = ev.target;
+    if(!v || v.tagName !== "VIDEO") return;
+    var card = v.closest ? v.closest(".vcard") : null;
+    if(!card || !card.closest("#feed-list")) return;
+    if(v !== activeFeedVid){ try{ v.pause(); }catch(e){} }
+  }catch(e){}
+}, true);
+/* App background / tab hidden: active video bhi pause */
+document.addEventListener("visibilitychange", function(){
+  try{ if(document.hidden){ pauseOtherFeedVideos(null); if(activeFeedVid){ try{ activeFeedVid.pause(); }catch(e){} } } }catch(e){}
+});
+/* TikTok profile pills: Edit form kholo — wahi rasta jo Edit pill use karta hai (Settings -> Edit profile form) */
+function v150openEditForm(focusId){
+  try{ var b = document.getElementById("btn-edit-profile"); if(b) b.click(); }catch(e){}
+  if(focusId){ setTimeout(function(){ try{ var f = document.getElementById(focusId); if(f){ f.scrollIntoView({behavior:"smooth", block:"center"}); f.focus(); } }catch(e){} }, 800); }
+}
+var _an150 = document.getElementById("pf-addname");
+if(_an150) _an150.addEventListener("click", function(){ v150openEditForm("profile-fullname"); });
+var _ab150 = document.getElementById("pf-add-bio");
+if(_ab150) _ab150.addEventListener("click", function(){ v150openEditForm("profile-bio"); });
+var _ac150 = document.getElementById("pf-add-college");
+if(_ac150) _ac150.addEventListener("click", function(){ v150openEditForm(null); });
+</script>
 </body>
 </html>
