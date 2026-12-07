@@ -5987,21 +5987,23 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 </div>
 
 
-<!-- v147 — Lamp login (Coding Stella reel, demo welgara-app-demo se port) -->
+<!-- v151 — Full-screen black-gold auth (reference: Welcome Back / Create Account, gold lamp) -->
 <style>
-.lamp-modal{position:relative;padding:0!important;background:#050403;border-color:rgba(217,180,91,.28)}
+.lamp-modal{position:relative;padding:0!important;background:#050403;border-color:rgba(217,180,91,.28);overflow:hidden}
 .lamp-modal .row-head{position:absolute;top:10px;right:10px;z-index:6}
 .lamp-modal #auth-title,.lamp-modal .row-head .sub{display:none}
 .lamp-modal #auth-mode-tabs{display:none}
-.lamp-stage{--gold:#d9b45b;--gold-bright:#f2d07c;--gold-deep:#a8822f;--app-ink:#f6f3ec;--app-muted:#a49e92;flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:56px 14px 16px;background:radial-gradient(130% 62% at 16% 26%,rgba(217,180,91,.16) 0%,transparent 52%),radial-gradient(90% 55% at 88% 44%,rgba(217,180,91,.07) 0%,transparent 55%),linear-gradient(180deg,#0c0a07 0%,#060504 58%,#050403 100%);border-radius:22px}
-.login-ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 42% at 68% 46%,rgba(255,199,84,.16) 0%,transparent 70%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+#auth-overlay{padding:0}
+.lamp-stage{--gold:#d9b45b;--gold-bright:#f2d07c;--gold-deep:#a8822f;--app-ink:#f6f3ec;--app-muted:#a49e92;flex:1;position:relative;overflow-y:auto;display:flex;flex-direction:column;padding:8px 18px 16px;background:radial-gradient(120% 46% at 50% 0%,rgba(217,180,91,.22) 0%,transparent 56%),radial-gradient(90% 42% at 6% 100%,rgba(217,180,91,.09) 0%,transparent 56%),radial-gradient(90% 42% at 94% 100%,rgba(217,180,91,.08) 0%,transparent 56%),linear-gradient(180deg,#0d0a06 0%,#060504 55%,#050403 100%);border-radius:22px}
+@media (max-width:820px){.lamp-modal{max-width:none;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.lamp-stage{border-radius:0;min-height:100%}}
+.login-ambient{position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% 40% at 50% 22%,rgba(255,199,84,.20) 0%,transparent 70%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1);z-index:0}
 .lamp-stage.lamp-on .login-ambient{opacity:1}
-.login-inner{flex:1;display:flex;gap:10px;align-items:center;position:relative;z-index:2;animation:loginIn .55s cubic-bezier(.22,1,.36,1) both}
-@keyframes loginIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.lamp-col{width:104px;flex:none;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;padding-top:6px}
-.lamp-btn{background:none;border:0;cursor:pointer;padding:4px 0 0;position:relative;width:104px;min-height:198px;-webkit-tap-highlight-color:transparent}
+/* --- Lamp hero: top-center, bigger gold lamp + downward light cone --- */
+.lamp-hero{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:2px;z-index:2;flex:none}
+.lamp-plant{position:absolute;left:calc(50% - 172px);bottom:56px;width:64px;height:auto;z-index:1;pointer-events:none}
+.lamp-btn{background:none;border:0;cursor:pointer;padding:0;position:relative;width:132px;-webkit-tap-highlight-color:transparent;z-index:2}
 .lamp-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:14px}
-.lamp-btn svg{width:102px;height:auto;display:block;margin:0 auto;position:relative;z-index:3;overflow:visible}
+.lamp-btn svg{width:132px;height:auto;display:block;margin:0 auto;position:relative;z-index:3;overflow:visible}
 .lamp-shade{fill:#211a0d;stroke:#6f5a24;stroke-width:1.6;transition:fill .55s ease,stroke .55s ease}
 .lamp-shade-inner{fill:#120e06;transition:fill .55s ease}
 .lamp-rim{stroke:#7a6528;stroke-width:3;stroke-linecap:round;fill:none;transition:stroke .55s ease}
@@ -6021,136 +6023,235 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .lamp-stage.lamp-on .lamp-joint-dot{fill:var(--gold-bright)}
 .lamp-stage.lamp-on .bulb{fill:#fff0bc;filter:drop-shadow(0 0 9px #ffd76a) drop-shadow(0 0 24px rgba(255,200,80,.9))}
 .lamp-stage.lamp-on .bulb-shine{opacity:.95}
-.light-cone{position:absolute;top:50px;left:56px;width:288px;height:228px;background:linear-gradient(98deg,rgba(255,222,138,.52) 0%,rgba(255,198,72,.20) 44%,rgba(255,198,72,.05) 68%,transparent 82%);clip-path:polygon(1% 20%,100% 0%,100% 100%,3% 66%);filter:blur(3px);opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
-.bulb-halo{position:absolute;top:36px;left:50%;transform:translateX(2px);width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,138,.8) 0%,rgba(255,200,80,.22) 48%,transparent 70%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:2}
-.lamp-stage.lamp-on .light-cone{opacity:1;transform:scaleX(1)}
+.light-cone{position:absolute;top:30%;left:50%;width:300px;height:180px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,222,138,.55) 0%,rgba(255,198,72,.20) 48%,rgba(255,198,72,.05) 78%,transparent 100%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(3px);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
+.bulb-halo{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,138,.8) 0%,rgba(255,200,80,.22) 48%,transparent 70%);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:2}
+.lamp-stage.lamp-on .light-cone{opacity:1}
 .lamp-stage.lamp-on .bulb-halo{opacity:1}
-.desk-shadow{width:96px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 55%,transparent 75%);filter:blur(1px)}
-.desk-line{width:100px;height:1px;margin-top:2px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.35),transparent)}
-.lamp-pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:6px 11px 6px 8px;border-radius:999px;border:1px solid #2e2a20;background:rgba(18,16,11,.9)}
+.desk-shadow{width:120px;height:16px;margin-top:-6px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 55%,transparent 75%);filter:blur(1px)}
+.desk-line{width:130px;height:1px;margin-top:3px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.4),transparent)}
+.lamp-pill{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 11px 6px 8px;border-radius:999px;border:1px solid #2e2a20;background:rgba(18,16,11,.9)}
 .lamp-pill-dot{width:8px;height:8px;border-radius:50%;background:#5d594f}
 .lamp-stage.lamp-on .lamp-pill{border-color:rgba(217,180,91,.55)}
 .lamp-stage.lamp-on .lamp-pill-dot{background:var(--gold-bright);box-shadow:0 0 8px rgba(255,205,90,.95)}
 .lamp-state{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--app-muted)}
 .lamp-stage.lamp-on .lamp-state{color:var(--gold-bright)}
-.lamp-hint{margin:9px 0 0;font-size:11px;font-weight:600;color:#7d7769;text-align:center;line-height:1.45}
+.lamp-hint{margin:8px 0 0;font-size:11px;font-weight:600;color:#7d7769;text-align:center;line-height:1.45}
 .lamp-stage.lamp-on .lamp-hint{color:#b7ae9c}
-.login-form{flex:1;min-width:0;position:relative;z-index:3;background:linear-gradient(180deg,rgba(30,25,15,.98) 0%,rgba(17,15,10,.98) 100%);border:1px solid rgba(217,180,91,.38);border-radius:20px;padding:18px 16px 15px;box-shadow:inset 0 1px 0 rgba(255,235,180,.09),0 22px 44px rgba(0,0,0,.58);transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s cubic-bezier(.22,1,.36,1)}
-.lamp-stage.lamp-on .login-form{opacity:1;filter:brightness(1) saturate(1);transform:translateY(0);box-shadow:inset 0 1px 0 rgba(255,235,180,.12),0 22px 46px rgba(0,0,0,.62),0 0 52px rgba(255,196,64,.15)}
-.lamp-stage:not(.lamp-on) .login-form{opacity:.16;filter:brightness(.5) saturate(.45);transform:translateY(6px);pointer-events:none}
-.form-logo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:13px}
-.form-logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#f8e08d 0%,var(--gold) 48%,#9a7a28 100%);color:#1a1405;font-size:20px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(217,180,91,.30),inset 0 1px 0 rgba(255,255,255,.55)}
-.form-logo-name{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.32em;text-indent:.32em;color:var(--gold-bright)}
-.form-logo-tag{margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#8f8875}
-.login-form h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:center;color:var(--app-ink)}
-.login-sub{margin:5px 0 16px;color:var(--app-muted);font-size:12px;line-height:1.45;text-align:center}
-.login-field{display:block;margin-bottom:12px}
-.field-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#cbb26a;margin-bottom:6px}
-.field-control{position:relative;display:block}
-.field-control>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#7d7769;pointer-events:none;transition:color .25s ease}
-.field-control:focus-within>svg{color:var(--gold-bright)}
-.login-field input{width:100%;background:#0b0a08;border:1px solid #2e2b24;border-radius:12px;color:var(--app-ink);font:inherit;font-size:13.5px;padding:11px 12px 11px 37px;outline:0;min-height:46px;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
-.login-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.16);background:#100e09}
-.login-field input::placeholder{color:#5f5a4f}
-.lamp-stage .pw-wrap input{padding-right:44px}
-.login-forgot-row{display:flex;justify-content:flex-end;margin:-4px 0 12px}
-.forgot-link{background:none;border:0;cursor:pointer;font:inherit;color:#9a9484;font-size:12px;font-weight:700;padding:4px 2px;min-height:28px}
-.forgot-link:hover{color:var(--gold-bright);text-decoration:underline}
-.lamp-stage #auth-message{display:none;margin:0 0 11px;font-size:12px;font-weight:700;line-height:1.4;background:rgba(217,180,91,.08);border:1px solid rgba(217,180,91,.25);border-radius:10px;padding:8px 10px;min-height:0;color:var(--gold-bright)}
+/* --- Auth body (dims with the lamp) --- */
+.auth-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.lamp-stage.lamp-on .auth-body{opacity:1;filter:brightness(1) saturate(1);transform:translateY(0)}
+.lamp-stage:not(.lamp-on) .auth-body{opacity:.16;filter:brightness(.5) saturate(.45);transform:translateY(6px);pointer-events:none}
+.auth-head{text-align:center;margin:16px 0 20px}
+.auth-head h2{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.08;color:#fff}
+.auth-head h2 .au-gold{background:linear-gradient(180deg,#ffe98a,#f5c518 55%,#d9a70f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.login-sub{margin:11px 0 0;color:#cfc9b8;font-size:14px;line-height:1.45;display:flex;align-items:center;justify-content:center;gap:12px}
+.login-sub .sub-line{flex:0 0 52px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.85));display:none}
+.login-sub .sub-line:last-child{background:linear-gradient(90deg,rgba(217,180,91,.85),transparent)}
+.login-sub.lines .sub-line{display:block}
+/* --- Pill fields (gold border, dark inside) --- */
+.au-field{position:relative;display:block;margin-bottom:14px}
+.au-field>svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#c9a44a;pointer-events:none;z-index:1}
+.au-field .au-field-icon-right{left:auto;right:17px}
+.au-field input{width:100%;background:#0b0a08;border:1.5px solid rgba(217,180,91,.55);border-radius:999px;color:var(--app-ink);font:inherit;font-size:15px;padding:14px 48px 14px 50px;outline:0;min-height:54px;transition:border-color .25s ease,box-shadow .25s ease}
+.au-field input:focus{border-color:var(--gold-bright);box-shadow:0 0 0 4px rgba(217,180,91,.14),0 0 24px rgba(255,198,72,.12)}
+.au-field input::placeholder{color:#8a8478}
+.au-field .pw-wrap{display:block;position:relative}
+.lamp-stage .pw-wrap{position:relative;display:block}
+.au-field .pw-wrap input{padding-right:48px}
+.au-note{color:var(--app-muted);font-size:12px;line-height:1.6;margin:0 4px 14px}
+.au-note b{color:var(--gold-bright)}
+/* --- Remember / forgot row (login only) --- */
+.au-remember-row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.au-check-label{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#cfc9b8;cursor:pointer}
+.au-check-label input,.au-terms input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;border-radius:6px;border:1.5px solid rgba(217,180,91,.7);background:#0b0a08;cursor:pointer;position:relative;margin:0;padding:0}
+.au-check-label input:checked,.au-terms input:checked{background:linear-gradient(180deg,#f7dc7f,#d9a70f);border-color:var(--gold-bright)}
+.au-check-label input:checked::after,.au-terms input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid:#1a1405;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.au-check-label input:focus-visible,.au-terms input:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.forgot-link{background:none;border:0;cursor:pointer;font:inherit;color:var(--gold-bright);font-size:13.5px;font-weight:700;padding:4px 2px;min-height:28px}
+.forgot-link:hover{text-decoration:underline}
+/* --- Terms row (signup only) --- */
+.au-terms{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;color:#cfc9b8;cursor:pointer;margin:2px 2px 14px}
+.au-terms b{color:var(--gold-bright);font-weight:800}
+/* --- Message + gold submit --- */
+.lamp-stage #auth-message{display:none;margin:0 0 12px;font-size:12.5px;font-weight:700;line-height:1.45;background:rgba(217,180,91,.08);border:1px solid rgba(217,180,91,.25);border-radius:12px;padding:10px 12px;color:var(--gold-bright)}
 .lamp-stage #auth-message:not(:empty){display:block}
 .lamp-stage #auth-message.err{color:#ff9aa8;background:rgba(254,44,85,.09);border-color:rgba(254,44,85,.22)}
-.lamp-stage #auth-submit{width:100%;background:linear-gradient(180deg,#f7dc7f 0%,#e3c15c 46%,#b8912f 100%);border:0;color:#1a1405;font:inherit;font-weight:800;font-size:14.5px;letter-spacing:.01em;border-radius:12px;padding:13px;cursor:pointer;min-height:48px;box-shadow:0 10px 24px rgba(217,180,91,.26),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;margin-top:0}
+.lamp-stage #auth-submit{width:100%;background:linear-gradient(180deg,#f7dc7f 0%,#e3c15c 46%,#b8912f 100%);border:0;color:#1a1405;font:inherit;font-weight:800;font-size:17px;border-radius:999px;padding:15px;cursor:pointer;min-height:56px;box-shadow:0 10px 26px rgba(217,180,91,.28),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
 .lamp-stage #auth-submit:hover{filter:brightness(1.05)}
 .lamp-stage #auth-submit:active{transform:translateY(1px) scale(.985);box-shadow:0 4px 12px rgba(217,180,91,.22),inset 0 1px 0 rgba(255,255,255,.4);filter:brightness(.98)}
 .lamp-stage #auth-submit:disabled{opacity:.6;cursor:default}
-.lamp-free-note{color:var(--app-muted);font-size:12.5px;margin:8px 0 0;text-align:center}
-.lamp-terms{color:var(--app-muted);font-size:11.5px;line-height:1.6;margin:10px 0 0;text-align:center}
-.lamp-stage #social-login-box{margin-top:14px}
-.login-guest{width:100%;background:none;border:0;color:#9a9484;font:inherit;font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 6px;cursor:pointer;min-height:36px}
-.login-guest:hover{color:var(--gold-bright)}
-.signup-line{margin:8px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--app-muted);line-height:1.5;text-align:center}
-.signup-line button{background:none;border:0;cursor:pointer;color:var(--gold-bright);font:inherit;font-weight:800;font-size:12px;padding:2px;min-height:28px}
+#auth-submit::before{content:"";display:inline-block;width:21px;height:21px;margin-right:10px;vertical-align:-5px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.lamp-stage.auth-login #auth-submit::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1405' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'/%3E%3Cpolyline points='10 17 15 12 10 7'/%3E%3Cline x1='15' y1='12' x2='3' y2='12'/%3E%3C/svg%3E")}
+.lamp-stage.auth-signup #auth-submit::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1405' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cline x1='19' y1='8' x2='19' y2='14'/%3E%3Cline x1='22' y1='11' x2='16' y2='11'/%3E%3C/svg%3E")}
+/* --- OR divider / guest / social pills --- */
+.au-or{display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:#8f8875;font-size:12.5px;font-weight:700;letter-spacing:.1em}
+.au-or::before,.au-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.au-guest{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;border:1.5px solid rgba(217,180,91,.55);border-radius:999px;color:var(--app-ink);font:inherit;font-size:15.5px;font-weight:700;padding:13px;cursor:pointer;min-height:54px;margin-top:12px}
+.au-guest:hover{border-color:var(--gold-bright);background:rgba(217,180,91,.06)}
+.au-guest svg{width:20px;height:20px;color:var(--gold-bright);flex:none}
+.au-social-row{display:flex;gap:12px;margin-top:12px}
+.au-social-pill{flex:1;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid rgba(217,180,91,.55);border-radius:999px;min-height:52px;cursor:pointer;padding:8px}
+.au-social-pill:hover{border-color:var(--gold-bright);background:rgba(217,180,91,.06)}
+.au-social-pill svg{width:22px;height:22px;display:block}
+.au-social-pill:focus-visible,.au-guest:focus-visible,.forgot-link:focus-visible,.signup-line button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.lamp-stage #social-login-box{margin-top:0}
+.lamp-stage #social-login-box .form-msg{display:none;margin:10px 0 0;font-size:12px;font-weight:700;line-height:1.45;color:#ff9aa8}
+.lamp-stage #social-login-box .form-msg:not(:empty){display:block}
+.signup-line{margin:16px 0 0;font-size:13.5px;color:#8f8875;text-align:center}
+.signup-line button{background:none;border:0;cursor:pointer;color:var(--gold-bright);font:inherit;font-weight:800;font-size:13.5px;padding:2px;min-height:28px}
 .signup-line button:hover{text-decoration:underline}
-.lamp-stage .login-submit:focus-visible,.lamp-stage .forgot-link:focus-visible,.lamp-stage .login-guest:focus-visible,.lamp-stage .signup-line button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
-.login-foot{position:relative;z-index:2;text-align:center;color:#5d594f;font-size:10.5px;line-height:1.5;margin:12px 6px 0}
-.lamp-stage .f{display:block;margin-bottom:12px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#cbb26a}
-.lamp-stage .f input{width:100%;background:#0b0a08;border:1px solid #2e2b24;border-radius:12px;color:var(--app-ink);font:inherit;font-size:13.5px;padding:11px 12px;outline:0;min-height:46px}
-.lamp-stage .f input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,91,.16);background:#100e09}
-.lamp-stage .f input::placeholder{color:#5f5a4f}
-.lamp-stage .f small{display:block;color:var(--app-muted);font-size:12px;margin-top:4px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:600}
+.login-foot{position:relative;z-index:2;text-align:center;color:#5d594f;font-size:10.5px;line-height:1.5;margin:14px 6px 0}
+/* --- Forgot / reset panels (same pill language) --- */
+.lamp-stage .f{display:block;margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#cbb26a}
+.lamp-stage .f input{width:100%;background:#0b0a08;border:1.5px solid rgba(217,180,91,.55);border-radius:999px;color:var(--app-ink);font:inherit;font-size:15px;padding:13px 18px;outline:0;min-height:52px;margin-top:6px;text-transform:none;letter-spacing:0;font-weight:400}
+.lamp-stage .f input:focus{border-color:var(--gold-bright);box-shadow:0 0 0 4px rgba(217,180,91,.14)}
+.lamp-stage .f input::placeholder{color:#8a8478}
+.lamp-stage .f small{display:block;color:var(--app-muted);font-size:12px;margin-top:6px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:600}
 .lamp-stage #auth-forgot-panel .f,.lamp-stage #auth-reset-panel .f{margin-top:12px}
-@media (prefers-reduced-motion:reduce){.lamp-stage .login-form,.lamp-stage .light-cone,.lamp-stage .bulb-halo,.lamp-stage .bulb,.lamp-stage .login-ambient,.lamp-stage .login-inner{transition:none!important;animation:none!important}}
-@media (max-width:380px){.lamp-stage{padding:48px 10px 14px}.lamp-stage .lamp-col{width:86px}.lamp-stage .lamp-btn{width:86px;min-height:170px}.lamp-stage .lamp-btn svg{width:86px}}
+.lamp-stage #forgot-send,.lamp-stage #reset-submit{border-radius:999px;min-height:52px;font-size:15.5px}
+.lamp-stage #auth-forgot-panel .form-msg,.lamp-stage #auth-reset-panel .form-msg{display:none;margin:10px 0;font-size:12px;font-weight:700;line-height:1.45;color:#ff9aa8}
+.lamp-stage #auth-forgot-panel .form-msg:not(:empty),.lamp-stage #auth-reset-panel .form-msg:not(:empty){display:block}
+@media (prefers-reduced-motion:reduce){.lamp-stage .auth-body,.lamp-stage .light-cone,.lamp-stage .bulb-halo,.lamp-stage .bulb,.lamp-stage .login-ambient{transition:none!important;animation:none!important}}
+@media (max-width:380px){.lamp-stage{padding:8px 14px 14px}.lamp-btn svg{width:118px}.lamp-btn{width:118px}.lamp-plant{left:calc(50% - 150px);width:54px}.auth-head h2{font-size:30px}}
+/* --- v151 OTP: 6-digit code, reel-style verifying + success --- */
+#auth-otp-panel{text-align:center;padding-top:6px}
+.otp-email{color:#cfc9b8;font-size:13.5px;line-height:1.55;margin:2px 0 0;word-break:break-word}
+.otp-boxes{display:flex;gap:10px;justify-content:center;margin:24px 0 6px}
+.otp-box{width:48px;height:56px;text-align:center;font-size:24px;font-weight:800;background:#0b0a08;border:1.5px solid rgba(217,180,91,.55);border-radius:14px;color:var(--app-ink);outline:0;padding:0;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;caret-color:var(--gold-bright)}
+.otp-box:focus{border-color:var(--gold-bright);box-shadow:0 0 0 4px rgba(217,180,91,.14),0 0 18px rgba(255,198,72,.14)}
+.otp-box.filled{border-color:rgba(217,180,91,.85)}
+.otp-box.done{animation:otpPop .35s ease;border-color:var(--gold-bright);box-shadow:0 0 16px rgba(255,198,72,.35)}
+@keyframes otpPop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+.otp-boxes.shake{animation:otpShake .45s ease}
+@keyframes otpShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.otp-error{min-height:18px;margin:8px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:#ff9aa8}
+.otp-note{min-height:18px;margin:2px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--gold-bright)}
+.otp-resend-row{margin:14px 0 0;font-size:13px;color:#8f8875}
+.otp-resend{background:none;border:0;cursor:pointer;font:inherit;color:var(--gold-bright);font-weight:800;font-size:13px;padding:2px}
+.otp-resend:disabled{color:#5d594f;cursor:default}
+.otp-resend:not(:disabled):hover{text-decoration:underline}
+.otp-ring-wrap{position:relative;width:120px;height:120px;margin:26px auto 16px}
+.otp-ring{width:120px;height:120px;display:block}
+.otp-ring-bg{fill:none;stroke:rgba(217,180,91,.16);stroke-width:7}
+.otp-ring-fg{fill:none;stroke:#f5c518;stroke-width:7;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transform:rotate(-90deg);transform-origin:center}
+.otp-ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff}
+.otp-verify-title{margin:0;font-size:20px;font-weight:800;color:#fff}
+.otp-verify-sub{margin:7px 0 0;font-size:13px;color:#a49e92}
+.otp-check{display:block;width:88px;height:88px;margin:30px auto 16px}
+.otp-check svg{width:88px;height:88px;display:block}
+.otp-check circle{fill:none;stroke:#5fd97a;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:otpDraw .6s ease forwards}
+.otp-check path{fill:none;stroke:#5fd97a;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:otpDraw .45s ease forwards .45s}
+@keyframes otpDraw{to{stroke-dashoffset:0}}
+.otp-success-title{margin:0;font-size:26px;font-weight:800;color:#fff}
+.otp-success-sub{margin:9px 0 0;font-size:12px;font-weight:800;letter-spacing:.34em;text-indent:.34em;color:var(--gold-bright)}
+@media (max-width:380px){.otp-box{width:44px;height:52px;font-size:22px}.otp-boxes{gap:8px}}
 </style>
-<!-- AUTH MODAL — v147 lamp login -->
+
+<!-- AUTH MODAL — v151 full-screen black-gold (reference: Welcome Back / Create Account) -->
 <div class="overlay center hidden" id="auth-overlay">
   <div class="modal lamp-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <div class="row-head"><div><h3 id="auth-title">Create your account</h3><p class="sub">Free forever for viewers. Post, follow and earn as a creator.</p></div><button class="x-btn" id="auth-close" aria-label="Close">✕</button></div>
+    <div class="row-head"><div><h3 id="auth-title">Create Account</h3><p class="sub">Join Welgara and start your journey</p></div><button class="x-btn" id="auth-close" aria-label="Close">✕</button></div>
     <div style="display:flex;gap:8px;margin:8px 0 4px" id="auth-mode-tabs">
       <button class="btn btn-gold btn-sm" id="auth-tab-signup" style="flex:1">Sign up</button>
       <button class="btn btn-ghost btn-sm" id="auth-tab-login" style="flex:1">Log in</button>
     </div>
-    <div class="lamp-stage lamp-on" id="lampStage">
+    <div class="lamp-stage lamp-on auth-signup" id="lampStage">
       <div class="login-ambient"></div>
-      <div class="login-inner">
-        <div class="lamp-col">
-          <button class="lamp-btn" id="lampToggle" aria-label="Turn lamp on or off" aria-pressed="true">
-            <span class="bulb-halo"></span><span class="light-cone"></span>
-            <svg viewBox="0 0 130 196" fill="none" aria-hidden="true"><defs><linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c96a"/><stop offset=".55" stop-color="#a8822f"/><stop offset="1" stop-color="#6f5a24"/></linearGradient></defs><ellipse cx="34" cy="180" rx="31" ry="6" fill="#000" opacity=".5"/><path class="lamp-arm" d="M34 142 L58 74"/><path class="lamp-arm" d="M58 74 L90 54"/><rect class="lamp-stem" x="30" y="138" width="8" height="19" rx="3.5"/><path class="lamp-base-dome" d="M13 171 C13 160 22 153 34 153 C46 153 55 160 55 171 Z"/><ellipse class="lamp-base" cx="34" cy="171" rx="27" ry="6.5"/><circle class="lamp-joint" cx="34" cy="142" r="6"/><circle class="lamp-joint-dot" cx="34" cy="142" r="2.4"/><circle class="lamp-joint" cx="58" cy="74" r="7"/><circle class="lamp-joint-dot" cx="58" cy="74" r="2.6"/><circle class="lamp-joint" cx="90" cy="54" r="6"/><circle class="lamp-joint-dot" cx="90" cy="54" r="2.4"/><path class="lamp-chain" d="M103 80 L108 95"/><circle cx="108.5" cy="98.5" r="2.6" fill="#c9a44a"/><path class="lamp-shade" d="M70 27 L117 50 L103 83 L61 57 Z"/><path class="lamp-shade-inner" d="M68 55 L100 76 L103 83 L61 57 Z" opacity=".9"/><path class="lamp-rim" d="M61 57 L103 83"/><circle cx="70" cy="27" r="5" fill="url(#lampMetal)"/><circle class="bulb" cx="85" cy="69" r="9"/><circle class="bulb-shine" cx="82" cy="66" r="2.6"/></svg>
-          </button>
-          <span class="desk-shadow" aria-hidden="true"></span>
-          <span class="desk-line" aria-hidden="true"></span>
-          <span class="lamp-pill"><span class="lamp-pill-dot" aria-hidden="true"></span><span class="lamp-state" id="lampState">Lamp · On</span></span>
-          <p class="lamp-hint">Tap the lamp<br>to switch on / off</p>
-        </div>
-        <div class="login-form">
-          <form id="auth-form" novalidate>
-            <div class="form-logo"><span class="form-logo-mark" aria-hidden="true">W</span><span class="form-logo-name">WELGARA</span><span class="form-logo-tag">Watch · Create · Earn</span></div>
-            <h2 id="lamp-heading">Welcome back</h2>
-            <p class="login-sub" id="lamp-sub">Sign in to like, comment, follow<br>and go LIVE.</p>
-            <div id="auth-email-fields">
-              <label class="login-field"><span class="field-label">Email</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></span></label>
-              <label class="login-field"><span class="field-label">Password</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg><span class="pw-wrap"><input id="auth-password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></span></label>
-              <p id="auth-forgot-row" style="margin:8px 0 0"><button type="button" id="auth-forgot-link" class="forgot-link">Forgot password?</button></p>
-<div id="signup-fields">
-        <label class="f">Referral code (optional)<input id="auth-refcode" maxlength="40" placeholder="The code of the friend who invited you — for example USMAN1"></label>
-        <button type="button" class="btn btn-ghost btn-sm" id="auth-ref-skip" style="width:100%;margin-top:8px">Skip — sign up without a code</button>
-        <p style="color:var(--muted);font-size:12px;line-height:1.55;margin:6px 0 0">If someone invited you, enter their code — the referral will link to that creator and you will get<b style="color:var(--gold2)">50 coins FREE</b>a welcome bonus. If you don't have a code, tap<b style="color:var(--text)">Skip</b>Skip — signup will still complete, no block, no pressure.</p>
-        <label class="f">Username<input id="auth-username" maxlength="24" placeholder="your_username"></label>
-        <label class="f">Full name<input id="auth-fullname" maxlength="60" placeholder="Your name"></label>
-        <label class="f">Phone number (optional)<input id="auth-phone" type="tel" autocomplete="tel" maxlength="20" placeholder="03xx xxxxxxx"><small style="display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5">It is saved only for your profile. Login is always with email + password — no SMS code will ever come to the number.</small></label>
+      <div class="lamp-hero">
+        <span class="lamp-plant" aria-hidden="true"><svg viewBox="0 0 70 86" fill="none" aria-hidden="true"><path d="M35 54 C30 34 22 26 11 21 C19 34 26 41 30 54 Z" fill="#43a047"/><path d="M35 54 C38 30 46 19 59 15 C51 30 45 39 41 54 Z" fill="#2e7d32"/><path d="M35 54 C35 36 35 22 35 10 C35 22 35 36 35 54 Z" fill="#66bb6a"/><path d="M20 54 L50 54 L46 78 C46 82 42 84 35 84 C28 84 24 82 24 78 Z" fill="#e8e6e1"/><path d="M20 54 L50 54 L49 61 L21 61 Z" fill="#cfccc4"/></svg></span>
+        <button class="lamp-btn" id="lampToggle" aria-label="Turn lamp on or off" aria-pressed="true">
+          <span class="bulb-halo"></span><span class="light-cone"></span>
+          <svg viewBox="0 0 130 196" fill="none" aria-hidden="true"><defs><linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c96a"/><stop offset=".55" stop-color="#a8822f"/><stop offset="1" stop-color="#6f5a24"/></linearGradient></defs><ellipse cx="34" cy="180" rx="31" ry="6" fill="#000" opacity=".5"/><path class="lamp-arm" d="M34 142 L58 74"/><path class="lamp-arm" d="M58 74 L90 54"/><rect class="lamp-stem" x="30" y="138" width="8" height="19" rx="3.5"/><path class="lamp-base-dome" d="M13 171 C13 160 22 153 34 153 C46 153 55 160 55 171 Z"/><ellipse class="lamp-base" cx="34" cy="171" rx="27" ry="6.5"/><circle class="lamp-joint" cx="34" cy="142" r="6"/><circle class="lamp-joint-dot" cx="34" cy="142" r="2.4"/><circle class="lamp-joint" cx="58" cy="74" r="7"/><circle class="lamp-joint-dot" cx="58" cy="74" r="2.6"/><circle class="lamp-joint" cx="90" cy="54" r="6"/><circle class="lamp-joint-dot" cx="90" cy="54" r="2.4"/><path class="lamp-chain" d="M103 80 L108 95"/><circle cx="108.5" cy="98.5" r="2.6" fill="#c9a44a"/><path class="lamp-shade" d="M70 27 L117 50 L103 83 L61 57 Z"/><path class="lamp-shade-inner" d="M68 55 L100 76 L103 83 L61 57 Z" opacity=".9"/><path class="lamp-rim" d="M61 57 L103 83"/><circle cx="70" cy="27" r="5" fill="url(#lampMetal)"/><circle class="bulb" cx="85" cy="69" r="9"/><circle class="bulb-shine" cx="82" cy="66" r="2.6"/></svg>
+        </button>
+        <span class="desk-shadow" aria-hidden="true"></span>
+        <span class="desk-line" aria-hidden="true"></span>
+        <span class="lamp-pill"><span class="lamp-pill-dot" aria-hidden="true"></span><span class="lamp-state" id="lampState">Lamp · On</span></span>
+        <p class="lamp-hint">Tap the lamp<br>to switch on / off</p>
       </div>
+      <div class="auth-body">
+        <div class="auth-head">
+          <h2 id="lamp-heading">Create <span class="au-gold">Account</span></h2>
+          <p class="login-sub" id="lamp-sub"><span class="sub-line"></span><span id="lamp-sub-text">Join Welgara and start your journey</span><span class="sub-line"></span></p>
+        </div>
+        <form id="auth-form" novalidate>
+          <div id="auth-email-fields">
+            <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="auth-email" type="email" autocomplete="email" required placeholder="Your Email" aria-label="Your Email"></label>
+            <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.3"/></svg><span class="pw-wrap"><input id="auth-password" type="password" minlength="6" autocomplete="current-password" required placeholder="Your Password" aria-label="Your Password"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
+            <div id="auth-forgot-row" class="au-remember-row">
+              <label class="au-check-label"><input type="checkbox" id="auth-remember" checked>Remember me</label>
+              <button type="button" id="auth-forgot-link" class="forgot-link">Forgot password?</button>
             </div>
-            <p class="form-msg" id="auth-message" role="status"></p>
-            <button class="btn btn-gold" type="submit" id="auth-submit">Create account</button>
-            <p class="lamp-free-note">Login/signup with email + password<span class="free-chip">FREE</span></p>
-            <p class="lamp-terms">By joining you agree to post only content you own and to follow Welgara community rules: no nudity, hate, bullying or harming minors.</p>
-          </form>
-<div id="social-login-box">
-      <div style="display:flex;align-items:center;gap:10px;margin:16px 0 2px"><span style="flex:1;height:1px;background:var(--line)"></span><span style="color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em">OR</span><span style="flex:1;height:1px;background:var(--line)"></span></div>
-      <button class="social-btn" type="button" id="btn-login-google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C2.3 21.3 6.9 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 6.9 0 2.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg>Login with Google (Gmail)<span class="free-chip">FREE</span></button>
-      <button class="social-btn" type="button" id="btn-login-facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 1-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Login with Facebook<span class="free-chip">FREE</span></button>
-      <p class="form-msg" id="social-login-msg" role="status"></p>
-      <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:4px 0 0;text-align:center">Saare login tareeqe <b style="color:#5fd97a">FREE</b>are FREE. Only<b style="color:var(--gold2)">AI Video</b><span class="aiv-pro">PRO</span>AI Video is paid — its price is already written on the tool.</p>
-          <button type="button" class="login-guest" id="lamp-guest">Continue as guest — watch only</button>
-      <p class="signup-line" id="lamp-signup-row">New to Welgara?<br><button type="button" id="lamp-signup-link">Create account / Sign up</button></p>
-      <p class="signup-line hidden" id="lamp-login-row">Already have an account?<br><button type="button" id="lamp-login-link">Log in</button></p>
-    </div>
-<div id="auth-forgot-panel" class="hidden">
-      <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 0">Enter your registered email — a password reset link will be sent to it. Click the link to set a new password. The email may take a few minutes to arrive —<b style="color:var(--text)">be sure to check your Spam / Promotions folder too, along with your Inbox</b>, Welgara's emails often land there.</p>
-      <label class="f">Email<input id="forgot-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-      <button class="btn btn-gold" type="button" id="forgot-send" style="width:100%;margin-top:16px">Send reset link</button>
-      <p class="form-msg" id="forgot-msg" role="status"></p>
-      <button class="btn btn-ghost btn-sm" type="button" id="forgot-back" style="width:100%">← Back to log in</button>
-    </div>
-<div id="auth-reset-panel" class="hidden">
-      <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 0">You came from a reset link. Now set your new password — at least 6 characters.</p>
-      <label class="f">New password<span class="pw-wrap"><input id="reset-pass" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
-      <label class="f">Confirm new password<span class="pw-wrap"><input id="reset-pass2" type="password" minlength="6" autocomplete="new-password" placeholder="Type the same password again"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
-      <button class="btn btn-gold" type="button" id="reset-submit" style="width:100%;margin-top:16px">Set new password</button>
-      <p class="form-msg" id="reset-msg" role="status"></p>
-      <button class="btn btn-ghost btn-sm hidden" type="button" id="reset-request-new" style="width:100%">Request a new reset link</button>
-    </div>
+            <div id="signup-fields">
+              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><input id="auth-refcode" maxlength="40" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)"><svg class="au-field-icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></label>
+              <button type="button" class="btn btn-ghost btn-sm" id="auth-ref-skip" style="width:100%;margin-bottom:12px">Skip — sign up without a code</button>
+              <p class="au-note">If someone invited you, enter their code — the referral will link to that creator and you will get <b>50 coins FREE</b> as a welcome bonus. If you don't have a code, tap <b>Skip</b> — signup will still complete, no block, no pressure.</p>
+              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="auth-username" maxlength="24" placeholder="Username (optional)" aria-label="Username (optional)"></label>
+              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="auth-fullname" maxlength="60" placeholder="Full name (optional)" aria-label="Full name (optional)"></label>
+              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input id="auth-phone" type="tel" autocomplete="tel" maxlength="20" placeholder="Phone number (optional)" aria-label="Phone number (optional)"></label>
+              <p class="au-note">Phone is saved only for your profile. Login is always with email + password — no SMS code will ever come to the number.</p>
+              <label class="au-terms"><input type="checkbox" id="auth-terms" checked><span>I agree to the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b></span></label>
+            </div>
+          </div>
+          <p class="form-msg" id="auth-message" role="status"></p>
+          <button class="btn btn-gold" type="submit" id="auth-submit">Sign Up</button>
+        </form>
+        <div id="social-login-box">
+          <div class="au-or">OR</div>
+          <div class="au-social-row" id="auth-social-row">
+            <button class="au-social-pill" type="button" id="btn-login-google" aria-label="Continue with Google"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C2.3 21.3 6.9 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 6.9 0 2.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg></button>
+            <button class="au-social-pill" type="button" id="btn-login-facebook" aria-label="Continue with Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 1-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></button>
+            <button class="au-social-pill" type="button" id="btn-login-apple" aria-label="Continue with Apple"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8.98-.2 1.92-.86 3.03-.77 1.32.11 2.31.63 2.97 1.57-2.73 1.63-2.28 5.23.45 6.22-.58 1.52-1.33 3.04-2.53 4.15l-.01.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg></button>
+          </div>
+          <button type="button" class="au-guest" id="lamp-guest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Continue as Guest</button>
+          <p class="form-msg" id="social-login-msg" role="status"></p>
+          <p class="au-note" style="text-align:center;margin-top:12px">All login methods are <b style="color:#5fd97a">FREE</b>. Only <b style="color:var(--gold2)">AI Video</b> <span class="aiv-pro">PRO</span> is paid — its price is already written on the tool.</p>
+          <p class="signup-line" id="lamp-signup-row">New to Welgara? <button type="button" id="lamp-signup-link">Create Account / Sign Up →</button></p>
+          <p class="signup-line hidden" id="lamp-login-row">Already have an account? <button type="button" id="lamp-login-link">Log In →</button></p>
+        </div>
+        <div id="auth-forgot-panel" class="hidden">
+          <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 0">Enter your registered email — a password reset link will be sent to it. Click the link to set a new password. The email may take a few minutes to arrive —<b style="color:var(--text)">be sure to check your Spam / Promotions folder too, along with your Inbox</b>, Welgara's emails often land there.</p>
+          <label class="f">Email<input id="forgot-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <button class="btn btn-gold" type="button" id="forgot-send" style="width:100%;margin-top:16px">Send reset link</button>
+          <p class="form-msg" id="forgot-msg" role="status"></p>
+          <button class="btn btn-ghost btn-sm" type="button" id="forgot-back" style="width:100%">← Back to log in</button>
+        </div>
+        <div id="auth-reset-panel" class="hidden">
+          <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 0">You came from a reset link. Now set your new password — at least 6 characters.</p>
+          <label class="f">New password<span class="pw-wrap"><input id="reset-pass" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
+          <label class="f">Confirm new password<span class="pw-wrap"><input id="reset-pass2" type="password" minlength="6" autocomplete="new-password" placeholder="Type the same password again"><button type="button" class="pw-eye" aria-label="Show password" title="Show / hide password"></button></span></label>
+          <button class="btn btn-gold" type="button" id="reset-submit" style="width:100%;margin-top:16px">Set new password</button>
+          <p class="form-msg" id="reset-msg" role="status"></p>
+          <button class="btn btn-ghost btn-sm hidden" type="button" id="reset-request-new" style="width:100%">Request a new reset link</button>
+        </div>
+        <div id="auth-otp-panel" class="hidden">
+          <div id="otp-entry">
+            <p class="otp-email" id="otp-email-line">We sent a 6-digit code to your email</p>
+            <div class="otp-boxes">
+              <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+              <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2">
+              <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3">
+              <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4">
+              <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5">
+              <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6">
+            </div>
+            <p class="otp-error" id="otp-error" role="status"></p>
+            <p class="otp-note" id="otp-note" role="status"></p>
+            <p class="otp-resend-row">Didn't get the code? <button type="button" id="otp-resend" class="otp-resend">Resend code</button></p>
+            <button type="button" class="btn btn-ghost btn-sm" id="otp-back" style="width:100%;margin-top:16px">← Back</button>
+          </div>
+          <div id="otp-verifying" class="hidden">
+            <div class="otp-ring-wrap">
+              <svg viewBox="0 0 120 120" class="otp-ring" aria-hidden="true"><circle cx="60" cy="60" r="52" class="otp-ring-bg"/><circle cx="60" cy="60" r="52" class="otp-ring-fg" id="otp-ring-fg"/></svg>
+              <span class="otp-ring-pct" id="otp-ring-pct">0%</span>
+            </div>
+            <p class="otp-verify-title">Verifying...</p>
+            <p class="otp-verify-sub">Securely checking your credentials</p>
+          </div>
+          <div id="otp-success" class="hidden">
+            <span class="otp-check"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></span>
+            <p class="otp-success-title">Access Granted</p>
+            <p class="otp-success-sub">VERIFIED</p>
+          </div>
         </div>
       </div>
       <p class="login-foot">Tap the lamp — the form lights up with it, and fades into the dark when it is off.</p>
@@ -6179,7 +6280,188 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
   if(su) su.addEventListener("click", function(){ if(typeof openAuth==="function") openAuth("signup"); });
   var li = document.getElementById("lamp-login-link");
   if(li) li.addEventListener("click", function(){ if(typeof openAuth==="function") openAuth("login"); });
+  /* v151 — Remember me: preference only (Supabase session persists either way) */
+  var rm = document.getElementById("auth-remember");
+  if(rm){ try{ var __rmSaved = localStorage.getItem("welgara_remember_me"); if(__rmSaved === "0") rm.checked = false; }catch(e){} rm.addEventListener("change", function(){ try{ localStorage.setItem("welgara_remember_me", rm.checked ? "1" : "0"); }catch(e){} }); }
+  /* v151 — Apple button is visual-only: Apple Sign-In needs separate setup, NOT wired */
+  var ap = document.getElementById("btn-login-apple");
+  if(ap) ap.addEventListener("click", function(){
+    var m = document.getElementById("social-login-msg");
+    if(m){ m.textContent = "Apple Sign-In is coming soon — please use Google or email for now."; m.classList.add("err"); }
+  });
 })();
+</script>
+
+<script>
+/* v151 — OTP: 6-digit Supabase email code, signup AND login (reel-style flow).
+   Signup: signUp -> code (type 'signup' if confirm-email ON, else login code type 'email')
+   Login:  signInWithPassword (password check + v126 rate limit) -> signOut -> signInWithOtp -> code (type 'email')
+   Verify: db.auth.verifyOtp({email, token, type}) — REAL Supabase check only. No fake accept, no hardcoded code.
+   NOTE: the code only arrives if the Supabase email template contains {{ .Token }} —
+   Dashboard → Authentication → Email Templates → "Confirm signup" (signup) and "Magic Link" (login). */
+var pendingOtp = null;
+var otpVerifying = false;
+var otpResendLeft = 0, otpResendTimer = null;
+var otpBoxes = Array.prototype.slice.call(document.querySelectorAll(".otp-box"));
+function otpCode(){ return otpBoxes.map(function(b){ return b.value; }).join(""); }
+function otpUpdateFilled(){ otpBoxes.forEach(function(b){ b.classList.toggle("filled", !!b.value); }); }
+function otpError(t){ var m = $("otp-error"); if(m) m.textContent = t || ""; }
+function otpNote(t){ var m = $("otp-note"); if(m) m.textContent = t || ""; }
+function showOtpView(which){
+  ["otp-entry","otp-verifying","otp-success"].forEach(function(id){
+    var el = document.getElementById(id); if(el) el.classList.toggle("hidden", id !== which);
+  });
+}
+function openOtpScreen(){
+  if(!pendingOtp) return;
+  showAuthPanel("otp");
+  var em = $("otp-email-line"); if(em) em.textContent = "We sent a 6-digit code to " + pendingOtp.email;
+  showOtpView("entry");
+  otpBoxes.forEach(function(b){ b.value = ""; b.disabled = false; b.classList.remove("done","filled"); });
+  otpError(""); otpNote("");
+  startOtpResendTimer(60);
+  setTimeout(function(){ if(otpBoxes[0]) otpBoxes[0].focus(); }, 90);
+}
+function startOtpResendTimer(sec){
+  otpResendLeft = Math.max(1, parseInt(sec, 10) || 60);
+  var btn = $("otp-resend");
+  function paint(){
+    if(!btn) return;
+    if(otpResendLeft > 0){ btn.disabled = true; btn.textContent = "Resend code in " + otpResendLeft + "s"; }
+    else { btn.disabled = false; btn.textContent = "Resend code"; }
+  }
+  if(otpResendTimer) clearInterval(otpResendTimer);
+  paint();
+  otpResendTimer = setInterval(function(){
+    otpResendLeft--;
+    if(otpResendLeft <= 0){ clearInterval(otpResendTimer); otpResendTimer = null; }
+    paint();
+  }, 1000);
+}
+async function resendOtpCode(){
+  if(otpResendLeft > 0 || !pendingOtp || !db) return;
+  var btn = $("otp-resend"); if(btn){ btn.disabled = true; btn.textContent = "Sending…"; }
+  try{
+    if(pendingOtp.type === "signup"){
+      var r = await db.auth.resend({type:"signup", email:pendingOtp.email});
+      if(r.error) throw r.error;
+    } else {
+      var r2 = await db.auth.signInWithOtp({email:pendingOtp.email});
+      if(r2.error) throw r2.error;
+    }
+    otpNote("A new code was sent to " + pendingOtp.email);
+    otpError("");
+    startOtpResendTimer(60);
+  }catch(e){
+    var em = (e && e.message) || "";
+    var sec = em.match(/after\s+(\d+)\s*second/i);
+    if(sec){ startOtpResendTimer(parseInt(sec[1], 10)); otpError("A code was just sent — please wait " + sec[1] + " seconds before asking again."); }
+    else otpError("Could not send a new code: " + (em || "server error"));
+    if(btn){ btn.disabled = false; btn.textContent = "Resend code"; }
+  }
+}
+function animateOtpRing(ms){
+  return new Promise(function(resolve){
+    var fg = document.getElementById("otp-ring-fg");
+    var pct = document.getElementById("otp-ring-pct");
+    var C = 326.7, t0 = null;
+    function frame(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / ms);
+      var eased = 1 - Math.pow(1 - p, 2);
+      if(fg) fg.style.strokeDashoffset = String(C * (1 - eased));
+      if(pct) pct.textContent = Math.round(eased * 100) + "%";
+      if(p < 1) requestAnimationFrame(frame); else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+}
+async function startOtpVerification(){
+  if(otpVerifying || !pendingOtp) return;
+  var code = otpCode();
+  if(code.length !== 6) return;
+  otpVerifying = true;
+  otpBoxes.forEach(function(b, i){ setTimeout(function(){ b.classList.add("done"); }, i * 60); b.disabled = true; });
+  showOtpView("verifying");
+  var ringP = animateOtpRing(1500);
+  var res = null, err = null;
+  try{ res = await db.auth.verifyOtp({email: pendingOtp.email, token: code, type: pendingOtp.type}); if(res.error) throw res.error; }
+  catch(e){ err = e; }
+  await ringP;
+  if(err){
+    otpVerifying = false;
+    showOtpView("entry");
+    otpBoxes.forEach(function(b){ b.classList.remove("done"); b.disabled = false; b.value = ""; });
+    otpUpdateFilled(); if(otpBoxes[0]) otpBoxes[0].focus();
+    var em = (err && err.message) || "";
+    otpError(/expired/i.test(em) ? "This code has expired — tap Resend code for a new one." : "Wrong code — please check the email and try again.");
+    var row = document.querySelector(".otp-boxes");
+    if(row){ row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake"); }
+    return;
+  }
+  showOtpView("success");
+  setTimeout(async function(){
+    try{ await completeAuthAfterOtp(res); }
+    catch(e2){
+      otpVerifying = false;
+      showOtpView("entry");
+      otpBoxes.forEach(function(b){ b.classList.remove("done"); b.disabled = false; b.value = ""; });
+      otpUpdateFilled(); if(otpBoxes[0]) otpBoxes[0].focus();
+      otpError("Something went wrong — please try again.");
+      return;
+    }
+    otpVerifying = false;
+    pendingOtp = null;
+  }, 950);
+}
+async function completeAuthAfterOtp(v){
+  var user = v.data.user;
+  if(pendingOtp && pendingOtp.isSignup){
+    var profRow = {id:user.id, username:pendingOtp.username + "_" + user.id.slice(0,3), full_name:pendingOtp.fullname};
+    if(pendingOtp.phone) profRow.phone = pendingOtp.phone;
+    var up = await db.from("profiles").upsert(profRow, {onConflict:"id"});
+    if(up.error && pendingOtp.phone){ delete profRow.phone; up = await db.from("profiles").upsert(profRow, {onConflict:"id"}); }
+    if(up.error) throw up.error;
+    var refRes = await recordReferral(user.id);
+    var prof = await loadProfile(user);
+    setSignedIn(user, prof);
+    if(refRes === "invalid"){
+      setTimeout(function(){ toast("⚠ The referral code was wrong — your signup is complete, but this code did not match any creator, so no referral was created."); }, 2800);
+    } else if(refRes && refRes.indexOf("matched:") === 0){
+      setTimeout(function(){ toast("Referral code applied ✓ — you became" + refRes.slice(8) + "'s referral."); }, 2800);
+    }
+  } else {
+    var lprof = await loadProfile(user);
+    setSignedIn(user, lprof);
+    toast("Logged in ✓");
+  }
+}
+otpBoxes.forEach(function(box, i){
+  box.addEventListener("input", function(){
+    box.value = box.value.replace(/\D/g, "").slice(0, 1);
+    if(box.value && i < otpBoxes.length - 1) otpBoxes[i + 1].focus();
+    otpUpdateFilled();
+    if(otpCode().length === 6) startOtpVerification();
+  });
+  box.addEventListener("keydown", function(e){
+    if(e.key === "Backspace" && !box.value && i > 0){ otpBoxes[i - 1].focus(); otpBoxes[i - 1].value = ""; otpUpdateFilled(); }
+    else if(e.key === "ArrowLeft" && i > 0) otpBoxes[i - 1].focus();
+    else if(e.key === "ArrowRight" && i < otpBoxes.length - 1) otpBoxes[i + 1].focus();
+  });
+  box.addEventListener("paste", function(e){
+    e.preventDefault();
+    var t = (((e.clipboardData || window.clipboardData) || {}).getData ? (e.clipboardData || window.clipboardData).getData("text") : "") || "";
+    t = t.replace(/\D/g, "").slice(0, 6);
+    t.split("").forEach(function(ch, j){ if(otpBoxes[j]) otpBoxes[j].value = ch; });
+    otpUpdateFilled();
+    var next = otpBoxes[Math.min(t.length, 5)]; if(next) next.focus();
+    if(t.length === 6) startOtpVerification();
+  });
+});
+var otpResendBtn = document.getElementById("otp-resend");
+if(otpResendBtn) otpResendBtn.addEventListener("click", resendOtpCode);
+var otpBackBtn = document.getElementById("otp-back");
+if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ if(typeof openAuth === "function") openAuth(authMode); });
 </script>
 
 <!-- VIDEO PLAYER — feed, drafts aur profile grid ki har video isi player mein khulti hai -->
@@ -11837,8 +12119,8 @@ $("notif-close").addEventListener("click", function(){ $("notif-overlay").classL
 var authMode = "signup";
 function openAuth(mode){
   authMode = mode || "signup";
-  $("auth-title").textContent = authMode==="signup" ? "Create your account" : "Log in to Welgara";
-  $("auth-submit").textContent = authMode==="signup" ? "Create account" : "Log in";
+  $("auth-title").textContent = authMode==="signup" ? "Create Account" : "Welcome Back";
+  $("auth-submit").textContent = authMode==="signup" ? "Sign Up" : "Log In";
   if(typeof authCountdownLeft!=="undefined" && authCountdownLeft>0){ $("auth-submit").disabled = true; $("auth-submit").textContent = "Wait… " + authCountdownLeft + "s"; }
   $("signup-fields").classList.toggle("hidden", authMode!=="signup");
   $("auth-tab-signup").className = "btn btn-sm " + (authMode==="signup" ? "btn-gold" : "btn-ghost");
@@ -11849,6 +12131,7 @@ function openAuth(mode){
   /* Forgot/reset panels band karke hamesha main form dikhao; Forgot link sirf login mode mein */
   $("auth-forgot-panel").classList.add("hidden");
   $("auth-reset-panel").classList.add("hidden");
+  var otp0 = $("auth-otp-panel"); if(otp0) otp0.classList.add("hidden");
   $("auth-form").classList.remove("hidden");
   $("auth-mode-tabs").classList.remove("hidden");
   var slb0 = $("social-login-box"); if(slb0) slb0.classList.remove("hidden"); /* v147 — forgot se wapas aane par social box + guest/signup rows dobara dikhen */
@@ -11894,9 +12177,25 @@ function showAuthPanel(which){
   var mr = $("auth-method-row"); if(mr) mr.classList.toggle("hidden", !main);
   $("auth-forgot-panel").classList.toggle("hidden", which !== "forgot");
   $("auth-reset-panel").classList.toggle("hidden", which !== "reset");
+  var otpP = $("auth-otp-panel"); if(otpP) otpP.classList.toggle("hidden", which !== "otp");
   if(which === "forgot") $("auth-title").textContent = "Forgot password";
   else if(which === "reset") $("auth-title").textContent = "Set new password";
+  else if(which === "otp") $("auth-title").textContent = "Enter Access Code";
   else applyAuthMethodUI();
+  /* v151 — visible heading/sub follow the panel (forgot/reset have no mode rows) */
+  var lh2 = $("lamp-heading");
+  if(lh2){
+    if(which === "forgot") lh2.textContent = "Forgot password";
+    else if(which === "reset") lh2.textContent = "Set new password";
+    else if(which === "otp") lh2.textContent = "Enter Access Code";
+  }
+  var ls2 = $("lamp-sub-text");
+  if(ls2){
+    if(which === "forgot") ls2.textContent = "We will email you a reset link";
+    else if(which === "reset") ls2.textContent = "Choose a new password";
+    else if(which === "otp") ls2.textContent = "Enter the code to continue";
+  }
+  var lsub2 = $("lamp-sub"); if(lsub2) lsub2.classList.toggle("lines", which === "main" && authMode === "login");
 }
 function openResetPanel(expired){
   $("auth-overlay").classList.remove("hidden");
@@ -12002,13 +12301,17 @@ $("reset-submit").addEventListener("click", async function(){
 
 /* ---------- Auth form UI — sirf email + password (phone/SMS login hata diya gaya) ---------- */
 function applyAuthMethodUI(){
-  $("auth-title").textContent = authMode==="signup" ? "Create your account" : "Log in to Welgara";
+  $("auth-title").textContent = authMode==="signup" ? "Create Account" : "Welcome Back";
   if(typeof authCountdownLeft==="undefined" || authCountdownLeft<=0) $("auth-submit").textContent = authDefaultLabel();
-  /* v147 — lamp form heading/sub + signup/login rows mode ke hisaab se */
-  var lh = $("lamp-heading"); if(lh) lh.textContent = authMode==="signup" ? "Create your account" : "Welcome back";
-  var lsub = $("lamp-sub"); if(lsub) lsub.innerHTML = authMode==="signup" ? "Free forever for viewers.<br>Post, follow and earn as a creator." : "Sign in to like, comment, follow<br>and go LIVE.";
+  /* v151 — two-tone heading + subtitle per reference; mode rows + stage mode class */
+  var lh = $("lamp-heading"); if(lh) lh.innerHTML = authMode==="signup" ? 'Create <span class="au-gold">Account</span>' : 'Welcome <span class="au-gold">Back</span>';
+  var lsub = $("lamp-sub"); if(lsub) lsub.classList.toggle("lines", authMode==="login");
+  var lst = $("lamp-sub-text"); if(lst) lst.textContent = authMode==="signup" ? "Join Welgara and start your journey" : "Sign in to continue";
   var lsr = $("lamp-signup-row"); if(lsr) lsr.classList.toggle("hidden", authMode!=="login");
   var llr = $("lamp-login-row"); if(llr) llr.classList.toggle("hidden", authMode!=="signup");
+  var srow = $("auth-social-row"); if(srow) srow.classList.toggle("hidden", authMode!=="signup");
+  var gb = $("lamp-guest"); if(gb) gb.classList.toggle("hidden", authMode!=="login");
+  var stg = $("lampStage"); if(stg){ stg.classList.toggle("auth-signup", authMode==="signup"); stg.classList.toggle("auth-login", authMode!=="signup"); }
 }
 /* v129 — username rule (user ka faisla 2026-12-04 voice call): SAB KUCH allowed — harf, number, space, dot, underscore, hyphen. Sirf 3 rok: (1) lambai 3–24, (2) gaali nahi, (3) duplicate nahi (DB unique). Blocklist chhoti rakhi hai — barhani ho to sirf is array mein add karo. */
 var USERNAME_BLOCKED = ["chutiya","chutia","chutiye","madarchod","madar chod","behenchod","bhenchod","behen chod","randi","harami","haramzada","haramzadi","gandu","gaandu","lund","bhosdi","bhosda","bakchod","bakchodi","kanjar","kanjari","fuck","shit","bitch","bastard","dick","pussy","whore","slut","nigga","nigger","cunt","asshole"];
@@ -12068,7 +12371,7 @@ function setSignedOut(){
 }
 var authBusy = false, authCountdownLeft = 0, authCountdownTimer = null;
 function authDefaultLabel(){
-  return authMode==="signup" ? "Create account" : "Log in";
+  return authMode==="signup" ? "Sign Up" : "Log In";
 }
 function authTick(){
   var btn = $("auth-submit");
@@ -12119,6 +12422,7 @@ $("auth-form").addEventListener("submit", async function(e){
   if(authBusy || authCountdownLeft > 0) return;
   if(!db){ retryDbLoad(); authMsg("Connecting to the server — wait a few seconds and tap Log in again.", true); return; }
   var __lamp = $("lampStage"); if(__lamp && !__lamp.classList.contains("lamp-on")){ toast("Turn the lamp on first — tap the lamp."); return; }
+  if(authMode==="signup"){ var __tc = $("auth-terms"); if(__tc && !__tc.checked){ authMsg("Please agree to the Terms & Conditions and Privacy Policy to create your account.", true); return; } }
   var email = $("auth-email").value.trim(), password = $("auth-password").value;
   var phone = "";
   if(authMode==="signup"){ var phEl = $("auth-phone"); if(phEl) phone = phEl.value.trim(); }
@@ -12131,39 +12435,28 @@ $("auth-form").addEventListener("submit", async function(e){
   var loginCheck = null, loginLeftAfterFail = null; /* v126 — rate limit state */
   try{
     if(authMode==="signup"){
+      /* v151 — step 1: account banao; step 2 (OTP screen): 6-digit code verify hone par hi login. */
       var s = await db.auth.signUp({email:email, password:password, options:{data:{phone:phone}}});
       if(s.error) throw s.error;
       var user = s.data.user;
-      if(!s.data.session){
-        /* Confirm-email OFF hai: session na mile to signInWithPassword se seedha andar.
-           Koi "email confirm karo" wala intezar nahi — naya user direct login hota hai. */
-        var li = await db.auth.signInWithPassword({email:email, password:password});
-        if(li.error){
-          authBusy = false; btn.disabled = false; btn.textContent = authDefaultLabel();
-          authMsg("Account created ✓ — now log in with your email and password from the 'Log in' tab above.");
-          return;
-        }
-        user = li.data.user;
+      var typedName = $("auth-username").value.trim(); /* v129 — user ka likha username jaisa hai waisa rakho (space/dot sab chale) */
+      if(typedName && usernameBlocked(typedName)) typedName = ""; /* v129 — gaali wala username signup par nahi */
+      var username = (typedName || ((email.split("@")[0]).replace(/[^a-zA-Z0-9_]/g,"").slice(0,20) || "creator")).slice(0,24);
+      var fullname = $("auth-fullname").value.trim();
+      if(s.data.session){
+        /* Confirm-email OFF hai: signUp ne session de diya aur koi code nahi bheja.
+           Pehle sign out karo, phir login code bhejo — verifyOtp type 'email' se verify hoga. */
+        try{ await db.auth.signOut(); }catch(e){}
+        var so = await db.auth.signInWithOtp({email:email});
+        if(so.error) throw so.error;
+        pendingOtp = {email:email, type:"email", isSignup:true, user:user, phone:phone, username:username, fullname:fullname};
+      } else {
+        /* Confirm-email ON hai: signUp ne 6-digit code wala email bheja — verifyOtp type 'signup'. */
+        pendingOtp = {email:email, type:"signup", isSignup:true, user:user, phone:phone, username:username, fullname:fullname};
       }
-      {
-        var typedName = $("auth-username").value.trim(); /* v129 — user ka likha username jaisa hai waisa rakho (space/dot sab chale) */
-        if(typedName && usernameBlocked(typedName)) typedName = ""; /* v129 — gaali wala username signup par nahi */
-        var username = (typedName || ((email.split("@")[0]).replace(/[^a-zA-Z0-9_]/g,"").slice(0,20) || "creator")).slice(0,24);
-        var profRow = {id:user.id, username:username+"_"+user.id.slice(0,3), full_name:$("auth-fullname").value.trim()};
-        if(phone) profRow.phone = phone;
-        var up = await db.from("profiles").upsert(profRow, {onConflict:"id"});
-        if(up.error && phone){ delete profRow.phone; up = await db.from("profiles").upsert(profRow, {onConflict:"id"}); }
-        if(up.error) throw up.error;
-        var refRes = await recordReferral(user.id);
-        var prof = await loadProfile(user);
-        setSignedIn(user, prof);
-        /* Referral ka natija saaf dikhao — ghalat code par error, lekin signup ho chuka hai */
-        if(refRes === "invalid"){
-          setTimeout(function(){ toast("⚠ The referral code was wrong — your signup is complete, but this code did not match any creator, so no referral was created."); }, 2800);
-        } else if(refRes && refRes.indexOf("matched:") === 0){
-          setTimeout(function(){ toast("Referral code applied ✓ — you became" + refRes.slice(8) + "'s referral."); }, 2800);
-        }
-      }
+      authBusy = false; btn.disabled = false; btn.textContent = authDefaultLabel(); authMsg("");
+      openOtpScreen();
+      return;
     } else {
       /* v126 — rate limit: pehle check karo, lock ho to attempt hi mat karo. */
       loginCheck = await checkLoginAllowed(email);
@@ -12186,11 +12479,14 @@ $("auth-form").addEventListener("submit", async function(e){
         throw l.error;
       }
       await recordLoginAttempt(email, true); /* kamyab login — purani ghalat koshishein saaf (lock reset) */
-      /* NORMAL LOGIN: password sahi ho to seedha andar — koi email code nahi mangta.
-         Email code / reset sirf Forgot Password flow mein hai. */
-      var lprof = await loadProfile(l.data.user);
-      setSignedIn(l.data.user, lprof);
-      toast("Logged in ✓");
+      /* v151 — step 2: password sahi hai, ab email code bhi chahiye. Session hata kar code bhejo. */
+      try{ await db.auth.signOut(); }catch(e){}
+      var lo = await db.auth.signInWithOtp({email:email});
+      if(lo.error) throw lo.error;
+      pendingOtp = {email:email, type:"email", isSignup:false, user:l.data.user};
+      authBusy = false; btn.disabled = false; btn.textContent = authDefaultLabel(); authMsg("");
+      openOtpScreen();
+      return;
     }
   }catch(err){
     var em = (err && err.message) || "";
