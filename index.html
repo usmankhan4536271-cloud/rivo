@@ -6315,7 +6315,7 @@ function otpError(t){ var m = $("otp-error"); if(m) m.textContent = t || ""; }
 function otpNote(t){ var m = $("otp-note"); if(m) m.textContent = t || ""; }
 function showOtpView(which){
   ["otp-entry","otp-verifying","otp-success"].forEach(function(id){
-    var el = document.getElementById(id); if(el) el.classList.toggle("hidden", id !== which);
+    var el = document.getElementById(id); if(el) el.classList.toggle("hidden", id !== "otp-" + which);
   });
 }
 function openOtpScreen(){
