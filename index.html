@@ -6113,6 +6113,24 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 .lamp-stage #auth-forgot-panel .form-msg:not(:empty),.lamp-stage #auth-reset-panel .form-msg:not(:empty){display:block}
 @media (prefers-reduced-motion:reduce){.lamp-stage .auth-body,.lamp-stage .light-cone,.lamp-stage .bulb-halo,.lamp-stage .bulb,.lamp-stage .login-ambient{transition:none!important;animation:none!important}}
 @media (max-width:380px){.lamp-stage{padding:8px 14px 14px}.lamp-btn svg{width:118px}.lamp-btn{width:118px}.lamp-plant{left:calc(50% - 150px);width:54px}.auth-head h2{font-size:30px}}
+/* --- v152: auth exactly like the reference pictures --- */
+.auth-top{display:flex;flex-direction:column;align-items:center;flex:none;position:relative;z-index:2}
+.lamp-stage.auth-signup .auth-top{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.lamp-stage.auth-signup .lamp-hero{flex:none}
+.lamp-stage.auth-signup .auth-head{flex:1;text-align:right;margin:0;padding-top:6px}
+.lamp-stage.auth-signup .auth-head h2{font-size:30px;line-height:1.12}
+.lamp-stage.auth-signup .login-sub{justify-content:flex-end}
+.lamp-stage.auth-signup .lamp-plant{left:-2px;bottom:42px;width:46px}
+.lamp-stage.auth-signup .lamp-btn{width:116px}
+.lamp-stage.auth-signup .lamp-btn svg{width:116px}
+.lamp-stage.auth-signup .light-cone{width:220px}
+.lamp-stage:not(.lamp-on) .auth-head{opacity:.16;filter:brightness(.5) saturate(.45);transform:translateY(6px);transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.lamp-stage.lamp-on .auth-head{opacity:1;filter:brightness(1) saturate(1);transform:translateY(0);transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+/* gold corner swooshes like the reference */
+.lamp-stage::before,.lamp-stage::after{content:"";position:absolute;pointer-events:none;z-index:0}
+.lamp-stage::before{top:-70px;left:-70px;width:220px;height:220px;background:radial-gradient(closest-side,rgba(217,180,91,.30),transparent 72%);border-radius:50%}
+.lamp-stage::after{bottom:-80px;right:-80px;width:240px;height:240px;background:radial-gradient(closest-side,rgba(217,180,91,.24),transparent 72%);border-radius:50%}
+@media (max-width:380px){.lamp-stage.auth-signup .auth-head h2{font-size:26px}.lamp-stage.auth-signup .lamp-btn,.lamp-stage.auth-signup .lamp-btn svg{width:104px}.lamp-stage.auth-signup .lamp-plant{width:40px}}
 /* --- v151 OTP: 6-digit code, reel-style verifying + success --- */
 #auth-otp-panel{text-align:center;padding-top:6px}
 .otp-email{color:#cfc9b8;font-size:13.5px;line-height:1.55;margin:2px 0 0;word-break:break-word}
@@ -6151,12 +6169,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 <div class="overlay center hidden" id="auth-overlay">
   <div class="modal lamp-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="row-head"><div><h3 id="auth-title">Create Account</h3><p class="sub">Join Welgara and start your journey</p></div><button class="x-btn" id="auth-close" aria-label="Close">✕</button></div>
-    <div style="display:flex;gap:8px;margin:8px 0 4px" id="auth-mode-tabs">
-      <button class="btn btn-gold btn-sm" id="auth-tab-signup" style="flex:1">Sign up</button>
-      <button class="btn btn-ghost btn-sm" id="auth-tab-login" style="flex:1">Log in</button>
-    </div>
     <div class="lamp-stage lamp-on auth-signup" id="lampStage">
       <div class="login-ambient"></div>
+      <div class="auth-top">
       <div class="lamp-hero">
         <span class="lamp-plant" aria-hidden="true"><svg viewBox="0 0 70 86" fill="none" aria-hidden="true"><path d="M35 54 C30 34 22 26 11 21 C19 34 26 41 30 54 Z" fill="#43a047"/><path d="M35 54 C38 30 46 19 59 15 C51 30 45 39 41 54 Z" fill="#2e7d32"/><path d="M35 54 C35 36 35 22 35 10 C35 22 35 36 35 54 Z" fill="#66bb6a"/><path d="M20 54 L50 54 L46 78 C46 82 42 84 35 84 C28 84 24 82 24 78 Z" fill="#e8e6e1"/><path d="M20 54 L50 54 L49 61 L21 61 Z" fill="#cfccc4"/></svg></span>
         <button class="lamp-btn" id="lampToggle" aria-label="Turn lamp on or off" aria-pressed="true">
@@ -6165,14 +6180,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         </button>
         <span class="desk-shadow" aria-hidden="true"></span>
         <span class="desk-line" aria-hidden="true"></span>
-        <span class="lamp-pill"><span class="lamp-pill-dot" aria-hidden="true"></span><span class="lamp-state" id="lampState">Lamp · On</span></span>
-        <p class="lamp-hint">Tap the lamp<br>to switch on / off</p>
       </div>
-      <div class="auth-body">
         <div class="auth-head">
           <h2 id="lamp-heading">Create <span class="au-gold">Account</span></h2>
           <p class="login-sub" id="lamp-sub"><span class="sub-line"></span><span id="lamp-sub-text">Join Welgara and start your journey</span><span class="sub-line"></span></p>
         </div>
+      </div>
+      <div class="auth-body">
         <form id="auth-form" novalidate>
           <div id="auth-email-fields">
             <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="auth-email" type="email" autocomplete="email" required placeholder="Your Email" aria-label="Your Email"></label>
@@ -6183,12 +6197,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             </div>
             <div id="signup-fields">
               <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><input id="auth-refcode" maxlength="40" placeholder="Referral Code (Optional)" aria-label="Referral Code (Optional)"><svg class="au-field-icon-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></label>
-              <button type="button" class="btn btn-ghost btn-sm" id="auth-ref-skip" style="width:100%;margin-bottom:12px">Skip — sign up without a code</button>
-              <p class="au-note">If someone invited you, enter their code — the referral will link to that creator and you will get <b>50 coins FREE</b> as a welcome bonus. If you don't have a code, tap <b>Skip</b> — signup will still complete, no block, no pressure.</p>
-              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="auth-username" maxlength="24" placeholder="Username (optional)" aria-label="Username (optional)"></label>
-              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="auth-fullname" maxlength="60" placeholder="Full name (optional)" aria-label="Full name (optional)"></label>
-              <label class="au-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><input id="auth-phone" type="tel" autocomplete="tel" maxlength="20" placeholder="Phone number (optional)" aria-label="Phone number (optional)"></label>
-              <p class="au-note">Phone is saved only for your profile. Login is always with email + password — no SMS code will ever come to the number.</p>
               <label class="au-terms"><input type="checkbox" id="auth-terms" checked><span>I agree to the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b></span></label>
             </div>
           </div>
@@ -6204,7 +6212,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
           <button type="button" class="au-guest" id="lamp-guest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Continue as Guest</button>
           <p class="form-msg" id="social-login-msg" role="status"></p>
-          <p class="au-note" style="text-align:center;margin-top:12px">All login methods are <b style="color:#5fd97a">FREE</b>. Only <b style="color:var(--gold2)">AI Video</b> <span class="aiv-pro">PRO</span> is paid — its price is already written on the tool.</p>
           <p class="signup-line" id="lamp-signup-row">New to Welgara? <button type="button" id="lamp-signup-link">Create Account / Sign Up →</button></p>
           <p class="signup-line hidden" id="lamp-login-row">Already have an account? <button type="button" id="lamp-login-link">Log In →</button></p>
         </div>
@@ -6254,7 +6261,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           </div>
         </div>
       </div>
-      <p class="login-foot">Tap the lamp — the form lights up with it, and fades into the dark when it is off.</p>
     </div>
   </div>
 </div>
@@ -11715,17 +11721,7 @@ try{
     if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ toast("Refill code copied:" + code); }, function(){ toast("Refill code: " + code); });
     else toast("Refill code: " + code);
   });
-  /* Signup — Skip button: code khaali karke wahi form submit kar do. Signup code ke
-     baghair bhi poora hota hai — koi rok nahi. Code likha ho to Create account dabane
-     par referral usi code wale creator se jud jata hai. */
-  var refSkip = $("auth-ref-skip");
-  if(refSkip) refSkip.addEventListener("click", function(){
-    var rc = $("auth-refcode"); if(rc) rc.value = "";
-    var f = $("auth-form");
-    if(!f) return;
-    if(f.requestSubmit) f.requestSubmit();
-    else if(f.dispatchEvent) f.dispatchEvent(new Event("submit", {bubbles: true, cancelable: true}));
-  });
+  /* v152 — Skip button removed (reference has none; referral is optional, empty submits fine) */
   /* Auth flow chhoti rukawat: Forgot email aur Reset password khaanon mein Enter dabane
      par bhi wahi button chale (ye khaane form ke andar nahi hain, is liye Enter kaam nahi karta tha) */
   var fEm = $("forgot-email");
@@ -12123,8 +12119,7 @@ function openAuth(mode){
   $("auth-submit").textContent = authMode==="signup" ? "Sign Up" : "Log In";
   if(typeof authCountdownLeft!=="undefined" && authCountdownLeft>0){ $("auth-submit").disabled = true; $("auth-submit").textContent = "Wait… " + authCountdownLeft + "s"; }
   $("signup-fields").classList.toggle("hidden", authMode!=="signup");
-  $("auth-tab-signup").className = "btn btn-sm " + (authMode==="signup" ? "btn-gold" : "btn-ghost");
-  $("auth-tab-login").className = "btn btn-sm " + (authMode==="login" ? "btn-gold" : "btn-ghost");
+  /* v152 — top Sign up / Log in tabs removed (reference has none; switch via bottom links) */
   $("auth-message").textContent = "";
   /* ?ref=CODE se aaya ho to signup form ka referral field khud bhar do */
   if(authMode==="signup"){ try{ var rcInp = $("auth-refcode"); if(rcInp && !rcInp.value && typeof pendingRefCode!=="undefined" && pendingRefCode) rcInp.value = pendingRefCode; }catch(e){} }
@@ -12133,7 +12128,6 @@ function openAuth(mode){
   $("auth-reset-panel").classList.add("hidden");
   var otp0 = $("auth-otp-panel"); if(otp0) otp0.classList.add("hidden");
   $("auth-form").classList.remove("hidden");
-  $("auth-mode-tabs").classList.remove("hidden");
   var slb0 = $("social-login-box"); if(slb0) slb0.classList.remove("hidden"); /* v147 — forgot se wapas aane par social box + guest/signup rows dobara dikhen */
   var mr0 = $("auth-method-row"); if(mr0) mr0.classList.remove("hidden");
   var fr0 = $("auth-forgot-row"); if(fr0) fr0.classList.toggle("hidden", authMode!=="login");
@@ -12143,8 +12137,7 @@ function openAuth(mode){
 $("btn-login-top").addEventListener("click", function(){ openAuth("login"); });
 $("btn-signup-top").addEventListener("click", function(){ openAuth("signup"); });
 $("btn-login-profile").addEventListener("click", function(){ openAuth("login"); });
-$("auth-tab-signup").addEventListener("click", function(){ openAuth("signup"); });
-$("auth-tab-login").addEventListener("click", function(){ openAuth("login"); });
+/* v152 — top tabs removed; mode switches via lamp-signup-link / lamp-login-link */
 $("auth-close").addEventListener("click", function(){ $("auth-overlay").classList.add("hidden"); });
 function authMsg(t, err){ var m=$("auth-message"); m.textContent=t; m.classList.toggle("err", !!err); }
 
@@ -12172,7 +12165,7 @@ var AUTH_REDIRECT_URL = "https://usmankhan4536271-cloud.github.io/rivo-password-
 function showAuthPanel(which){
   var main = which === "main";
   $("auth-form").classList.toggle("hidden", !main);
-  $("auth-mode-tabs").classList.toggle("hidden", !main);
+  var __amt = $("auth-mode-tabs"); if(__amt) __amt.classList.toggle("hidden", !main); /* v152 — tabs removed from DOM */
   var slb = $("social-login-box"); if(slb) slb.classList.toggle("hidden", !main);
   var mr = $("auth-method-row"); if(mr) mr.classList.toggle("hidden", !main);
   $("auth-forgot-panel").classList.toggle("hidden", which !== "forgot");
@@ -12307,6 +12300,7 @@ function applyAuthMethodUI(){
   var lh = $("lamp-heading"); if(lh) lh.innerHTML = authMode==="signup" ? 'Create <span class="au-gold">Account</span>' : 'Welcome <span class="au-gold">Back</span>';
   var lsub = $("lamp-sub"); if(lsub) lsub.classList.toggle("lines", authMode==="login");
   var lst = $("lamp-sub-text"); if(lst) lst.textContent = authMode==="signup" ? "Join Welgara and start your journey" : "Sign in to continue";
+  var pwI = $("auth-password"); if(pwI){ pwI.placeholder = authMode==="signup" ? "Create Password" : "Your Password"; pwI.setAttribute("aria-label", pwI.placeholder); } /* v152 — reference placeholder */
   var lsr = $("lamp-signup-row"); if(lsr) lsr.classList.toggle("hidden", authMode!=="login");
   var llr = $("lamp-login-row"); if(llr) llr.classList.toggle("hidden", authMode!=="signup");
   var srow = $("auth-social-row"); if(srow) srow.classList.toggle("hidden", authMode!=="signup");
@@ -12439,10 +12433,10 @@ $("auth-form").addEventListener("submit", async function(e){
       var s = await db.auth.signUp({email:email, password:password, options:{data:{phone:phone}}});
       if(s.error) throw s.error;
       var user = s.data.user;
-      var typedName = $("auth-username").value.trim(); /* v129 — user ka likha username jaisa hai waisa rakho (space/dot sab chale) */
+      var __unEl = $("auth-username"); var typedName = __unEl ? __unEl.value.trim() : ""; /* v129 — user ka likha username jaisa hai waisa rakho (space/dot sab chale) */
       if(typedName && usernameBlocked(typedName)) typedName = ""; /* v129 — gaali wala username signup par nahi */
       var username = (typedName || ((email.split("@")[0]).replace(/[^a-zA-Z0-9_]/g,"").slice(0,20) || "creator")).slice(0,24);
-      var fullname = $("auth-fullname").value.trim();
+      var __fnEl = $("auth-fullname"); var fullname = __fnEl ? __fnEl.value.trim() : "";
       if(s.data.session){
         /* Confirm-email OFF hai: signUp ne session de diya aur koi code nahi bheja.
            Pehle sign out karo, phir login code bhejo — verifyOtp type 'email' se verify hoga. */
