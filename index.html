@@ -2111,7 +2111,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <button class="feed-search-btn" id="feed-search-btn" type="button" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
         <div class="ft-group">
           <button class="ftab active" data-feedtab="foryou" role="tab">For You</button>
-          <button class="ftab" data-nav="longvideo" role="tab" aria-label="Long Video">Long Video</button>
+          <button class="ftab" data-nav="longvideo" role="tab" aria-label="Long Video"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:5px"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M10.2 9.3v5.4c0 .6.7 1 1.2.7l4.4-2.7c.5-.3.5-1 0-1.3l-4.4-2.7c-.5-.3-1.2.1-1.2.6z" fill="currentColor" stroke="none"/></svg>Long Video</button>
           <button class="ftab" data-feedtab="following" role="tab">Following</button>
           <button class="ftab" id="feedtab-shop" role="tab" type="button" style="display:none">Shop</button> <!-- v138 — Shop hata hua (JS chalne se pehle bhi na dikhe) -->
         </div>
@@ -5590,11 +5590,16 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             <button class="pf-edit-pill" id="btn-edit-profile" type="button">Edit</button>
           </div>
           <span class="handle" id="pf-handle">@creator</span>
+          <span class="pf-role" id="pf-role"></span>
           <span class="founding-chip hidden" id="pf-founding-chip">🏆 Founding Member</span>
           <div class="profile-stats">
             <div><b id="pf-following">0</b><span>Following</span></div>
             <div><b id="pf-followers">0</b><span>Followers</span></div>
             <div><b id="pf-likes">0</b><span>Likes</span></div>
+          </div>
+          <div class="pf-btn-row" id="pf-btn-row">
+            <button class="pf-btn-gold" id="pf-edit-btn2" type="button">Edit Profile</button>
+            <button class="pf-btn-dark" id="pf-share-btn2" type="button">Share Profile</button>
           </div>
           <p id="pf-bio" style="color:var(--muted);margin:2px 0 0;line-height:1.55;max-width:520px"></p>
           <a class="pf-link hidden" id="pf-link" href="#" target="_blank" rel="noopener"></a>
@@ -5613,8 +5618,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="pf-tabs" role="tablist" aria-label="Profile videos">
           <button type="button" class="pf-tab active" id="pf-tab-mine" role="tab" aria-label="My videos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/></svg></button>
           <!-- v130: Short/Long tabs icon-only (TikTok jaisi compact tab row) -->
-          <button type="button" class="pf-tab" id="pf-tab-short" role="tab" aria-label="Short Video tab — only short videos">▶</button>
-          <button type="button" class="pf-tab" id="pf-tab-long" role="tab" aria-label="Long Video tab — only long videos">▭</button>
+          <button type="button" class="pf-tab pf-tab-kind" id="pf-tab-short" role="tab" aria-label="Short Video tab — only short videos">Short · <span class="pf-tab-count" id="pf-count-short">0</span></button>
+          <button type="button" class="pf-tab pf-tab-kind" id="pf-tab-long" role="tab" aria-label="Long Video tab — only long videos">Long · <span class="pf-tab-count" id="pf-count-long">0</span></button>
           <button type="button" class="pf-tab" id="pf-tab-private" role="tab" aria-label="Private videos — only me"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-reposts" role="tab" aria-label="Reposts"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a3 3 0 0 1 3-3h15M7 21.5 3 17.5l4-4"/><path d="M21 11.5v1a3 3 0 0 1-3 3H3"/></svg></button>
           <button type="button" class="pf-tab" id="pf-tab-saved" role="tab" aria-label="Saved — Favorites"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.2L5 21V4.5a1 1 0 0 1 1-1z"/></svg></button>
@@ -6061,10 +6066,13 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
     </div>
     <p class="cr-bio hidden" id="cr-bio"></p>
-    <button class="btn btn-pink" id="cr-follow" type="button">Follow</button>
+    <div class="cr-btn-row">
+      <button class="btn btn-gold" id="cr-follow" type="button">Follow</button>
+      <button class="btn cr-msg-btn" id="cr-message" type="button">Message</button>
+    </div>
     <div class="pf-tabs" role="tablist" aria-label="Creator video types" style="margin:16px 0 0">
-      <button type="button" class="pf-tab active" id="cr-tab-short" role="tab">▶ Short Video</button>
-      <button type="button" class="pf-tab" id="cr-tab-long" role="tab">▭ Long Video</button>
+      <button type="button" class="pf-tab pf-tab-kind active" id="cr-tab-short" role="tab">Short · <span class="pf-tab-count" id="cr-count-short">0</span></button>
+      <button type="button" class="pf-tab pf-tab-kind" id="cr-tab-long" role="tab">Long · <span class="pf-tab-count" id="cr-count-long">0</span></button>
     </div>
     <div class="grid grid-3" id="cr-grid" style="margin-top:16px"></div>
     <div class="grid grid-3 hidden" id="cr-long-grid" style="margin-top:16px"></div>
@@ -7056,7 +7064,6 @@ function videoCard(v){
       '</div>' +
       '<div class="vinfo">' +
         '<div class="who" data-creator-link role="button" aria-label="@'+esc(c.username)+'"\'s profile"">@"'+esc(c.username)+(c.verified?verifiedSvg():"")+'</div>' +
-        '<div class="post-meta"><span class="post-badge">'+(photo ? "▣ Photo" : "▶ Video")+'</span>'+(ago ? '<span class="post-time">· '+ago+'</span>' : '')+'<span class="stat" data-views-stat>'+viewsText(v)+' views</span>'+(isMine ? '<span class="post-time" style="color:var(--gold2)">· Your '+(v.isDraft ? "draft" : "video")+'</span>' : '')+'</div>' +
         (capText ? '<p class="cap" dir="auto">'+esc(capText)+'</p><button class="cap-more hidden" data-morecap type="button">… more</button>' : '') +
         (capText && hasUrduScript(capText) ? '<button class="see-tr" data-seetr type="button">See translation</button><p class="cap cap-tr hidden" data-translation></p>' : '') +
         '<div class="music-line"><span class="music-disc"></span><span>'+esc(v.music||"original sound - Welgara")+'</span></div>' +
@@ -7422,7 +7429,7 @@ function renderCreatorGrid(vids){
   $("cr-empty").classList.toggle("hidden", vids.length>0);
   vids.forEach(function(v){
     var d = document.createElement("button"); d.type = "button"; d.className = "disc-card";
-    d.innerHTML = tileMediaHtml(v) + '<span class="disc-meta"><strong>'+fmt(likeCounts[v.id]||0)+' likes · '+viewsText(v)+' views</strong><span>'+esc((v.caption||"").slice(0,40))+'</span></span>';
+    d.innerHTML = tileMediaHtml(v) + '<div class="pf-views"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>' + viewsText(v) + '</span></div>';
     d.addEventListener("click", function(){
       playerBackToCreator = creatorProfileId;
       $("creator-overlay").classList.add("hidden");
@@ -7441,6 +7448,14 @@ $("cr-follow").addEventListener("click", function(){
   if(!creatorProfileId) return;
   var id = creatorProfileId;
   toggleFollow(id).then(function(){ if(creatorProfileId===id) paintCreatorFollow(); });
+});
+/* v145 — Message button (demo): open a direct chat with this creator */
+var _crMsg = $("cr-message");
+if(_crMsg) _crMsg.addEventListener("click", function(){
+  if(!creatorProfileId) return;
+  var _cid = creatorProfileId;
+  $("creator-overlay").classList.add("hidden");
+  if(typeof openDirectChatWith === "function") openDirectChatWith(_cid);
 });
 
 /* ---------- More menu: Dislike / Repost / Report (rail se menu mein) ---------- */
@@ -12133,9 +12148,12 @@ async function renderProfile(){
   if(guest) return;
   $("pf-name").innerHTML = esc(currentProfile.full_name || currentProfile.username) + ((currentProfile.is_verified || currentProfile.verified) ? " " + verifiedSvg() : "");
   $("pf-handle").textContent = "@"+currentProfile.username;
+  var _rl = $("pf-role"); if(_rl) _rl.textContent = "Creator · Charsadda, Pakistan"; /* v145 — demo-approved role line on the owner's own profile */
   var fchip = $("pf-founding-chip"); if(fchip) fchip.classList.toggle("hidden", !currentProfile.founding_member);
   $("pf-bio").textContent = currentProfile.bio || "";
-  var avEl = $("pf-avatar"), myInitial = (currentProfile.full_name||currentProfile.username||"W").charAt(0).toUpperCase();
+  var _nm = (currentProfile.full_name||currentProfile.username||"W").trim().split(" ");
+  var myInitial = (_nm[0].charAt(0)+(_nm[1] ? _nm[1].charAt(0) : "")).toUpperCase();
+  var avEl = $("pf-avatar");
   if(currentProfile.avatar_url) avEl.innerHTML = '<img src="' + esc(currentProfile.avatar_url) + '" alt="">'; else avEl.textContent = myInitial;
   var chipAv = $("pf-chip-av"); if(chipAv){ if(currentProfile.avatar_url) chipAv.innerHTML = '<img src="' + esc(currentProfile.avatar_url) + '" alt="">'; else chipAv.textContent = myInitial; }
   var profLink = currentProfile.link || currentProfile.website || "";
@@ -12155,7 +12173,7 @@ async function renderProfile(){
   }
   mine.forEach(function(v){
     var d = document.createElement("div"); d.className="disc-card";
-    d.innerHTML = tileMediaHtml(v)+'<div class="disc-meta"><strong>'+fmt(likeCounts[v.id]||0)+' likes · '+viewsText(v)+' views</strong><span>'+esc((v.caption||"").slice(0,40))+'</span></div>';
+    d.innerHTML = tileMediaHtml(v)+'<div class="pf-views"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>'+viewsText(v)+'</span></div>';
     d.addEventListener("click", function(){ openPlayer(v, mine); });
     mv.appendChild(d);
   });
@@ -12223,7 +12241,7 @@ function renderPrivateVideos(){
   if(!list.length){ host.innerHTML = '"<div class=""note"" style=""grid-column:1/-1;text-align:center;padding:22px 16px"">🔒 <b>No private videos yet</b><br><span style=""color:var(--muted)"">When uploading, choose audience “Only me” — those videos will only show to you here.</span></div>"'; return; }
   list.forEach(function(v){
     var d = document.createElement("div"); d.className = "disc-card";
-    d.innerHTML = tileMediaHtml(v) + '<div class="disc-meta"><strong>🔒 ' + fmt(likeCounts[v.id]||0) + ' likes · ' + viewsText(v) + ' views</strong><span>' + esc((v.caption||"").slice(0,40)) + '</span></div>';
+    d.innerHTML = tileMediaHtml(v) + '<div class="pf-views"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>' + viewsText(v) + '</span></div>';
     d.addEventListener("click", function(){ openPlayer(v, list); });
     host.appendChild(d);
   });
@@ -12233,7 +12251,7 @@ function profileMiniGrid(host, list, emptyHtml){
   if(!list.length){ host.innerHTML = emptyHtml; return; }
   list.forEach(function(v){
     var d = document.createElement("button"); d.type = "button"; d.className = "disc-card";
-    d.innerHTML = tileMediaHtml(v) + '<span class="disc-meta"><strong>@' + esc(creatorOf(v).username) + '</strong><span>' + esc((v.caption || "").slice(0, 60)) + '</span></span>';
+    d.innerHTML = tileMediaHtml(v) + '<div class="pf-views"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>' + viewsText(v) + '</span></div>';
     d.addEventListener("click", function(){ openPlayer(v, list); });
     host.appendChild(d);
   });
@@ -12397,7 +12415,7 @@ async function renderSavedVideos(fetchMissing){
   list.forEach(function(v){
     var c = creatorOf(v);
     var d = document.createElement("div"); d.className="disc-card";
-    d.innerHTML = tileMediaHtml(v)+'<div class="disc-meta"><strong>@'+esc(c.username)+' · '+viewsText(v)+' views</strong><span>'+esc((v.caption||"").slice(0,40))+'</span></div>';
+    d.innerHTML = tileMediaHtml(v)+'<div class="pf-views"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>'+viewsText(v)+'</span></div>';
     var clpFired2 = false, clpT2 = null, clpX2 = 0, clpY2 = 0; /* v138 — long-press = collection picker (click na khule) */
     d.addEventListener("click", function(){ if(clpFired2){ clpFired2 = false; return; } openPlayer(v, list); });
     d.addEventListener("pointerdown", function(e){ clpX2 = e.clientX; clpY2 = e.clientY; if(clpT2) clearTimeout(clpT2); clpT2 = setTimeout(function(){ clpT2 = null; clpFired2 = true; openCollectionPicker(v.id); setTimeout(function(){ clpFired2 = false; }, 600); }, 600); });
@@ -25432,6 +25450,9 @@ function paintPfKindTabs(){
   if(s) s.classList.toggle("active", pfMode === "short");
   if(l) l.classList.toggle("active", pfMode === "long");
   if(m) m.classList.toggle("active", pfMode === "short");
+  var _cs = $("pf-count-short"), _cl = $("pf-count-long");
+  if(_cs) _cs.textContent = $("my-videos") ? $("my-videos").querySelectorAll('.disc-card:not(.draft-tile)').length : 0;
+  if(_cl) _cl.textContent = $("long-videos") ? $("long-videos").querySelectorAll('.disc-card').length : 0;
   var mv = $("my-videos"), lg = $("long-videos");
   if(mv) mv.classList.toggle("hidden", pfMode !== "short");
   if(lg) lg.classList.toggle("hidden", pfMode !== "long");
@@ -25589,6 +25610,13 @@ function paintCrEmpty(){
     le.textContent = "This creator has no long videos yet.";
     lg.appendChild(le);
   } else if(lg.querySelectorAll(".disc-card").length && le) le.remove();
+  paintCrKindCounts();
+}
+function paintCrKindCounts(){
+  var g = $("cr-grid"), lg = $("cr-long-grid");
+  var cs = $("cr-count-short"), cl = $("cr-count-long");
+  if(cs) cs.textContent = g ? g.querySelectorAll('.disc-card').length : 0;
+  if(cl) cl.textContent = lg ? lg.querySelectorAll('.disc-card').length : 0;
 }
 function setCrKind(kind){
   var g = $("cr-grid"), lg = $("cr-long-grid"), s = $("cr-tab-short"), l = $("cr-tab-long");
@@ -25597,6 +25625,7 @@ function setCrKind(kind){
   if(l) l.classList.toggle("active", kind === "long");
   g.classList.toggle("hidden", kind !== "short");
   lg.classList.toggle("hidden", kind !== "long");
+  paintCrKindCounts();
 }
 var cs = $("cr-tab-short"), cl2 = $("cr-tab-long");
 if(cs) cs.addEventListener("click", function(){ setCrKind("short"); });
@@ -25608,6 +25637,62 @@ try{
     splitCreatorGrid(vids || []);
   };
 }catch(e){}
+})();
+</script>
+<style>
+/* ===== v145 — STAGING ONLY — Home + Profile exactly like the approved demo / reference picture ===== */
+/* Home rail: gold ring on avatar (reference picture); rail bottom-anchored like the demo (108px above viewport bottom) */
+.rail-avatar .avatar{border:2px solid var(--gold)}
+body.on-feed .rail{top:auto;bottom:38px;transform:none;right:8px}
+/* Create (+) button: big round gold circle (reference picture) */
+.bottomnav .create-btn{width:52px;height:52px;border-radius:50%}
+/* Profile topbar: demo shows only a gear top-right — keep the coin chip, hide the other icon buttons */
+#view-profile #pf-addfriend,#view-profile #pf-giftbox,#view-profile #btn-share-profile,#view-profile #btn-profile-qr{display:none!important}
+/* Profile hero: clean demo look */
+#view-profile #pf-whats,#view-profile #pf-ava-plus,#view-profile .pf-name-chev,#view-profile #btn-edit-profile{display:none!important}
+#pf-avatar{width:96px;height:96px;font-size:34px}
+.pf-role{display:block;color:var(--muted);font-size:13.5px;margin-top:5px}
+#view-profile .pf-hero .pf-ava-wrap{order:1}
+#view-profile .pf-hero .pf-name-row{order:2}
+#view-profile .pf-hero #pf-handle{order:3}
+#view-profile .pf-hero #pf-founding-chip{order:4}
+#view-profile .pf-hero .pf-role{order:5}
+#view-profile .pf-hero #pf-bio{order:6}
+#view-profile .pf-hero .profile-stats{order:7}
+#view-profile .pf-hero .pf-btn-row{order:8}
+#view-profile .pf-hero #pf-link{order:9}
+#view-profile .pf-hero #pf-add-link{order:10}
+#view-profile .pf-hero .pf-actions-row{order:11}
+.pf-btn-row{display:flex;gap:10px;width:100%;max-width:420px;margin:14px auto 0}
+.pf-btn-gold{flex:1;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;border:0;border-radius:12px;font-weight:800;font-size:15px;min-height:46px;cursor:pointer}
+.pf-btn-dark{width:110px;background:#1d1d19;border:1px solid var(--line2);color:var(--text);border-radius:12px;font-weight:800;font-size:15px;min-height:46px;cursor:pointer}
+/* Profile tabs: demo-style labeled Short/Long with live counts */
+#view-profile #pf-tab-mine{display:none!important}
+#view-profile .pf-tabs{gap:4px}
+#view-profile .pf-tab-kind,#creator-overlay .pf-tab-kind{min-width:0;padding:10px 14px;font-size:15px;font-weight:800;color:var(--muted);border:0;border-radius:0;background:transparent;border-bottom:2.5px solid transparent}
+#view-profile .pf-tab-kind.active,#creator-overlay .pf-tab-kind.active{color:var(--text);border-bottom-color:var(--gold);background:transparent}
+#view-profile .pf-tab-kind .pf-tab-count,#creator-overlay .pf-tab-kind .pf-tab-count{color:var(--muted);font-weight:700}
+/* Profile grid tiles: clean face, views-only row below (demo) */
+.pf-views{display:flex;align-items:center;gap:5px;padding:7px 2px 2px;color:#a49e8d;font-size:11.5px;font-weight:700;line-height:1}
+.pf-views svg{flex-shrink:0}
+#view-profile .disc-card{background:#000}
+/* Long videos: wide banner tiles (demo) */
+#view-profile #long-videos .disc-card,#cr-long-grid .disc-card{grid-column:1/-1}
+#view-profile #long-videos .disc-card video,#view-profile #long-videos .disc-card .thumb,#view-profile #long-videos .disc-card img.thumb-img,#cr-long-grid .disc-card video,#cr-long-grid .disc-card .thumb,#cr-long-grid .disc-card img.thumb-img{aspect-ratio:3/1}
+/* Creator overlay: gold Follow + Message (demo) */
+.cr-btn-row{display:flex;gap:10px;margin-top:14px}
+.cr-btn-row #cr-follow{flex:1;width:auto;margin-top:0;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400}
+.cr-btn-row #cr-follow.on{background:#2a2a24;color:var(--text);box-shadow:none}
+.cr-btn-row #cr-message{width:110px;margin-top:0;background:#1d1d19;border:1px solid var(--line2);color:var(--text)}
+</style>
+<script>
+/* ===== v145 — STAGING ONLY — demo-faithful Home + Profile wiring ===== */
+(function(){
+  /* Demo-style profile buttons reuse the existing handlers */
+  var e2 = document.getElementById("pf-edit-btn2");
+  if(e2) e2.addEventListener("click", function(){ var b = document.getElementById("btn-edit-profile"); if(b) b.click(); });
+  var s2 = document.getElementById("pf-share-btn2");
+  if(s2) s2.addEventListener("click", function(){ var b = document.getElementById("btn-share-profile"); if(b) b.click(); });
 })();
 </script>
 </body>
