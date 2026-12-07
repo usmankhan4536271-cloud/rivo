@@ -6380,6 +6380,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <button type="button" class="vs-opt" id="vs-whatsapp"><span class="vs-ic">🟢</span>WhatsApp</button>
       <button type="button" class="vs-opt" id="vs-copy"><span class="vs-ic">📋</span>Copy caption</button>
       <button type="button" class="vs-opt" id="vs-native"><span class="vs-ic">↗️</span>More apps</button>
+      <button type="button" class="vs-opt" id="vs-tiktok"><span class="vs-ic">🎵</span>TikTok</button>
       <button type="button" class="vs-opt" id="vs-sms"><span class="vs-ic">💬</span>SMS</button>
       <button type="button" class="vs-opt" id="vs-repost"><span class="vs-ic">🔁</span>Repost</button>
       <button type="button" class="vs-opt" id="vs-download"><span class="vs-ic">⬇️</span>Save video</button>
@@ -6631,7 +6632,9 @@ var allVideos = [];           /* sirf asli community videos */
 var profileMap = {};           /* id -> {username,name,verified} */
 var likedSet = {}, followedSet = {}, friendsSet = {}, likeCounts = {}, commentStore = {};
 var commentLikes = {}, commentLikedSet = {};   /* comment likes — rivo_comment_likes se; table na ho to session-local */
-var repostedSet = {}, notInterestedSet = {}; /* Repost aur Not Interested — is session ki pasand, feed isi se banti hai */
+var repostedSet = {}, notInterestedSet = {}; /* Repost — localStorage mein save hota hai, app band karke kholo to bhi rehta hai (v142) */
+try{ var _rp = JSON.parse(localStorage.getItem("welgara-reposts-v1") || "[]"); _rp.forEach(function(id){ repostedSet[id] = true; }); }catch(e){}
+function saveReposts(){ try{ localStorage.setItem("welgara-reposts-v1", JSON.stringify(Object.keys(repostedSet).filter(function(k){ return repostedSet[k]; }))); }catch(e){} }
 var saveCounts = {}, shareCounts = {}; /* asal saves/shares counts — Supabase (rivo_saved_videos / rivo_video_shares) se */
 var dislikedSet = {}, dislikeCounts = {}, savedSet = {}, savedVideosCache = [];
 var sessionViewed = {};      /* is session mein jin videos ka view gin liya — ek video, ek baar */
@@ -12242,9 +12245,25 @@ function renderLikedVideos(){
   var list = (allVideos || []).filter(function(v){ return likedSet[v.id]; });
   profileMiniGrid(host, list, '<div class="note" style="grid-column:1/-1;text-align:center;padding:22px 16px">❤️ <b>Abhi koi liked video nahi</b><br><span style="color:var(--muted)">Feed mein dil dabao — liked videos yahan aayengi.</span></div>');
 }
-function renderReposts(){
+async function renderReposts(){
   var host = $("repost-videos"); if(!host) return;
+  saveReposts();
   var list = (allVideos || []).filter(function(v){ return repostedSet[v.id]; });
+  /* v142 — jo reposted videos feed mein nahi, unhein DB se lao, warna purani repost kabhi nahi milti */
+  if(db){
+    try{
+      var missing = Object.keys(repostedSet).filter(function(id){ return repostedSet[id] && !list.some(function(x){ return String(x.id)===String(id); }); });
+      if(missing.length){
+        var vr = await db.from("videos").select("id,user_id,video_url,caption,created_at,views_count").in("id", missing);
+        if(vr.error) vr = await db.from("videos").select("id,user_id,video_url,caption,created_at").in("id", missing);
+        if(!vr.error){
+          var uids = []; (vr.data||[]).forEach(function(v){ if(uids.indexOf(v.user_id)<0) uids.push(v.user_id); });
+          if(uids.length){ try{ var pr2 = await db.from("profiles").select("id,username,full_name").in("id", uids); (pr2.data||[]).forEach(function(p){ profileMap[p.id] = profileMap[p.id] || {id:p.id, username:p.username, name:p.full_name||p.username}; }); }catch(e){} }
+          (vr.data||[]).forEach(function(v){ var vc = (v.views_count===null || v.views_count===undefined || viewsBroken) ? null : (Number(v.views_count)||0); list.push({id:v.id, demo:false, user_id:v.user_id, url:v.video_url, caption:splitMusicCap(v.caption).caption, music:splitMusicCap(v.caption).music||"Original Sound · Welgara", views:(vc===null?0:vc), views_count:vc, cat:"Community", dur:"", created_at:v.created_at}); });
+        }
+      }
+    }catch(e){}
+  }
   profileMiniGrid(host, list, '<div class="note" style="grid-column:1/-1;text-align:center;padding:22px 16px">🔁 <b>Abhi koi repost nahi</b><br><span style="color:var(--muted)">Kisi video par Repost dabao — wo yahan dikhegi.</span></div>');
 }
 /* ---------- v138 — Favorites Collections: saved videos ko naam wali collections mein rakho ---------- */
@@ -23918,6 +23937,18 @@ $("vs-copy").addEventListener("click", function(){
 $("vs-native").addEventListener("click", function(){
   if(navigator.share) navigator.share({title: "Welgara — Watch. Create. Earn.", text: shareText()}).catch(function(){});
   else if(navigator.clipboard) navigator.clipboard.writeText(shareText()).then(function(){ toast2("Copy ho gaya — apni pasand ki app mein paste karo"); });
+});
+/* v142 — TikTok: sirf text share TikTok par nahi jata, is liye asal video file share karte hain */
+$("vs-tiktok").addEventListener("click", function(){
+  var v = vsVideo; if(!v) return;
+  function textFallback(){ if(navigator.share) navigator.share({title: "Welgara — Watch. Create. Earn.", text: shareText()}).catch(function(){}); else toast2("Share nahi ho sakta — Copy caption use karo"); }
+  if(navigator.canShare && v.url){
+    fetch(v.url).then(function(r){ return r.blob(); }).then(function(b){
+      var f = new File([b], "welgara-video.mp4", {type: b.type || "video/mp4"});
+      if(navigator.canShare({files:[f]})){ navigator.share({files:[f], title:"Welgara", text: shareText()}).then(function(){ toast2("TikTok chuno — video wahan share ho jayegi"); }, function(){}); }
+      else textFallback();
+    }).catch(function(){ textFallback(); });
+  } else textFallback();
 });
 $("vs-sms").addEventListener("click", function(){ window.open("sms:?&body=" + encodeURIComponent(shareText()), "_self"); });
 $("vs-repost").addEventListener("click", function(){
