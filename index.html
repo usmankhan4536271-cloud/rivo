@@ -7048,11 +7048,11 @@ function videoCard(v){
         : '<video src="'+esc(v.url)+'#t=0.1" loop playsinline preload="metadata"'+(soundOn?'':' muted')+dlAttrs+'></video>') +
       /* v137 — mute/speaker button, tap-for-sound pill, white ratio sticker (post-sticker) aur rail music disc hata diye — user ka hukam; sound default ON rehta hai (soundOn + gesture unmute) */
       '<div class="vshade"></div>' +
-      '"<div class=""vprog"" data-prog role=""slider"" aria-label=""Video progress — tap or drag to seek""><i></i></div>"' +
+      '<div class="vprog" data-prog role="slider" aria-label="Video progress — tap or drag to seek"><i></i></div>' +
       (v.isDraft ? '<span class="demo-badge"'+(photo?'':' style="left:64px"')+'>DRAFT</span>' : (v.demo ? '<span class="demo-badge"'+(photo?'':' style="left:64px"')+'>DEMO VIDEO</span>' : '')) +
       (v.dur ? '<span class="dur-badge">'+esc(v.dur)+'</span>' : '') +
       '<div class="rail">' +
-        '<div class="rail-avatar"><span class="avatar" data-creator-link role="button" aria-label="@'+esc(c.username)+'"\'s profile"">"'+avatarInner(c,(c.name||"W").charAt(0).toUpperCase())+'</span>' +
+        '<div class="rail-avatar"><span class="avatar" data-creator-link role="button" aria-label="@'+esc(c.username)+'"\'s profile"">'+avatarInner(c,(c.name||"W").charAt(0).toUpperCase())+'</span>' +
         (isMine ? '' : '<button class="rail-plus'+(following?" on":"")+'" data-act="follow" aria-label="Follow @'+esc(c.username)+'">+</button>') + '</div>' +
         '<button class="rail-btn'+(liked?" liked":"")+'" data-act="like" aria-label="Like video">'+ '<span class="ic">'+heartSvg()+'</span><span data-like-count>'+fmt(likeCounts[v.id]||0)+'</span></button>' +
         '<button class="rail-btn" data-act="comment" aria-label="Open comments"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="8" cy="11.5" r="1.2" fill="rgba(255,255,255,.92)" stroke="none"/><circle cx="12" cy="11.5" r="1.2" fill="rgba(255,255,255,.92)" stroke="none"/><circle cx="16" cy="11.5" r="1.2" fill="rgba(255,255,255,.92)" stroke="none"/></svg></span><span data-comment-count>'+fmt(comments)+'</span></button>' +
@@ -7063,7 +7063,7 @@ function videoCard(v){
         '<button class="rail-disc" data-act="music" aria-label="Music info"><span class="disc-art">'+avatarInner(c,(c.name||"W").charAt(0).toUpperCase())+'</span></button>' +
       '</div>' +
       '<div class="vinfo">' +
-        '<div class="who" data-creator-link role="button" aria-label="@'+esc(c.username)+'"\'s profile"">@"'+esc(c.username)+(c.verified?verifiedSvg():"")+'</div>' +
+        '<div class="who" data-creator-link role="button" aria-label="@'+esc(c.username)+'"\'s profile"">@'+esc(c.username)+(c.verified?verifiedSvg():"")+'</div>' +
         (capText ? '<p class="cap" dir="auto">'+esc(capText)+'</p><button class="cap-more hidden" data-morecap type="button">… more</button>' : '') +
         (capText && hasUrduScript(capText) ? '<button class="see-tr" data-seetr type="button">See translation</button><p class="cap cap-tr hidden" data-translation></p>' : '') +
         '<div class="music-line"><span class="music-disc"></span><span>'+esc(v.music||"original sound - Welgara")+'</span></div>' +
@@ -7792,7 +7792,7 @@ function buildCommentEl(v, cm, rootCm, isReply, replyCount){
   var lc = cm.id ? (commentLikes[cm.id]||0) : (cm.likes||0);
   var liked = cm.id ? !!commentLikedSet[cm.id] : !!cm.liked;
   var avSize = isReply ? 30 : 38;
-  d.innerHTML = '<span class="avatar" style="width:' + avSize + 'px;height:' + avSize + 'px;font-size:' + (isReply ? 12 : 14) + 'px">'+esc((cm.who||"U").charAt(0).toUpperCase())+'</span><div style="flex:1;min-width:0"><strong style="font-size:13.5px">@'+esc(cm.who)+badgeForUsername(cm.who)+(isPinnedComment(v, cm) ? ' <span class="pin-badge">📌 Pinned</span>' : '')+'</strong><p>'+esc(cm.body)+'</p><div class="cmt-actions"><button type="button" class="cmt-reply-btn">↩ Reply</button>'+(!isReply && replyCount ? '<span class="cmt-reply-count">'+replyCount+(replyCount===1?" reply":" replies")+'</span>' : '')+'</div></div><button type="button" class="cmt-like'+(liked?" on":"")+'""" aria-label=""Like comment""><span class=""h"">♥</span><span>"'+(lc?fmt(lc):"")+'</span></button>';
+  d.innerHTML = '<span class="avatar" style="width:' + avSize + 'px;height:' + avSize + 'px;font-size:' + (isReply ? 12 : 14) + 'px">'+esc((cm.who||"U").charAt(0).toUpperCase())+'</span><div style="flex:1;min-width:0"><strong style="font-size:13.5px">@'+esc(cm.who)+badgeForUsername(cm.who)+(isPinnedComment(v, cm) ? ' <span class="pin-badge">📌 Pinned</span>' : '')+'</strong><p>'+esc(cm.body)+'</p><div class="cmt-actions"><button type="button" class="cmt-reply-btn">↩ Reply</button>'+(!isReply && replyCount ? '<span class="cmt-reply-count">'+replyCount+(replyCount===1?" reply":" replies")+'</span>' : '')+'</div></div><button type="button" class="cmt-like'+(liked?" on":"")+'" aria-label="Like comment"><span class="h">♥</span><span>'+(lc?fmt(lc):"")+'</span></button>';
   var lb = d.querySelector(".cmt-like");
   lb.addEventListener("click", function(){ toggleCommentLike(v, cm); });
   var rb = d.querySelector(".cmt-reply-btn");
@@ -10051,8 +10051,8 @@ function tkAddComment(who, text, kind){
   var d = document.createElement("div");
   d.className = "tk-cmt" + (kind === "gift" ? " gift" : kind === "system" ? " sys" : "");
   if(kind === "system"){ d.innerHTML = "<span>" + esc(text) + "</span>"; }
-  else if(kind === "gift"){ d.innerHTML = '<span class="avatar cmt-av" style="width:24px;height:24px;font-size:11px;cursor:pointer" title="@' + esc(who||"") + '"— view profile"">"' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b>' + badgeForUsername(who) + (typeof lvBadgeFor === "function" ? lvBadgeFor(who) : '') + ' ' + text + (typeof titleBadgeHtml === "function" ? titleBadgeHtml(who) : '') + '</span>'; }
-  else { d.innerHTML = '<span class="avatar cmt-av" style="width:24px;height:24px;font-size:11px;cursor:pointer" title="@' + esc(who||"") + '"— view profile"">"' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b>' + badgeForUsername(who) + (typeof lvBadgeFor === "function" ? lvBadgeFor(who) : '') + ' ' + esc(text) + '</span>'; }
+  else if(kind === "gift"){ d.innerHTML = '<span class="avatar cmt-av" style="width:24px;height:24px;font-size:11px;cursor:pointer" title="@' + esc(who||"") + ' — view profile">' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b>' + badgeForUsername(who) + (typeof lvBadgeFor === "function" ? lvBadgeFor(who) : '') + ' ' + text + (typeof titleBadgeHtml === "function" ? titleBadgeHtml(who) : '') + '</span>'; }
+  else { d.innerHTML = '<span class="avatar cmt-av" style="width:24px;height:24px;font-size:11px;cursor:pointer" title="@' + esc(who||"") + ' — view profile">' + esc((who||"U").charAt(0).toUpperCase()) + '</span><span><b>' + esc(who) + '</b>' + badgeForUsername(who) + (typeof lvBadgeFor === "function" ? lvBadgeFor(who) : '') + ' ' + esc(text) + '</span>'; }
   /* Chat line ki DP: asal photo (agar profile mein hai) + tap par profile card — live ke andar hi */
   var cav = d.querySelector(".cmt-av");
   if(cav && who){
@@ -10099,7 +10099,7 @@ function renderTkLeaderboard(){
   if(!arr.length){ lb.classList.add("hidden"); lb.innerHTML = ""; return; }
   var h = "<h5>🏆 TOP GIFTERS</h5>";
   arr.forEach(function(gf, i){
-    h += '<div class="tk-lb-row"><span class="lb-rank">' + (i + 1) + '</span><span class="avatar lb-av" data-u="' + esc(gf.name) + '" style="width:26px;height:26px;font-size:12px;cursor:pointer" title="@' + esc(gf.name) + '"— view profile"">"' + esc((gf.name||"U").charAt(0).toUpperCase()) + '</span><span class="lb-name">@' + esc(gf.name) + '</span><span class="lb-coins">' + coinIc("sm") + fmtFull(gf.coins) + '</span></div>';
+    h += '<div class="tk-lb-row"><span class="lb-rank">' + (i + 1) + '</span><span class="avatar lb-av" data-u="' + esc(gf.name) + '" style="width:26px;height:26px;font-size:12px;cursor:pointer" title="@' + esc(gf.name) + ' — view profile">' + esc((gf.name||"U").charAt(0).toUpperCase()) + '</span><span class="lb-name">@' + esc(gf.name) + '</span><span class="lb-coins">' + coinIc("sm") + fmtFull(gf.coins) + '</span></div>';
   });
   lb.innerHTML = h;
   lb.querySelectorAll(".lb-av").forEach(function(av){
@@ -25695,5 +25695,25 @@ body.on-feed .rail{top:auto;bottom:38px;transform:none;right:8px}
   if(s2) s2.addEventListener("click", function(){ var b = document.getElementById("btn-share-profile"); if(b) b.click(); });
 })();
 </script>
+<style>
+/* ===== v146 — STAGING ONLY — Home feed fixes from Usman's v145 phone screenshots ===== */
+/* Fix 1 — Home feed: footer writing must not show under feed videos (footer stays for other views) */
+body.on-feed footer.site{display:none!important}
+/* Fix 5 — dark gradient behind the top bar so tabs stay readable on bright videos */
+#view-feed .feed-tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,0) 100%);pointer-events:none;z-index:-1}
+@media(max-width:820px){
+  /* Fix 2 — bottom nav flush to the very bottom edge (demo: 74px, zero gap), no black strip below */
+  .bottomnav{left:0;right:0;bottom:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  /* video fills the screen edge to edge behind the flush nav */
+  body.on-feed #view-feed{height:100vh;height:100dvh}
+  body.on-feed .feed-wrap{padding-bottom:0}
+  /* Fix 3 — rail exactly like the demo: bottom 108px above viewport bottom (34px above the nav) */
+  body.on-feed .rail{top:auto;bottom:calc(108px + env(safe-area-inset-bottom));transform:none;right:8px}
+  /* caption block like the demo: bottom 96px (22px above the nav) so it never hides behind it */
+  body.on-feed .vinfo{bottom:calc(96px + env(safe-area-inset-bottom))}
+  /* progress bar sits just above the flush nav instead of under it */
+  body.on-feed .vprog{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+</style>
 </body>
 </html>
