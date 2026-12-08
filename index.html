@@ -1754,6 +1754,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 #mk-detail-wrap [data-mk-order]{background:var(--pink);color:#fff;box-shadow:none}
 /* --- 2 · CREATE CAMERA stage --- */
 .cam-stage{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:86vh;margin-bottom:16px;border:1px solid var(--line2)}
+/* ===== v158 — Camera-first: + dabate hi demo jaisa full-screen camera (form chhupa) ===== */
+body.cam-first .topbar{display:none!important}
+body.cam-first #tabbar{display:none!important}
+body.cam-first .layout{padding-top:0}
+#view-upload.cam-first{padding:0}
+#view-upload.cam-first .view-head,
+#view-upload.cam-first #cam-msg,
+#view-upload.cam-first .grid{display:none!important}
+#view-upload.cam-first #cam-stage{position:fixed;inset:0;z-index:70;width:100%;height:100dvh;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0}
 @media(max-width:640px){#view-upload>.view-head{display:none}}
 .cam-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .cam-idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);z-index:1}
@@ -2037,10 +2046,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 <body class="on-feed">
 
 <header class="topbar">
-  <a class="brand" href="#" data-nav="feed" aria-label="Welgara home">
-    <img src="img-c90aa30bfb7c.webp" alt="Welgara gold W crown logo">
-    <span><span class="brand-name">WEL<b>G</b>ARA</span><span class="brand-tag" style="display:block">WATCH · CREATE · EARN</span></span>
-  </a>
   <form class="searchbar" id="search-form" role="search">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8a294" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     <input id="search-input" type="search" placeholder="Search creators, videos, #hashtags…" aria-label="Search Welgara">
@@ -2052,7 +2057,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
     <button class="btn btn-gold btn-sm" id="btn-signup-top">Join Welgara</button>
   </div>
   <div class="top-actions hidden" id="user-btns">
-    <button class="coin-chip" id="btn-coin-chip" type="button" aria-label="Coin balance — open Wallet (Recharge)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"><span id="top-coin-bal">—</span></button>
     <button class="icon-btn" id="btn-notif" aria-label="Notifications">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
       <span class="dot-badge hidden" id="notif-count">0</span>
@@ -2101,7 +2105,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       <img src="img-c90aa30bfb7c.webp" alt="Welgara gold W logo — Watch. Create. Earn.">
       <div><strong style="font-size:14px">New here?</strong><p>Create a free account to follow creators, post videos and join Creator Rewards.</p><button class="btn btn-gold btn-sm" data-join>Join Welgara free</button></div>
     </div>
-    <p style="color:var(--muted2);font-size:11.5px;line-height:1.6;padding:14px 6px 0">© 2026 Welgara Community<br>Your world. Your videos.<br>Your community.</p>
   </aside>
 
   <!-- MAIN -->
@@ -6036,11 +6039,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       </div>
     </section>
 
-    <footer class="site">
-      <span id="app-footer-line">© 2026 Welgara — Watch. Create. Earn.</span>
-      <span>Short &amp; long videos · LIVE · Creator Rewards · Referrals</span>
-      <span>Live broadcasts run on ZEGOCLOUD — they work in both Android and iPhone browsers; the secure token comes from a Supabase function, the secret is not in the app's code. Real reward payouts happen after manual review.</span>
-    </footer>
   </main>
 
   <!-- RIGHT RAIL -->
@@ -13683,24 +13681,71 @@ async function restoreSession(tries){
     setAuthRestoring(true);
   }
   try{
-    var res = await db.auth.getSession();
+    var res = await getSessionWithTimeout();
     var session = res.data && res.data.session;
     if(!session) throw new Error("no-session"); /* v134 — null session par bhi retry, pehle yahin chhed tha */
     if(currentUser){ restoreRunning = false; return; }
-    var prof = await loadProfile(session.user);
+    /* v158 — session milte hi profile ka intezar kiye baghair sign-in: profile apni
+       retry ke saath alag se aati hai; profile ka fail hona session ka fail hona NAHI. */
+    var prof = await loadProfileSafe(session.user);
     if(!currentUser) setSignedIn(session.user, prof);
     restoreRunning = false; setAuthRestoring(false);
   }catch(e){
     if(currentUser){ restoreRunning = false; return; }
     if(tries < 3){ setTimeout(function(){ restoreSession(tries + 1); }, 1500 * (tries + 1)); }
-    else { restoreRunning = false; setAuthRestoring(false); }
+    else { restoreRunning = false; setAuthRestoring(false); scheduleRestoreRetry(); }
   }
+}
+/* v158 — getSession kabhi latke nahi: 12s mein jawab na aaye to retry (hang = fail jaisa). */
+function getSessionWithTimeout(){
+  var timeout = new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("getSession-timeout")); }, 12000); });
+  return Promise.race([db.auth.getSession(), timeout]);
+}
+/* v158 — profile fetch apni retry ke saath; aakhir mein email se placeholder profile,
+   taake profile ka network fail hona logout na bane. Asli profile background mein retry hoti rehti hai. */
+async function loadProfileSafe(user){
+  for(var i=0;i<5;i++){
+    try{ return await loadProfile(user); }
+    catch(e){ await new Promise(function(r){ setTimeout(r, 2000); }); }
+  }
+  var uname = ((user.user_metadata && (user.user_metadata.full_name || user.user_metadata.username)) || (user.email||"creator").split("@")[0] || "creator").replace(/[^a-zA-Z0-9_]/g,"").slice(0,20) || "creator";
+  var placeholder = {id:user.id, username:uname, full_name:(user.user_metadata && user.user_metadata.full_name) || "", bio:"", is_verified:false, __placeholder:true};
+  (function retryRealProfile(n){
+    if(n<=0) return;
+    setTimeout(async function(){
+      if(!currentUser || currentUser.id !== user.id) return;
+      try{
+        var real = await loadProfile(user);
+        if(currentUser && currentUser.id === user.id && currentProfile && currentProfile.__placeholder) setSignedIn(user, real);
+      }catch(e){ retryRealProfile(n-1); }
+    }, 30000);
+  })(10);
+  return placeholder;
+}
+/* v158 — restore haar gaya to bhi haar nahi: jab tak stored session hai aur user guest hai,
+   har 30s dobara koshish karo (network wapas aate hi login wapas aa jata hai). */
+var restoreWatchdog = null;
+function scheduleRestoreRetry(){
+  if(restoreWatchdog) return;
+  restoreWatchdog = setInterval(function(){
+    if(currentUser){ clearInterval(restoreWatchdog); restoreWatchdog = null; return; }
+    if(restoreRunning) return;
+    if(hasStoredSession()) restoreSession(0);
+    else { clearInterval(restoreWatchdog); restoreWatchdog = null; }
+  }, 30000);
 }
 var authWired = false;
 function wireAuth(){
   if(!db || authWired) return;
   authWired = true;
   restoreSession(0);
+  /* v158 — app dobara khule / net wapas aaye to stored session ho aur user guest ho to restore dobara chalao. */
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && !currentUser && !restoreRunning && hasStoredSession()) restoreSession(0);
+  });
+  window.addEventListener("online", function(){
+    if(!currentUser && !restoreRunning && hasStoredSession()) restoreSession(0);
+  });
   db.auth.onAuthStateChange(function(_ev, session){
     if(_ev === "PASSWORD_RECOVERY"){ openResetPanel(false); }
     if(!session) return;
@@ -19716,6 +19761,7 @@ try{ tkRenderGoalRow(); }catch(e){}
       if(inp){ inp.files = dt.files; inp.dispatchEvent(new Event("change", {bubbles:true})); }
       var up = el("upload-preview"); if(up) setTimeout(function(){ try{ up.playbackRate = cam.speed; }catch(e){} }, 300);
       camMsg("✅ Recording ready — write a caption below and tap the pink Post button.");
+      if(window.exitCamFirst) window.exitCamFirst(); /* v158 — recording ke baad form dikhao (camera-first band) */
       var form = el("upload-form"); if(form) form.scrollIntoView({behavior:"smooth", block:"center"});
     }catch(e){ camMsg("The recording was made but not attached to the upload form — choose a file with the Upload button."); }
   }
@@ -20059,6 +20105,21 @@ try{ tkRenderGoalRow(); }catch(e){}
   if(upb) upb.addEventListener("click", function(){ var i = el("video-file"); if(i) i.click(); });
   var ctl = el("cam-tab-live"); if(ctl) ctl.addEventListener("click", function(){ go("live"); });
   var ctt = el("cam-tab-create"); if(ctt) ctt.addEventListener("click", function(){ go("create"); });
+  /* v158 — + dabate hi demo jaisa full-screen camera (camera-first mode). Sidebar wala
+     Create/Upload aur New video wala rasta aam upload page hi kholta hai. */
+  window.exitCamFirst = function(){
+    var uv = document.getElementById("view-upload");
+    if(uv) uv.classList.remove("cam-first");
+    document.body.classList.remove("cam-first");
+  };
+  window.openCameraFirst = function(){
+    try{ if(typeof showView === "function") showView("upload"); }catch(e){}
+    var uv = document.getElementById("view-upload");
+    if(uv) uv.classList.add("cam-first");
+    document.body.classList.add("cam-first");
+  };
+  var plusBtn = document.querySelector("#tabbar button[data-nav=\"upload\"]");
+  if(plusBtn) plusBtn.addEventListener("click", function(){ window.openCameraFirst(); });
   var durs = el("cam-durs");
   if(durs) durs.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -20155,7 +20216,7 @@ try{ tkRenderGoalRow(); }catch(e){}
     if(lbl){ lbl.classList.remove("hidden"); lbl.innerHTML = "👁 Preview — photo post<small>This photo will appear in the feed as a photo post. Write a caption and tap Post.</small>"; }
     var dz = document.getElementById("dropzone-note");
     if(dz) dz.innerHTML = "<b>" + (label || file.name) + "</b> is ready — write a caption and tap Post.";
-    var form = el("upload-form"); if(form) form.scrollIntoView({behavior:"smooth", block:"center"});
+    var form = el("upload-form"); if(window.exitCamFirst) window.exitCamFirst(); /* v158 — photo/text ke baad form dikhao (camera-first band) */ if(form) form.scrollIntoView({behavior:"smooth", block:"center"});
     camMsg("✅ Photo ready — write a caption below and tap Post.");
     toast2("✅ Photo ready — write a caption and tap Post");
   }
@@ -20406,7 +20467,7 @@ document.querySelectorAll("#view-templates [data-tplcat]").forEach(function(b){
 });
 /* ---- Photo preview img: video chunte hi chhupao ---- */
 var vf = $("video-file");
-if(vf) vf.addEventListener("change", function(){ var im = $("upload-preview-img"); if(im) im.classList.add("hidden"); });
+if(vf) vf.addEventListener("change", function(){ var im = $("upload-preview-img"); if(im) im.classList.add("hidden"); if(window.exitCamFirst) window.exitCamFirst(); /* v158 — gallery file chunte hi form dikhao (camera-first band) */ });
 /* ---- showView wrap: CREATE khulte hi drafts + templates taaza karo ---- */
 try{
   var _sv124 = showView;
@@ -20416,7 +20477,7 @@ try{
     if(name === "upload"){
       var im = $("upload-preview-img");
       try{ if(im && !window.chosenFile) im.classList.add("hidden"); }catch(e){}
-    }
+    } else if(window.exitCamFirst){ window.exitCamFirst(); } /* v158 — upload se hat-te hi camera-first mode band */
   };
 }catch(e){}
 })();
