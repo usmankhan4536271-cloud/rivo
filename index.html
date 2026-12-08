@@ -1753,7 +1753,8 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
 #mk-listings .btn-gold{background:var(--pink);color:#fff;box-shadow:none}
 #mk-detail-wrap [data-mk-order]{background:var(--pink);color:#fff;box-shadow:none}
 /* --- 2 · CREATE CAMERA stage --- */
-.cam-stage{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/13.5;max-height:72vh;margin-bottom:16px;border:1px solid var(--line2)}
+.cam-stage{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:86vh;margin-bottom:16px;border:1px solid var(--line2)}
+@media(max-width:640px){#view-upload>.view-head{display:none}}
 .cam-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .cam-idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);z-index:1}
 .cam-idle strong{color:#fff;display:block;font-size:18px;margin-bottom:6px}
@@ -2307,7 +2308,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-card[hidden]{display:none}
       .tkl-label{font-family:Sora,sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--muted);text-align:center}
       .tkl-label b{color:var(--gold2)}
-      .tkl-phone{position:relative;border-radius:30px;border:1px solid #3a3524;overflow:hidden;background:#0b0a06;aspect-ratio:9/16.8;max-height:600px;width:100%;box-shadow:0 20px 44px rgba(0,0,0,.5);display:flex;flex-direction:column}
+      .tkl-phone{position:relative;border-radius:30px;border:1px solid #3a3524;overflow:hidden;background:#0b0a06;aspect-ratio:9/16.8;max-height:600px;width:100%;box-shadow:0 20px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;container-type:inline-size}
       .tkl-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
       .tkl-stage.vw{background:radial-gradient(120% 70% at 50% 0%,#3a2c07,#171204 52%,#0a0803)}
       .tkl-stage.hs{background:radial-gradient(120% 70% at 50% 0%,#33270a,#141003 55%,#090703)}
@@ -2317,8 +2318,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-fxstar{position:absolute;font-size:30px;color:var(--gold2);text-shadow:0 0 16px rgba(245,197,24,.8);opacity:0;transition:.3s;pointer-events:none}
       .tkl-stage.fx .tkl-fxstar{opacity:1}
       .tkl-ui{position:relative;z-index:3;display:flex;flex-direction:column;height:100%;padding:12px 12px 13px}
-      .tkl-top{display:flex;align-items:flex-start;gap:8px}
-      .tkl-hostpill{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 6px 4px 4px;backdrop-filter:blur(6px);min-width:0}
+      .tkl-top{display:flex;align-items:flex-start;gap:5px;flex-wrap:nowrap}
+      .tkl-hostpill{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:3px 6px 3px 3px;backdrop-filter:blur(6px);min-width:0;flex:0 1 auto}
+      .tkl-hostpill .tkl-av{width:26px;height:26px;font-size:11px;border-width:1.5px}
+      .tkl-hostpill .tkl-hmeta b{font-size:11.5px}
+      .tkl-hostpill .tkl-hmeta small{font-size:9px}
       .tkl-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1a1400;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;border:2px solid rgba(255,255,255,.75)}
       .tkl-av.sm{width:26px;height:26px;font-size:10.5px;border-width:1.5px}
       .tkl-av.teal{background:linear-gradient(135deg,#7fe0c3,#2f9e7e);color:#06231a}
@@ -2327,8 +2331,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-hmeta b{display:block;font-size:13.5px;color:#fff;white-space:nowrap}
       .tkl-hmeta small{color:#e8dfc2;font-size:11px;font-weight:600;white-space:nowrap}
       .tkl-follow{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;border:0;border-radius:99px;padding:8px 15px;font-weight:800;font-size:12.5px;min-height:34px;flex-shrink:0}
+      .tkl-hostpill .tkl-follow{background:#fe2c55;color:#fff;padding:6px 12px;font-size:11.5px;min-height:28px}
       .tkl-follow.on{background:rgba(255,255,255,.22);color:#fff}
-      .tkl-topright{margin-left:auto;display:flex;align-items:center;gap:7px;flex-shrink:0}
+      .tkl-hostpill .tkl-follow.on{background:rgba(255,255,255,.22);color:#fff}
+      .tkl-topright{margin-left:auto;display:flex;align-items:center;gap:5px;flex-shrink:0}
       .tkl-stack{display:flex}
       .tkl-stack .tkl-av{margin-left:-8px}
       .tkl-stack .tkl-av:first-child{margin-left:0}
@@ -2345,7 +2351,28 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-banner .bm b{display:block;color:var(--gold2);font-size:13px}
       .tkl-banner .bm span{color:#fff;font-size:12.5px}
       .tkl-banner .bg-ic{margin-left:auto;font-family:Sora,sans-serif;font-weight:800;font-style:italic;color:var(--gold2);font-size:16px;flex-shrink:0}
-      .tkl-comments{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-width:86%}
+      .tkl-comments{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;margin-top:10px;max-width:86%;max-height:33%;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 28%);mask-image:linear-gradient(180deg,transparent,#000 28%)}
+      #tkl-host .tkl-comments{max-height:24%}
+      /* Demo parity: LIVE gift panel sirf neeche aadha (50%) + khulte hi comments/hearts fade */
+      #gift-overlay.gift-room .sheet{max-height:50vh}
+      .tkl-comments,.tkl-heartpop{transition:opacity .25s ease,visibility .25s}
+      #tkl-wrap.giftopen .tkl-comments,#tkl-wrap.giftopen .tkl-heartpop{opacity:0!important;visibility:hidden}
+      /* Demo one-line top bar: tang phone par tighten karo, sab se tang par followers chhupao */
+      @container (max-width:385px){.tkl-hostpill .tkl-av{width:24px;height:24px}.tkl-hostpill .tkl-hmeta b{font-size:11px}.tkl-hostpill .tkl-follow{padding:6px 11px;font-size:11px;min-height:28px}.tkl-count{padding:6px 9px;font-size:11.5px}.tkl-livebadge{padding:6px 9px;font-size:11px}.tkl-x{width:30px;height:30px}.tkl-timer{padding:6px 10px;font-size:12px}}
+      @container (max-width:330px){.tkl-hostpill .tkl-hmeta small{display:none}.tkl-top{gap:4px}.tkl-topright{gap:4px}}
+      /* Top Creator LIVE chip — profile ke neeche, sab se zyada gifting karne wala */
+      .tkl-chip.tkl-topcreator{border-color:rgba(245,197,24,.65);color:var(--gold2)}
+      .tkl-chip.tkl-topcreator b{color:#fff}
+      /* PK halves: side pick — tap karo to gold border */
+      .tkl-half{cursor:pointer}
+      .tkl-half.sel{box-shadow:inset 0 0 0 3px var(--gold2)}
+      .tkl-winrow{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+      .tkl-winchip{font-family:Sora,sans-serif;font-size:12px;font-weight:800;color:var(--gold2);text-shadow:0 1px 5px rgba(0,0,0,.7)}
+      .tkl-topg-rows{margin-top:12px;display:grid;gap:5px}
+      .tkl-topg-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#f3efe0;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+      .tkl-topg-row .tg-side{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+      .tkl-topg-row .tg-side.a{background:#d9a70f;color:#241a00}
+      .tkl-topg-row .tg-side.b{background:#2fa08c}
       .tkl-cmt{font-size:13px;line-height:1.45;color:#f3efe0;text-shadow:0 1px 5px rgba(0,0,0,.75)}
       .tkl-cmt b{color:#fff;font-weight:800;margin-right:6px}
       .tkl-cmt.sys{color:var(--gold2);font-weight:700}
@@ -2442,21 +2469,24 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <div class="tkl-ui">
                 <div class="tkl-top">
                   <div class="tkl-hostpill"><span class="tkl-av" id="tkl-vw-av">?</span><span class="tkl-hmeta"><b id="tkl-vw-hostname">—</b><small id="tkl-vw-likes">—</small></span><button class="tkl-follow" id="tkl-vw-follow" type="button">Follow</button></div>
-                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-vw-stack"></span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><button class="tkl-count" id="tkl-vw-addnow" type="button" title="Add now — set a LIVE goal" style="display:none">◎ Add now</button><button class="tkl-x" type="button" aria-label="End live" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+                  <div class="tkl-topright"><span class="tkl-livebadge" id="tkl-vw-livebadge" hidden><i></i>LIVE</span><span class="tkl-count" id="tkl-vw-count" style="display:none">0</span><span class="tkl-count" id="tkl-vw-likes-chip" style="display:none">0</span><button class="tkl-x" type="button" aria-label="End live" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
                 </div>
                 <div class="tkl-chips">
+                  <span class="tkl-chip tkl-topcreator" id="tkl-vw-chip-topcreator" hidden>👑 Top Creator LIVE: <b id="tkl-vw-topcreator-name">—</b></span>
                   <span class="tkl-chip" id="tkl-vw-chip-top3" hidden><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Top 3 gifters</span>
                   <span class="tkl-chip" id="tkl-vw-chip-pop" hidden><svg class="fl" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="tkl-vw-pop-txt">Popular</span></span>
                   <button class="tkl-chip tkl-goalchip" id="tkl-vw-goalchip" type="button" title="LIVE goal — tap to set a goal" hidden>◎ LIVE goal: <b id="tkl-vw-goal-txt">off</b></button>
+                  <button class="tkl-chip" id="tkl-vw-addnow" type="button" title="Add now — set a LIVE goal" style="display:none">◎ Add now</button>
                 </div>
                 <div class="tkl-spacer"></div>
                 <div class="tkl-banner" id="tkl-vw-banner" hidden><span class="tkl-av sm" id="tkl-vw-banner-av">?</span><span class="bm"><b id="tkl-vw-banner-name">—</b><span id="tkl-vw-banner-txt">sent a gift</span></span><span class="bg-ic" id="tkl-vw-banner-x">x1</span></div>
                 <div class="tkl-comments" id="tkl-vw-comments"></div>
                 <div class="tkl-bottom">
                   <form class="tkl-cform" id="tkl-vw-form"><input id="tkl-vw-input" maxlength="120" placeholder="Write something..." autocomplete="off" aria-label="Write a viewer comment"></form>
+                  <button class="tkl-ric" id="tkl-vw-multi" type="button" aria-label="Multi-guest"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+                  <button class="tkl-ric" id="tkl-vw-rose" type="button" aria-label="Send a Rose">🌹</button>
                   <button class="tkl-ric gold" id="tkl-vw-gift" type="button" aria-label="Send gift"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
                   <button class="tkl-ric" id="tkl-vw-share" type="button" aria-label="Share live"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
-                  <button class="tkl-ric" id="tkl-vw-like" type="button" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="lk-n hidden" id="tkl-vw-liken">0</span></button>
                 </div>
               </div>
               <button class="tkl-joinbtn" id="tkl-vw-join" type="button" style="display:none">▶ Join LIVE</button>
@@ -2471,11 +2501,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
               <div class="tkl-stage hs" id="tkl-hs-stage"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg></div>
               <div class="tkl-ui">
                 <div class="tkl-top">
-                  <span class="tkl-livebadge"><i></i>LIVE</span><span class="tkl-timer" id="tkl-hs-timer">00:00</span>
-                  <div class="tkl-topright"><span class="tkl-stack" id="tkl-hs-stack"></span><span class="tkl-count" id="tkl-hs-count">0</span></div>
+                  <div class="tkl-hostpill"><span class="tkl-av" id="tkl-hs-av">?</span><span class="tkl-hmeta"><b id="tkl-hs-hostname">You</b><small id="tkl-hs-followers">—</small></span></div>
+                  <span class="tkl-livebadge"><i></i>LIVE</span>
+                  <div class="tkl-topright"><span class="tkl-count" id="tkl-hs-count">0</span><span class="tkl-count" id="tkl-hs-likes-chip" style="display:none">0</span><button class="tkl-x" id="tkl-hs-power" type="button" aria-label="End live">⏻</button></div>
                 </div>
                 <div class="tkl-stats">
-                  <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span id="tkl-hs-likes">0</span></span>
+                  <span class="tkl-timer" id="tkl-hs-timer">00:00</span>
                   <span class="tkl-stat"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span id="tkl-hs-coins">0 coins</span></span>
                   <span class="tkl-stat"><svg viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 11.3-7"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></svg><span id="tkl-hs-newfol">+0</span></span>
                   <button class="tkl-stat tkl-gallerychip" id="tkl-hs-gallery" type="button" title="Open Gift Gallery">🖼 Gallery <span id="tkl-hs-gallery-txt">—/—</span></button>
@@ -2513,22 +2544,30 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
                   <div class="tkl-hostpill"><span class="tkl-av" id="tkl-pk-av">?</span><span class="tkl-hmeta tkl-pk-vs"><b id="tkl-pk-a-name">—</b><small id="tkl-pk-vs-txt">vs —</small></span></div>
                   <div class="tkl-topright"><span class="tkl-count" id="tkl-pk-count">0</span><button class="tkl-x" type="button" aria-label="End battle" data-tkl-close><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
                 </div>
+                <div class="tkl-chips">
+                  <button class="tkl-chip tkl-goalchip" id="tkl-pk-goalchip" type="button" title="LIVE goal" hidden>◎ LIVE goal: <b id="tkl-pk-goal-txt">off</b></button>
+                </div>
                 <div class="tkl-scorebar">
+                  <div class="tkl-winrow"><span class="tkl-winchip" id="tkl-pk-win-a">WIN ×0</span><span class="tkl-winchip" id="tkl-pk-win-b">WIN ×0</span></div>
                   <div class="tkl-track"><div class="tkl-fill-a" id="tkl-pk-fill-a" style="width:50%"><span id="tkl-pk-score-a">0</span></div><div class="tkl-fill-b"><span id="tkl-pk-score-b">0</span></div></div>
                   <span class="tkl-pktimer" id="tkl-pk-timer">--:--</span>
                 </div>
                 <div class="tkl-split">
-                  <div class="tkl-half a"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm" id="tkl-pk-half-a">—</span></div>
+                  <div class="tkl-half a sel"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm" id="tkl-pk-half-a">—</span></div>
                   <div class="tkl-half b"><svg class="tkl-sil" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="60" r="35"/><path d="M100 103c-39 0-63 25-63 59v38h126v-38c0-34-24-59-63-59z"/></svg><span class="nm" id="tkl-pk-half-b">—</span></div>
                   <span class="tkl-vs">VS</span>
                 </div>
                 <div class="tkl-spacer"></div>
-                <div class="tkl-topg" id="tkl-pk-topg" style="display:none">Top gifters: —</div>
+                <div class="tkl-topg-rows" id="tkl-pk-topg" style="display:none">
+                  <div class="tkl-topg-row"><span class="tg-side a">A</span><span id="tkl-pk-topg-a">—</span></div>
+                  <div class="tkl-topg-row"><span class="tg-side b">B</span><span id="tkl-pk-topg-b">—</span></div>
+                </div>
                 <div class="tkl-comments" id="tkl-pk-comments" style="max-width:92%"></div>
                 <div class="tkl-bottom">
                   <form class="tkl-cform" id="tkl-pk-form"><input id="tkl-pk-input" maxlength="120" placeholder="Write something..." autocomplete="off" aria-label="Write a battle comment"></form>
+                  <button class="tkl-ric" id="tkl-pk-rose" type="button" aria-label="Send a Rose">🌹</button>
                   <button class="tkl-ric gold" id="tkl-pk-gift" type="button" aria-label="Send gift — battle score will go up"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></button>
-                  <button class="tkl-ric" id="tkl-pk-like" type="button" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+                  <button class="tkl-ric" id="tkl-pk-share" type="button" aria-label="Share match"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></button>
                 </div>
               </div>
               <div class="tkl-nolive" id="tkl-pk-empty"><div><span class="nl-ic">⚔️</span><strong>No PK match is live right now</strong><p>When a host starts a Match in their LIVE, the battle will show here with the real score, timer and top gifters.</p></div></div>
@@ -2704,18 +2743,23 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
           return true;
         }
-        function likeRoom(btn){
+        function likeRoom(btn, ev){
           var lb = $("tk-like-btn"); if(lb) lb.click();
-          if(btn){
-            btn.classList.add("liked");
-            var phone = btn.closest(".tkl-phone");
-            if(phone){
-              var h = document.createElement("span"); h.className = "tkl-heartpop";
-              h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
-              h.style.right = (18 + Math.random() * 30) + "px";
-              phone.appendChild(h); setTimeout(function(){ h.remove(); }, 1150);
-            }
+          var phone = null;
+          if(btn && btn.closest) phone = btn.closest(".tkl-phone");
+          if(!phone && ev && ev.currentTarget) phone = ev.currentTarget;
+          if(!phone) return;
+          var h = document.createElement("span"); h.className = "tkl-heartpop";
+          h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+          if(ev && typeof ev.clientX === "number"){
+            var r = phone.getBoundingClientRect();
+            h.style.left = Math.max(8, Math.min(r.width - 40, ev.clientX - r.left - 15)) + "px";
+            h.style.top = Math.max(8, Math.min(r.height - 40, ev.clientY - r.top - 15)) + "px";
+            h.style.right = "auto"; h.style.bottom = "auto";
+          } else {
+            h.style.right = (18 + Math.random() * 30) + "px";
           }
+          phone.appendChild(h); setTimeout(function(){ h.remove(); }, 1150);
         }
         /* ---------- VIEWER ---------- */
         var vwHostId = null;
@@ -2744,12 +2788,15 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             }
             vwHostId = hostId || null;
             setAv($("tkl-vw-av"), name, prof);
-            $("tkl-vw-hostname").textContent = uname ? "@" + uname : name;
-            $("tkl-vw-likes").textContent = fmtN(gv("tkLikes") || 0) + " likes";
+            $("tkl-vw-hostname").textContent = name;
+            $("tkl-vw-likes").textContent = followersTxt(hostId) || "";
             paintFollow($("tkl-vw-follow"), hostId);
-            var cnt = $("tkl-vw-count"); cnt.style.display = ""; cnt.textContent = fmtN(viewerCount());
+            var cnt = $("tkl-vw-count"); cnt.style.display = ""; cnt.textContent = "👤 " + fmtN(viewerCount());
+            var lbadge = $("tkl-vw-livebadge"); if(lbadge) lbadge.hidden = false;
+            var lkc = $("tkl-vw-likes-chip"); if(lkc){ lkc.style.display = ""; lkc.textContent = "❤️ " + fmtN(gv("tkLikes") || 0); }
             var tg = topGifters();
-            renderStack($("tkl-vw-stack"), tg);
+            var tc = $("tkl-vw-chip-topcreator");
+            if(tc){ if(tg.length){ tc.hidden = false; $("tkl-vw-topcreator-name").textContent = tg[0].name; } else tc.hidden = true; }
             $("tkl-vw-chip-top3").hidden = !tg.length;
             var pop = readPopular();
             $("tkl-vw-chip-pop").hidden = !pop;
@@ -2771,26 +2818,31 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             var cs = gv("comboState"), cb = $("tkl-vw-combo");
             if(cs && cs.giftId && cs.targetKey === "room" && cs.count > 0){ cb.hidden = false; $("tkl-vw-combo-x").textContent = "x" + cs.count; }
             else cb.hidden = true;
-            var lk = gv("tkLikes") || 0, ln = $("tkl-vw-liken");
-            if(lk > 0){ ln.textContent = fmtN(lk); ln.classList.remove("hidden"); }
             return;
           }
           var sess = dirSession();
-          if(!sess){ vwHostId = null; empty.classList.add("show"); joinBtn.style.display = "none"; return; }
+          if(!sess){ vwHostId = null; empty.classList.add("show"); joinBtn.style.display = "none";
+            var lb0 = $("tkl-vw-livebadge"); if(lb0) lb0.hidden = true;
+            var lk0 = $("tkl-vw-likes-chip"); if(lk0) lk0.style.display = "none";
+            var tc0 = $("tkl-vw-chip-topcreator"); if(tc0) tc0.hidden = true;
+            return; }
           empty.classList.remove("show");
           joinBtn.style.display = "";
           vwHostId = sess.host_id || null;
           var prof = profOf(sess), name = hostNameOf(sess, prof);
           setAv($("tkl-vw-av"), name, prof);
-          $("tkl-vw-hostname").textContent = sess.host_username ? "@" + sess.host_username : name;
+          $("tkl-vw-hostname").textContent = name;
           var ft = sess.host_id ? followersTxt(sess.host_id) : "";
-          $("tkl-vw-likes").textContent = (sess.title || "LIVE") + (ft ? " · " + ft : "");
+          $("tkl-vw-likes").textContent = ft || (sess.title || "LIVE");
           paintFollow($("tkl-vw-follow"), sess.host_id);
           $("tkl-vw-count").style.display = "none";
+          var lb2 = $("tkl-vw-livebadge"); if(lb2) lb2.hidden = false;
+          var lk2 = $("tkl-vw-likes-chip"); if(lk2) lk2.style.display = "none";
           $("tkl-vw-combo").hidden = true;
           fetchDirGifts(sess);
           if(dirGiftCache.room === sess.room_id){
-            renderStack($("tkl-vw-stack"), dirGiftCache.top);
+            var tc2 = $("tkl-vw-chip-topcreator");
+            if(tc2){ if(dirGiftCache.top.length){ tc2.hidden = false; $("tkl-vw-topcreator-name").textContent = dirGiftCache.top[0].name; } else tc2.hidden = true; }
             $("tkl-vw-chip-top3").hidden = !dirGiftCache.top.length;
             var bn2 = $("tkl-vw-banner"), lt = dirGiftCache.latest;
             if(lt){
@@ -2820,9 +2872,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             var cs = gv("currentLiveSession");
             var started = gv("liveStartedAt") || (cs && cs.started_at ? new Date(cs.started_at).getTime() : Date.now());
             $("tkl-hs-timer").textContent = mmss(Date.now() - started);
-            $("tkl-hs-count").textContent = fmtN(viewerCount());
-            renderStack($("tkl-hs-stack"), topGifters());
-            $("tkl-hs-likes").textContent = fmtFullN(gv("tkLikes") || 0);
+            $("tkl-hs-count").textContent = "👤 " + fmtN(viewerCount());
+            var hlc = $("tkl-hs-likes-chip"); if(hlc){ hlc.style.display = ""; hlc.textContent = "❤️ " + fmtN(gv("tkLikes") || 0); }
+            var cp2 = gv("currentProfile");
+            var hn2 = $("tkl-hs-hostname"); if(hn2) hn2.textContent = cp2 ? (cp2.full_name || cp2.username || "You") : "You";
+            setAv($("tkl-hs-av"), cp2 ? (cp2.full_name || cp2.username || "You") : "You", cp2);
+            var hf2 = $("tkl-hs-followers"); if(hf2) hf2.textContent = (hsFolBase === null) ? "" : fmtN(hsFolLast) + " followers";
             $("tkl-hs-coins").textContent = fmtFullN(gv("roomGiftCoins") || 0) + " coins";
             var cu = gv("currentUser");
             if(cu && Date.now() - hsFolAt > 15000){
@@ -2870,12 +2925,27 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             $("tkl-pk-fill-a").style.width = (tot > 0 ? Math.max(18, Math.round(sa / tot * 100)) : 50) + "%";
             $("tkl-pk-timer").textContent = mmss((Number(b.endsAt) || 0) - Date.now());
             $("tkl-pk-count").textContent = fmtN(viewerCount());
-            var sg = gv("tkSideGifters") || { A: {}, B: {} }, all = {};
-            ["A", "B"].forEach(function(sd){ Object.keys(sg[sd] || {}).forEach(function(k){ var g0 = sg[sd][k]; if(g0 && g0.coins > 0){ if(!all[g0.name]) all[g0.name] = { name: g0.name, coins: 0 }; all[g0.name].coins += g0.coins; } }); });
-            var tops = Object.keys(all).map(function(k){ return all[k]; }).sort(function(x, y){ return y.coins - x.coins; }).slice(0, 3);
+            var ws = gv("tkWinState") || { a: 0, b: 0 };
+            var wa = $("tkl-pk-win-a"); if(wa) wa.textContent = "WIN ×" + (ws.a || 0);
+            var wb = $("tkl-pk-win-b"); if(wb) wb.textContent = "WIN ×" + (ws.b || 0);
+            var gc2 = $("tkl-pk-goalchip");
+            if(gc2){
+              var cs2 = gv("currentLiveSession"), goal2 = (cs2 && Number(cs2.gift_goal_coins)) || 0;
+              var recv2 = (cs2 && Number(cs2.gift_received_coins)) || (Number(gv("roomGiftCoins")) || 0);
+              if(goal2 > 0){ gc2.hidden = false; $("tkl-pk-goal-txt").textContent = fmtN(Math.min(recv2, goal2)) + "/" + fmtN(goal2); }
+              else gc2.hidden = true;
+            }
+            var sg = gv("tkSideGifters") || { A: {}, B: {} };
+            function sideTop(sd){ return Object.keys(sg[sd] || {}).map(function(k){ return sg[sd][k]; }).filter(function(g0){ return g0 && g0.coins > 0; }).sort(function(x, y){ return y.coins - x.coins; }).slice(0, 3); }
+            var tA = sideTop("A"), tB = sideTop("B");
             var tg = $("tkl-pk-topg");
-            if(tops.length){ tg.style.display = ""; tg.textContent = "Top gifters: " + tops.map(function(t){ return t.name; }).join(", "); }
-            else tg.style.display = "none";
+            if(tg){
+              if(tA.length || tB.length){
+                tg.style.display = "";
+                $("tkl-pk-topg-a").textContent = tA.length ? tA.map(function(t, i){ return (i + 1) + ". " + t.name; }).join("   ") : "—";
+                $("tkl-pk-topg-b").textContent = tB.length ? tB.map(function(t, i){ return (i + 1) + ". " + t.name; }).join("   ") : "—";
+              } else tg.style.display = "none";
+            }
             mirrorComments("pk", $("tkl-pk-comments"), false);
             return;
           }
@@ -2933,15 +3003,52 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
             var sb = $("gift-send"); if(sb) sb.click();
           }catch(e){}
         });
-        var likeBtn = $("tkl-vw-like");
-        if(likeBtn) likeBtn.addEventListener("click", function(){ if(needRoom("liking")) likeRoom(likeBtn); });
         var vwPhone = $("tkl-viewer");
-        if(vwPhone) vwPhone.addEventListener("dblclick", function(e){ if(e.target.closest("button, input, form, a")) return; if(inRoom()) likeRoom(likeBtn); });
+        if(vwPhone) vwPhone.addEventListener("dblclick", function(e){ if(e.target.closest("button, input, form, a")) return; if(inRoom()) likeRoom(null, e); });
+        var pkPhone = $("tkl-pk");
+        if(pkPhone) pkPhone.addEventListener("dblclick", function(e){ if(e.target.closest("button, input, form, a")) return; if(inRoom()) likeRoom(null, e); });
         var shareBtn = $("tkl-vw-share");
         if(shareBtn) shareBtn.addEventListener("click", function(){
           var z = gv("zegoState"), sess = dirSession();
           shareRoom((z && z.roomID) || (sess && sess.room_id) || "");
         });
+        /* Quick gift (Rose) + multi-guest + match share — demo bottom bars */
+        function sendQuickGift(giftId){
+          if(!inRoom()){ say("Join the LIVE first to send a gift"); return; }
+          var g = null; (gv("GIFTS") || []).forEach(function(x){ if(x.id === giftId) g = x; });
+          if(!g){ say("Gift not found"); return; }
+          if(!gv("currentUser")){ say("Log in first to send a gift"); return; }
+          window.selectedGift = g; window.giftQty = 1; window.giftTarget = { room: true };
+          var sb = $("gift-send"); if(sb) sb.click();
+        }
+        var vwRose = $("tkl-vw-rose");
+        if(vwRose) vwRose.addEventListener("click", function(){ if(needRoom("sending a gift")) sendQuickGift("rivo-rose"); });
+        var vwMulti = $("tkl-vw-multi");
+        if(vwMulti) vwMulti.addEventListener("click", function(){
+          if(!inRoom()){ say("Join the LIVE first"); return; }
+          if(window.tkl2 && typeof window.tkl2.openCohost === "function") window.tkl2.openCohost();
+          else say("Multi-guest opens from the host's LIVE");
+        });
+        var pkRose = $("tkl-pk-rose");
+        if(pkRose) pkRose.addEventListener("click", function(){ if(needRoom("sending a gift")) sendQuickGift("rivo-rose"); });
+        var pkShare = $("tkl-pk-share");
+        if(pkShare) pkShare.addEventListener("click", function(){
+          var z = gv("zegoState"), sess = dirSession();
+          shareRoom((z && z.roomID) || (sess && sess.room_id) || "");
+        });
+        /* PK side pick — tap a half to back that host; your gifts add to their score */
+        var pkHalfA = document.querySelector("#tkl-pk .tkl-half.a"), pkHalfB = document.querySelector("#tkl-pk .tkl-half.b");
+        function pkPickSide(sd){
+          window.pkViewerSide = sd;
+          if(pkHalfA) pkHalfA.classList.toggle("sel", sd === "A");
+          if(pkHalfB) pkHalfB.classList.toggle("sel", sd === "B");
+          var nm = sd === "A" ? ($("tkl-pk-half-a") ? $("tkl-pk-half-a").textContent : "A") : ($("tkl-pk-half-b") ? $("tkl-pk-half-b").textContent : "B");
+          say("Backing " + nm + " — your gifts add to their score");
+        }
+        if(pkHalfA) pkHalfA.addEventListener("click", function(){ pkPickSide("A"); });
+        if(pkHalfB) pkHalfB.addEventListener("click", function(){ pkPickSide("B"); });
+        var pwBtn = $("tkl-hs-power");
+        if(pwBtn) pwBtn.addEventListener("click", function(){ var eb = $("tkl-hs-end"); if(eb) eb.click(); });
         var vwForm = $("tkl-vw-form");
         if(vwForm) vwForm.addEventListener("submit", function(e){
           e.preventDefault();
@@ -2973,8 +3080,6 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         /* ---------- PK actions ---------- */
         var pkGift = $("tkl-pk-gift");
         if(pkGift) pkGift.addEventListener("click", function(){ if(needRoom("sending a gift")){ try{ openGiftSheet({ room: true }); }catch(e){} } });
-        var pkLike = $("tkl-pk-like");
-        if(pkLike) pkLike.addEventListener("click", function(){ if(inRoom()) likeRoom(pkLike); else say("Join the LIVE first to like"); });
         var pkForm = $("tkl-pk-form");
         if(pkForm) pkForm.addEventListener("submit", function(e){
           e.preventDefault();
@@ -3009,6 +3114,9 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
       .tkl-setup-title input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:14px;min-width:0;font-family:inherit}
       .tkl-setup-title input::placeholder{color:rgba(255,255,255,.55)}
       .tkl-setup-goal{flex-shrink:0;background:rgba(245,197,24,.14);border:1px solid rgba(245,197,24,.5);color:var(--gold2);border-radius:99px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+      .tkl-setup-tabs{display:flex;gap:26px;justify-content:center;margin-top:14px}
+      .tkl-setup-tabs button{background:none;border:0;color:rgba(255,255,255,.55);font-size:13px;font-weight:800;letter-spacing:.06em;cursor:pointer;font-family:inherit;padding:6px 2px;text-transform:uppercase}
+      .tkl-setup-tabs button.on{color:#fff;border-bottom:2px solid var(--gold2)}
       /* --- Viewer/Host screen additions (screenshot 4) --- */
       .tkl-goalchip{cursor:pointer}
       .tkl-goalchip b{color:#fff}
@@ -3834,6 +3942,10 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         var hsPro=$("tkl-hs2-promote"); if(hsPro) hsPro.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("rewards"); }catch(e){} say("Promote your live with Rewards"); });
         var hsPart=$("tkl-hs2-partnership"); if(hsPart) hsPart.addEventListener("click", function(){ closeSheets(); try{ if(typeof showView==="function") showView("deals"); }catch(e){} say("Partnership — Brand Deals & Ads page opened"); });
 
+        /* ---------- Go LIVE setup tabs (demo: Camera / Create / LIVE) ---------- */
+        var stCam=$("tkl-setup-tab-camera"); if(stCam) stCam.addEventListener("click", function(){ try{ if(typeof showView==="function") showView("upload"); }catch(e){} });
+        var stCre=$("tkl-setup-tab-create"); if(stCre) stCre.addEventListener("click", function(){ try{ if(typeof showView==="function") showView("create"); }catch(e){} });
+
         /* ---------- guests sheet host bar ---------- */
         var gCam=$("tkl-guests-cam");
         if(gCam) gCam.addEventListener("click", function(){ if(clickEl($("tk-bb-camera"))) say("Camera off/on"); else say("Camera button not found yet"); });
@@ -3940,7 +4052,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           var inv=$("tkl-hs-invite"); if(inv) inv.hidden=(guestCount>0);
           var viewers=0, likes=0;
           try{ var vc=$("tkl-hs-count"); if(vc) viewers=parseInt((vc.textContent||"").replace(/\D/g,""),10)||0; }catch(e){}
-          try{ var lk=$("tkl-hs-likes"); if(lk) likes=parseInt((lk.textContent||"").replace(/\D/g,""),10)||0; }catch(e){}
+          try{ var lk=$("tkl-hs-likes-chip"); if(lk) likes=parseInt((lk.textContent||"").replace(/\D/g,""),10)||0; }catch(e){}
           var sm2=$("tkl-hs-sysmsg");
           if(sm2){
             var lines=[];
@@ -3991,13 +4103,12 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="cl-preview-empty" id="cl-preview-empty"><div><strong>📷 Camera preview</strong><span>Camera is opening — tap Allow, your real preview will appear here.<br>Then tap the big GO LIVE button and the live starts right away.</span></div></div>
           <span class="cl-preview-status" id="cl-preview-status">Not live</span>
         </div>
-        <div class="tkl-rewards" id="tkl-setup-rewards" role="button" tabindex="0"><span class="rw-ic">💰</span><span><b>Scaled LIVE Rewards</b><span>Complete Weekly Missions and win rewards!</span></span><span class="rw-x" id="tkl-setup-rewards-x" role="button" aria-label="Close">✕</span></div>
+        <div class="tkl-rewards" id="tkl-setup-rewards" role="button" tabindex="0"><span class="rw-ic">💰</span><span><b>Welgara LIVE Rewards</b><span>Complete Weekly Missions and win rewards!</span></span><span class="rw-x" id="tkl-setup-rewards-x" role="button" aria-label="Close">✕</span></div>
         <div class="tkl-setup-grid" role="group" aria-label="LIVE tools">
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="flip"><span class="tic">🔄</span><small>Flip</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="enhance"><span class="tic">✨</span><small>Enhance</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="effects"><span class="tic">🎭</span><small>Effects</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="settings"><span class="tic">⚙️</span><small>Settings</small></button>
-          <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="multiguest"><span class="tic">👥</span><small>Multi-guest</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="service"><span class="tic">🛎️</span><small>Service+</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="fanclub"><span class="tic">💛</span><small>Fan Club</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="interact"><span class="tic">🎲</span><small>Interact</small></button>
@@ -4005,7 +4116,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="promote"><span class="tic">📣</span><small>Promote</small></button>
           <button class="tkl-setup-tool" type="button" data-tkl-setup-tool="partnership"><span class="tic">🤝</span><small>Partnership</small></button>
         </div>
-        <div class="tkl-setup-title"><span class="tkl-av" id="tkl-setup-av">W</span><input id="cl-title" maxlength="100" placeholder="Add a title — Example: Evening tea, chat and Q&amp;A" autocomplete="off" aria-label="Live title"><button class="tkl-setup-goal" id="tkl-setup-goal" type="button">◎ LIVE goal: <span id="tkl-setup-goal-txt">off</span></button></div>
+        <div class="tkl-setup-title"><span class="tkl-av" id="tkl-setup-av">W</span><input id="cl-title" maxlength="60" placeholder="Add a title — Example: Evening tea, chat and Q&amp;A" autocomplete="off" aria-label="Live title"><button class="tkl-setup-goal" id="tkl-setup-goal" type="button">◎ LIVE goal: <span id="tkl-setup-goal-txt">off</span></button></div>
         <label class="f hidden" style="margin:10px 0 0">Audience
           <select id="cl-audience"><option value="public">Public — everyone can see it in the Directory</option><option value="private">Private — invited viewers only</option></select>
         </label>
@@ -4017,6 +4128,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <button class="cl-mode" type="button" data-clmode="voice">🎙 Voice chat</button>
           <button class="cl-mode on" type="button" data-clmode="camera">📷 Device camera</button>
           <button class="cl-mode" type="button" data-clmode="game">🎮 Mobile game</button>
+        </div>
+        <div class="tkl-setup-tabs" role="group" aria-label="Camera, Create or LIVE">
+          <button type="button" id="tkl-setup-tab-camera">Camera</button>
+          <button type="button" id="tkl-setup-tab-create">Create</button>
+          <button type="button" class="on">LIVE</button>
         </div>
         <p class="cl-token" id="cl-token-status">Token server: checking…</p>
         <p class="cl-msg" id="cl-msg">Tapping GO LIVE starts the real ZEGOCLOUD broadcast right on this page, and your live will appear in the Directory below. You must be logged in to host.</p>
@@ -4547,7 +4663,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
           <div class="cam-durs" id="cam-durs">
             <button type="button" class="cam-dur-btn" data-dur="600">10m</button>
             <button type="button" class="cam-dur-btn" data-dur="60">60s</button>
-            <button type="button" class="cam-dur-btn" data-dur="15" class="on">15s</button>
+            <button type="button" class="cam-dur-btn on" data-dur="15">15s</button>
             <button type="button" class="cam-mode-btn" data-cam-mode="photo">PHOTO</button>
             <button type="button" class="cam-mode-btn" data-cam-mode="text">TEXT</button>
           </div>
@@ -4699,10 +4815,11 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <span style="width:38px"></span>
       </div>
       <div class="cr-tools" id="cr-tools">
-        <button class="cr-tool" id="cr-tool-aivideo" type="button"><span class="ic">🎬</span>AI Video<span class="cr-pro">PRO</span></button>
         <button class="cr-tool" id="cr-tool-photoed" type="button"><span class="ic">🖼️</span>Photo editor</button>
         <button class="cr-tool" id="cr-tool-autocut" type="button"><span class="ic">✂️</span>AutoCut</button>
-        <button class="cr-tool" id="cr-tool-aivideo2" type="button"><span class="ic">▶️</span>AI Video</button>
+        <button class="cr-tool" id="cr-tool-captions" type="button"><span class="ic">💬</span>Captions</button>
+        <button class="cr-tool" id="cr-tool-cutout" type="button"><span class="ic">✂️</span>Cutout</button>
+        <button class="cr-tool" id="cr-tool-aivideo" type="button"><span class="ic">🎬</span>AI Video<span class="cr-pro">PRO</span></button>
         <button class="cr-tool" id="cr-tool-aiimage" type="button"><span class="ic">🖼️</span>AI Image</button>
       </div>
       <div class="cr-row">
@@ -9443,6 +9560,8 @@ function closeGiftSheet(){
      zinda rehta hai aur LIVE screen par floating COMBO button se aage barh sakta hai.
      Window khatam hone par comboState.timer khud resetCombo() chala deta hai. */
   $("gift-overlay").classList.add("hidden");
+  $("gift-overlay").classList.remove("gift-room");
+  var twc = $("tkl-wrap"); if(twc) twc.classList.remove("giftopen");
   if(typeof tkComboTouch === "function") tkComboTouch();
 }
 /* HOST GIFT TEST MODE — ON (2026-11-26): user ne kaha "Live me gifting on karu ke gift Chak karu",
@@ -9516,6 +9635,9 @@ function openGiftSheet(target){
   renderGiftPicker();
   updateGiftSendUI();
   $("gift-overlay").classList.remove("hidden");
+  /* Demo parity: LIVE room se khula panel sirf neeche aadha (50%) + comments fade out */
+  if(target && target.room){ $("gift-overlay").classList.add("gift-room"); var tw = $("tkl-wrap"); if(tw) tw.classList.add("giftopen"); }
+  else $("gift-overlay").classList.remove("gift-room");
 }
 function playGiftAnimation(container, g){
   if(!container) return;
@@ -14306,6 +14428,7 @@ try{
 /* ---------- Battle / Match ---------- */
 var battle = {active: false, mode: "solo", scoreA: 0, scoreB: 0, lastCoins: 0, lastLikes: 0, endsAt: 0, timer: null, opp: "Guest"};
 var battleSide = "A";
+var pkViewerSide = "A"; /* PK phone par viewer ne kis side ko back kiya — us ke gifts us side mein jate hain */
 function fmtClock(ms){
   if(ms < 0) ms = 0;
   var s = Math.ceil(ms / 1000);
@@ -14337,7 +14460,7 @@ function renderBattle(){
 function battleTick(){
   if(!battle.active) return;
   var dCoins = (typeof sessionGiftPoints !== "undefined" ? sessionGiftPoints : 0) - battle.lastCoins;
-  if(dCoins > 0){ if(battleSide === "B") battle.scoreB += dCoins; else battle.scoreA += dCoins; battle.lastCoins += dCoins; }
+  if(dCoins > 0){ var creditSide = ((typeof zegoState !== "undefined" && zegoState.role === "Host") ? battleSide : ((typeof pkViewerSide !== "undefined" && pkViewerSide) || "A")); if(creditSide === "B") battle.scoreB += dCoins; else battle.scoreA += dCoins; battle.lastCoins += dCoins; }
   var dLikes = (typeof tkLikes !== "undefined" ? tkLikes : 0) - battle.lastLikes;
   if(dLikes > 0){ battle.scoreA += dLikes; battle.lastLikes += dLikes; if(typeof pkOnTaps === "function") pkOnTaps(dLikes); }
   var left = battle.endsAt - Date.now();
@@ -20264,8 +20387,9 @@ var crDr = $("cr-drafts"); if(crDr) crDr.addEventListener("click", function(){
 });
 function wireCrTool(id, fn){ var b = $(id); if(b) b.addEventListener("click", fn); }
 wireCrTool("cr-tool-aivideo", function(){ window.openAiTool("ai_video"); });
-wireCrTool("cr-tool-aivideo2", function(){ window.openAiTool("ai_video"); });
 wireCrTool("cr-tool-aiimage", function(){ window.openAiTool("image_prompt"); });
+wireCrTool("cr-tool-captions", function(){ if(typeof showView === "function") showView("studio"); toast2("Captions generator is in AI Studio — captions + hashtags for your video"); });
+wireCrTool("cr-tool-cutout", function(){ toast2("Cutout (background remove) is not in the app yet — it comes with the photo editor."); });
 wireCrTool("cr-tool-photoed", function(){ toast2("The photo editor is not in the app yet — edit the photo first in your gallery app, then choose it from Upload."); });
 wireCrTool("cr-tool-autocut", function(){ if(typeof showView === "function") showView("templates"); toast2("AutoCut = One-tap Templates — timing, music and effects are applied automatically"); });
 document.querySelectorAll("#view-create [data-tplcat]").forEach(function(b){
