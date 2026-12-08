@@ -5849,6 +5849,7 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
         <div class="set-group"><h3>NOTIFICATIONS</h3>
           <div class="set-card">
             <div class="set-row"><p>Notifications on<small>When off, the inbox badge and new notifications will be disabled</small></p><label class="switch"><input type="checkbox" id="set-notifications" data-setting="notifications_enabled"><span class="tr"></span></label></div>
+            <div class="set-row"><p>Menu sound<small>Soft pop sound when you switch tabs on the bottom menu (liquid nav)</small></p><label class="switch"><input type="checkbox" id="set-menu-sound" checked><span class="tr"></span></label></div>
           </div>
         </div>
 
@@ -5934,13 +5935,17 @@ body:not(.host-gift-test) .zego-room-wrap.host-live #btn-gift-room{display:none!
   </aside>
 </div>
 
-<!-- BOTTOM NAV (mobile) -->
-<nav class="bottomnav" aria-label="Mobile">
-  <button data-nav="feed" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button id="bn-friend" data-feedtab="friend" type="button" aria-label="Friend — videos from friends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 15.3c2.6.3 4.7 1.7 5.5 4.7"/></svg>Friend</button>
-  <button data-nav="upload" aria-label="Create"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button id="bn-connect" type="button" aria-label="Inbox — messages, friends and notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox<span class="bn-badge hidden" id="bn-inbox-badge">0</span></button>
-  <button data-nav="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
+<!-- BOTTOM NAV (mobile) — v156 liquid meniscus, exactly like the approved demo -->
+<nav class="bottomnav" id="tabbar" aria-label="Mobile">
+  <div class="tabbar-bg" id="tabBg"></div>
+  <div class="tab-bubble" id="tabBubble"></div>
+  <div class="tabrow">
+  <button data-nav="feed" class="tabbtn active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button id="bn-friend" data-feedtab="friend" type="button" class="tabbtn" aria-label="Friend — videos from friends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 15.3c2.6.3 4.7 1.7 5.5 4.7"/></svg>Friend</button>
+  <button data-nav="upload" class="tabbtn" aria-label="Create"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="bn-connect" type="button" class="tabbtn" aria-label="Inbox — messages, friends and notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox<span class="bn-badge hidden" id="bn-inbox-badge">0</span></button>
+  <button data-nav="profile" class="tabbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
+  </div>
 </nav>
 
 <!-- PROFILE SIDE DRAWER (hamburger menu) — Settings sirf yahin se khulti hai -->
@@ -7433,6 +7438,7 @@ function showView(name){
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==name); });
   document.body.classList.toggle("on-feed", name==="feed"); /* v131 — phone Home par bara global header chhupane ke liye */   document.body.classList.toggle("on-profile", name==="profile"); /* v148 — hide global header + footer on Profile */
   document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
+  if(typeof window.syncLiquidNav==="function"){ try{ window.syncLiquidNav(name); }catch(e){} } /* v156 — liquid nav bubble sync */
   window.scrollTo({top:0});
   if(name==="profile"){ renderProfile(); if(typeof loadProfileBadges==="function") loadProfileBadges(); if(typeof renderMyLevel==="function") renderMyLevel(); if(typeof renderBackpack==="function") renderBackpack(); }
   if(name==="ranking" && typeof renderRanking==="function") renderRanking();
@@ -7455,7 +7461,7 @@ function applyUploadDefaults(){
   var cm = $("video-allow-comments"); if(cm) cm.checked = settingVal("comments_who")!=="off";
   var cp = $("video-captions"); if(cp) cp.checked = true;
 }
-document.querySelectorAll("[data-nav]").forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); showView(b.getAttribute("data-nav")); }); });
+document.querySelectorAll("[data-nav]").forEach(function(b){ b.addEventListener("click", function(e){ if(window.__liquidSuppressClick) return; e.preventDefault(); showView(b.getAttribute("data-nav")); }); });
 document.querySelectorAll("[data-join]").forEach(function(b){ b.addEventListener("click", function(){ openAuth("signup"); }); });
 
 /* ---------- Feed rendering ---------- */
@@ -8151,8 +8157,8 @@ function setFeedTab(tab){
   if(tab==="live" && false) {}
   renderFeed();
 }
-document.querySelectorAll("[data-feedtab]").forEach(function(b){ b.addEventListener("click", function(){ setFeedTab(b.getAttribute("data-feedtab")); }); });
-var bnFriend = $("bn-friend"); if(bnFriend) bnFriend.addEventListener("click", function(){ showView("feed"); }); /* v144 — bottom Friend: feed dikhao + friend filter */
+document.querySelectorAll("[data-feedtab]").forEach(function(b){ b.addEventListener("click", function(){ if(window.__liquidSuppressClick) return; setFeedTab(b.getAttribute("data-feedtab")); }); });
+var bnFriend = $("bn-friend"); if(bnFriend) bnFriend.addEventListener("click", function(){ if(window.__liquidSuppressClick) return; showView("feed"); }); /* v144 — bottom Friend: feed dikhao + friend filter */
 var blsBtn = $("btn-login-settings"); if(blsBtn) blsBtn.addEventListener("click", function(){ openAuth("login"); });
 
 /* ---------- Comments (replies ke saath) ---------- */
@@ -13944,7 +13950,7 @@ var zStage = document.querySelector(".zego-stage");
   });
 })();
 /* Bottom nav — Connect (Connect sheet khulta hai: Messages, dost, voice rooms, notifications) · Search top bar mein hai */
-var bnC = $("bn-connect"); if(bnC) bnC.addEventListener("click", openNotifs);
+var bnC = $("bn-connect"); if(bnC) bnC.addEventListener("click", function(){ if(window.__liquidSuppressClick) return; openNotifs(); }); /* v156 — drag ke baad wala stray click na chale */
 var bnI = $("bn-inbox"); if(bnI) bnI.addEventListener("click", openNotifs);
 /* Top bar search button (mobile) — search bar top bar mein hi rehta hai, wahi se khulta hai */
 var tsB = $("top-search-btn"); if(tsB) tsB.addEventListener("click", function(){ document.body.classList.toggle("search-open"); var inp = $("search-input"); if(document.body.classList.contains("search-open") && inp) inp.focus(); });
@@ -26225,36 +26231,199 @@ body.on-profile #view-profile{padding-top:4px}
 }
 </style>
 <style>
-/* ===== v155 — STAGING ONLY — bottom nav exactly like the approved demo (white pill + golden disc) ===== */
-/* Demo (welgara-app-demo, golden-disc fix; user: "bilkul aisa bana do"): floating white pill, 14px insets,
-   64px high, 999px radius; active tab: 44px golden disc centred behind the icon; icons 24px,
-   inactive #83838c, active #171204, icon-only (labels hidden via font-size:0, text stays in DOM for a11y).
-   Five tabs + data-nav/data-feedtab wiring untouched; auth/OTP/signup code untouched. */
+/* ===== v156 — STAGING ONLY — liquid meniscus bottom nav exactly like the approved demo ===== */
+/* Demo (welgara-app-demo, liquid edit): dark-glass bar + mask-based meniscus dip + golden bubble;
+   spring animation (480ms easeOutBack), pointer drag with squash + nearest-tab snap, WebAudio pop
+   (sine 540->170Hz) with a Menu-sound switch in Settings; bubble hides on non-tab screens (bar flat),
+   whole bar hides only via live-locked/live-full as before. Five tabs + data-nav/data-feedtab wiring
+   untouched; auth/OTP/signup code untouched. Home top bar restyled to the demo too (Search · For You ·
+   Long Video · Following · LIVE, 12.5px tabs, gold underline). */
 @media(max-width:820px){
-  .bottomnav{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;background:#ffffff;border:1px solid transparent;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.35);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 8px;backdrop-filter:none}
-  .bottomnav button{flex:none;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0;background:none;border:0;color:#83838c;font-size:0;position:relative;border-radius:50%}
-  .bottomnav button svg{width:24px;height:24px;position:relative;z-index:1}
-  .bottomnav button::before{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f2d07c 0%,#d9b45b 55%,#a8822f 100%);box-shadow:0 7px 16px rgba(168,130,47,.45);opacity:0;transform:translate(-50%,-50%) scale(.4);transition:transform .3s cubic-bezier(.34,1.45,.64,1),opacity .18s ease}
-  .bottomnav button:hover{color:#3c3c44}
-  .bottomnav button:focus-visible{outline:2px solid #a8822f;outline-offset:-2px}
-  .bottomnav button.active{color:#171204}
-  .bottomnav button.active::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  .bottomnav button.active svg{color:#171204}
+  .bottomnav{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;background:transparent;border:0;border-radius:999px;box-shadow:0 16px 36px rgba(0,0,0,.55);display:block;padding:0;touch-action:none}
+  .tabbar-bg{position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,rgba(34,34,38,.92),rgba(11,11,13,.96));backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);--bx:40px;-webkit-mask:radial-gradient(circle 29px at var(--bx) 6px,transparent 28.5px,#000 29.5px);mask:radial-gradient(circle 29px at var(--bx) 6px,transparent 28.5px,#000 29.5px)}
+  .tabbar-bg.flat{-webkit-mask:none;mask:none}
+  .tab-bubble{position:absolute;top:-21px;left:0;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffedb3 0%,#f2d07c 34%,#d9b45b 62%,#a8822f 100%);box-shadow:0 10px 22px rgba(168,130,47,.5),inset 0 2px 3px rgba(255,255,255,.65),inset 0 -4px 8px rgba(120,84,10,.45);pointer-events:none;opacity:0;transition:opacity .25s ease,scale .18s ease}
+  .tab-bubble.on{opacity:1}
+  .tab-bubble.squash{scale:1.14 .84}
+  .tabrow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:64px;padding:0 8px}
+  .bottomnav button.tabbtn{flex:none;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0;background:none;border:0;color:#98948a;font-size:0;position:relative;border-radius:50%}
+  .bottomnav button.tabbtn svg{width:24px;height:24px;color:#98948a;position:relative;z-index:1;transition:transform .45s cubic-bezier(.3,1.6,.4,1),color .2s}
+  .bottomnav button.tabbtn:hover{color:#c9c4b8}
+  .bottomnav button.tabbtn:focus-visible{outline:2px solid #a8822f;outline-offset:-2px}
+  .bottomnav button.tabbtn.liq-active{color:#241a02}
+  .bottomnav button.tabbtn.liq-active svg{transform:translateY(-26px);color:#241a02}
   /* old gold + chip is gone (demo: plain plus icon, heavier stroke) — neutralise leftover chip styling */
   .bottomnav .create-btn{width:auto;height:auto;background:none;border:0;box-shadow:none;margin:0;border-radius:0}
-  /* inbox badge on the white pill */
-  .bn-badge{top:4px;border-color:#fff}
-  /* clearances above the pill (pill top = 78px + safe-area), like the demo */
+  /* inbox badge on the dark-glass bar */
+  .bn-badge{top:4px;border-color:#000}
+  /* clearances above the bar (bar top = 78px + safe-area), like the demo */
   body.on-feed .rail{bottom:calc(108px + env(safe-area-inset-bottom))}
   body.on-feed .vprog{bottom:calc(82px + env(safe-area-inset-bottom))}
   .card-gift-banner{bottom:84px}
   #gift-overlay{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .tk-bottom{bottom:88px}
+  /* Home top bar exactly like the demo: Search · For You · Long Video · Following · LIVE */
+  .feed-tabs{top:0;padding:12px 10px 8px;gap:2px}
+  .feed-tabs .ft-group{gap:4px}
+  .feed-tabs .ftab{font-size:12.5px;padding:6px 2px;min-height:36px;border-bottom:3px solid transparent;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+  .feed-tabs .ftab.active{border-bottom-color:var(--gold)}
+  .feed-tabs .ftab.active::after{display:none}
+  .feed-tabs .feed-search-btn{width:32px;height:32px}
+  .feed-tabs .feed-search-btn svg{width:20px;height:20px}
+  .feed-tabs .feed-live-pill{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.35);font-size:11px;padding:6px 9px;min-height:32px}
+  .feed-tabs .feed-live-pill i{width:6px;height:6px;background:#fe2c55;animation:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .bottomnav button::before{transition:none}
+  .bottomnav button.tabbtn svg{transition:none}
+  .tab-bubble{transition:none}
 }
 </style>
+<script>
+/* ===== v156 — STAGING ONLY — liquid meniscus nav (exactly like the approved demo) ===== */
+(function(){
+  var nav = document.getElementById("tabbar");
+  var tabBg = document.getElementById("tabBg");
+  var bubble = document.getElementById("tabBubble");
+  if(!nav || !tabBg || !bubble) return;
+  var btns = Array.prototype.slice.call(nav.querySelectorAll(".tabbtn"));
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var bubbleX = 0, bubbleAnim = null, shown = false;
+  var menuSoundOn = true; /* demo: soundOn default true; toggle lives in Settings (#set-menu-sound) */
+  try{ var ms = localStorage.getItem("welgara_menu_sound"); if(ms === "0") menuSoundOn = false; if(ms === "1") menuSoundOn = true; }catch(e){}
+  function tabCenters(){
+    var w = nav.getBoundingClientRect().width || 0;
+    return btns.map(function(_, i){ return w * (i + 0.5) / 5; });
+  }
+  function placeBubble(x){
+    bubble.style.transform = "translateX(" + (x - 27) + "px)";
+    tabBg.style.setProperty("--bx", x + "px");
+  }
+  function easeOutBack(t){ var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function animateBubbleTo(i){
+    if(bubbleAnim) cancelAnimationFrame(bubbleAnim);
+    var centers = tabCenters(), target = centers[i] || 0, start = bubbleX, t0 = null;
+    if(reduced || start === target){ bubbleX = target; placeBubble(target); return; }
+    var step = function(ts){
+      if(t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / 480);
+      bubbleX = start + (target - start) * easeOutBack(t);
+      placeBubble(bubbleX);
+      if(t < 1) bubbleAnim = requestAnimationFrame(step); else bubbleAnim = null;
+    };
+    bubbleAnim = requestAnimationFrame(step);
+  }
+  function setLiqActive(idx){
+    btns.forEach(function(b, i){ b.classList.toggle("liq-active", i === idx); });
+  }
+  function isFriendFilter(){
+    var bf = document.getElementById("bn-friend");
+    return !!(bf && bf.classList.contains("active"));
+  }
+  function popSound(){
+    if(!menuSoundOn) return;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      var ac = popSound._ac || (popSound._ac = new AC());
+      if(ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(540, ac.currentTime);
+      o.frequency.exponentialRampToValueAtTime(170, ac.currentTime + 0.09);
+      g.gain.setValueAtTime(0.12, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.13);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + 0.14);
+    }catch(e){}
+  }
+  /* demo syncBubble: bubble shows only on tab screens (bar goes flat elsewhere) */
+  function syncLiquidNav(name){
+    var idx = -1;
+    if(name === "feed") idx = isFriendFilter() ? 1 : 0;
+    else if(name === "upload") idx = 2;
+    else if(name === "inbox") idx = 3;
+    else if(name === "profile") idx = 4;
+    if(idx < 0){ bubble.classList.remove("on"); tabBg.classList.add("flat"); setLiqActive(-1); return; }
+    bubble.classList.add("on"); tabBg.classList.remove("flat");
+    setLiqActive(idx);
+    if(!shown){ shown = true; bubbleX = (tabCenters()[idx] || 0); placeBubble(bubbleX); }
+    else animateBubbleTo(idx);
+  }
+  window.syncLiquidNav = syncLiquidNav;
+  window.setMenuSound = function(on){
+    menuSoundOn = !!on;
+    try{ localStorage.setItem("welgara_menu_sound", menuSoundOn ? "1" : "0"); }catch(e){}
+    if(menuSoundOn) popSound();
+  };
+  window.isMenuSoundOn = function(){ return menuSoundOn; };
+  /* Menu-sound switch in Settings (NOTIFICATIONS group, #set-menu-sound) */
+  var msTgl = document.getElementById("set-menu-sound");
+  if(msTgl){
+    msTgl.checked = menuSoundOn;
+    msTgl.addEventListener("change", function(){ window.setMenuSound(msTgl.checked); });
+  }
+  /* Inbox tab: bottom Inbox opens the notifs overlay — move the bubble there too (demo: inbox is a tab) */
+  var bnC = document.getElementById("bn-connect");
+  if(bnC) bnC.addEventListener("click", function(){
+    if(window.__liquidSuppressClick) return;
+    syncLiquidNav("inbox"); popSound();
+  });
+  /* Drag: pointerdown on the bar (not while the auth overlay is open), 6px threshold, squash, snap */
+  var dragState = null;
+  function authOpen(){
+    var ov = document.getElementById("auth-overlay");
+    return !!(ov && !ov.classList.contains("hidden"));
+  }
+  nav.addEventListener("pointerdown", function(e){
+    if(authOpen()) return;
+    if(bubbleAnim) cancelAnimationFrame(bubbleAnim);
+    dragState = { startX: e.clientX, moved: false };
+  });
+  window.addEventListener("pointermove", function(e){
+    if(!dragState) return;
+    if(!dragState.moved && Math.abs(e.clientX - dragState.startX) <= 6) return;
+    dragState.moved = true;
+    bubble.classList.add("on"); tabBg.classList.remove("flat");
+    bubble.classList.add("squash");
+    var r = nav.getBoundingClientRect();
+    placeBubble(Math.max(27, Math.min(r.width - 27, e.clientX - r.left)));
+  });
+  window.addEventListener("pointerup", function(e){
+    if(!dragState) return;
+    var wasDrag = dragState.moved;
+    dragState = null;
+    bubble.classList.remove("squash");
+    if(!wasDrag) return;
+    window.__liquidSuppressClick = true;
+    setTimeout(function(){ window.__liquidSuppressClick = false; }, 80);
+    var r = nav.getBoundingClientRect();
+    var x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+    var idx = Math.max(0, Math.min(4, Math.floor(x / (r.width / 5))));
+    goLiquidTab(idx);
+    popSound();
+  });
+  function goLiquidTab(idx){
+    if(idx === 0){ if(typeof setFeedTab === "function") setFeedTab("foryou"); showView("feed"); }
+    else if(idx === 1){ if(typeof setFeedTab === "function") setFeedTab("friend"); showView("feed"); }
+    else if(idx === 2){ showView("upload"); }
+    else if(idx === 3){ if(typeof openNotifs === "function") openNotifs(); syncLiquidNav("inbox"); }
+    else if(idx === 4){ showView("profile"); }
+  }
+  /* keep the bubble glued to the current tab on resize/rotate */
+  window.addEventListener("resize", function(){
+    if(!bubble.classList.contains("on")) return;
+    var cur = -1;
+    btns.forEach(function(b, i){ if(b.classList.contains("liq-active")) cur = i; });
+    if(cur >= 0){ bubbleX = (tabCenters()[cur] || 0); placeBubble(bubbleX); }
+  });
+  /* init: sync to whatever view is showing now */
+  (function init(){
+    var vis = document.querySelector("section.view:not(.hidden)");
+    var name = vis ? vis.id.replace("view-", "") : "feed";
+    if(name === "feed" || name === "upload" || name === "profile") syncLiquidNav(name);
+    else { bubble.classList.remove("on"); tabBg.classList.add("flat"); }
+  })();
+})();
+</script>
 <script>
 /* ===== v150 — STAGING ONLY — single-playback guard + TikTok profile pills ===== */
 var activeFeedVid = null;
