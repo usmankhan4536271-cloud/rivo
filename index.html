@@ -6427,6 +6427,17 @@ body.cam-first .layout{padding-top:0}
    NOTE: the code only arrives if the Supabase email template contains {{ .Token }} —
    Dashboard → Authentication → Email Templates → "Confirm signup" (signup) and "Magic Link" (login). */
 var pendingOtp = null;
+/* v159 — OTP race fix: password login ke baad SIGNED_IN event restoreSession ko
+   foran chala deta hai aur setSignedIn auth-overlay chhupa kar OTP screen gayab kar
+   deta tha — session signOut se mit jata, currentUser sirf memory mein rehta:
+   refresh par logout + verification insert par RLS error. Is liye password sahi
+   hote hi OTP-pending flag (memory + localStorage) lagta hai; restoreSession jab tak
+   flag hai, sign-in nahi karta. Flag sirf OTP kamyab hone, Back/Close karne ya
+   logout par hat-ta hai. */
+var OTP_PENDING_KEY = "welgara_otp_pending";
+function otpPendingOn(email){ try{ localStorage.setItem(OTP_PENDING_KEY, email||"1"); }catch(e){} }
+function otpPendingOff(){ try{ localStorage.removeItem(OTP_PENDING_KEY); }catch(e){} }
+function otpPending(){ try{ if(pendingOtp) return true; return !!localStorage.getItem(OTP_PENDING_KEY); }catch(e){ return !!pendingOtp; } }
 var otpVerifying = false;
 var otpResendLeft = 0, otpResendTimer = null;
 var otpBoxes = Array.prototype.slice.call(document.querySelectorAll(".otp-box"));
@@ -6441,6 +6452,7 @@ function showOtpView(which){
 }
 function openOtpScreen(){
   if(!pendingOtp) return;
+  var __ov = document.getElementById("auth-overlay"); if(__ov) __ov.classList.remove("hidden"); /* v159 — overlay khula rakho: setSignedIn ne chhupaya ho to bhi OTP dikhe */
   showAuthPanel("otp");
   var em = $("otp-email-line"); if(em) em.textContent = "We sent a 6-digit code to " + pendingOtp.email;
   showOtpView("entry");
@@ -6538,7 +6550,7 @@ async function startOtpVerification(){
       return;
     }
     otpVerifying = false;
-    pendingOtp = null;
+    pendingOtp = null; otpPendingOff(); /* v159 — OTP kamyab: flag hatao, ab session pakka hai */
   }, 950);
 }
 async function completeAuthAfterOtp(v){
@@ -6588,7 +6600,7 @@ otpBoxes.forEach(function(box, i){
 var otpResendBtn = document.getElementById("otp-resend");
 if(otpResendBtn) otpResendBtn.addEventListener("click", resendOtpCode);
 var otpBackBtn = document.getElementById("otp-back");
-if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ if(typeof openAuth === "function") openAuth(authMode); });
+if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ pendingOtp = null; otpPendingOff(); if(typeof openAuth === "function") openAuth(authMode); });
 </script>
 
 <!-- VIDEO PLAYER — feed, drafts aur profile grid ki har video isi player mein khulti hai -->
@@ -12235,7 +12247,7 @@ $("nav-notif").addEventListener("click", openNotifs);
 var mi = $("mobile-inbox"); if(mi) mi.addEventListener("click", openNotifs);
 $("notif-close").addEventListener("click", function(){ $("notif-overlay").classList.add("hidden"); });
 ["auth-overlay","comments-overlay","notif-overlay","search-overlay","gift-overlay","follow-list-overlay"].forEach(function(id){ /* v129 — follow-list-overlay bhi backdrop tap se band ho */
-  $(id).addEventListener("click", function(e){ if(e.target===$(id)) $(id).classList.add("hidden"); });
+  $(id).addEventListener("click", function(e){ if(e.target===$(id)){ if(id==="auth-overlay" && pendingOtp){ pendingOtp = null; otpPendingOff(); } $(id).classList.add("hidden"); } });
 });
 
 /* ---------- Auth ---------- */
@@ -12265,7 +12277,7 @@ $("btn-login-top").addEventListener("click", function(){ openAuth("login"); });
 $("btn-signup-top").addEventListener("click", function(){ openAuth("signup"); });
 $("btn-login-profile").addEventListener("click", function(){ openAuth("login"); });
 /* v152 — top tabs removed; mode switches via lamp-signup-link / lamp-login-link */
-$("auth-close").addEventListener("click", function(){ $("auth-overlay").classList.add("hidden"); });
+$("auth-close").addEventListener("click", function(){ pendingOtp = null; otpPendingOff(); $("auth-overlay").classList.add("hidden"); });
 function authMsg(t, err){ var m=$("auth-message"); m.textContent=t; m.classList.toggle("err", !!err); }
 
 /* ---------- Password show/hide — aankh (eye) wala button ---------- */
@@ -12601,17 +12613,21 @@ $("auth-form").addEventListener("submit", async function(e){
           ? Math.max(0, loginCheck.attempts_left - 1) : null;
         throw l.error;
       }
+      /* v159 — flag PEHLE lagao (koi await nahi): SIGNED_IN event ka restoreSession
+         warna password session se foran sign-in kar ke OTP screen chhupa deta hai. */
+      pendingOtp = {email:email, type:"email", isSignup:false, user:l.data.user};
+      otpPendingOn(email);
       await recordLoginAttempt(email, true); /* kamyab login — purani ghalat koshishein saaf (lock reset) */
       /* v151 — step 2: password sahi hai, ab email code bhi chahiye. Session hata kar code bhejo. */
       try{ await db.auth.signOut(); }catch(e){}
       var lo = await db.auth.signInWithOtp({email:email});
       if(lo.error) throw lo.error;
-      pendingOtp = {email:email, type:"email", isSignup:false, user:l.data.user};
       authBusy = false; btn.disabled = false; btn.textContent = authDefaultLabel(); authMsg("");
       openOtpScreen();
       return;
     }
   }catch(err){
+    pendingOtp = null; otpPendingOff(); /* v159 — OTP screen khuli hi nahi to flag hatao, warna agla restore block ho jayega */
     var em = (err && err.message) || "";
     var rl = em.match(/after\s+(\d+)\s*second/i);
     if(rl){
@@ -12690,6 +12706,7 @@ try{
 
 
 async function doLogout(){
+  pendingOtp = null; otpPendingOff(); /* v159 — logout par OTP flag bhi saaf */
   if(db) { try{ await db.auth.signOut(); }catch(e){} }
   setSignedOut(); showView("feed"); loadRealFeed();
   $("conn-note").innerHTML = "Guest mode · loading the real community feed";
@@ -13673,6 +13690,7 @@ function setAuthRestoring(on){
 async function restoreSession(tries){
   if(!db) return;
   if(currentUser){ restoreRunning = false; return; }
+  if(typeof otpPending === "function" && otpPending()){ restoreRunning = false; setAuthRestoring(false); return; } /* v159 — OTP pending hai: password session se sign-in mat karo */
   tries = tries || 0;
   if(tries === 0){
     if(restoreRunning) return;
@@ -15424,7 +15442,7 @@ try{
         else {
           var r = await db.from("rivo_verification_requests").insert({user_id: currentUser.id, status: "pending"});
           if(!r.error) saved = true;
-          else { var r2 = await db.from("rivo_reports").insert({reporter_id: currentUser.id, target_type: "verification", target_id: String(currentUser.id), reason: "account_verification_request"}); if(!r2.error) saved = true; }
+          else { var r2 = await db.from("rivo_reports").insert({reporter_id: currentUser.id, reported_user_id: currentUser.id, reason: "account_verification_request"}); if(!r2.error) saved = true; } /* v159 — fallback theek: rivo_reports mein target_type/target_id columns hain hi nahi */
         }
       }catch(e){}
     }
