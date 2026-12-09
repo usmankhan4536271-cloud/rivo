@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.0/dist/umd/supabase.js" integrity="sha384-u+WoIPDuDWBj89phSMQ7BgPtSSgBaE3SzejvImZdaCBLVIqftswF/D1qV5j+KYpD" crossorigin="anonymous"></script>
 <script>/* v135 — refresh par logout na dikhe: session save hai to pehli paint se hi login buttons chhupao. restoreSession sirf Supabase CDN load hone ke BAAD chalta hai — us se pehle default HTML "Log in / Join" dikhata tha, is liye har refresh par logout nazar aata tha phir auto-login hota tha. Ye script sirf class lagata hai; faisla (login wapas aaya ya guest) restoreSession hi karta hai. */try{for(var __i=0;__i<localStorage.length;__i++){var __k=localStorage.key(__i);if(__k&&__k.indexOf("sb-")===0&&__k.slice(-11)==="-auth-token"){document.documentElement.classList.add("has-stored-session");break;}}}catch(__e){}</script>
+<script>/* v160 — boot splash hide: session ka faisla aate hi splash hatao (setAuthRestoring(false)/setSignedIn/guest early-return se call hota hai); 6s safety timer taake splash kabhi user ko phansa na sake (CDN block ya JS error par bhi). Nav bhi tabhi visible hota hai. */window.__bootSplashHidden=false;window.hideBootSplash=function(){if(window.__bootSplashHidden)return;window.__bootSplashHidden=true;var tb=document.getElementById("tabbar");if(tb){tb.style.visibility="visible";}var s=document.getElementById("boot-splash");if(!s)return;var done=function(){s.classList.add("boot-hide");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},600);};if(window.requestAnimationFrame){requestAnimationFrame(function(){requestAnimationFrame(done);});}else{done();}};setTimeout(function(){try{window.hideBootSplash();}catch(e){}},6000);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#090909;--bg2:#0f0f0f;--panel:#141414;--panel2:#1b1b1b;--line:#26251f;--line2:#333126;--gold:#f5c518;--gold2:#ffd94d;--gold-deep:#b8860b;--text:#f7f3e8;--muted:#a8a294;--muted2:#7d786a;--red:#ff4d5e;--green:#2ecc71;--radius:18px}
@@ -22,6 +23,16 @@ a{color:var(--gold2)}
 h1,h2,h3,.disp{font-family:Sora,Manrope,sans-serif}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#2c2a20;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
 .hidden{display:none!important}
+/* ===== v160 — STAGING ONLY — boot splash: cold open par pehli paint se hi kaala splash, taake "Connecting…" + vertical nav flash nazar na aaye; splash sirf tab hatta hai jab session ka faisla aa jaye (hideBootSplash) ya 6s safety timer chale. ===== */
+#boot-splash{position:fixed;inset:0;z-index:99999;background:#050403;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s ease}
+#boot-splash.boot-hide{opacity:0;pointer-events:none}
+#boot-splash img{width:84px;height:84px;border-radius:22px;border:1px solid #4a3f16;object-fit:cover}
+#boot-splash .boot-word{font-family:Sora,Manrope,sans-serif;font-weight:800;font-size:26px;letter-spacing:.22em;color:#f7f3e8}
+#boot-splash .boot-word b{color:var(--gold)}
+#boot-splash .boot-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a8a294;font-weight:700}
+#boot-splash .boot-spin{width:26px;height:26px;border-radius:50%;border:3px solid #2c2a20;border-top-color:var(--gold);animation:bootSpin .8s linear infinite}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+#tabbar{visibility:hidden} /* v160 — liquid nav ki positioning (v156 CSS/JS) lagne se pehle nav nazar na aaye; hideBootSplash() visible karta hai */
 html.has-stored-session #auth-btns{display:none!important}/* v135 — saved session ho to login buttons pehli paint se chhupe rahen (restore ka faisla aane tak); asli guest (koi session nahi) par class lagti hi nahi */
 /* ===== TOP BAR ===== */
 .topbar{position:fixed;inset:0 0 auto 0;height:64px;z-index:60;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(9,9,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -2044,6 +2055,8 @@ body.cam-first .layout{padding-top:0}
 </style>
 </head>
 <body class="on-feed">
+<!-- v160 — boot splash: pehli paint se kaala splash (gold W + spinner), taake cold open par "Connecting…" aur vertical nav flash nazar na aaye; hideBootSplash() hata deta hai -->
+<div id="boot-splash" aria-hidden="true"><img src="img-c90aa30bfb7c.webp" alt="Welgara"><div class="boot-word">WEL<b>GARA</b></div><div class="boot-spin"></div><div class="boot-sub">Watch · Create · Earn</div></div>
 
 <header class="topbar">
   <form class="searchbar" id="search-form" role="search">
@@ -12460,6 +12473,7 @@ async function loadProfile(user){
   return ins.data;
 }
 function setSignedIn(user, profile){
+  if(typeof window.hideBootSplash==="function"){ try{ window.hideBootSplash(); }catch(e){} } /* v160 — sign-in ho gaya: boot splash hatao */
   try{ document.documentElement.classList.remove("has-stored-session"); }catch(e){} /* v135 — session wapas aa gayi: head wali class hatao */
   currentUser = user; currentProfile = profile;
   profileMap[user.id] = Object.assign({}, profile, {id:user.id, username:profile.username, name:profile.full_name||profile.username, verified:!!profile.is_verified});
@@ -13675,6 +13689,7 @@ function hasStoredSession(){
   return false;
 }
 function setAuthRestoring(on){
+  if(!on && typeof window.hideBootSplash==="function"){ try{ window.hideBootSplash(); }catch(e){} } /* v160 — restore ka faisla aa gaya (kamyab ya nakam): boot splash hatao */
   var ab = $("auth-btns");
   if(ab){
     if(on) ab.classList.add("hidden");
@@ -13688,13 +13703,13 @@ function setAuthRestoring(on){
   }
 }
 async function restoreSession(tries){
-  if(!db) return;
+  if(!db){ if(typeof window.hideBootSplash==="function"){ try{ window.hideBootSplash(); }catch(e){} } return; } /* v160 — db nahi (CDN fail): splash na phansaye, guest feed dikhe */
   if(currentUser){ restoreRunning = false; return; }
   if(typeof otpPending === "function" && otpPending()){ restoreRunning = false; setAuthRestoring(false); return; } /* v159 — OTP pending hai: password session se sign-in mat karo */
   tries = tries || 0;
   if(tries === 0){
     if(restoreRunning) return;
-    if(!hasStoredSession()) return; /* naya guest — login buttons foran dikhen, wait nahi */
+    if(!hasStoredSession()){ if(typeof window.hideBootSplash==="function"){ try{ window.hideBootSplash(); }catch(e){} } return; } /* naya guest — login buttons foran dikhen, wait nahi; v160 — splash bhi hatao */
     restoreRunning = true;
     setAuthRestoring(true);
   }
