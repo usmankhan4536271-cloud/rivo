@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://ocamapqoxsghxlmyruia.supabase.co" crossorigin>
 <!-- v161: speed — pehle se connection kholo taake Supabase/CDN/fonts ke liye intezaar kam ho. Koi feature change nahi. -->
+<!-- v162: purana admin hata diya — control sirf Welgara Control Live mein hai. -->
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.0/dist/umd/supabase.js" integrity="sha384-u+WoIPDuDWBj89phSMQ7BgPtSSgBaE3SzejvImZdaCBLVIqftswF/D1qV5j+KYpD" crossorigin="anonymous"></script>
 <script>/* v135 — refresh par logout na dikhe: session save hai to pehli paint se hi login buttons chhupao. restoreSession sirf Supabase CDN load hone ke BAAD chalta hai — us se pehle default HTML "Log in / Join" dikhata tha, is liye har refresh par logout nazar aata tha phir auto-login hota tha. Ye script sirf class lagata hai; faisla (login wapas aaya ya guest) restoreSession hi karta hai. */try{for(var __i=0;__i<localStorage.length;__i++){var __k=localStorage.key(__i);if(__k&&__k.indexOf("sb-")===0&&__k.slice(-11)==="-auth-token"){document.documentElement.classList.add("has-stored-session");break;}}}catch(__e){}</script>
@@ -5856,7 +5857,6 @@ body.cam-first .layout{padding-top:0}
             <button class="set-link" data-nav="marketplace" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>Welgara Shop<span class="grow"></span><span class="arr">›</span></button>
             <button class="set-link" data-nav="universe" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M20.2 15.5c1.2-.4 1.9-1 1.8-1.7-.1-1.4-4.6-2-10-1.3S2.1 15 2 16.4c0 .6.6 1.1 1.7 1.4M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z"/></svg>Universe<span class="grow"></span><span class="arr">›</span></button>
             <button class="set-link" id="set-tools-inbox" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>Inbox<span class="grow"></span><span class="arr">›</span></button>
-            <button class="set-link hidden" id="set-admin-panel-link" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Admin Panel<span class="grow"></span><span class="arr">›</span></button>
           </div>
         </div>
 
@@ -10404,7 +10404,7 @@ function showLevelUp(name, lv){
 /* ================= NAYE GIFT FEATURES — x2 Points Event · Title Gifter · Big-Gift Banner · Rank Badges · Welgara 2027 =================
    Reference: Welgara-style gifting (x2 points timer, Title Gifter, bade gift ka banner, Hourly/League badges, match score) — sab Welgara ke apne black-gold style mein, asal data par. */
 /* ----- x2 Gifting Points Event: timed event — points (match score + gift goal + Gifter level XP) DOUBLE, coins ki keemat waisi hi.
-   Host LIVE Settings se (15s/30s/60s) ya Admin Panel ke Special Events se shuru hota hai. State rivo_app_settings ki "x2_event" key mein save hoti hai taake doosre clients ko bhi pata chale; table na mile to sirf is session mein rehti hai. ----- */
+   Host LIVE Settings se (15s/30s/60s) ya Welgara Control Live ke Special Events se shuru hota hai. State rivo_app_settings ki "x2_event" key mein save hoti hai taake doosre clients ko bhi pata chale; table na mile to sirf is session mein rehti hai. ----- */
 var x2Event = {endsAt:0, timer:null};
 function x2Active(){ return x2Event.endsAt > Date.now(); }
 function pointsMult(){ return x2Active() ? 2 : 1; }
@@ -10931,14 +10931,7 @@ async function refreshAdminStatus(){
     var r = await db.rpc("is_admin");
     adminCached = !r.error && r.data === true;
   }catch(e){ adminCached = false; }
-  syncAdminPanels();
   return adminCached;
-}
-function syncAdminPanels(){
-  /* v141: admin panels ab alag admin.html mein hain. Yahan sirf Settings ka
-     "Admin Panel" link dikhana hai — koi admin action ya data query nahi. */
-  var link = $("set-admin-panel-link");
-  if(link){ if(isAdmin()) link.classList.remove("hidden"); else link.classList.add("hidden"); }
 }
 /* ---------- LIVE setup tabs — lambe blocks ko un ke panels mein move karo ----------
    Upar Create LIVE card + GO LIVE waisa hi rehta hai; neeche wale blocks (LIVE Studio/
@@ -11373,7 +11366,6 @@ function renderRecharge(){
   loadCoinBalance();
   loadMyRequests();
   if(typeof probeRefillTable === "function") probeRefillTable();
-  syncAdminPanels();
 }
 /* Monthly Pro request ki pehchan: rivo_recharge_requests mein coins = 0 wali request
    coin recharge nahi hoti — wo Monthly Pro (Rs 999 = 6 Pro video credits) ki hoti hai.
@@ -11902,7 +11894,6 @@ function renderWithdrawal(){
   if(guest) return;
   loadCoinBalance();
   loadMyWithdrawals();
-  syncAdminPanels();
 }
 function updateWdCalc(){
   var t = $("wd-calc-txt"); if(!t) return;
@@ -12497,7 +12488,6 @@ function setSignedIn(user, profile){
   loadCoinBalance();
   if(typeof maybeQualifyMyReferral==="function") maybeQualifyMyReferral(); /* referred dost ki qualification check */
   if(typeof loadReferralData==="function") loadReferralData(); /* mere referrals ka asli count */
-  syncAdminPanels();
   refreshAdminStatus(); /* admin pehchan database ke is_admin() RPC se — result cache hota hai, phir panels dobara sync hote hain */
   syncSettingControls();
   updateNotifBadgeVisibility();
@@ -17570,7 +17560,7 @@ document.querySelectorAll("#aiv-pays .pay-opt").forEach(function(b){
    Khareed rivo_recharge_requests mein jati hai: amount_rs = 999, coins = 0 —
    coins = 0 hi Monthly Pro ki pehchan hai (isProRequest). Admin Recharge list
    mein 👑 Monthly Pro naam se dikhti hai; approve par coins NAHI, profiles
-   .pro_video_credits mein 6 credits add hote hain (admin.html mein approve hone par handle hota hai). */
+   .pro_video_credits mein 6 credits add hote hain (Welgara Control Live mein approve hone par handle hota hai). */
 var proPayMethod = "";
 function proRender(){
   var b = $("pro-credits-bal"); if(b) b.textContent = aiv.proLoaded ? (fmtFull(aiv.proCredits) + " credits") : "—";
@@ -23101,8 +23091,6 @@ if(drlo) drlo.addEventListener("click", function(){ closeDrawer(); if(typeof doL
 /* --- Settings page ki Tools list: Inbox row asal Inbox khole --- */
 var sti = rivoG("set-tools-inbox");
 if(sti) sti.addEventListener("click", function(){ if(typeof openNotifs === "function") openNotifs(); });
-var sapL = rivoG("set-admin-panel-link");
-if(sapL) sapL.addEventListener("click", function(){ location.href = "admin.html"; });
 
 /* --- QR code sheet --- */
 function openQrSheet(){
