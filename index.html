@@ -10,6 +10,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Welgara — Watch. Create. Earn.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://ocamapqoxsghxlmyruia.supabase.co" crossorigin>
+<!-- v161: speed — pehle se connection kholo taake Supabase/CDN/fonts ke liye intezaar kam ho. Koi feature change nahi. -->
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.0/dist/umd/supabase.js" integrity="sha384-u+WoIPDuDWBj89phSMQ7BgPtSSgBaE3SzejvImZdaCBLVIqftswF/D1qV5j+KYpD" crossorigin="anonymous"></script>
 <script>/* v135 — refresh par logout na dikhe: session save hai to pehli paint se hi login buttons chhupao. restoreSession sirf Supabase CDN load hone ke BAAD chalta hai — us se pehle default HTML "Log in / Join" dikhata tha, is liye har refresh par logout nazar aata tha phir auto-login hota tha. Ye script sirf class lagata hai; faisla (login wapas aaya ya guest) restoreSession hi karta hai. */try{for(var __i=0;__i<localStorage.length;__i++){var __k=localStorage.key(__i);if(__k&&__k.indexOf("sb-")===0&&__k.slice(-11)==="-auth-token"){document.documentElement.classList.add("has-stored-session");break;}}}catch(__e){}</script>
