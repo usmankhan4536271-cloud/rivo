@@ -3807,5 +3807,71 @@ body.v167-setup .toast{z-index:90020!important}
 })();
 </script>
 
+
+<!-- v173 — chalta LIVE demo jaisa: host view + viewer view (Usman 2026-12-12).
+     Demo: Viewer full screen, host naam, LIVE badge + timer, Top Gifters ek line,
+     comments, gift button. Host: naam, Aap LIVE hain, LIVE + timer, Top Gifters,
+     side/bottom tools, End LIVE. Koi developer writing nahi, bottom nav gayab.
+     Asli logic (ZEGO token, gifts, coins, login) bilkul nahi chhua. -->
+<style>
+/* 1) LIVE tab full screen — bottom nav gayab (demo jaisa) */
+body.v167-live .bottomnav{display:none!important}
+#view-live #tkl-viewer{height:100dvh!important}
+/* 2) Room ki bheed saaf — demo mein ye chips nahi hain */
+.tk-overlay #tk-gallery-pill,.tk-overlay #tk-event-pill,.tk-overlay #tk-goalrow,
+.tk-overlay #tk-top3,.tk-overlay #tk-top3-b,.tk-overlay #tk-lb,
+.tk-overlay #tk-titlegifter,.tk-overlay .tk-crown{display:none!important}
+/* 3) Timer pill LIVE badge ke saath */
+#v173-timer{background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;
+ padding:4px 9px;border-radius:7px;backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+/* 4) Top Gifters — saaf ek line, hamesha */
+#v173-topg{position:absolute;top:calc(98px + env(safe-area-inset-top));left:10px;z-index:7;
+ max-width:min(330px,80vw);background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:700;
+ padding:6px 11px;border-radius:99px;backdrop-filter:blur(6px);white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#v173-topg b{color:#ffd84d}
+</style>
+<script>
+(function(){
+ function $(id){return document.getElementById(id)}
+ var startedAt=0;
+ function fmt(ms){
+   var t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),
+       m=Math.floor(t%3600/60),ss=t%60;
+   function p(n){return (n<10?"0":"")+n}
+   return h>0?(h+":"+p(m)+":"+p(ss)):(p(m)+":"+p(ss));
+ }
+ function tick(){
+   var ov=$("tk-overlay");
+   if(!ov||ov.classList.contains("hidden")){startedAt=0;return}
+   var isHost=ov.classList.contains("is-host");
+   /* Timer: host ka asal start time mile to wohi, warna room khulne se 00:00 */
+   if(!startedAt){
+     var ls=window.liveStartedAt;
+     startedAt=(ls&&Date.now()-ls<12*3600*1000)?ls:Date.now();
+   }
+   var pill=ov.querySelector(".tk-livepill");
+   if(pill){
+     var tm=$("v173-timer");
+     if(!tm){tm=document.createElement("span");tm.id="v173-timer";pill.appendChild(tm)}
+     tm.textContent=fmt(Date.now()-startedAt);
+   }
+   /* Top Gifters ek line — asal leaderboard (tk-lb) se naam, warna demo wali line */
+   var line=$("v173-topg");
+   if(!line){line=document.createElement("div");line.id="v173-topg";ov.appendChild(line)}
+   var lb=$("tk-lb"),txt=lb?(lb.textContent||"").replace(/\s+/g," ").trim():"";
+   if(txt&&txt.length>2){
+     line.innerHTML="🏆 <b>Top Gifters</b> · "+txt.slice(0,64).replace(/</g,"&lt;");
+   }else{
+     line.innerHTML="🏆 <b>Top Gifters</b> · "+
+       (isHost?"Abhi koi gift nahi aaya":"Pehla gift bhejo");
+   }
+   /* Host view: naam ke neeche demo wali line */
+   if(isHost){var sub=$("tk-host-sub");if(sub&&sub.textContent!=="Aap LIVE hain")sub.textContent="Aap LIVE hain"}
+ }
+ setInterval(tick,1000);setTimeout(tick,400);
+})();
+</script>
+
 </body>
 </html>
