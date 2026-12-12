@@ -3476,5 +3476,48 @@
 </script>
 <script>var activeFeedVid=null;function pauseOtherFeedVideos(exceptVid){try{document.querySelectorAll("#feed-list .vcard video").forEach(function(v){if(v!==exceptVid)try{v.pause()}catch(e){}})}catch(e){}}function v150openEditForm(focusId){try{var b=document.getElementById("btn-edit-profile");b&&b.click()}catch(e){}focusId&&setTimeout(function(){try{var f=document.getElementById(focusId);f&&(f.scrollIntoView({behavior:"smooth",block:"center"}),f.focus())}catch(e){}},800)}document.addEventListener("play",function(ev){try{var v=ev.target;if(!v||"VIDEO"!==v.tagName)return;var card=v.closest?v.closest(".vcard"):null;if(!card||!card.closest("#feed-list"))return;if(v!==activeFeedVid)try{v.pause()}catch(e){}}catch(e){}},!0),document.addEventListener("visibilitychange",function(){try{if(document.hidden&&(pauseOtherFeedVideos(null),activeFeedVid))try{activeFeedVid.pause()}catch(e){}}catch(e){}});var _an150=document.getElementById("pf-addname");_an150&&_an150.addEventListener("click",function(){v150openEditForm("profile-fullname")});var _ab150=document.getElementById("pf-add-bio");_ab150&&_ab150.addEventListener("click",function(){v150openEditForm("profile-bio")});var _ac150=document.getElementById("pf-add-college");_ac150&&_ac150.addEventListener("click",function(){v150openEditForm(null)});
 </script>
+<style>
+/* ===== v165 — LIVE screen saaf + gift panel fix (Usman screenshot 2026-12-12) =====
+   Masla: sheet max-height:50dvh thi, banner/balance/tabs/sendbar/self-note fixed
+   jagah kha rahe thay, gift grid ~50px mein kat jata tha. Ab sheet 60dvh, rows
+   compact, grid vertical scroll, tiles poori. LIVE upar clutter alag-alag jagah. */
+/* --- Gift panel: aadhi se thodi zyada screen, LIVE upar chalti rahe --- */
+#gift-overlay .sheet{height:60dvh!important;max-height:60dvh!important;padding:10px 12px calc(8px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#gift-overlay .gp-banner{order:1;flex:0 0 auto;gap:8px}
+#gift-overlay .gp-host-av{width:30px!important;height:30px!important;font-size:13px!important}
+#gift-overlay .gp-banner-txt{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gift-overlay .gp-q,#gift-overlay .gp-arrow{display:none!important}
+#gift-overlay .gp-progress,#gift-overlay #gift-sub,#gift-overlay .audio-ctl,#gift-overlay .gp-pinned-head,#gift-overlay .gp-pinned,#gift-overlay .gp-guardian,#gift-overlay .gp-foot-note,#gift-selected-txt{display:none!important}
+#gift-overlay .gift-balance-row{order:2;flex:0 0 auto;margin-top:8px!important;padding:6px 10px!important;gap:8px!important;border-radius:12px!important}
+#gift-overlay #gift-balance-txt{font-size:11.5px!important;line-height:1.35!important;min-width:0}
+#gift-overlay .gift-balance-row .coin-ic{width:20px!important;height:20px!important}
+#gift-overlay #btn-recharge{padding:7px 14px!important;font-size:12.5px!important;min-height:34px!important;flex-shrink:0}
+#gift-overlay .gp-tabrow{order:3;flex:0 0 auto;margin-top:6px!important;padding-top:6px!important;gap:2px!important}
+#gift-overlay .gp-tabrow .gift-tab{font-size:12.5px!important;padding:6px 8px!important;min-height:32px!important}
+#gift-overlay .gp-recharge{font-size:12.5px!important;min-height:32px!important;padding:6px 4px!important}
+#gift-overlay #gift-picker{order:4;flex:1 1 auto!important;min-height:176px!important;display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(4,1fr)!important;grid-template-rows:none!important;grid-auto-rows:min-content!important;grid-auto-columns:auto!important;gap:8px!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-snap-type:none!important;touch-action:pan-y!important;align-content:start!important;margin-top:8px!important;padding:2px 2px 6px!important;min-width:0!important}
+#gift-overlay #gift-picker .gift-tile{scroll-snap-align:none!important;min-height:90px!important;padding:8px 2px 7px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important}
+#gift-overlay .gift-tile .ge{font-size:32px!important;line-height:1.15!important}
+#gift-overlay .gift-tile .ge-img{width:40px!important;height:40px!important;object-fit:contain!important}
+#gift-overlay .gift-tile strong{font-size:11px!important;line-height:1.25!important;margin-top:3px!important;text-align:center}
+#gift-overlay .gift-tile .coins{font-size:11px!important;margin-top:1px!important}
+#gift-overlay #gift-sendbar{order:5;flex:0 0 auto!important;margin-top:8px!important;gap:8px!important}
+#gift-overlay .gift-qty{padding:3px!important}
+#gift-overlay .gift-qty button{width:34px!important;height:34px!important}
+#gift-overlay #gift-send{min-height:44px!important;font-size:15px!important}
+#gift-overlay #gift-self-note{order:6;flex:0 0 auto;font-size:10.5px!important;line-height:1.4!important;padding:5px 9px!important;margin-top:7px!important;border-radius:10px!important}
+#gift-overlay #gift-insufficient{order:7;flex:0 0 auto;margin-top:8px!important;padding:10px 12px!important}
+@media(max-height:700px){#gift-overlay .sheet{height:66dvh!important;max-height:66dvh!important}}
+/* --- LIVE host screen: upar saaf, koi overlap nahi --- */
+.tk-overlay .tk-crown{display:none!important}
+.tk-overlay.is-host .tk-likespill{display:none!important}
+.tk-overlay .tk-health{display:none!important}
+.tk-overlay .tk-perfhint{top:96px!important;left:10px!important;right:auto!important;transform:none!important;max-width:46vw!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:10.5px!important;padding:5px 10px!important;z-index:7!important}
+.tk-overlay .tk-testchip{top:130px!important;left:10px!important;right:auto!important;transform:none!important;width:auto!important;max-width:56vw!important;text-align:left!important;font-size:10px!important;line-height:1.35!important;padding:5px 9px!important;border-radius:10px!important;z-index:7!important}
+.tk-overlay .tk-perfstrip{top:168px!important}
+.tk-overlay .tk-host-subrow{gap:5px!important}
+.tk-overlay .tk-gallerypill,.tk-overlay .tk-addnow{font-size:11px!important;padding:5px 10px!important}
+.tk-overlay .tk-shrinkchip{font-size:11px!important;padding:4px 9px!important}
+</style>
 </body>
 </html>

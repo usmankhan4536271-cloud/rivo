@@ -1,8 +1,8 @@
-// Welgara service worker — speed v164.
+// Welgara service worker — v165 live/gift fix.
 // Repeat opens serve the cached app shell instantly and refresh it in the
 // background, so opening does not wait for a full index.html download.
 // A new deploy therefore appears on the following open.
-const CACHE = 'welgara-v164';
+const CACHE = 'welgara-v165';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
