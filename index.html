@@ -3699,5 +3699,29 @@ body.v167-setup #v167-setup-close{display:block}
  },true);
 })();
 </script>
+<!-- v168 — demo approved by Usman 2026-12-12: + camera full screen, LIVE full screen, bottom nav gayab -->
+<style>
+body.v168-full .topbar,body.v168-full .sidebar,body.v168-full #tabbar,body.v168-full .bottomnav{display:none!important}
+body.v168-full .layout{padding:0!important;margin:0!important;max-width:none!important}
+body.v168-full main{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+body.v168-full #view-live #tkl-viewer{height:100dvh!important}
+#view-upload:not(.hidden),#view-create:not(.hidden),#view-templates:not(.hidden){position:fixed!important;inset:0!important;z-index:80000!important;overflow-y:auto!important;background:#0b0a06!important;margin:0!important;width:100%!important;max-width:none!important}
+#view-upload.cam-first{padding:0!important}
+</style>
+<script>
+(function(){
+ function sync(){
+  var full=false;
+  ['view-live','view-upload','view-create','view-templates'].forEach(function(id){
+   var v=document.getElementById(id);
+   if(v&&!v.classList.contains('hidden'))full=true;
+  });
+  document.body.classList.toggle('v168-full',full);
+ }
+ document.addEventListener('DOMContentLoaded',sync);
+ document.addEventListener('click',function(){setTimeout(sync,60);setTimeout(sync,350);},true);
+ setInterval(sync,1200);setTimeout(sync,300);
+})();
+</script>
 </body>
 </html>
