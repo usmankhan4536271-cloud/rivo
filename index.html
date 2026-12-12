@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><!-- v163 speed: lazy images + qrcode defer -->
 <link rel="preconnect" href="https://ocamapqoxsghxlmyruia.supabase.co" crossorigin>
 <!-- v161: speed — pehle se connection kholo taake Supabase/CDN/fonts ke liye intezaar kam ho. Koi feature change nahi. -->
 <!-- v162: purana admin hata diya — control sirf Welgara Control Live mein hai. -->
@@ -19,7 +20,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.0/dist/umd/supabase.js" integrity="sha384-u+WoIPDuDWBj89phSMQ7BgPtSSgBaE3SzejvImZdaCBLVIqftswF/D1qV5j+KYpD" crossorigin="anonymous"></script>
 <script>/* v135 — refresh par logout na dikhe: session save hai to pehli paint se hi login buttons chhupao. restoreSession sirf Supabase CDN load hone ke BAAD chalta hai — us se pehle default HTML "Log in / Join" dikhata tha, is liye har refresh par logout nazar aata tha phir auto-login hota tha. Ye script sirf class lagata hai; faisla (login wapas aaya ya guest) restoreSession hi karta hai. */try{for(var __i=0;__i<localStorage.length;__i++){var __k=localStorage.key(__i);if(__k&&__k.indexOf("sb-")===0&&__k.slice(-11)==="-auth-token"){document.documentElement.classList.add("has-stored-session");break;}}}catch(__e){}</script>
 <script>/* v160 — boot splash hide: session ka faisla aate hi splash hatao (setAuthRestoring(false)/setSignedIn/guest early-return se call hota hai); 6s safety timer taake splash kabhi user ko phansa na sake (CDN block ya JS error par bhi). Nav bhi tabhi visible hota hai. */window.__bootSplashHidden=false;window.hideBootSplash=function(){if(window.__bootSplashHidden)return;window.__bootSplashHidden=true;var tb=document.getElementById("tabbar");if(tb){tb.style.visibility="visible";}var s=document.getElementById("boot-splash");if(!s)return;var done=function(){s.classList.add("boot-hide");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},600);};if(window.requestAnimationFrame){requestAnimationFrame(function(){requestAnimationFrame(done);});}else{done();}};setTimeout(function(){try{window.hideBootSplash();}catch(e){}},6000);</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#090909;--bg2:#0f0f0f;--panel:#141414;--panel2:#1b1b1b;--line:#26251f;--line2:#333126;--gold:#f5c518;--gold2:#ffd94d;--gold-deep:#b8860b;--text:#f7f3e8;--muted:#a8a294;--muted2:#7d786a;--red:#ff4d5e;--green:#2ecc71;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -2061,7 +2062,7 @@ body.cam-first .layout{padding-top:0}
 </head>
 <body class="on-feed">
 <!-- v160 — boot splash: pehli paint se kaala splash (gold W + spinner), taake cold open par "Connecting…" aur vertical nav flash nazar na aaye; hideBootSplash() hata deta hai -->
-<div id="boot-splash" aria-hidden="true"><img src="img-c90aa30bfb7c.webp" alt="Welgara"><div class="boot-word">WEL<b>GARA</b></div><div class="boot-spin"></div><div class="boot-sub">Watch · Create · Earn</div></div>
+<div id="boot-splash" aria-hidden="true"><img src="img-c90aa30bfb7c.webp" alt="Welgara" decoding="async"><div class="boot-word">WEL<b>GARA</b></div><div class="boot-spin"></div><div class="boot-sub">Watch · Create · Earn</div></div>
 
 <header class="topbar">
   <form class="searchbar" id="search-form" role="search">
@@ -2120,7 +2121,7 @@ body.cam-first .layout{padding-top:0}
       <button class="nav-item" id="nav-notif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>Connect</button>
     </nav>
     <div class="side-card">
-      <img src="img-c90aa30bfb7c.webp" alt="Welgara gold W logo — Watch. Create. Earn.">
+      <img src="img-c90aa30bfb7c.webp" alt="Welgara gold W logo — Watch. Create. Earn." decoding="async">
       <div><strong style="font-size:14px">New here?</strong><p>Create a free account to follow creators, post videos and join Creator Rewards.</p><button class="btn btn-gold btn-sm" data-join>Join Welgara free</button></div>
     </div>
   </aside>
@@ -2162,7 +2163,7 @@ body.cam-first .layout{padding-top:0}
         <div class="hs-block">
           <div class="hs-head"><h3>First 100 <span>Verified Creators</span></h3></div>
           <div class="v100-card">
-            <img class="v100-badge" src="img-4a0d63f74cd8.webp" alt="Welgara verified badge — black circle, gold ring, gold tick">
+            <img class="v100-badge" src="img-4a0d63f74cd8.webp" alt="Welgara verified badge — black circle, gold ring, gold tick" loading="lazy" decoding="async">
             <div style="flex:1;min-width:230px">
               <div class="v100-count" id="v100-counter">100 spots — for the first 100 creators</div>
               <p style="color:var(--muted);font-size:13px;line-height:1.6;margin:6px 0 0">Welgara's<b style="color:var(--text)">first 100 creators</b>will get this<b style="color:var(--gold2)">golden verified badge</b>with their name — on your profile, videos, LIVE, comments and leaderboard, everywhere. Only 100 spots — first come, first served. To get the badge, send a verification request from Settings; the admin will approve it.</p>
@@ -2199,7 +2200,7 @@ body.cam-first .layout{padding-top:0}
             </div>
             <button class="btn btn-gold" data-join>Create free account</button>
           </div>
-          <img src="img-f8d4cd995857.webp" alt="Welgara banner — Watch. Create. Earn.">
+          <img src="img-f8d4cd995857.webp" alt="Welgara banner — Watch. Create. Earn." loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -4216,7 +4217,7 @@ body.cam-first .layout{padding-top:0}
             </label>
             <label class="f">Cover photo URL (image link)<input id="live-cover" maxlength="500" placeholder="https://… cover image link" autocomplete="off"></label>
             <label class="f">Or upload a cover photo<input id="live-cover-file" type="file" accept="image/*" style="padding:10px 14px"></label>
-            <img id="live-cover-prev" class="live-cover-prev hidden" alt="LIVE cover preview">
+            <img id="live-cover-prev" class="live-cover-prev hidden" alt="LIVE cover preview" loading="lazy" decoding="async">
             <label class="f">LIVE Audience — Public or Private
               <select id="live-audience"><option value="public">Public — everyone can see it in the Directory</option><option value="private">Private — invited viewers only (hidden from the Directory, join with Room ID)</option></select>
             </label>
@@ -4488,10 +4489,10 @@ body.cam-first .layout{padding-top:0}
           </div>
           <div class="gd-body">
             <div class="gd-car">
-              <img class="gd-car-img" id="gd-car-img" src="img-b8471146886d.webp" alt="Welgara 2027 — golden 2027 balloon numbers and gold, silver, pink balloons">
+              <img class="gd-car-img" id="gd-car-img" src="img-b8471146886d.webp" alt="Welgara 2027 — golden 2027 balloon numbers and gold, silver, pink balloons" loading="lazy" decoding="async">
               <div class="gd-car-meta">
                 <h4 id="gd-gift-name">🎉 Welgara 2027</h4>
-                <span class="gd-price" id="gd-gift-price">★ · <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">2,027 coins · Rs 4,054</span>
+                <span class="gd-price" id="gd-gift-price">★ · <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">2,027 coins · Rs 4,054</span>
                 <p id="gd-gift-desc">Golden 2027 balloon numbers and gold, silver, pink balloons float in the lower half below the LIVE — a special Happy New Year seasonal gift, with its own voice line.</p>
               </div>
               <span class="gd-live-note"><i></i>Gift on LIVE takes half the screen — live video above, gift display below</span>
@@ -4501,7 +4502,7 @@ body.cam-first .layout{padding-top:0}
                 <div class="gd-phone-notch"></div>
                 <div class="gd-live">
                   <div class="gd-live-head"><span class="avatar">W</span><span><strong>@welgara.host</strong><small>LIVE · Welgara</small></span><span class="gd-livepill">LIVE</span></div>
-                  <div class="gd-live-mid"><div class="gd-live-host">👩</div><div class="gd-streak"></div><img class="gd-streak-car" id="gd-phone-car" src="img-b8471146886d.webp" alt=""></div>
+                  <div class="gd-live-mid"><div class="gd-live-host">👩</div><div class="gd-streak"></div><img class="gd-streak-car" id="gd-phone-car" src="img-b8471146886d.webp" alt="" loading="lazy" decoding="async"></div>
                   <div class="gd-live-comments"><span><b>Viewer</b> sent Welgara 2027! 🎉</span><span><b>Fan</b> Happy New Year! ✨</span></div>
                   <div class="gd-live-foot"><span class="fake-input">Write something…</span><span class="fake-gift">🎁</span><span class="fake-gift">♥</span></div>
                 </div>
@@ -4700,7 +4701,7 @@ body.cam-first .layout{padding-top:0}
           </div>
         </div>
         <div class="cam-sheet hidden" id="cam-photo-sheet">
-          <img id="cam-photo-img" alt="Captured photo">
+          <img id="cam-photo-img" alt="Captured photo" loading="lazy" decoding="async">
           <p style="margin:0;color:#fff;font-weight:700;font-size:14px;text-align:center">Photo is ready — post it or download it</p>
           <div class="row">
             <button class="btn btn-gold" id="cam-photo-post" type="button">📤 Post photo</button>
@@ -4748,7 +4749,7 @@ body.cam-first .layout{padding-top:0}
           </div>
           <p id="upload-preview-lbl" class="hidden">👁 Preview — video <span id="upload-preview-ratio">Original</span>frame will look like this<small>Tap any ratio above — the preview will instantly switch to that frame, and tapping Post will crop/render the video to that ratio. Keep Original to post the video as it is, without cropping.</small></p>
           <video id="upload-preview" class="hidden" controls playsinline style="width:100%;border-radius:14px;margin-top:8px;max-height:340px;background:#000"></video>
-          <img id="upload-preview-img" class="hidden" alt="Photo preview" style="width:100%;border-radius:14px;margin-top:8px;max-height:340px;object-fit:contain;background:#000">
+          <img id="upload-preview-img" class="hidden" alt="Photo preview" style="width:100%;border-radius:14px;margin-top:8px;max-height:340px;object-fit:contain;background:#000" loading="lazy" decoding="async">
           <label class="f">Caption<textarea id="video-caption" maxlength="300" placeholder="Write a caption…"></textarea></label>
           <div class="cap-chips">
             <button class="cap-chip" type="button" id="cap-hashtags"># Hashtags</button>
@@ -4952,7 +4953,7 @@ body.cam-first .layout{padding-top:0}
     <section id="view-rewards" class="view hidden">
       <div class="view-head"><h2>Creator <span>Rewards</span></h2><p>Watch your growth turn into rewards: video views, gifts and referrals all count. Join free, post consistently, invite friends.</p></div>
       <div class="daily-bonus-card">
-        <img class="coin-ic hero" src="img-99a28fc03119.webp" alt="Welgara gold coin">
+        <img class="coin-ic hero" src="img-99a28fc03119.webp" alt="Welgara gold coin" loading="lazy" decoding="async">
         <div style="flex:1;min-width:220px">
           <span class="chip">DAILY BONUS</span>
           <div class="db-amt">50 coins FREE daily</div>
@@ -4995,7 +4996,7 @@ body.cam-first .layout{padding-top:0}
       </div>
       <div class="stat-grid">
         <div class="stat-box"><div class="num" id="sb-earnings">—</div><div class="lbl">TOTAL EARNINGS</div></div>
-        <div class="stat-box"><div class="num" id="sb-diamond">—</div><div class="lbl"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">DIAMOND BALANCE — GIFT EARNINGS (EARNINGS COINS)</div></div>
+        <div class="stat-box"><div class="num" id="sb-diamond">—</div><div class="lbl"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">DIAMOND BALANCE — GIFT EARNINGS (EARNINGS COINS)</div></div>
         <div class="stat-box"><div class="num" id="sb-pending">—</div><div class="lbl">PENDING REVIEW</div></div>
         <div class="stat-box"><div class="num" id="sb-per1k">Rs 50</div><div class="lbl">PER 10,000 VIEWS (ESTIMATED RATE)</div></div>
         <div class="stat-box"><div class="num" id="sb-level">Starter</div><div class="lbl">CREATOR LEVEL</div></div>
@@ -5007,10 +5008,10 @@ body.cam-first .layout{padding-top:0}
         </div>
         <div class="card ref-card"><span class="chip">REFERRAL REWARD</span>
           <h3 style="font-size:21px;margin-top:10px">Invite 5 friends = 100 coins reward</h3>
-          <p style="margin-bottom:6px">Har <b style="color:var(--text)">5 qualified friends</b> par <b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins EXTRA</b>reward. And a new user gets<b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">50 coins FREE</b>as a welcome bonus on signup — a total chance of up to<b style="color:var(--text)">150 coins</b>. One friend earns nothing — only when all 5 are complete do you get 100 coins. 10 friends =<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">200 coins, 15 friends = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">300 coins — +100 coins for every next 5.</p>
+          <p style="margin-bottom:6px">Har <b style="color:var(--text)">5 qualified friends</b> par <b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">100 coins EXTRA</b>reward. And a new user gets<b style="color:var(--gold2)"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">50 coins FREE</b>as a welcome bonus on signup — a total chance of up to<b style="color:var(--text)">150 coins</b>. One friend earns nothing — only when all 5 are complete do you get 100 coins. 10 friends =<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">200 coins, 15 friends = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">300 coins — +100 coins for every next 5.</p>
           <p style="background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.45);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6"><b style="color:var(--gold2)">Reward condition:</b>You get the reward only when your friend joins the app,<b style="color:var(--text)">logs in and uses the app</b> — just installing or signing up is not enough.</p>
           <div class="ref-progress">
-            <div class="ref-progress-top"><strong id="ref-progress-txt">0/5 friends — 5 more needed</strong><span id="ref-earned">Reward: <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">0 coins</span></div>
+            <div class="ref-progress-top"><strong id="ref-progress-txt">0/5 friends — 5 more needed</strong><span id="ref-earned">Reward: <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">0 coins</span></div>
             <div class="ref-bar"><div class="ref-fill" id="ref-progress-fill" style="width:0%"></div></div>
             <small id="ref-progress-sub" style="color:var(--muted)">Real friends who join with your code are counted here.</small>
           </div>
@@ -5025,7 +5026,7 @@ body.cam-first .layout{padding-top:0}
             <div><b>1</b><span>Send an invite — share your code / invite below</span></div>
             <div><b>2</b><span>Your friend joins with your unique code, logs in and uses the app — then they count as qualified (signup alone is not enough)</span></div>
             <div><b>3</b><span>5 friends complete — 100 coins reward ready</span></div>
-            <div><b>4</b><span>Fraud check pass ho to <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins into your wallet (coin balance)</span></div>
+            <div><b>4</b><span>Fraud check pass ho to <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">100 coins into your wallet (coin balance)</span></div>
           </div>
           <div class="ref-invite">
             <div class="ref-code-box"><small>YOUR UNIQUE REFERRAL CODE</small><strong id="ref-code-txt">WELGARA-GUEST</strong></div>
@@ -5039,7 +5040,7 @@ body.cam-first .layout{padding-top:0}
               <div><b id="rmd-total">0</b><span>TOTAL SIGNUPS WITH MY CODE</span></div>
               <div><b id="rmd-coins">0</b><span>COINS EARNED FROM REFERRALS</span></div>
             </div>
-            <div class="ref-progress-top" style="margin-top:12px"><strong id="rmd-prog-txt">0/5 friends</strong><span style="color:var(--gold2);font-weight:800">5 friends =<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins EXTRA</span></div>
+            <div class="ref-progress-top" style="margin-top:12px"><strong id="rmd-prog-txt">0/5 friends</strong><span style="color:var(--gold2);font-weight:800">5 friends =<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">100 coins EXTRA</span></div>
             <div class="ref-bar"><div class="ref-fill" id="rmd-prog-fill" style="width:0%"></div></div>
             <small style="color:var(--muted);display:block;margin-top:8px;line-height:1.55">Reward rule: a new user gets<b style="color:var(--text)">50 coins FREE</b>as a welcome bonus on signup; when your 5 qualified friends are complete, you get<b style="color:var(--text)">100 coins EXTRA</b>"— up to 150 in total. A friend counts as ""qualified"" when they join with your code, log in and use the app. Coins received are only from approved rewards — all these details come from real database records (referrals + reward ledger)."</small>
           </div>
@@ -5064,7 +5065,7 @@ body.cam-first .layout{padding-top:0}
         <div class="feat-grid" style="margin-top:12px">
           <div class="feat"><strong>Video rewards</strong><span>Views on your videos build your monthly reward pool.</span></div>
           <div class="feat"><strong>Gifts</strong><span>Viewers send gifts in videos and LIVE rooms. Gift coins land in your earnings — withdraw them at 1 coin = Rs 1.40 (min Rs 500) from the Withdrawal page.</span></div>
-          <div class="feat"><strong>Referrals</strong><span>For every 5 qualified friends,<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins bonus — 200 for 10, 300 for 15, and so on. New users get 50 coins FREE on signup.</span></div>
+          <div class="feat"><strong>Referrals</strong><span>For every 5 qualified friends,<img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">100 coins bonus — 200 for 10, 300 for 15, and so on. New users get 50 coins FREE on signup.</span></div>
           <div class="feat"><strong>Premium content</strong><span>Offer exclusive videos to your biggest supporters.</span></div>
         </div>
       </div>
@@ -5171,7 +5172,7 @@ body.cam-first .layout{padding-top:0}
     <section id="view-recharge" class="view hidden">
       <div class="view-head"><h2>Coin <span>Recharge</span></h2><p>Send gifts in LIVE and on videos with Welgara Coins. Rate:<b style="color:var(--gold2)">1 coin = Rs 2</b>. Payment is manual via JazzCash or Easypaisa — send the money, write the Transaction ID, send the request; once the admin confirms the payment and approves, the coins will be added to your account.</p></div>
       <div id="recharge-guest" class="card hidden" style="text-align:center;padding:36px 22px">
-        <img class="coin-ic hero" src="img-99a28fc03119.webp" alt="Welgara gold coin — crown and R">
+        <img class="coin-ic hero" src="img-99a28fc03119.webp" alt="Welgara gold coin — crown and R" loading="lazy" decoding="async">
         <h3 style="font-size:22px;margin-top:10px">Log in to recharge</h3>
         <p style="max-width:420px;margin:8px auto 18px;color:var(--muted);line-height:1.6">Coins are added to your Welgara account. First log in or create an account, then choose a package and send a payment request.</p>
         <button class="btn btn-gold" data-join>Create free account</button>
@@ -5488,7 +5489,7 @@ body.cam-first .layout{padding-top:0}
             <h3>🎬 AI Video <span class="aiv-pro">PRO</span></h3>
             <p style="color:var(--muted);font-size:13px;margin:6px 0 2px;line-height:1.6">In your own words,<b style="color:var(--text)">asal AI video</b>create a real AI video — write a prompt, choose a model, and the video is made from Welgara's secure server. Both models make<b style="color:var(--text)">8-second, 9:16 vertical videos with audio</b>. This<b style="color:var(--gold2)">paid PRO feature</b>is a paid PRO feature — made with coins or Pro credit, not free. Payment happens on the server itself; if generation fails, the server refunds it. Making a video can take a few minutes.</p>
             <div class="aiv-meta">
-              <span><img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin">Your coin balance:<b id="aiv-balance">— coins</b></span>
+              <span><img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">Your coin balance:<b id="aiv-balance">— coins</b></span>
               <span>👑 Pro credits: <b id="aiv-procredits">—</b></span>
               <span>Keemat: Lite 8s = <b id="aiv-price-lite">75 coins</b> · Fast 8s = <b id="aiv-price-fast">225 coins</b></span>
             </div>
@@ -5504,14 +5505,14 @@ body.cam-first .layout{padding-top:0}
               <p style="color:#ddd6c2;font-size:13.5px;margin:14px 0 0;font-weight:700">Payment — which payment makes the Lite video?</p>
               <div class="pay-grid" id="aiv-pays">
                 <button type="button" class="pay-opt sel" data-aivpay="pro"><strong>👑 Pro credit</strong><span>1 credit = 1 Lite video</span><small id="aiv-pay-pro-sub">Credits from Monthly Pro</small></button>
-                <button type="button" class="pay-opt" data-aivpay="coins"><strong><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Coins</strong><span id="aiv-pay-coins-lbl">75 coins</span><small>Deducted from your coin balance</small></button>
+                <button type="button" class="pay-opt" data-aivpay="coins"><strong><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">Coins</strong><span id="aiv-pay-coins-lbl">75 coins</span><small>Deducted from your coin balance</small></button>
               </div>
             </div>
             <p class="aiv-cost" id="aiv-cost">Keemat: <b style="color:var(--gold2)">75 coins</b>· If generation fails, the payment is auto-refunded from the server.</p>
             <button class="btn btn-gold btn-sm" type="button" id="aiv-generate" style="margin-top:6px">🎬 Create video (PRO)</button>
             <button class="btn btn-ghost btn-sm hidden" type="button" id="aiv-cancel" style="margin-top:6px">✕ Cancel generation</button>
             <p class="ai-off hidden">⛔ This tool is currently off.</p>
-            <div class="aiv-warn coins hidden" id="aiv-lowcoins"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"><b>Not enough coins</b>— this video needs<b id="aiv-low-need">75 coins</b>. Recharge first, then make the video.<div style="margin-top:10px"><button class="btn btn-gold btn-sm" type="button" data-nav="recharge"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Buy coins — Recharge</button></div></div>
+            <div class="aiv-warn coins hidden" id="aiv-lowcoins"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async"><b>Not enough coins</b>— this video needs<b id="aiv-low-need">75 coins</b>. Recharge first, then make the video.<div style="margin-top:10px"><button class="btn btn-gold btn-sm" type="button" data-nav="recharge"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">Buy coins — Recharge</button></div></div>
             <p id="aiv-status" class="aiv-status hidden" role="status"></p>
             <div id="aiv-result" class="hidden" style="margin-top:12px">
               <video id="aiv-player" controls playsinline preload="metadata" class="aiv-vid"></video>
@@ -5676,7 +5677,7 @@ body.cam-first .layout{padding-top:0}
     <section id="view-universe" class="view hidden">
       <div class="view-head"><h2>Welgara <span>Universe</span></h2><p>Welgara's virtual world — rooms, gaming, events and top creators, all linked to real Welgara sections.</p></div>
       <div class="uni-hero">
-        <img src="img-a19d4ed51fb0.webp" alt="Welgara Universe — golden planet with rings in space">
+        <img src="img-a19d4ed51fb0.webp" alt="Welgara Universe — golden planet with rings in space" loading="lazy" decoding="async">
         <div class="uni-hero-txt"><h3>Welgara <span>UNIVERSE</span></h3><p>Explore • Connect • Enjoy</p></div>
       </div>
       <div class="uni-grid">
@@ -5697,7 +5698,7 @@ body.cam-first .layout{padding-top:0}
     <!-- PROFILE VIEW -->
     <section id="view-profile" class="view hidden">
       <div id="profile-guest" class="card" style="text-align:center;padding:36px 22px">
-        <img src="img-c90aa30bfb7c.webp" alt="Welgara badge" style="width:110px;height:110px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:2px solid var(--gold-deep)">
+        <img src="img-c90aa30bfb7c.webp" alt="Welgara badge" style="width:110px;height:110px;border-radius:50%;margin:0 auto 14px;object-fit:cover;border:2px solid var(--gold-deep)" loading="lazy" decoding="async">
         <h3 style="font-size:22px">Your Welgara profile</h3>
         <p style="max-width:420px;margin:8px auto 18px">Log in or create a free account to get your @username, post videos, follow creators and track followers, likes and rewards.</p>
         <button class="btn btn-gold" data-join>Create free account</button>
@@ -5771,7 +5772,7 @@ body.cam-first .layout{padding-top:0}
         <div class="grid grid-3 hidden" id="liked-videos"></div>
         <div class="grid grid-3 hidden" id="repost-videos"></div>
         <div class="card" style="margin-bottom:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-          <img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" style="width:40px;height:40px;margin:0">
+          <img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" style="width:40px;height:40px;margin:0" loading="lazy" decoding="async">
           <div style="flex:1;min-width:180px"><strong id="pf-coins" style="font-family:Sora,sans-serif;font-size:22px;color:var(--gold2)">—</strong><small id="pf-coins-rs" style="color:var(--muted);display:block;margin-top:2px">Coin balance · 1 coin = Rs 2</small><small id="pf-earnings" style="color:var(--gold2);display:block;margin-top:4px;font-weight:700">Kamai (gifts): —</small></div>
           <button class="btn btn-gold btn-sm" data-nav="recharge">Recharge</button>
           <button class="btn btn-outline btn-sm" data-nav="withdrawal">Withdrawal</button>
@@ -5994,7 +5995,7 @@ body.cam-first .layout{padding-top:0}
           <div class="set-card">
             <div class="set-row"><p>Coin balance<small id="gift-set-balance">—</small></p><button class="btn btn-gold btn-sm" data-nav="recharge" type="button">Recharge</button></div>
             
-            <div class="set-row"><p><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin"> Diamond Balance<small>These are your gift earnings (earnings coins) — not a separate currency, the same earnings</small></p><b id="set-diamond" style="color:var(--gold2);font-size:13.5px;text-align:right">—</b></div>
+            <div class="set-row"><p><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async"> Diamond Balance<small>These are your gift earnings (earnings coins) — not a separate currency, the same earnings</small></p><b id="set-diamond" style="color:var(--gold2);font-size:13.5px;text-align:right">—</b></div>
 <div class="set-row"><p>Allow gifts<small>When off, the gift button will not show on your videos and LIVE</small></p><label class="switch"><input type="checkbox" id="set-allow-gifts" data-setting="allow_gifts"><span class="tr"></span></label></div>
             <div class="set-row"><p>Gift animations<small>Show screen animations when a gift is received or sent</small></p><label class="switch"><input type="checkbox" id="set-gift-anim" data-setting="gift_animations"><span class="tr"></span></label></div>
             <button class="set-link" id="btn-gift-history" type="button">🎁 Gift history — sent and received<span class="grow"></span><span class="arr">›</span></button>
@@ -6063,7 +6064,7 @@ body.cam-first .layout{padding-top:0}
     <div class="rail-card"><h3>Suggested creators</h3><div id="rail-creators"></div></div>
     <div class="rail-card"><h3>Trending hashtags</h3><div class="tag-cloud" id="rail-tags"></div></div>
     <div class="rail-card"><h3>Leaderboard · Top 3</h3><div class="mini-lb" id="rail-lb"></div><button class="btn btn-ghost btn-sm" data-nav="leaderboard" style="margin-top:12px;width:100%">Full leaderboard</button></div>
-    <div class="rail-card" style="border-color:#4a3f16"><h3 style="color:var(--gold2)">Creator Rewards</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">50 coins FREE on signup · 5 friends invite = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">100 coins · +100 for every next 5 — details on the Rewards page.</p><button class="btn btn-gold btn-sm" data-nav="rewards" style="width:100%">Open Rewards</button></div>
+    <div class="rail-card" style="border-color:#4a3f16"><h3 style="color:var(--gold2)">Creator Rewards</h3><p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 12px">50 coins FREE on signup · 5 friends invite = <img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">100 coins · +100 for every next 5 — details on the Rewards page.</p><button class="btn btn-gold btn-sm" data-nav="rewards" style="width:100%">Open Rewards</button></div>
   </aside>
 </div>
 
@@ -6882,7 +6883,7 @@ if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ pendingOtp = nul
 <!-- GIFT SHEET -->
 <div class="overlay center hidden" id="bonus-overlay">
   <div class="bonus-card">
-    <img src="img-99a28fc03119.webp" alt="Welgara gold coin" style="width:64px;height:64px;object-fit:contain">
+    <img src="img-99a28fc03119.webp" alt="Welgara gold coin" style="width:64px;height:64px;object-fit:contain" loading="lazy" decoding="async">
     <h3 style="font-family:Sora,sans-serif;margin:10px 0 0;font-size:21px">🎉 Welcome to Welgara!</h3>
     <div class="bonus-amt" id="bonus-amt">50 free coins</div>
     <p id="bonus-txt">You get <b style="color:var(--text)">50 free bonus coins</b> — these are only for<b style="color:var(--text)">sending gifts</b>, they cannot be withdrawn as cash. Try sending a gift on any video or LIVE!</p>
@@ -7023,7 +7024,7 @@ if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ pendingOtp = nul
     <div class="row-head"><div><h3 id="tpl-title">🪄 Template</h3><p class="sub" id="tpl-sub">Drop your photos/clips into the slots — everything else applies by itself</p></div><button class="x-btn" id="tpl-close" aria-label="Close template studio">✕</button></div>
     <div class="tpl-slots" id="tpl-slots"></div>
     <div class="tpl-preview hidden" id="tpl-preview">
-      <img id="tpl-prev-img" class="hidden" alt="Template preview">
+      <img id="tpl-prev-img" class="hidden" alt="Template preview" loading="lazy" decoding="async">
       <video id="tpl-prev-vid" class="hidden" playsinline muted loop></video>
       <span class="tp-fx" id="tpl-prev-fx">EFFECT</span>
       <span class="tp-music" id="tpl-prev-music">♪ Music</span>
@@ -7045,7 +7046,7 @@ if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ pendingOtp = nul
     <div class="gp-progress" aria-hidden="true"><i id="gp-progress-fill"></i></div>
     <p class="sub gp-sub" id="gift-sub">Choose a gift for the creator</p>
     <div class="gift-balance-row">
-      <img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" style="width:24px;height:24px;margin:0">
+      <img class="coin-ic" src="img-99a28fc03119.webp" alt="Welgara coin" style="width:24px;height:24px;margin:0" loading="lazy" decoding="async">
       <span id="gift-balance-txt" style="flex:1">Loading balance…</span>
       <button class="btn btn-pink btn-sm" id="btn-recharge" type="button">Recharge</button>
     </div>
@@ -7065,7 +7066,7 @@ if(otpBackBtn) otpBackBtn.addEventListener("click", function(){ pendingOtp = nul
       <button type="button" class="gift-tab" data-gtab="rivo">Welgara</button>
       <button type="button" class="gift-tab" data-gtab="interactive">Interactive</button>
       <button type="button" class="gift-tab gp-crown" data-gtab="exclusive" aria-label="Exclusive gifts">👑</button>
-      <button class="gp-recharge" id="btn-recharge2" type="button"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin">Recharge ›</button>
+      <button class="gp-recharge" id="btn-recharge2" type="button"><img class="coin-ic sm" src="img-99a28fc03119.webp" alt="Welgara coin" loading="lazy" decoding="async">Recharge ›</button>
     </div>
     <div id="gift-insufficient" class="hidden" style="margin-top:14px;border:1px dashed #4a3f16;background:#141106;border-radius:14px;padding:14px 16px">
       <p id="gift-insufficient-txt" style="margin:0 0 10px;font-size:13.5px;color:#d9cf9f;line-height:1.6">Balance is low.</p>
@@ -21458,7 +21459,7 @@ body.live-mini #tk-mini-expand{display:block}
 <div class="overlay tk-sheet-x hidden" id="liveuni-overlay">
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Welgara Universe">
     <div class="row-head"><div><h3>🌌 Welgara Universe</h3><p class="sub">Explore the Galaxy — rooms, gaming, events and top creators, all from inside this same LIVE.</p></div><button class="x-btn" id="liveuni-close" aria-label="Close">✕</button></div>
-    <img src="img-a19d4ed51fb0.webp" alt="Welgara Universe — golden planet with rings in space" style="width:100%;border-radius:14px;margin-top:6px">
+    <img src="img-a19d4ed51fb0.webp" alt="Welgara Universe — golden planet with rings in space" style="width:100%;border-radius:14px;margin-top:6px" loading="lazy" decoding="async">
     <div class="tk-uni-grid">
       <button class="tk-uni-tile" type="button" data-uni="creators"><span class="ic">👑</span>Top Creators</button>
       <button class="tk-uni-tile" type="button" data-uni="rankings"><span class="ic">🏆</span>Rankings</button>

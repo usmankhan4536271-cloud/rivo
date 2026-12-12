@@ -1,6 +1,6 @@
-// Welgara minimal service worker — PWA installability only (v116).
+// Welgara minimal service worker — PWA installability only (v163).
 // App-shell cache + fetch handler. No other app behavior is changed.
-const CACHE = 'welgara-v116';
+const CACHE = 'welgara-v163';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
