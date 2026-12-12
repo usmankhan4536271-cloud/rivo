@@ -6,6 +6,19 @@
 <meta name="theme-color" content="#090909">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Welgara — Watch. Create. Earn. Short & long videos, LIVE, creator rewards and community.">
+<meta property="og:title" content="Welgara — Watch. Create. Earn.">
+<meta property="og:description" content="Watch short videos, go LIVE, send gifts and earn on Welgara.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://welgara.com/">
+<meta property="og:site_name" content="Welgara">
+<meta property="og:image" content="https://welgara.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Welgara — Watch. Create. Earn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Welgara — Watch. Create. Earn.">
+<meta name="twitter:description" content="Watch short videos, go LIVE, send gifts and earn on Welgara.">
+<meta name="twitter:image" content="https://welgara.com/og-image.png">
 <link rel="icon" href="img-c90aa30bfb7c.webp">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Welgara — Watch. Create. Earn.</title>
@@ -3697,30 +3710,6 @@ body.v167-setup #v167-setup-close{display:block}
  document.addEventListener('click',function(e){
    if(e.target.closest&&e.target.closest('#tk-gift-btn,#tkl-vw-gift,#tkl-pk-gift'))setTimeout(fix,400);
  },true);
-})();
-</script>
-<!-- v168 — demo approved by Usman 2026-12-12: + camera full screen, LIVE full screen, bottom nav gayab -->
-<style>
-body.v168-full .topbar,body.v168-full .sidebar,body.v168-full #tabbar,body.v168-full .bottomnav{display:none!important}
-body.v168-full .layout{padding:0!important;margin:0!important;max-width:none!important}
-body.v168-full main{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
-body.v168-full #view-live #tkl-viewer{height:100dvh!important}
-#view-upload:not(.hidden),#view-create:not(.hidden),#view-templates:not(.hidden){position:fixed!important;inset:0!important;z-index:80000!important;overflow-y:auto!important;background:#0b0a06!important;margin:0!important;width:100%!important;max-width:none!important}
-#view-upload.cam-first{padding:0!important}
-</style>
-<script>
-(function(){
- function sync(){
-  var full=false;
-  ['view-live','view-upload','view-create','view-templates'].forEach(function(id){
-   var v=document.getElementById(id);
-   if(v&&!v.classList.contains('hidden'))full=true;
-  });
-  document.body.classList.toggle('v168-full',full);
- }
- document.addEventListener('DOMContentLoaded',sync);
- document.addEventListener('click',function(){setTimeout(sync,60);setTimeout(sync,350);},true);
- setInterval(sync,1200);setTimeout(sync,300);
 })();
 </script>
 </body>
