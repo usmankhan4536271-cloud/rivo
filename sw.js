@@ -1,6 +1,8 @@
-// Welgara minimal service worker — PWA installability only (v163).
-// App-shell cache + fetch handler. No other app behavior is changed.
-const CACHE = 'welgara-v163';
+// Welgara service worker — speed v164.
+// Repeat opens serve the cached app shell instantly and refresh it in the
+// background, so opening does not wait for a full index.html download.
+// A new deploy therefore appears on the following open.
+const CACHE = 'welgara-v164';
 const SHELL = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -20,13 +22,22 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return; // third-party requests: let the browser handle them
+  if (url.origin !== self.location.origin) return;
   if (e.request.mode === 'navigate') {
-    // Navigations: network first so new deploys reach users at once; offline fallback to cached shell.
-    e.respondWith(fetch(e.request).catch(() => caches.match('./index.html')));
+    e.respondWith(
+      caches.match('./index.html').then((hit) => {
+        const net = fetch(e.request).then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          }
+          return res;
+        }).catch(() => hit);
+        return hit || net;
+      })
+    );
     return;
   }
-  // Same-origin static assets: serve cache while refreshing it in the background.
   e.respondWith(
     caches.match(e.request).then((hit) => {
       const net = fetch(e.request).then((res) => {
